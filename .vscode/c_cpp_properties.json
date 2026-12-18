@@ -1,0 +1,11 @@
+{
+  "configurations": [
+    {
+      "name": "STM32",
+      "includePath": [],
+      "defines": [],
+      "compilerPath": "/opt/arm-gnu-toolchain-14.2/bin/arm-none-eabi-gcc"
+    }
+  ],
+  "version": 4
+}

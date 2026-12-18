@@ -1,0 +1,444 @@
+ARM GAS  /tmp/cc6LcT7s.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"tim.c"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../CM7/Core/Src/tim.c"
+  19              		.section	.text.MX_TIM5_Init,"ax",%progbits
+  20              		.align	1
+  21              		.global	MX_TIM5_Init
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	MX_TIM5_Init:
+  27              	.LFB146:
+   1:../../CM7/Core/Src/tim.c **** /* USER CODE BEGIN Header */
+   2:../../CM7/Core/Src/tim.c **** /**
+   3:../../CM7/Core/Src/tim.c ****   ******************************************************************************
+   4:../../CM7/Core/Src/tim.c ****   * @file    tim.c
+   5:../../CM7/Core/Src/tim.c ****   * @brief   This file provides code for the configuration
+   6:../../CM7/Core/Src/tim.c ****   *          of the TIM instances.
+   7:../../CM7/Core/Src/tim.c ****   ******************************************************************************
+   8:../../CM7/Core/Src/tim.c ****   * @attention
+   9:../../CM7/Core/Src/tim.c ****   *
+  10:../../CM7/Core/Src/tim.c ****   * Copyright (c) 2026 STMicroelectronics.
+  11:../../CM7/Core/Src/tim.c ****   * All rights reserved.
+  12:../../CM7/Core/Src/tim.c ****   *
+  13:../../CM7/Core/Src/tim.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  14:../../CM7/Core/Src/tim.c ****   * in the root directory of this software component.
+  15:../../CM7/Core/Src/tim.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  16:../../CM7/Core/Src/tim.c ****   *
+  17:../../CM7/Core/Src/tim.c ****   ******************************************************************************
+  18:../../CM7/Core/Src/tim.c ****   */
+  19:../../CM7/Core/Src/tim.c **** /* USER CODE END Header */
+  20:../../CM7/Core/Src/tim.c **** /* Includes ------------------------------------------------------------------*/
+  21:../../CM7/Core/Src/tim.c **** #include "tim.h"
+  22:../../CM7/Core/Src/tim.c **** 
+  23:../../CM7/Core/Src/tim.c **** /* USER CODE BEGIN 0 */
+  24:../../CM7/Core/Src/tim.c **** 
+  25:../../CM7/Core/Src/tim.c **** /* USER CODE END 0 */
+  26:../../CM7/Core/Src/tim.c **** 
+  27:../../CM7/Core/Src/tim.c **** TIM_HandleTypeDef htim5;
+  28:../../CM7/Core/Src/tim.c **** 
+  29:../../CM7/Core/Src/tim.c **** /* TIM5 init function */
+  30:../../CM7/Core/Src/tim.c **** void MX_TIM5_Init(void)
+  31:../../CM7/Core/Src/tim.c **** {
+ARM GAS  /tmp/cc6LcT7s.s 			page 2
+
+
+  28              		.loc 1 31 1 view -0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 32
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32 0000 00B5     		push	{lr}
+  33              	.LCFI0:
+  34              		.cfi_def_cfa_offset 4
+  35              		.cfi_offset 14, -4
+  36 0002 89B0     		sub	sp, sp, #36
+  37              	.LCFI1:
+  38              		.cfi_def_cfa_offset 40
+  32:../../CM7/Core/Src/tim.c **** 
+  33:../../CM7/Core/Src/tim.c ****   /* USER CODE BEGIN TIM5_Init 0 */
+  34:../../CM7/Core/Src/tim.c **** 
+  35:../../CM7/Core/Src/tim.c ****   /* USER CODE END TIM5_Init 0 */
+  36:../../CM7/Core/Src/tim.c **** 
+  37:../../CM7/Core/Src/tim.c ****   TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  39              		.loc 1 37 3 view .LVU1
+  40              		.loc 1 37 26 is_stmt 0 view .LVU2
+  41 0004 0023     		movs	r3, #0
+  42 0006 0493     		str	r3, [sp, #16]
+  43 0008 0593     		str	r3, [sp, #20]
+  44 000a 0693     		str	r3, [sp, #24]
+  45 000c 0793     		str	r3, [sp, #28]
+  38:../../CM7/Core/Src/tim.c ****   TIM_MasterConfigTypeDef sMasterConfig = {0};
+  46              		.loc 1 38 3 is_stmt 1 view .LVU3
+  47              		.loc 1 38 27 is_stmt 0 view .LVU4
+  48 000e 0193     		str	r3, [sp, #4]
+  49 0010 0293     		str	r3, [sp, #8]
+  50 0012 0393     		str	r3, [sp, #12]
+  39:../../CM7/Core/Src/tim.c **** 
+  40:../../CM7/Core/Src/tim.c ****   /* USER CODE BEGIN TIM5_Init 1 */
+  41:../../CM7/Core/Src/tim.c **** 
+  42:../../CM7/Core/Src/tim.c ****   /* USER CODE END TIM5_Init 1 */
+  43:../../CM7/Core/Src/tim.c ****   htim5.Instance = TIM5;
+  51              		.loc 1 43 3 is_stmt 1 view .LVU5
+  52              		.loc 1 43 18 is_stmt 0 view .LVU6
+  53 0014 1548     		ldr	r0, .L9
+  54 0016 164A     		ldr	r2, .L9+4
+  55 0018 0260     		str	r2, [r0]
+  44:../../CM7/Core/Src/tim.c ****   htim5.Init.Prescaler = 200-1;
+  56              		.loc 1 44 3 is_stmt 1 view .LVU7
+  57              		.loc 1 44 24 is_stmt 0 view .LVU8
+  58 001a C722     		movs	r2, #199
+  59 001c 4260     		str	r2, [r0, #4]
+  45:../../CM7/Core/Src/tim.c ****   htim5.Init.CounterMode = TIM_COUNTERMODE_UP;
+  60              		.loc 1 45 3 is_stmt 1 view .LVU9
+  61              		.loc 1 45 26 is_stmt 0 view .LVU10
+  62 001e 8360     		str	r3, [r0, #8]
+  46:../../CM7/Core/Src/tim.c ****   htim5.Init.Period = 4294967295;
+  63              		.loc 1 46 3 is_stmt 1 view .LVU11
+  64              		.loc 1 46 21 is_stmt 0 view .LVU12
+  65 0020 4FF0FF32 		mov	r2, #-1
+  66 0024 C260     		str	r2, [r0, #12]
+  47:../../CM7/Core/Src/tim.c ****   htim5.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  67              		.loc 1 47 3 is_stmt 1 view .LVU13
+  68              		.loc 1 47 28 is_stmt 0 view .LVU14
+ARM GAS  /tmp/cc6LcT7s.s 			page 3
+
+
+  69 0026 0361     		str	r3, [r0, #16]
+  48:../../CM7/Core/Src/tim.c ****   htim5.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
+  70              		.loc 1 48 3 is_stmt 1 view .LVU15
+  71              		.loc 1 48 32 is_stmt 0 view .LVU16
+  72 0028 8023     		movs	r3, #128
+  73 002a 8361     		str	r3, [r0, #24]
+  49:../../CM7/Core/Src/tim.c ****   if (HAL_TIM_Base_Init(&htim5) != HAL_OK)
+  74              		.loc 1 49 3 is_stmt 1 view .LVU17
+  75              		.loc 1 49 7 is_stmt 0 view .LVU18
+  76 002c FFF7FEFF 		bl	HAL_TIM_Base_Init
+  77              	.LVL0:
+  78              		.loc 1 49 6 discriminator 1 view .LVU19
+  79 0030 90B9     		cbnz	r0, .L6
+  80              	.L2:
+  50:../../CM7/Core/Src/tim.c ****   {
+  51:../../CM7/Core/Src/tim.c ****     Error_Handler();
+  52:../../CM7/Core/Src/tim.c ****   }
+  53:../../CM7/Core/Src/tim.c ****   sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  81              		.loc 1 53 3 is_stmt 1 view .LVU20
+  82              		.loc 1 53 34 is_stmt 0 view .LVU21
+  83 0032 4FF48053 		mov	r3, #4096
+  84 0036 0493     		str	r3, [sp, #16]
+  54:../../CM7/Core/Src/tim.c ****   if (HAL_TIM_ConfigClockSource(&htim5, &sClockSourceConfig) != HAL_OK)
+  85              		.loc 1 54 3 is_stmt 1 view .LVU22
+  86              		.loc 1 54 7 is_stmt 0 view .LVU23
+  87 0038 04A9     		add	r1, sp, #16
+  88 003a 0C48     		ldr	r0, .L9
+  89 003c FFF7FEFF 		bl	HAL_TIM_ConfigClockSource
+  90              	.LVL1:
+  91              		.loc 1 54 6 discriminator 1 view .LVU24
+  92 0040 68B9     		cbnz	r0, .L7
+  93              	.L3:
+  55:../../CM7/Core/Src/tim.c ****   {
+  56:../../CM7/Core/Src/tim.c ****     Error_Handler();
+  57:../../CM7/Core/Src/tim.c ****   }
+  58:../../CM7/Core/Src/tim.c ****   sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  94              		.loc 1 58 3 is_stmt 1 view .LVU25
+  95              		.loc 1 58 37 is_stmt 0 view .LVU26
+  96 0042 0023     		movs	r3, #0
+  97 0044 0193     		str	r3, [sp, #4]
+  59:../../CM7/Core/Src/tim.c ****   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  98              		.loc 1 59 3 is_stmt 1 view .LVU27
+  99              		.loc 1 59 33 is_stmt 0 view .LVU28
+ 100 0046 0393     		str	r3, [sp, #12]
+  60:../../CM7/Core/Src/tim.c ****   if (HAL_TIMEx_MasterConfigSynchronization(&htim5, &sMasterConfig) != HAL_OK)
+ 101              		.loc 1 60 3 is_stmt 1 view .LVU29
+ 102              		.loc 1 60 7 is_stmt 0 view .LVU30
+ 103 0048 01A9     		add	r1, sp, #4
+ 104 004a 0848     		ldr	r0, .L9
+ 105 004c FFF7FEFF 		bl	HAL_TIMEx_MasterConfigSynchronization
+ 106              	.LVL2:
+ 107              		.loc 1 60 6 discriminator 1 view .LVU31
+ 108 0050 40B9     		cbnz	r0, .L8
+ 109              	.L1:
+  61:../../CM7/Core/Src/tim.c ****   {
+  62:../../CM7/Core/Src/tim.c ****     Error_Handler();
+  63:../../CM7/Core/Src/tim.c ****   }
+ARM GAS  /tmp/cc6LcT7s.s 			page 4
+
+
+  64:../../CM7/Core/Src/tim.c ****   /* USER CODE BEGIN TIM5_Init 2 */
+  65:../../CM7/Core/Src/tim.c **** 
+  66:../../CM7/Core/Src/tim.c ****   /* USER CODE END TIM5_Init 2 */
+  67:../../CM7/Core/Src/tim.c **** 
+  68:../../CM7/Core/Src/tim.c **** }
+ 110              		.loc 1 68 1 view .LVU32
+ 111 0052 09B0     		add	sp, sp, #36
+ 112              	.LCFI2:
+ 113              		.cfi_remember_state
+ 114              		.cfi_def_cfa_offset 4
+ 115              		@ sp needed
+ 116 0054 5DF804FB 		ldr	pc, [sp], #4
+ 117              	.L6:
+ 118              	.LCFI3:
+ 119              		.cfi_restore_state
+  51:../../CM7/Core/Src/tim.c ****   }
+ 120              		.loc 1 51 5 is_stmt 1 view .LVU33
+ 121 0058 FFF7FEFF 		bl	Error_Handler
+ 122              	.LVL3:
+ 123 005c E9E7     		b	.L2
+ 124              	.L7:
+  56:../../CM7/Core/Src/tim.c ****   }
+ 125              		.loc 1 56 5 view .LVU34
+ 126 005e FFF7FEFF 		bl	Error_Handler
+ 127              	.LVL4:
+ 128 0062 EEE7     		b	.L3
+ 129              	.L8:
+  62:../../CM7/Core/Src/tim.c ****   }
+ 130              		.loc 1 62 5 view .LVU35
+ 131 0064 FFF7FEFF 		bl	Error_Handler
+ 132              	.LVL5:
+ 133              		.loc 1 68 1 is_stmt 0 view .LVU36
+ 134 0068 F3E7     		b	.L1
+ 135              	.L10:
+ 136 006a 00BF     		.align	2
+ 137              	.L9:
+ 138 006c 00000000 		.word	htim5
+ 139 0070 000C0040 		.word	1073744896
+ 140              		.cfi_endproc
+ 141              	.LFE146:
+ 143              		.section	.text.HAL_TIM_Base_MspInit,"ax",%progbits
+ 144              		.align	1
+ 145              		.global	HAL_TIM_Base_MspInit
+ 146              		.syntax unified
+ 147              		.thumb
+ 148              		.thumb_func
+ 150              	HAL_TIM_Base_MspInit:
+ 151              	.LVL6:
+ 152              	.LFB147:
+  69:../../CM7/Core/Src/tim.c **** 
+  70:../../CM7/Core/Src/tim.c **** void HAL_TIM_Base_MspInit(TIM_HandleTypeDef* tim_baseHandle)
+  71:../../CM7/Core/Src/tim.c **** {
+ 153              		.loc 1 71 1 is_stmt 1 view -0
+ 154              		.cfi_startproc
+ 155              		@ args = 0, pretend = 0, frame = 8
+ 156              		@ frame_needed = 0, uses_anonymous_args = 0
+  72:../../CM7/Core/Src/tim.c **** 
+ARM GAS  /tmp/cc6LcT7s.s 			page 5
+
+
+  73:../../CM7/Core/Src/tim.c ****   if(tim_baseHandle->Instance==TIM5)
+ 157              		.loc 1 73 3 view .LVU38
+ 158              		.loc 1 73 20 is_stmt 0 view .LVU39
+ 159 0000 0268     		ldr	r2, [r0]
+ 160              		.loc 1 73 5 view .LVU40
+ 161 0002 0F4B     		ldr	r3, .L18
+ 162 0004 9A42     		cmp	r2, r3
+ 163 0006 00D0     		beq	.L17
+ 164 0008 7047     		bx	lr
+ 165              	.L17:
+  71:../../CM7/Core/Src/tim.c **** 
+ 166              		.loc 1 71 1 view .LVU41
+ 167 000a 00B5     		push	{lr}
+ 168              	.LCFI4:
+ 169              		.cfi_def_cfa_offset 4
+ 170              		.cfi_offset 14, -4
+ 171 000c 83B0     		sub	sp, sp, #12
+ 172              	.LCFI5:
+ 173              		.cfi_def_cfa_offset 16
+  74:../../CM7/Core/Src/tim.c ****   {
+  75:../../CM7/Core/Src/tim.c ****   /* USER CODE BEGIN TIM5_MspInit 0 */
+  76:../../CM7/Core/Src/tim.c **** 
+  77:../../CM7/Core/Src/tim.c ****   /* USER CODE END TIM5_MspInit 0 */
+  78:../../CM7/Core/Src/tim.c ****     /* TIM5 clock enable */
+  79:../../CM7/Core/Src/tim.c ****     __HAL_RCC_TIM5_CLK_ENABLE();
+ 174              		.loc 1 79 5 is_stmt 1 view .LVU42
+ 175              	.LBB2:
+ 176              		.loc 1 79 5 view .LVU43
+ 177              		.loc 1 79 5 view .LVU44
+ 178 000e 0D4B     		ldr	r3, .L18+4
+ 179 0010 D3F8E820 		ldr	r2, [r3, #232]
+ 180 0014 42F00802 		orr	r2, r2, #8
+ 181 0018 C3F8E820 		str	r2, [r3, #232]
+ 182              		.loc 1 79 5 view .LVU45
+ 183 001c D3F8E830 		ldr	r3, [r3, #232]
+ 184 0020 03F00803 		and	r3, r3, #8
+ 185 0024 0193     		str	r3, [sp, #4]
+ 186              		.loc 1 79 5 view .LVU46
+ 187 0026 019B     		ldr	r3, [sp, #4]
+ 188              	.LBE2:
+ 189              		.loc 1 79 5 view .LVU47
+  80:../../CM7/Core/Src/tim.c **** 
+  81:../../CM7/Core/Src/tim.c ****     /* TIM5 interrupt Init */
+  82:../../CM7/Core/Src/tim.c ****     HAL_NVIC_SetPriority(TIM5_IRQn, 5, 0);
+ 190              		.loc 1 82 5 view .LVU48
+ 191 0028 0022     		movs	r2, #0
+ 192 002a 0521     		movs	r1, #5
+ 193 002c 3220     		movs	r0, #50
+ 194              	.LVL7:
+ 195              		.loc 1 82 5 is_stmt 0 view .LVU49
+ 196 002e FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 197              	.LVL8:
+  83:../../CM7/Core/Src/tim.c ****     HAL_NVIC_EnableIRQ(TIM5_IRQn);
+ 198              		.loc 1 83 5 is_stmt 1 view .LVU50
+ 199 0032 3220     		movs	r0, #50
+ 200 0034 FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 201              	.LVL9:
+ARM GAS  /tmp/cc6LcT7s.s 			page 6
+
+
+  84:../../CM7/Core/Src/tim.c ****   /* USER CODE BEGIN TIM5_MspInit 1 */
+  85:../../CM7/Core/Src/tim.c **** 
+  86:../../CM7/Core/Src/tim.c ****   /* USER CODE END TIM5_MspInit 1 */
+  87:../../CM7/Core/Src/tim.c ****   }
+  88:../../CM7/Core/Src/tim.c **** }
+ 202              		.loc 1 88 1 is_stmt 0 view .LVU51
+ 203 0038 03B0     		add	sp, sp, #12
+ 204              	.LCFI6:
+ 205              		.cfi_def_cfa_offset 4
+ 206              		@ sp needed
+ 207 003a 5DF804FB 		ldr	pc, [sp], #4
+ 208              	.L19:
+ 209 003e 00BF     		.align	2
+ 210              	.L18:
+ 211 0040 000C0040 		.word	1073744896
+ 212 0044 00440258 		.word	1476543488
+ 213              		.cfi_endproc
+ 214              	.LFE147:
+ 216              		.section	.text.HAL_TIM_Base_MspDeInit,"ax",%progbits
+ 217              		.align	1
+ 218              		.global	HAL_TIM_Base_MspDeInit
+ 219              		.syntax unified
+ 220              		.thumb
+ 221              		.thumb_func
+ 223              	HAL_TIM_Base_MspDeInit:
+ 224              	.LVL10:
+ 225              	.LFB148:
+  89:../../CM7/Core/Src/tim.c **** 
+  90:../../CM7/Core/Src/tim.c **** void HAL_TIM_Base_MspDeInit(TIM_HandleTypeDef* tim_baseHandle)
+  91:../../CM7/Core/Src/tim.c **** {
+ 226              		.loc 1 91 1 is_stmt 1 view -0
+ 227              		.cfi_startproc
+ 228              		@ args = 0, pretend = 0, frame = 0
+ 229              		@ frame_needed = 0, uses_anonymous_args = 0
+ 230              		.loc 1 91 1 is_stmt 0 view .LVU53
+ 231 0000 08B5     		push	{r3, lr}
+ 232              	.LCFI7:
+ 233              		.cfi_def_cfa_offset 8
+ 234              		.cfi_offset 3, -8
+ 235              		.cfi_offset 14, -4
+  92:../../CM7/Core/Src/tim.c **** 
+  93:../../CM7/Core/Src/tim.c ****   if(tim_baseHandle->Instance==TIM5)
+ 236              		.loc 1 93 3 is_stmt 1 view .LVU54
+ 237              		.loc 1 93 20 is_stmt 0 view .LVU55
+ 238 0002 0268     		ldr	r2, [r0]
+ 239              		.loc 1 93 5 view .LVU56
+ 240 0004 074B     		ldr	r3, .L24
+ 241 0006 9A42     		cmp	r2, r3
+ 242 0008 00D0     		beq	.L23
+ 243              	.LVL11:
+ 244              	.L20:
+  94:../../CM7/Core/Src/tim.c ****   {
+  95:../../CM7/Core/Src/tim.c ****   /* USER CODE BEGIN TIM5_MspDeInit 0 */
+  96:../../CM7/Core/Src/tim.c **** 
+  97:../../CM7/Core/Src/tim.c ****   /* USER CODE END TIM5_MspDeInit 0 */
+  98:../../CM7/Core/Src/tim.c ****     /* Peripheral clock disable */
+  99:../../CM7/Core/Src/tim.c ****     __HAL_RCC_TIM5_CLK_DISABLE();
+ARM GAS  /tmp/cc6LcT7s.s 			page 7
+
+
+ 100:../../CM7/Core/Src/tim.c **** 
+ 101:../../CM7/Core/Src/tim.c ****     /* TIM5 interrupt Deinit */
+ 102:../../CM7/Core/Src/tim.c ****     HAL_NVIC_DisableIRQ(TIM5_IRQn);
+ 103:../../CM7/Core/Src/tim.c ****   /* USER CODE BEGIN TIM5_MspDeInit 1 */
+ 104:../../CM7/Core/Src/tim.c **** 
+ 105:../../CM7/Core/Src/tim.c ****   /* USER CODE END TIM5_MspDeInit 1 */
+ 106:../../CM7/Core/Src/tim.c ****   }
+ 107:../../CM7/Core/Src/tim.c **** }
+ 245              		.loc 1 107 1 view .LVU57
+ 246 000a 08BD     		pop	{r3, pc}
+ 247              	.LVL12:
+ 248              	.L23:
+  99:../../CM7/Core/Src/tim.c **** 
+ 249              		.loc 1 99 5 is_stmt 1 view .LVU58
+ 250 000c 064A     		ldr	r2, .L24+4
+ 251 000e D2F8E830 		ldr	r3, [r2, #232]
+ 252 0012 23F00803 		bic	r3, r3, #8
+ 253 0016 C2F8E830 		str	r3, [r2, #232]
+ 102:../../CM7/Core/Src/tim.c ****   /* USER CODE BEGIN TIM5_MspDeInit 1 */
+ 254              		.loc 1 102 5 view .LVU59
+ 255 001a 3220     		movs	r0, #50
+ 256              	.LVL13:
+ 102:../../CM7/Core/Src/tim.c ****   /* USER CODE BEGIN TIM5_MspDeInit 1 */
+ 257              		.loc 1 102 5 is_stmt 0 view .LVU60
+ 258 001c FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
+ 259              	.LVL14:
+ 260              		.loc 1 107 1 view .LVU61
+ 261 0020 F3E7     		b	.L20
+ 262              	.L25:
+ 263 0022 00BF     		.align	2
+ 264              	.L24:
+ 265 0024 000C0040 		.word	1073744896
+ 266 0028 00440258 		.word	1476543488
+ 267              		.cfi_endproc
+ 268              	.LFE148:
+ 270              		.global	htim5
+ 271              		.section	.bss.htim5,"aw",%nobits
+ 272              		.align	2
+ 275              	htim5:
+ 276 0000 00000000 		.space	188
+ 276      00000000 
+ 276      00000000 
+ 276      00000000 
+ 276      00000000 
+ 277              		.text
+ 278              	.Letext0:
+ 279              		.file 2 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 280              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 281              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 282              		.file 5 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 283              		.file 6 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 284              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+ 285              		.file 8 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h"
+ 286              		.file 9 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim_ex.h"
+ 287              		.file 10 "../../CM7/Core/Inc/tim.h"
+ 288              		.file 11 "../../CM7/Core/Inc/main.h"
+ARM GAS  /tmp/cc6LcT7s.s 			page 8
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tim.c
+     /tmp/cc6LcT7s.s:20     .text.MX_TIM5_Init:00000000 $t
+     /tmp/cc6LcT7s.s:26     .text.MX_TIM5_Init:00000000 MX_TIM5_Init
+     /tmp/cc6LcT7s.s:138    .text.MX_TIM5_Init:0000006c $d
+     /tmp/cc6LcT7s.s:275    .bss.htim5:00000000 htim5
+     /tmp/cc6LcT7s.s:144    .text.HAL_TIM_Base_MspInit:00000000 $t
+     /tmp/cc6LcT7s.s:150    .text.HAL_TIM_Base_MspInit:00000000 HAL_TIM_Base_MspInit
+     /tmp/cc6LcT7s.s:211    .text.HAL_TIM_Base_MspInit:00000040 $d
+     /tmp/cc6LcT7s.s:217    .text.HAL_TIM_Base_MspDeInit:00000000 $t
+     /tmp/cc6LcT7s.s:223    .text.HAL_TIM_Base_MspDeInit:00000000 HAL_TIM_Base_MspDeInit
+     /tmp/cc6LcT7s.s:265    .text.HAL_TIM_Base_MspDeInit:00000024 $d
+     /tmp/cc6LcT7s.s:272    .bss.htim5:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_TIM_Base_Init
+HAL_TIM_ConfigClockSource
+HAL_TIMEx_MasterConfigSynchronization
+Error_Handler
+HAL_NVIC_SetPriority
+HAL_NVIC_EnableIRQ
+HAL_NVIC_DisableIRQ

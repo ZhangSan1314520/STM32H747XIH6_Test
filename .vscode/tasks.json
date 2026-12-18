@@ -1,0 +1,100 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build CM7",
+			"type": "shell",
+			"command": "make",
+			"args": [
+				"-j4",
+				"GCC_PATH=/opt/arm-gnu-toolchain-14.2/bin"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/Makefile/CM7"
+			},
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Build CM4",
+			"type": "shell",
+			"command": "make",
+			"args": [
+				"-j4",
+				"GCC_PATH=/opt/arm-gnu-toolchain-14.2/bin"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/Makefile/CM4"
+			},
+			"group": "build",
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Clean CM7",
+			"type": "shell",
+			"command": "make",
+			"args": [
+				"clean",
+				"GCC_PATH=/opt/arm-gnu-toolchain-14.2/bin"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/Makefile/CM7"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Clean CM4",
+			"type": "shell",
+			"command": "make",
+			"args": [
+				"clean",
+				"GCC_PATH=/opt/arm-gnu-toolchain-14.2/bin"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/Makefile/CM4"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Flash CM7",
+			"type": "shell",
+			"command": "openocd",
+			"args": [
+				"-f",
+				"interface/stlink.cfg",
+				"-f",
+				"target/stm32h7x.cfg",
+				"-c",
+				"program Makefile/CM7/build/STM32H747XIH6_Test_CM7.elf verify reset exit"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Flash CM4",
+			"type": "shell",
+			"command": "openocd",
+			"args": [
+				"-f",
+				"interface/stlink.cfg",
+				"-f",
+				"target/stm32h7x.cfg",
+				"-c",
+				"program Makefile/CM4/build/STM32H747XIH6_Test_CM4.elf verify reset exit"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		}
+	]
+}

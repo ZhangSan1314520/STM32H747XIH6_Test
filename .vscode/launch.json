@@ -1,0 +1,20 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Debug CM7",
+			"type": "cortex-debug",
+			"request": "launch",
+			"servertype": "openocd",
+			"cwd": "${workspaceFolder}",
+			"executable": "${workspaceFolder}/Makefile/CM7/build/STM32H747XIH6_Test_CM7.elf",
+			"configFiles": [
+				"interface/stlink.cfg",
+				"target/stm32h7x.cfg"
+			],
+			"gdbpath": "/opt/arm-gnu-toolchain-14.2/bin/arm-none-eabi-gdb",
+			"runToEntryPoint": "main",
+			"preLaunchTask": "Build CM7"
+		}
+	]
+}
