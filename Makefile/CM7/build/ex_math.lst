@@ -1,0 +1,472 @@
+ARM GAS  /tmp/cc8QHrJH.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"ex_math.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../Lib/compute/ex_math.cpp"
+  19              		.section	.text._Z9is_numberPKc,"ax",%progbits
+  20              		.align	1
+  21              		.global	_Z9is_numberPKc
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_Z9is_numberPKc:
+  27              	.LVL0:
+  28              	.LFB978:
+   1:../../Lib/compute/ex_math.cpp **** #include "ex_math.hpp"
+   2:../../Lib/compute/ex_math.cpp **** 
+   3:../../Lib/compute/ex_math.cpp **** #include <ctype.h>
+   4:../../Lib/compute/ex_math.cpp **** 
+   5:../../Lib/compute/ex_math.cpp **** bool is_number(const char *str)
+   6:../../Lib/compute/ex_math.cpp **** {
+  29              		.loc 1 6 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  34              		.loc 1 6 1 is_stmt 0 view .LVU1
+  35 0000 10B4     		push	{r4}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 4
+  38              		.cfi_offset 4, -4
+  39 0002 0246     		mov	r2, r0
+   7:../../Lib/compute/ex_math.cpp ****     if (*str == '-' || *str == '+')
+  40              		.loc 1 7 5 is_stmt 1 view .LVU2
+  41              		.loc 1 7 9 is_stmt 0 view .LVU3
+  42 0004 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+  43              		.loc 1 7 5 view .LVU4
+  44 0006 2D2B     		cmp	r3, #45
+  45 0008 01D0     		beq	.L2
+  46              		.loc 1 7 21 discriminator 1 view .LVU5
+  47 000a 2B2B     		cmp	r3, #43
+  48 000c 00D1     		bne	.L3
+  49              	.L2:
+   8:../../Lib/compute/ex_math.cpp ****     {
+   9:../../Lib/compute/ex_math.cpp ****         str++;
+ARM GAS  /tmp/cc8QHrJH.s 			page 2
+
+
+  50              		.loc 1 9 9 is_stmt 1 view .LVU6
+  51              		.loc 1 9 12 is_stmt 0 view .LVU7
+  52 000e 0132     		adds	r2, r2, #1
+  53              	.LVL1:
+  54              	.L3:
+  10:../../Lib/compute/ex_math.cpp ****     }
+  11:../../Lib/compute/ex_math.cpp **** 
+  12:../../Lib/compute/ex_math.cpp ****     bool has_digit = false;
+  13:../../Lib/compute/ex_math.cpp ****     bool has_dot = false;
+  14:../../Lib/compute/ex_math.cpp **** 
+  15:../../Lib/compute/ex_math.cpp ****     while (*str)
+  16:../../Lib/compute/ex_math.cpp ****     {
+  17:../../Lib/compute/ex_math.cpp ****         if (isdigit(*str))
+  18:../../Lib/compute/ex_math.cpp ****         {
+  19:../../Lib/compute/ex_math.cpp ****             has_digit = true;
+  20:../../Lib/compute/ex_math.cpp ****         }
+  21:../../Lib/compute/ex_math.cpp ****         else if (*str == '.' && !has_dot)
+  22:../../Lib/compute/ex_math.cpp ****         {
+  23:../../Lib/compute/ex_math.cpp ****             has_dot = true;
+  55              		.loc 1 23 21 view .LVU8
+  56 0010 0024     		movs	r4, #0
+  57 0012 2046     		mov	r0, r4
+  58 0014 01E0     		b	.L6
+  59              	.LVL2:
+  60              	.L8:
+  19:../../Lib/compute/ex_math.cpp ****         }
+  61              		.loc 1 19 23 view .LVU9
+  62 0016 0120     		movs	r0, #1
+  63              	.LVL3:
+  64              	.L4:
+  24:../../Lib/compute/ex_math.cpp ****         }
+  25:../../Lib/compute/ex_math.cpp ****         else
+  26:../../Lib/compute/ex_math.cpp ****         {
+  27:../../Lib/compute/ex_math.cpp ****             return false;
+  28:../../Lib/compute/ex_math.cpp ****         }
+  29:../../Lib/compute/ex_math.cpp ****         str++;
+  65              		.loc 1 29 9 is_stmt 1 view .LVU10
+  66              		.loc 1 29 12 is_stmt 0 view .LVU11
+  67 0018 0132     		adds	r2, r2, #1
+  68              	.LVL4:
+  69              	.L6:
+  15:../../Lib/compute/ex_math.cpp ****     {
+  70              		.loc 1 15 12 is_stmt 1 view .LVU12
+  71 001a 1378     		ldrb	r3, [r2]	@ zero_extendqisi2
+  72 001c 4BB1     		cbz	r3, .L5
+  17:../../Lib/compute/ex_math.cpp ****         {
+  73              		.loc 1 17 9 view .LVU13
+  17:../../Lib/compute/ex_math.cpp ****         {
+  74              		.loc 1 17 20 is_stmt 0 view .LVU14
+  75 001e A3F13001 		sub	r1, r3, #48
+  17:../../Lib/compute/ex_math.cpp ****         {
+  76              		.loc 1 17 9 view .LVU15
+  77 0022 0929     		cmp	r1, #9
+  78 0024 F7D9     		bls	.L8
+  21:../../Lib/compute/ex_math.cpp ****         {
+  79              		.loc 1 21 14 is_stmt 1 view .LVU16
+  80 0026 2E2B     		cmp	r3, #46
+ARM GAS  /tmp/cc8QHrJH.s 			page 3
+
+
+  81 0028 02D1     		bne	.L9
+  21:../../Lib/compute/ex_math.cpp ****         {
+  82              		.loc 1 21 30 is_stmt 0 discriminator 1 view .LVU17
+  83 002a 2CB9     		cbnz	r4, .L10
+  23:../../Lib/compute/ex_math.cpp ****         }
+  84              		.loc 1 23 21 view .LVU18
+  85 002c 0124     		movs	r4, #1
+  86              	.LVL5:
+  23:../../Lib/compute/ex_math.cpp ****         }
+  87              		.loc 1 23 21 view .LVU19
+  88 002e F3E7     		b	.L4
+  89              	.LVL6:
+  90              	.L9:
+  27:../../Lib/compute/ex_math.cpp ****         }
+  91              		.loc 1 27 20 view .LVU20
+  92 0030 0020     		movs	r0, #0
+  93              	.LVL7:
+  94              	.L5:
+  30:../../Lib/compute/ex_math.cpp ****     }
+  31:../../Lib/compute/ex_math.cpp **** 
+  32:../../Lib/compute/ex_math.cpp ****     return has_digit;
+  33:../../Lib/compute/ex_math.cpp **** }
+  95              		.loc 1 33 1 view .LVU21
+  96 0032 5DF8044B 		ldr	r4, [sp], #4
+  97              	.LCFI1:
+  98              		.cfi_remember_state
+  99              		.cfi_restore 4
+ 100              		.cfi_def_cfa_offset 0
+ 101              	.LVL8:
+ 102              		.loc 1 33 1 view .LVU22
+ 103 0036 7047     		bx	lr
+ 104              	.LVL9:
+ 105              	.L10:
+ 106              	.LCFI2:
+ 107              		.cfi_restore_state
+  27:../../Lib/compute/ex_math.cpp ****         }
+ 108              		.loc 1 27 20 view .LVU23
+ 109 0038 0020     		movs	r0, #0
+ 110              	.LVL10:
+  27:../../Lib/compute/ex_math.cpp ****         }
+ 111              		.loc 1 27 20 view .LVU24
+ 112 003a FAE7     		b	.L5
+ 113              		.cfi_endproc
+ 114              	.LFE978:
+ 116              		.section	.text._Z10is_integerPKc,"ax",%progbits
+ 117              		.align	1
+ 118              		.global	_Z10is_integerPKc
+ 119              		.syntax unified
+ 120              		.thumb
+ 121              		.thumb_func
+ 123              	_Z10is_integerPKc:
+ 124              	.LVL11:
+ 125              	.LFB979:
+  34:../../Lib/compute/ex_math.cpp **** 
+  35:../../Lib/compute/ex_math.cpp **** bool is_integer(const char *str)
+  36:../../Lib/compute/ex_math.cpp **** {
+ 126              		.loc 1 36 1 is_stmt 1 view -0
+ARM GAS  /tmp/cc8QHrJH.s 			page 4
+
+
+ 127              		.cfi_startproc
+ 128              		@ args = 0, pretend = 0, frame = 0
+ 129              		@ frame_needed = 0, uses_anonymous_args = 0
+ 130              		@ link register save eliminated.
+ 131              		.loc 1 36 1 is_stmt 0 view .LVU26
+ 132 0000 0246     		mov	r2, r0
+  37:../../Lib/compute/ex_math.cpp ****     if (*str == '-' || *str == '+')
+ 133              		.loc 1 37 5 is_stmt 1 view .LVU27
+ 134              		.loc 1 37 9 is_stmt 0 view .LVU28
+ 135 0002 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 136              		.loc 1 37 5 view .LVU29
+ 137 0004 2D2B     		cmp	r3, #45
+ 138 0006 01D0     		beq	.L13
+ 139              		.loc 1 37 21 discriminator 1 view .LVU30
+ 140 0008 2B2B     		cmp	r3, #43
+ 141 000a 00D1     		bne	.L14
+ 142              	.L13:
+  38:../../Lib/compute/ex_math.cpp ****     {
+  39:../../Lib/compute/ex_math.cpp ****         str++;
+ 143              		.loc 1 39 9 is_stmt 1 view .LVU31
+ 144              		.loc 1 39 12 is_stmt 0 view .LVU32
+ 145 000c 0132     		adds	r2, r2, #1
+ 146              	.LVL12:
+ 147              	.L14:
+  36:../../Lib/compute/ex_math.cpp ****     if (*str == '-' || *str == '+')
+ 148              		.loc 1 36 1 view .LVU33
+ 149 000e 0020     		movs	r0, #0
+ 150              	.L16:
+ 151              	.LVL13:
+  40:../../Lib/compute/ex_math.cpp ****     }
+  41:../../Lib/compute/ex_math.cpp **** 
+  42:../../Lib/compute/ex_math.cpp ****     bool has_digit = false;
+  43:../../Lib/compute/ex_math.cpp **** 
+  44:../../Lib/compute/ex_math.cpp ****     while (*str)
+ 152              		.loc 1 44 12 is_stmt 1 view .LVU34
+ 153 0010 1378     		ldrb	r3, [r2]	@ zero_extendqisi2
+ 154 0012 2BB1     		cbz	r3, .L19
+  45:../../Lib/compute/ex_math.cpp ****     {
+  46:../../Lib/compute/ex_math.cpp ****         if (isdigit(*str))
+ 155              		.loc 1 46 9 view .LVU35
+ 156              		.loc 1 46 20 is_stmt 0 view .LVU36
+ 157 0014 303B     		subs	r3, r3, #48
+ 158              		.loc 1 46 9 view .LVU37
+ 159 0016 092B     		cmp	r3, #9
+ 160 0018 03D8     		bhi	.L18
+  47:../../Lib/compute/ex_math.cpp ****         {
+  48:../../Lib/compute/ex_math.cpp ****             has_digit = true;
+ 161              		.loc 1 48 13 is_stmt 1 view .LVU38
+ 162              	.LVL14:
+  49:../../Lib/compute/ex_math.cpp ****         }
+  50:../../Lib/compute/ex_math.cpp ****         else
+  51:../../Lib/compute/ex_math.cpp ****         {
+  52:../../Lib/compute/ex_math.cpp ****             return false;
+  53:../../Lib/compute/ex_math.cpp ****         }
+  54:../../Lib/compute/ex_math.cpp ****         str++;
+ 163              		.loc 1 54 9 view .LVU39
+ 164              		.loc 1 54 12 is_stmt 0 view .LVU40
+ARM GAS  /tmp/cc8QHrJH.s 			page 5
+
+
+ 165 001a 0132     		adds	r2, r2, #1
+ 166              	.LVL15:
+  48:../../Lib/compute/ex_math.cpp ****         }
+ 167              		.loc 1 48 23 view .LVU41
+ 168 001c 0120     		movs	r0, #1
+ 169 001e F7E7     		b	.L16
+ 170              	.LVL16:
+ 171              	.L19:
+  48:../../Lib/compute/ex_math.cpp ****         }
+ 172              		.loc 1 48 23 view .LVU42
+ 173 0020 7047     		bx	lr
+ 174              	.L18:
+  52:../../Lib/compute/ex_math.cpp ****         }
+ 175              		.loc 1 52 20 view .LVU43
+ 176 0022 0020     		movs	r0, #0
+ 177              	.LVL17:
+  55:../../Lib/compute/ex_math.cpp ****     }
+  56:../../Lib/compute/ex_math.cpp **** 
+  57:../../Lib/compute/ex_math.cpp ****     return has_digit;
+  58:../../Lib/compute/ex_math.cpp **** }
+ 178              		.loc 1 58 1 view .LVU44
+ 179 0024 7047     		bx	lr
+ 180              		.cfi_endproc
+ 181              	.LFE979:
+ 183              		.section	.text._Z8is_floatPKc,"ax",%progbits
+ 184              		.align	1
+ 185              		.global	_Z8is_floatPKc
+ 186              		.syntax unified
+ 187              		.thumb
+ 188              		.thumb_func
+ 190              	_Z8is_floatPKc:
+ 191              	.LVL18:
+ 192              	.LFB980:
+  59:../../Lib/compute/ex_math.cpp **** 
+  60:../../Lib/compute/ex_math.cpp **** bool is_float(const char *str)
+  61:../../Lib/compute/ex_math.cpp **** {
+ 193              		.loc 1 61 1 is_stmt 1 view -0
+ 194              		.cfi_startproc
+ 195              		@ args = 0, pretend = 0, frame = 0
+ 196              		@ frame_needed = 0, uses_anonymous_args = 0
+ 197              		@ link register save eliminated.
+  62:../../Lib/compute/ex_math.cpp ****     if (str == NULL || *str == '\0')
+ 198              		.loc 1 62 5 view .LVU46
+ 199 0000 C0B1     		cbz	r0, .L27
+ 200 0002 0246     		mov	r2, r0
+ 201              		.loc 1 62 24 is_stmt 0 discriminator 1 view .LVU47
+ 202 0004 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 203              		.loc 1 62 21 discriminator 1 view .LVU48
+ 204 0006 BBB1     		cbz	r3, .L28
+  61:../../Lib/compute/ex_math.cpp ****     if (str == NULL || *str == '\0')
+ 205              		.loc 1 61 1 view .LVU49
+ 206 0008 10B4     		push	{r4}
+ 207              	.LCFI3:
+ 208              		.cfi_def_cfa_offset 4
+ 209              		.cfi_offset 4, -4
+  63:../../Lib/compute/ex_math.cpp ****     {
+  64:../../Lib/compute/ex_math.cpp ****         return false;
+ARM GAS  /tmp/cc8QHrJH.s 			page 6
+
+
+  65:../../Lib/compute/ex_math.cpp ****     }
+  66:../../Lib/compute/ex_math.cpp **** 
+  67:../../Lib/compute/ex_math.cpp ****     if (*str == '-' || *str == '+')
+ 210              		.loc 1 67 5 is_stmt 1 view .LVU50
+ 211 000a 2D2B     		cmp	r3, #45
+ 212 000c 01D0     		beq	.L22
+ 213              		.loc 1 67 21 is_stmt 0 discriminator 1 view .LVU51
+ 214 000e 2B2B     		cmp	r3, #43
+ 215 0010 00D1     		bne	.L23
+ 216              	.L22:
+  68:../../Lib/compute/ex_math.cpp ****     {
+  69:../../Lib/compute/ex_math.cpp ****         str++;
+ 217              		.loc 1 69 9 is_stmt 1 view .LVU52
+ 218              		.loc 1 69 12 is_stmt 0 view .LVU53
+ 219 0012 0132     		adds	r2, r2, #1
+ 220              	.LVL19:
+ 221              	.L23:
+  70:../../Lib/compute/ex_math.cpp ****     }
+  71:../../Lib/compute/ex_math.cpp **** 
+  72:../../Lib/compute/ex_math.cpp ****     bool has_digit = false;
+  73:../../Lib/compute/ex_math.cpp ****     bool has_dot = false;
+  74:../../Lib/compute/ex_math.cpp **** 
+  75:../../Lib/compute/ex_math.cpp ****     while (*str)
+  76:../../Lib/compute/ex_math.cpp ****     {
+  77:../../Lib/compute/ex_math.cpp ****         if (isdigit((unsigned char)*str))
+  78:../../Lib/compute/ex_math.cpp ****         {
+  79:../../Lib/compute/ex_math.cpp ****             has_digit = true;
+  80:../../Lib/compute/ex_math.cpp ****         }
+  81:../../Lib/compute/ex_math.cpp ****         else if (*str == '.')
+  82:../../Lib/compute/ex_math.cpp ****         {
+  83:../../Lib/compute/ex_math.cpp ****             if (has_dot)
+  84:../../Lib/compute/ex_math.cpp ****             {
+  85:../../Lib/compute/ex_math.cpp ****                 return false;
+  86:../../Lib/compute/ex_math.cpp ****             }
+  87:../../Lib/compute/ex_math.cpp ****             has_dot = true;
+ 222              		.loc 1 87 21 view .LVU54
+ 223 0014 0024     		movs	r4, #0
+ 224 0016 2046     		mov	r0, r4
+ 225 0018 01E0     		b	.L25
+ 226              	.LVL20:
+ 227              	.L29:
+  79:../../Lib/compute/ex_math.cpp ****         }
+ 228              		.loc 1 79 23 view .LVU55
+ 229 001a 0120     		movs	r0, #1
+ 230              	.LVL21:
+ 231              	.L24:
+  88:../../Lib/compute/ex_math.cpp ****         }
+  89:../../Lib/compute/ex_math.cpp ****         else
+  90:../../Lib/compute/ex_math.cpp ****         {
+  91:../../Lib/compute/ex_math.cpp ****             return false;
+  92:../../Lib/compute/ex_math.cpp ****         }
+  93:../../Lib/compute/ex_math.cpp ****         str++;
+ 232              		.loc 1 93 9 is_stmt 1 view .LVU56
+ 233              		.loc 1 93 12 is_stmt 0 view .LVU57
+ 234 001c 0132     		adds	r2, r2, #1
+ 235              	.LVL22:
+ 236              	.L25:
+ARM GAS  /tmp/cc8QHrJH.s 			page 7
+
+
+  75:../../Lib/compute/ex_math.cpp ****     {
+ 237              		.loc 1 75 12 is_stmt 1 view .LVU58
+ 238 001e 1378     		ldrb	r3, [r2]	@ zero_extendqisi2
+ 239 0020 6BB1     		cbz	r3, .L21
+  77:../../Lib/compute/ex_math.cpp ****         {
+ 240              		.loc 1 77 9 view .LVU59
+  77:../../Lib/compute/ex_math.cpp ****         {
+ 241              		.loc 1 77 20 is_stmt 0 view .LVU60
+ 242 0022 A3F13001 		sub	r1, r3, #48
+  77:../../Lib/compute/ex_math.cpp ****         {
+ 243              		.loc 1 77 9 view .LVU61
+ 244 0026 0929     		cmp	r1, #9
+ 245 0028 F7D9     		bls	.L29
+  81:../../Lib/compute/ex_math.cpp ****         {
+ 246              		.loc 1 81 14 is_stmt 1 view .LVU62
+ 247 002a 2E2B     		cmp	r3, #46
+ 248 002c 06D1     		bne	.L30
+  83:../../Lib/compute/ex_math.cpp ****             {
+ 249              		.loc 1 83 13 view .LVU63
+ 250 002e 4CB9     		cbnz	r4, .L31
+  87:../../Lib/compute/ex_math.cpp ****         }
+ 251              		.loc 1 87 21 is_stmt 0 view .LVU64
+ 252 0030 0124     		movs	r4, #1
+ 253              	.LVL23:
+  87:../../Lib/compute/ex_math.cpp ****         }
+ 254              		.loc 1 87 21 view .LVU65
+ 255 0032 F3E7     		b	.L24
+ 256              	.LVL24:
+ 257              	.L27:
+ 258              	.LCFI4:
+ 259              		.cfi_def_cfa_offset 0
+ 260              		.cfi_restore 4
+  64:../../Lib/compute/ex_math.cpp ****     }
+ 261              		.loc 1 64 16 view .LVU66
+ 262 0034 0020     		movs	r0, #0
+ 263              	.LVL25:
+  64:../../Lib/compute/ex_math.cpp ****     }
+ 264              		.loc 1 64 16 view .LVU67
+ 265 0036 7047     		bx	lr
+ 266              	.LVL26:
+ 267              	.L28:
+  64:../../Lib/compute/ex_math.cpp ****     }
+ 268              		.loc 1 64 16 view .LVU68
+ 269 0038 0020     		movs	r0, #0
+ 270              	.LVL27:
+  94:../../Lib/compute/ex_math.cpp ****     }
+  95:../../Lib/compute/ex_math.cpp **** 
+  96:../../Lib/compute/ex_math.cpp ****     return has_digit;
+  97:../../Lib/compute/ex_math.cpp **** }...
+ 271              		.loc 1 97 1 view .LVU69
+ 272 003a 7047     		bx	lr
+ 273              	.LVL28:
+ 274              	.L30:
+ 275              	.LCFI5:
+ 276              		.cfi_def_cfa_offset 4
+ 277              		.cfi_offset 4, -4
+  91:../../Lib/compute/ex_math.cpp ****             return false;
+ARM GAS  /tmp/cc8QHrJH.s 			page 8
+
+
+ 278              		.loc 1 91 20 view .LVU70
+ 279 003c 0020     		movs	r0, #0
+ 280              	.LVL29:
+ 281              	.L21:
+ 282              		.loc 1 97 1 view .LVU71
+ 283 003e 5DF8044B 		ldr	r4, [sp], #4
+ 284              	.LCFI6:
+ 285              		.cfi_remember_state
+ 286              		.cfi_restore 4
+ 287              		.cfi_def_cfa_offset 0
+ 288              	.LVL30:
+ 289              		.loc 1 97 1 view .LVU72
+ 290 0042 7047     		bx	lr
+ 291              	.LVL31:
+ 292              	.L31:
+ 293              	.LCFI7:
+ 294              		.cfi_restore_state
+  85:../../Lib/compute/ex_math.cpp ****                 return false;
+ 295              		.loc 1 85 24 view .LVU73
+ 296 0044 0020     		movs	r0, #0
+ 297              	.LVL32:
+  85:../../Lib/compute/ex_math.cpp ****                 return false;
+ 298              		.loc 1 85 24 view .LVU74
+ 299 0046 FAE7     		b	.L21
+ 300              		.cfi_endproc
+ 301              	.LFE980:
+ 303              		.text
+ 304              	.Letext0:
+ 305              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 306              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 307              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 308              		.file 5 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 309              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+dp
+ 310              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 311              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 312              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ARM GAS  /tmp/cc8QHrJH.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 ex_math.cpp
+     /tmp/cc8QHrJH.s:20     .text._Z9is_numberPKc:00000000 $t
+     /tmp/cc8QHrJH.s:26     .text._Z9is_numberPKc:00000000 _Z9is_numberPKc
+     /tmp/cc8QHrJH.s:117    .text._Z10is_integerPKc:00000000 $t
+     /tmp/cc8QHrJH.s:123    .text._Z10is_integerPKc:00000000 _Z10is_integerPKc
+     /tmp/cc8QHrJH.s:184    .text._Z8is_floatPKc:00000000 $t
+     /tmp/cc8QHrJH.s:190    .text._Z8is_floatPKc:00000000 _Z8is_floatPKc
+
+NO UNDEFINED SYMBOLS

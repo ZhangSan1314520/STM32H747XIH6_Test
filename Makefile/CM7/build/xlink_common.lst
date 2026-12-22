@@ -1,0 +1,88 @@
+ARM GAS  /tmp/cc1r3gF1.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"xlink_common.c"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/Xlink/xlink_common.c"
+  19              		.global	_xl_chan_write_func
+  20              		.section	.bss._xl_chan_write_func,"aw",%nobits
+  21              		.align	2
+  24              	_xl_chan_write_func:
+  25 0000 00000000 		.space	16
+  25      00000000 
+  25      00000000 
+  25      00000000 
+  26              		.global	_xl_chan_status
+  27              		.section	.data._xl_chan_status,"aw"
+  28              		.align	2
+  31              	_xl_chan_status:
+  32 0000 00       		.byte	0
+  33 0001 01       		.byte	1
+  34 0002 00       		.byte	0
+  35 0003 00       		.space	1
+  36 0004 00000000 		.word	0
+  37 0008 00000000 		.word	0
+  38 000c 01       		.byte	1
+  39 000d 01       		.byte	1
+  40 000e 00       		.byte	0
+  41 000f 00       		.space	1
+  42 0010 00000000 		.word	0
+  43 0014 00000000 		.word	0
+  44 0018 02       		.byte	2
+  45 0019 01       		.byte	1
+  46 001a 00       		.byte	0
+  47 001b 00       		.space	1
+  48 001c 00000000 		.word	0
+  49 0020 00000000 		.word	0
+  50 0024 03       		.byte	3
+  51 0025 01       		.byte	1
+  52 0026 00       		.byte	0
+  53 0027 00       		.space	1
+  54 0028 00000000 		.word	0
+  55 002c 00000000 		.word	0
+  56              		.global	_xl_rx_buffer
+  57              		.section	.bss._xl_rx_buffer,"aw",%nobits
+  58              		.align	2
+ARM GAS  /tmp/cc1r3gF1.s 			page 2
+
+
+  61              	_xl_rx_buffer:
+  62 0000 00000000 		.space	352
+  62      00000000 
+  62      00000000 
+  62      00000000 
+  62      00000000 
+  63              		.text
+  64              	.Letext0:
+  65              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+  66              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+  67              		.file 4 "../../My_Top/Xlink/xlink_define.h"
+  68              		.file 5 "../../My_Top/Xlink/xlink_common.h"
+ARM GAS  /tmp/cc1r3gF1.s 			page 3
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 xlink_common.c
+     /tmp/cc1r3gF1.s:24     .bss._xl_chan_write_func:00000000 _xl_chan_write_func
+     /tmp/cc1r3gF1.s:21     .bss._xl_chan_write_func:00000000 $d
+     /tmp/cc1r3gF1.s:31     .data._xl_chan_status:00000000 _xl_chan_status
+     /tmp/cc1r3gF1.s:28     .data._xl_chan_status:00000000 $d
+     /tmp/cc1r3gF1.s:61     .bss._xl_rx_buffer:00000000 _xl_rx_buffer
+     /tmp/cc1r3gF1.s:58     .bss._xl_rx_buffer:00000000 $d
+
+NO UNDEFINED SYMBOLS

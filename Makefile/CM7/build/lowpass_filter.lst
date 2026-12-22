@@ -1,0 +1,225 @@
+ARM GAS  /tmp/cc3BEDGG.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"lowpass_filter.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../Lib/compute/filter/lowpass_filter.cpp"
+  19              		.section	.text._ZN13LowpassFilter4initEf,"ax",%progbits
+  20              		.align	1
+  21              		.global	_ZN13LowpassFilter4initEf
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_ZN13LowpassFilter4initEf:
+  27              	.LVL0:
+  28              	.LFB978:
+   1:../../Lib/compute/filter/lowpass_filter.cpp **** #include "ex_math.hpp"
+   2:../../Lib/compute/filter/lowpass_filter.cpp **** 
+   3:../../Lib/compute/filter/lowpass_filter.cpp **** void LowpassFilter::init(float alpha)
+   4:../../Lib/compute/filter/lowpass_filter.cpp **** {
+  29              		.loc 1 4 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+   5:../../Lib/compute/filter/lowpass_filter.cpp ****     _alpha = constraint_value(alpha, 0.0f, 1.0f);
+  34              		.loc 1 5 5 view .LVU1
+  35              		.loc 1 5 14 is_stmt 0 view .LVU2
+  36 0000 B5EEC00A 		vcmpe.f32	s0, #0
+  37 0004 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+  38 0008 09D4     		bmi	.L4
+  39              		.loc 1 5 14 discriminator 2 view .LVU3
+  40 000a F7EE007A 		vmov.f32	s15, #1.0e+0
+  41 000e B4EEE70A 		vcmpe.f32	s0, s15
+  42 0012 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+  43 0016 04DD     		ble	.L2
+  44              		.loc 1 5 14 discriminator 4 view .LVU4
+  45 0018 B0EE670A 		vmov.f32	s0, s15
+  46              	.LVL1:
+  47              		.loc 1 5 14 discriminator 4 view .LVU5
+  48 001c 01E0     		b	.L2
+  49              	.LVL2:
+  50              	.L4:
+  51              		.loc 1 5 14 discriminator 1 view .LVU6
+  52 001e 9FED030A 		vldr.32	s0, .L6
+  53              	.LVL3:
+ARM GAS  /tmp/cc3BEDGG.s 			page 2
+
+
+  54              	.L2:
+  55              		.loc 1 5 12 discriminator 8 view .LVU7
+  56 0022 80ED000A 		vstr.32	s0, [r0]
+   6:../../Lib/compute/filter/lowpass_filter.cpp ****     _prev_value = 0.0f;
+  57              		.loc 1 6 5 is_stmt 1 view .LVU8
+  58              		.loc 1 6 17 is_stmt 0 view .LVU9
+  59 0026 0023     		movs	r3, #0
+  60 0028 4360     		str	r3, [r0, #4]	@ float
+   7:../../Lib/compute/filter/lowpass_filter.cpp **** }
+  61              		.loc 1 7 1 view .LVU10
+  62 002a 7047     		bx	lr
+  63              	.L7:
+  64              		.align	2
+  65              	.L6:
+  66 002c 00000000 		.word	0
+  67              		.cfi_endproc
+  68              	.LFE978:
+  70              		.section	.text._ZN13LowpassFilter6filterEf,"ax",%progbits
+  71              		.align	1
+  72              		.global	_ZN13LowpassFilter6filterEf
+  73              		.syntax unified
+  74              		.thumb
+  75              		.thumb_func
+  77              	_ZN13LowpassFilter6filterEf:
+  78              	.LVL4:
+  79              	.LFB979:
+   8:../../Lib/compute/filter/lowpass_filter.cpp **** 
+   9:../../Lib/compute/filter/lowpass_filter.cpp **** float LowpassFilter::filter(float value) // 低通滤波器算法
+  10:../../Lib/compute/filter/lowpass_filter.cpp **** {
+  80              		.loc 1 10 1 is_stmt 1 view -0
+  81              		.cfi_startproc
+  82              		@ args = 0, pretend = 0, frame = 0
+  83              		@ frame_needed = 0, uses_anonymous_args = 0
+  84              		@ link register save eliminated.
+  11:../../Lib/compute/filter/lowpass_filter.cpp ****     /* y=ax+(1-a)*y0 -> y=y0+a(x-y0) */
+  12:../../Lib/compute/filter/lowpass_filter.cpp ****     /* x 是当前输入值（value），y0 是上一个输出值（prev_value）, 
+  13:../../Lib/compute/filter/lowpass_filter.cpp ****     a 是滤波系数（alpha） ,y 是当前输出值（ret） */
+  14:../../Lib/compute/filter/lowpass_filter.cpp ****     float ret = _prev_value + _alpha * (value - _prev_value);
+  85              		.loc 1 14 5 view .LVU12
+  86              		.loc 1 14 17 is_stmt 0 view .LVU13
+  87 0000 D0ED017A 		vldr.32	s15, [r0, #4]
+  88              		.loc 1 14 31 view .LVU14
+  89 0004 90ED007A 		vldr.32	s14, [r0]
+  90              		.loc 1 14 47 view .LVU15
+  91 0008 30EE670A 		vsub.f32	s0, s0, s15
+  92              	.LVL5:
+  93              		.loc 1 14 38 view .LVU16
+  94 000c 27EE007A 		vmul.f32	s14, s14, s0
+  95              		.loc 1 14 11 view .LVU17
+  96 0010 37EE870A 		vadd.f32	s0, s15, s14
+  97              	.LVL6:
+  15:../../Lib/compute/filter/lowpass_filter.cpp ****     _prev_value = ret;
+  98              		.loc 1 15 5 is_stmt 1 view .LVU18
+  99              		.loc 1 15 17 is_stmt 0 view .LVU19
+ 100 0014 80ED010A 		vstr.32	s0, [r0, #4]
+  16:../../Lib/compute/filter/lowpass_filter.cpp ****     return ret;
+ 101              		.loc 1 16 5 is_stmt 1 view .LVU20
+ARM GAS  /tmp/cc3BEDGG.s 			page 3
+
+
+  17:../../Lib/compute/filter/lowpass_filter.cpp **** }
+ 102              		.loc 1 17 1 is_stmt 0 view .LVU21
+ 103 0018 7047     		bx	lr
+ 104              		.cfi_endproc
+ 105              	.LFE979:
+ 107              		.section	.text._ZN13LowpassFilter17filter_with_alphaEff,"ax",%progbits
+ 108              		.align	1
+ 109              		.global	_ZN13LowpassFilter17filter_with_alphaEff
+ 110              		.syntax unified
+ 111              		.thumb
+ 112              		.thumb_func
+ 114              	_ZN13LowpassFilter17filter_with_alphaEff:
+ 115              	.LVL7:
+ 116              	.LFB980:
+  18:../../Lib/compute/filter/lowpass_filter.cpp **** 
+  19:../../Lib/compute/filter/lowpass_filter.cpp **** float LowpassFilter::filter_with_alpha(float value, float alpha)
+  20:../../Lib/compute/filter/lowpass_filter.cpp **** {
+ 117              		.loc 1 20 1 is_stmt 1 view -0
+ 118              		.cfi_startproc
+ 119              		@ args = 0, pretend = 0, frame = 0
+ 120              		@ frame_needed = 0, uses_anonymous_args = 0
+ 121              		@ link register save eliminated.
+  21:../../Lib/compute/filter/lowpass_filter.cpp ****     float ret = _prev_value + alpha * (value - _prev_value);
+ 122              		.loc 1 21 5 view .LVU23
+ 123              		.loc 1 21 17 is_stmt 0 view .LVU24
+ 124 0000 D0ED017A 		vldr.32	s15, [r0, #4]
+ 125              		.loc 1 21 46 view .LVU25
+ 126 0004 30EE670A 		vsub.f32	s0, s0, s15
+ 127              	.LVL8:
+ 128              		.loc 1 21 37 view .LVU26
+ 129 0008 20EE200A 		vmul.f32	s0, s0, s1
+ 130              		.loc 1 21 11 view .LVU27
+ 131 000c 37EE800A 		vadd.f32	s0, s15, s0
+ 132              	.LVL9:
+  22:../../Lib/compute/filter/lowpass_filter.cpp ****     _prev_value = ret;
+ 133              		.loc 1 22 5 is_stmt 1 view .LVU28
+ 134              		.loc 1 22 17 is_stmt 0 view .LVU29
+ 135 0010 80ED010A 		vstr.32	s0, [r0, #4]
+  23:../../Lib/compute/filter/lowpass_filter.cpp ****     return ret;
+ 136              		.loc 1 23 5 is_stmt 1 view .LVU30
+  24:../../Lib/compute/filter/lowpass_filter.cpp **** }
+ 137              		.loc 1 24 1 is_stmt 0 view .LVU31
+ 138 0014 7047     		bx	lr
+ 139              		.cfi_endproc
+ 140              	.LFE980:
+ 142              		.section	.text._ZN13LowpassFilter5clearEv,"ax",%progbits
+ 143              		.align	1
+ 144              		.global	_ZN13LowpassFilter5clearEv
+ 145              		.syntax unified
+ 146              		.thumb
+ 147              		.thumb_func
+ 149              	_ZN13LowpassFilter5clearEv:
+ 150              	.LVL10:
+ 151              	.LFB981:
+  25:../../Lib/compute/filter/lowpass_filter.cpp **** 
+  26:../../Lib/compute/filter/lowpass_filter.cpp **** void LowpassFilter::clear(void)
+  27:../../Lib/compute/filter/lowpass_filter.cpp **** {
+ARM GAS  /tmp/cc3BEDGG.s 			page 4
+
+
+ 152              		.loc 1 27 1 is_stmt 1 view -0
+ 153              		.cfi_startproc
+ 154              		@ args = 0, pretend = 0, frame = 0
+ 155              		@ frame_needed = 0, uses_anonymous_args = 0
+ 156              		@ link register save eliminated.
+  28:../../Lib/compute/filter/lowpass_filter.cpp ****     _prev_value = 0.0f;
+ 157              		.loc 1 28 5 view .LVU33
+ 158              		.loc 1 28 17 is_stmt 0 view .LVU34
+ 159 0000 0023     		movs	r3, #0
+ 160 0002 4360     		str	r3, [r0, #4]	@ float
+  29:../../Lib/compute/filter/lowpass_filter.cpp **** }...
+ 161              		.loc 1 29 1 view .LVU35
+ 162 0004 7047     		bx	lr
+ 163              		.cfi_endproc
+ 164              	.LFE981:
+ 166              		.text
+ 167              	.Letext0:
+ 168              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 169              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 170              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 171              		.file 5 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 172              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+dp
+ 173              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 174              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 175              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 176              		.file 10 "../../Lib/compute/ex_math.hpp"
+ARM GAS  /tmp/cc3BEDGG.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 lowpass_filter.cpp
+     /tmp/cc3BEDGG.s:20     .text._ZN13LowpassFilter4initEf:00000000 $t
+     /tmp/cc3BEDGG.s:26     .text._ZN13LowpassFilter4initEf:00000000 _ZN13LowpassFilter4initEf
+     /tmp/cc3BEDGG.s:66     .text._ZN13LowpassFilter4initEf:0000002c $d
+     /tmp/cc3BEDGG.s:71     .text._ZN13LowpassFilter6filterEf:00000000 $t
+     /tmp/cc3BEDGG.s:77     .text._ZN13LowpassFilter6filterEf:00000000 _ZN13LowpassFilter6filterEf
+     /tmp/cc3BEDGG.s:108    .text._ZN13LowpassFilter17filter_with_alphaEff:00000000 $t
+     /tmp/cc3BEDGG.s:114    .text._ZN13LowpassFilter17filter_with_alphaEff:00000000 _ZN13LowpassFilter17filter_with_alphaEff
+     /tmp/cc3BEDGG.s:143    .text._ZN13LowpassFilter5clearEv:00000000 $t
+     /tmp/cc3BEDGG.s:149    .text._ZN13LowpassFilter5clearEv:00000000 _ZN13LowpassFilter5clearEv
+
+NO UNDEFINED SYMBOLS

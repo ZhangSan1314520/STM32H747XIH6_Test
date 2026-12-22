@@ -1,0 +1,364 @@
+ARM GAS  /tmp/cc7lE1A2.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"HAL_System.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/System/HAL_System.cpp"
+  19              		.section	.text._ZN10HAL_System23period_elapsed_callbackEP19__TIM_HandleTypeDef,"ax",%progbits
+  20              		.align	1
+  21              		.global	_ZN10HAL_System23period_elapsed_callbackEP19__TIM_HandleTypeDef
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_ZN10HAL_System23period_elapsed_callbackEP19__TIM_HandleTypeDef:
+  27              	.LVL0:
+  28              	.LFB1118:
+   1:../../My_Top/System/HAL_System.cpp **** #include "HAL_System.hpp"
+   2:../../My_Top/System/HAL_System.cpp **** #include "FreeRTOS.h"
+   3:../../My_Top/System/HAL_System.cpp **** #include "task.h"
+   4:../../My_Top/System/HAL_System.cpp **** 
+   5:../../My_Top/System/HAL_System.cpp **** #define Tim_Number_ofdigits 32
+   6:../../My_Top/System/HAL_System.cpp **** 
+   7:../../My_Top/System/HAL_System.cpp **** #if Tim_Number_ofdigits == 16
+   8:../../My_Top/System/HAL_System.cpp **** #define nub_reset 0xFFFFFFFFFFFF0000ULL
+   9:../../My_Top/System/HAL_System.cpp **** #elif Tim_Number_ofdigits == 32
+  10:../../My_Top/System/HAL_System.cpp **** #define nub_reset 0xFFFFFFFF00000000ULL
+  11:../../My_Top/System/HAL_System.cpp **** #else
+  12:../../My_Top/System/HAL_System.cpp **** #error "Tim_Number_ofdigits 只能填 16 或 32,当前值不合法"
+  13:../../My_Top/System/HAL_System.cpp **** #endif
+  14:../../My_Top/System/HAL_System.cpp **** 
+  15:../../My_Top/System/HAL_System.cpp **** 
+  16:../../My_Top/System/HAL_System.cpp **** 
+  17:../../My_Top/System/HAL_System.cpp **** uint64_t HAL_System::tick_us = 0; 
+  18:../../My_Top/System/HAL_System.cpp **** uint32_t HAL_System::tick_ms = 0;  
+  19:../../My_Top/System/HAL_System.cpp **** 
+  20:../../My_Top/System/HAL_System.cpp **** void HAL_System::init(void)
+  21:../../My_Top/System/HAL_System.cpp **** {
+  22:../../My_Top/System/HAL_System.cpp ****     // 启动定时器中断（计数器开始计数）
+  23:../../My_Top/System/HAL_System.cpp ****     HAL_TIM_Base_Start_IT(System_htim);
+  24:../../My_Top/System/HAL_System.cpp ****     System_htim->PeriodElapsedCallback = period_elapsed_callback;
+  25:../../My_Top/System/HAL_System.cpp **** }
+  26:../../My_Top/System/HAL_System.cpp **** 
+  27:../../My_Top/System/HAL_System.cpp **** uint64_t HAL_System::get_tick_us(void)
+  28:../../My_Top/System/HAL_System.cpp **** {
+  29:../../My_Top/System/HAL_System.cpp ****     // 读取当前 TIM 计数器的低 32 位
+  30:../../My_Top/System/HAL_System.cpp ****     uint32_t current_cnt = __HAL_TIM_GET_COUNTER(System_htim);
+ARM GAS  /tmp/cc7lE1A2.s 			page 2
+
+
+  31:../../My_Top/System/HAL_System.cpp **** 
+  32:../../My_Top/System/HAL_System.cpp ****     // 拼装 64 位计时器：
+  33:../../My_Top/System/HAL_System.cpp ****     // tick_us 的高 32 位 = 之前的累加值（elapse_cnt × 2^32）
+  34:../../My_Top/System/HAL_System.cpp ****     // tick_us 的低 32 位 = 当前 TIM 计数器值
+  35:../../My_Top/System/HAL_System.cpp ****     // 先把当前的低 32 位清零（& ~0xFFFFFFFF），再或上新的计数器值
+  36:../../My_Top/System/HAL_System.cpp ****     tick_us = (tick_us & (uint64_t)nub_reset) | current_cnt;
+  37:../../My_Top/System/HAL_System.cpp **** 
+  38:../../My_Top/System/HAL_System.cpp ****     return tick_us;
+  39:../../My_Top/System/HAL_System.cpp **** }
+  40:../../My_Top/System/HAL_System.cpp **** 
+  41:../../My_Top/System/HAL_System.cpp **** 
+  42:../../My_Top/System/HAL_System.cpp **** 
+  43:../../My_Top/System/HAL_System.cpp **** // ============================================================
+  44:../../My_Top/System/HAL_System.cpp **** // 获取当前毫秒数（32 位，由微秒计算得出）
+  45:../../My_Top/System/HAL_System.cpp **** // ============================================================
+  46:../../My_Top/System/HAL_System.cpp **** uint32_t HAL_System::get_tick_ms(void)
+  47:../../My_Top/System/HAL_System.cpp **** {
+  48:../../My_Top/System/HAL_System.cpp ****     // 微秒转毫秒（除以 1000）
+  49:../../My_Top/System/HAL_System.cpp ****     tick_ms = get_tick_us() / 1000;
+  50:../../My_Top/System/HAL_System.cpp ****     return tick_ms;
+  51:../../My_Top/System/HAL_System.cpp **** }
+  52:../../My_Top/System/HAL_System.cpp **** 
+  53:../../My_Top/System/HAL_System.cpp **** // ============================================================
+  54:../../My_Top/System/HAL_System.cpp **** // 定时器溢出回调函数（每当 TIM 计数器从 0xFFFFFFFF 回到 0 时触发）
+  55:../../My_Top/System/HAL_System.cpp **** // ============================================================
+  56:../../My_Top/System/HAL_System.cpp **** // 注意：此函数运行在中断上下文中！
+  57:../../My_Top/System/HAL_System.cpp **** void HAL_System::period_elapsed_callback(TIM_HandleTypeDef *htim)
+  58:../../My_Top/System/HAL_System.cpp **** {
+  29              		.loc 1 58 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  59:../../My_Top/System/HAL_System.cpp ****     tick_us += (uint64_t)1 << Tim_Number_ofdigits;
+  34              		.loc 1 59 5 view .LVU1
+  35              		.loc 1 59 13 is_stmt 0 view .LVU2
+  36 0000 024A     		ldr	r2, .L2
+  37 0002 5368     		ldr	r3, [r2, #4]
+  38 0004 0133     		adds	r3, r3, #1
+  39 0006 5360     		str	r3, [r2, #4]
+  60:../../My_Top/System/HAL_System.cpp **** }
+  40              		.loc 1 60 1 view .LVU3
+  41 0008 7047     		bx	lr
+  42              	.L3:
+  43 000a 00BF     		.align	2
+  44              	.L2:
+  45 000c 00000000 		.word	_ZN10HAL_System7tick_usE
+  46              		.cfi_endproc
+  47              	.LFE1118:
+  49              		.section	.text._ZN10HAL_System4initEv,"ax",%progbits
+  50              		.align	1
+  51              		.global	_ZN10HAL_System4initEv
+  52              		.syntax unified
+  53              		.thumb
+  54              		.thumb_func
+  56              	_ZN10HAL_System4initEv:
+  57              	.LFB1115:
+ARM GAS  /tmp/cc7lE1A2.s 			page 3
+
+
+  21:../../My_Top/System/HAL_System.cpp ****     // 启动定时器中断（计数器开始计数）
+  58              		.loc 1 21 1 is_stmt 1 view -0
+  59              		.cfi_startproc
+  60              		@ args = 0, pretend = 0, frame = 0
+  61              		@ frame_needed = 0, uses_anonymous_args = 0
+  62 0000 10B5     		push	{r4, lr}
+  63              	.LCFI0:
+  64              		.cfi_def_cfa_offset 8
+  65              		.cfi_offset 4, -8
+  66              		.cfi_offset 14, -4
+  23:../../My_Top/System/HAL_System.cpp ****     System_htim->PeriodElapsedCallback = period_elapsed_callback;
+  67              		.loc 1 23 5 view .LVU5
+  23:../../My_Top/System/HAL_System.cpp ****     System_htim->PeriodElapsedCallback = period_elapsed_callback;
+  68              		.loc 1 23 26 is_stmt 0 view .LVU6
+  69 0002 044C     		ldr	r4, .L6
+  70 0004 2046     		mov	r0, r4
+  71 0006 FFF7FEFF 		bl	HAL_TIM_Base_Start_IT
+  72              	.LVL1:
+  24:../../My_Top/System/HAL_System.cpp **** }
+  73              		.loc 1 24 5 is_stmt 1 view .LVU7
+  24:../../My_Top/System/HAL_System.cpp **** }
+  74              		.loc 1 24 40 is_stmt 0 view .LVU8
+  75 000a 034B     		ldr	r3, .L6+4
+  76 000c C4F88430 		str	r3, [r4, #132]
+  25:../../My_Top/System/HAL_System.cpp **** 
+  77              		.loc 1 25 1 view .LVU9
+  78 0010 10BD     		pop	{r4, pc}
+  79              	.L7:
+  80 0012 00BF     		.align	2
+  81              	.L6:
+  82 0014 00000000 		.word	htim5
+  83 0018 00000000 		.word	_ZN10HAL_System23period_elapsed_callbackEP19__TIM_HandleTypeDef
+  84              		.cfi_endproc
+  85              	.LFE1115:
+  87              		.section	.text._ZN10HAL_System11get_tick_usEv,"ax",%progbits
+  88              		.align	1
+  89              		.global	_ZN10HAL_System11get_tick_usEv
+  90              		.syntax unified
+  91              		.thumb
+  92              		.thumb_func
+  94              	_ZN10HAL_System11get_tick_usEv:
+  95              	.LFB1116:
+  28:../../My_Top/System/HAL_System.cpp ****     // 读取当前 TIM 计数器的低 32 位
+  96              		.loc 1 28 1 is_stmt 1 view -0
+  97              		.cfi_startproc
+  98              		@ args = 0, pretend = 0, frame = 0
+  99              		@ frame_needed = 0, uses_anonymous_args = 0
+ 100              		@ link register save eliminated.
+  30:../../My_Top/System/HAL_System.cpp **** 
+ 101              		.loc 1 30 5 view .LVU11
+  30:../../My_Top/System/HAL_System.cpp **** 
+ 102              		.loc 1 30 28 is_stmt 0 view .LVU12
+ 103 0000 034B     		ldr	r3, .L9
+ 104 0002 1B68     		ldr	r3, [r3]
+ 105 0004 586A     		ldr	r0, [r3, #36]
+ 106              	.LVL2:
+  36:../../My_Top/System/HAL_System.cpp **** 
+ARM GAS  /tmp/cc7lE1A2.s 			page 4
+
+
+ 107              		.loc 1 36 5 is_stmt 1 view .LVU13
+  36:../../My_Top/System/HAL_System.cpp **** 
+ 108              		.loc 1 36 24 is_stmt 0 view .LVU14
+ 109 0006 034B     		ldr	r3, .L9+4
+  36:../../My_Top/System/HAL_System.cpp **** 
+ 110              		.loc 1 36 13 view .LVU15
+ 111 0008 1860     		str	r0, [r3]
+  38:../../My_Top/System/HAL_System.cpp **** }
+ 112              		.loc 1 38 5 is_stmt 1 view .LVU16
+  39:../../My_Top/System/HAL_System.cpp **** 
+ 113              		.loc 1 39 1 is_stmt 0 view .LVU17
+ 114 000a 5968     		ldr	r1, [r3, #4]
+ 115 000c 7047     		bx	lr
+ 116              	.L10:
+ 117 000e 00BF     		.align	2
+ 118              	.L9:
+ 119 0010 00000000 		.word	htim5
+ 120 0014 00000000 		.word	_ZN10HAL_System7tick_usE
+ 121              		.cfi_endproc
+ 122              	.LFE1116:
+ 124              		.section	.text._ZN10HAL_System11get_tick_msEv,"ax",%progbits
+ 125              		.align	1
+ 126              		.global	_ZN10HAL_System11get_tick_msEv
+ 127              		.syntax unified
+ 128              		.thumb
+ 129              		.thumb_func
+ 131              	_ZN10HAL_System11get_tick_msEv:
+ 132              	.LFB1117:
+  47:../../My_Top/System/HAL_System.cpp ****     // 微秒转毫秒（除以 1000）
+ 133              		.loc 1 47 1 is_stmt 1 view -0
+ 134              		.cfi_startproc
+ 135              		@ args = 0, pretend = 0, frame = 0
+ 136              		@ frame_needed = 0, uses_anonymous_args = 0
+ 137 0000 08B5     		push	{r3, lr}
+ 138              	.LCFI1:
+ 139              		.cfi_def_cfa_offset 8
+ 140              		.cfi_offset 3, -8
+ 141              		.cfi_offset 14, -4
+  49:../../My_Top/System/HAL_System.cpp ****     return tick_ms;
+ 142              		.loc 1 49 5 view .LVU19
+  49:../../My_Top/System/HAL_System.cpp ****     return tick_ms;
+ 143              		.loc 1 49 26 is_stmt 0 view .LVU20
+ 144 0002 FFF7FEFF 		bl	_ZN10HAL_System11get_tick_usEv
+ 145              	.LVL3:
+  49:../../My_Top/System/HAL_System.cpp ****     return tick_ms;
+ 146              		.loc 1 49 29 discriminator 1 view .LVU21
+ 147 0006 4FF47A72 		mov	r2, #1000
+ 148 000a 0023     		movs	r3, #0
+ 149 000c FFF7FEFF 		bl	__aeabi_uldivmod
+ 150              	.LVL4:
+  49:../../My_Top/System/HAL_System.cpp ****     return tick_ms;
+ 151              		.loc 1 49 13 discriminator 1 view .LVU22
+ 152 0010 014B     		ldr	r3, .L13
+ 153 0012 1860     		str	r0, [r3]
+  50:../../My_Top/System/HAL_System.cpp **** }
+ 154              		.loc 1 50 5 is_stmt 1 view .LVU23
+  51:../../My_Top/System/HAL_System.cpp **** 
+ARM GAS  /tmp/cc7lE1A2.s 			page 5
+
+
+ 155              		.loc 1 51 1 is_stmt 0 view .LVU24
+ 156 0014 08BD     		pop	{r3, pc}
+ 157              	.L14:
+ 158 0016 00BF     		.align	2
+ 159              	.L13:
+ 160 0018 00000000 		.word	_ZN10HAL_System7tick_msE
+ 161              		.cfi_endproc
+ 162              	.LFE1117:
+ 164              		.section	.text._ZN10HAL_System8delay_msEm,"ax",%progbits
+ 165              		.align	1
+ 166              		.global	_ZN10HAL_System8delay_msEm
+ 167              		.syntax unified
+ 168              		.thumb
+ 169              		.thumb_func
+ 171              	_ZN10HAL_System8delay_msEm:
+ 172              	.LVL5:
+ 173              	.LFB1119:
+  61:../../My_Top/System/HAL_System.cpp **** 
+  62:../../My_Top/System/HAL_System.cpp **** 
+  63:../../My_Top/System/HAL_System.cpp **** void HAL_System::delay_ms(uint32_t ms)
+  64:../../My_Top/System/HAL_System.cpp **** {
+ 174              		.loc 1 64 1 is_stmt 1 view -0
+ 175              		.cfi_startproc
+ 176              		@ args = 0, pretend = 0, frame = 0
+ 177              		@ frame_needed = 0, uses_anonymous_args = 0
+ 178              		.loc 1 64 1 is_stmt 0 view .LVU26
+ 179 0000 38B5     		push	{r3, r4, r5, lr}
+ 180              	.LCFI2:
+ 181              		.cfi_def_cfa_offset 16
+ 182              		.cfi_offset 3, -16
+ 183              		.cfi_offset 4, -12
+ 184              		.cfi_offset 5, -8
+ 185              		.cfi_offset 14, -4
+ 186 0002 0546     		mov	r5, r0
+  65:../../My_Top/System/HAL_System.cpp ****     uint32_t start = get_tick_ms();
+ 187              		.loc 1 65 5 is_stmt 1 view .LVU27
+ 188              		.loc 1 65 33 is_stmt 0 view .LVU28
+ 189 0004 FFF7FEFF 		bl	_ZN10HAL_System11get_tick_msEv
+ 190              	.LVL6:
+ 191              		.loc 1 65 33 view .LVU29
+ 192 0008 0446     		mov	r4, r0
+ 193              	.LVL7:
+  66:../../My_Top/System/HAL_System.cpp ****     while ((get_tick_ms() - start) < ms) {}
+ 194              		.loc 1 66 5 is_stmt 1 view .LVU30
+ 195              	.L16:
+ 196              		.loc 1 66 36 discriminator 1 view .LVU31
+ 197              		.loc 1 66 24 is_stmt 0 discriminator 1 view .LVU32
+ 198 000a FFF7FEFF 		bl	_ZN10HAL_System11get_tick_msEv
+ 199              	.LVL8:
+ 200              		.loc 1 66 27 discriminator 1 view .LVU33
+ 201 000e 001B     		subs	r0, r0, r4
+ 202              		.loc 1 66 36 discriminator 1 view .LVU34
+ 203 0010 A842     		cmp	r0, r5
+ 204 0012 FAD3     		bcc	.L16
+  67:../../My_Top/System/HAL_System.cpp **** }
+ 205              		.loc 1 67 1 view .LVU35
+ 206 0014 38BD     		pop	{r3, r4, r5, pc}
+ARM GAS  /tmp/cc7lE1A2.s 			page 6
+
+
+ 207              		.loc 1 67 1 view .LVU36
+ 208              		.cfi_endproc
+ 209              	.LFE1119:
+ 211              		.global	_ZN10HAL_System7tick_msE
+ 212              		.section	.bss._ZN10HAL_System7tick_msE,"aw",%nobits
+ 213              		.align	2
+ 216              	_ZN10HAL_System7tick_msE:
+ 217 0000 00000000 		.space	4
+ 218              		.global	_ZN10HAL_System7tick_usE
+ 219              		.section	.bss._ZN10HAL_System7tick_usE,"aw",%nobits
+ 220              		.align	3
+ 223              	_ZN10HAL_System7tick_usE:
+ 224 0000 00000000 		.space	8
+ 224      00000000 
+ 225              		.text
+ 226              	.Letext0:
+ 227              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 228              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 229              		.file 4 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 230              		.file 5 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 231              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 232              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 233              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 234              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+dp
+ 235              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 236              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 237              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 238              		.file 13 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 239              		.file 14 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 240              		.file 15 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+ 241              		.file 16 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h"
+ 242              		.file 17 "../../My_Top/System/HAL_System.hpp"
+ 243              		.file 18 "../../CM7/Core/Inc/tim.h"
+ARM GAS  /tmp/cc7lE1A2.s 			page 7
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 HAL_System.cpp
+     /tmp/cc7lE1A2.s:20     .text._ZN10HAL_System23period_elapsed_callbackEP19__TIM_HandleTypeDef:00000000 $t
+     /tmp/cc7lE1A2.s:26     .text._ZN10HAL_System23period_elapsed_callbackEP19__TIM_HandleTypeDef:00000000 _ZN10HAL_System23period_elapsed_callbackEP19__TIM_HandleTypeDef
+     /tmp/cc7lE1A2.s:45     .text._ZN10HAL_System23period_elapsed_callbackEP19__TIM_HandleTypeDef:0000000c $d
+     /tmp/cc7lE1A2.s:223    .bss._ZN10HAL_System7tick_usE:00000000 _ZN10HAL_System7tick_usE
+     /tmp/cc7lE1A2.s:50     .text._ZN10HAL_System4initEv:00000000 $t
+     /tmp/cc7lE1A2.s:56     .text._ZN10HAL_System4initEv:00000000 _ZN10HAL_System4initEv
+     /tmp/cc7lE1A2.s:82     .text._ZN10HAL_System4initEv:00000014 $d
+     /tmp/cc7lE1A2.s:88     .text._ZN10HAL_System11get_tick_usEv:00000000 $t
+     /tmp/cc7lE1A2.s:94     .text._ZN10HAL_System11get_tick_usEv:00000000 _ZN10HAL_System11get_tick_usEv
+     /tmp/cc7lE1A2.s:119    .text._ZN10HAL_System11get_tick_usEv:00000010 $d
+     /tmp/cc7lE1A2.s:125    .text._ZN10HAL_System11get_tick_msEv:00000000 $t
+     /tmp/cc7lE1A2.s:131    .text._ZN10HAL_System11get_tick_msEv:00000000 _ZN10HAL_System11get_tick_msEv
+     /tmp/cc7lE1A2.s:160    .text._ZN10HAL_System11get_tick_msEv:00000018 $d
+     /tmp/cc7lE1A2.s:216    .bss._ZN10HAL_System7tick_msE:00000000 _ZN10HAL_System7tick_msE
+     /tmp/cc7lE1A2.s:165    .text._ZN10HAL_System8delay_msEm:00000000 $t
+     /tmp/cc7lE1A2.s:171    .text._ZN10HAL_System8delay_msEm:00000000 _ZN10HAL_System8delay_msEm
+     /tmp/cc7lE1A2.s:213    .bss._ZN10HAL_System7tick_msE:00000000 $d
+     /tmp/cc7lE1A2.s:220    .bss._ZN10HAL_System7tick_usE:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_TIM_Base_Start_IT
+htim5
+__aeabi_uldivmod

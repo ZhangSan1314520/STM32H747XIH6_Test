@@ -1,0 +1,1514 @@
+ARM GAS  /tmp/ccHplcPD.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"dynamic_pid.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../Lib/compute/pid/dynamic_pid.cpp"
+  19              		.section	.text._ZL10polynomialfPft,"ax",%progbits
+  20              		.align	1
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	_ZL10polynomialfPft:
+  26              	.LVL0:
+  27              	.LFB977:
+  28              		.file 2 "../../Lib/compute/ex_math.hpp"
+   1:../../Lib/compute/ex_math.hpp **** #pragma once
+   2:../../Lib/compute/ex_math.hpp **** 
+   3:../../Lib/compute/ex_math.hpp **** #include <stdint.h>
+   4:../../Lib/compute/ex_math.hpp **** 
+   5:../../Lib/compute/ex_math.hpp **** #define M_SQRT3_2 0.86602540378443864676372317075294f   //√3/2
+   6:../../Lib/compute/ex_math.hpp **** #define M_SQRT3_3 0.57735026918962576450914878050196f   //√3/3  
+   7:../../Lib/compute/ex_math.hpp **** #define M_2SQRT3_3 1.1547005383792515290182975610039f   //2*√3/3 
+   8:../../Lib/compute/ex_math.hpp **** #define M_2PI 6.283185307179586476925286766559f   //2*pi
+   9:../../Lib/compute/ex_math.hpp **** 
+  10:../../Lib/compute/ex_math.hpp **** #include <math.h>
+  11:../../Lib/compute/ex_math.hpp **** 
+  12:../../Lib/compute/ex_math.hpp **** #include "fast_sin.h"
+  13:../../Lib/compute/ex_math.hpp **** 
+  14:../../Lib/compute/ex_math.hpp **** #define constraint_value(x, min, max) ((x) < (min) ? (min) : ((x) > (max) ? (max) : (x)))
+  15:../../Lib/compute/ex_math.hpp **** #define min_value(x, y) ((x) < (y) ? (x) : (y))
+  16:../../Lib/compute/ex_math.hpp **** #define max_value(x, y) ((x) > (y) ? (x) : (y))
+  17:../../Lib/compute/ex_math.hpp **** #define deg2rad(x) ((x) * (M_PI / 180.0f)) //0-360角度转换为弧度
+  18:../../Lib/compute/ex_math.hpp **** #define rad2deg(x) ((x) * (180.0f / M_PI)) //弧度转换为0-360角度
+  19:../../Lib/compute/ex_math.hpp **** #define rad2q31(x) (int32_t)((x) * (float)(2147483648.0f / M_PI))
+  20:../../Lib/compute/ex_math.hpp **** #define q31_2rad(x) (float)((x) * (float)(M_PI / 2147483648.0f))
+  21:../../Lib/compute/ex_math.hpp **** #define UTILS_NAN_ZERO(x)   if (isnan(x) || isinf(x)) { x = 0.0; } //如果是非数字(NaN)或无�
+  22:../../Lib/compute/ex_math.hpp **** 
+  23:../../Lib/compute/ex_math.hpp **** // 表达式语句的值 = 最后一条语句的值
+  24:../../Lib/compute/ex_math.hpp **** #define My_normalizeAngle(angle) ({ \
+  25:../../Lib/compute/ex_math.hpp ****     float a__ = fmodf((angle), M_TWOPI); \
+  26:../../Lib/compute/ex_math.hpp ****     a__ >= 0 ? a__ : (a__ + M_TWOPI); \
+  27:../../Lib/compute/ex_math.hpp **** }) //将输入的角度限制在0到2π范围内 
+  28:../../Lib/compute/ex_math.hpp **** 
+  29:../../Lib/compute/ex_math.hpp **** #define wrap_to_PI(a) ({ \
+  30:../../Lib/compute/ex_math.hpp ****     float r__ = fmodf((a) + M_PI, M_2PI); \
+ARM GAS  /tmp/ccHplcPD.s 			page 2
+
+
+  31:../../Lib/compute/ex_math.hpp ****     if (r__ < 0) r__ += M_2PI; \
+  32:../../Lib/compute/ex_math.hpp ****     r__ - M_PI; \
+  33:../../Lib/compute/ex_math.hpp **** }) //将输入的角度限制在-π到π范围内
+  34:../../Lib/compute/ex_math.hpp **** 
+  35:../../Lib/compute/ex_math.hpp **** 
+  36:../../Lib/compute/ex_math.hpp **** 
+  37:../../Lib/compute/ex_math.hpp **** 
+  38:../../Lib/compute/ex_math.hpp **** enum class FilterType : uint8_t
+  39:../../Lib/compute/ex_math.hpp **** {
+  40:../../Lib/compute/ex_math.hpp ****     None,
+  41:../../Lib/compute/ex_math.hpp ****     Window,
+  42:../../Lib/compute/ex_math.hpp ****     Lowpass,
+  43:../../Lib/compute/ex_math.hpp ****     Average
+  44:../../Lib/compute/ex_math.hpp **** };
+  45:../../Lib/compute/ex_math.hpp **** 
+  46:../../Lib/compute/ex_math.hpp **** class WindowFilter
+  47:../../Lib/compute/ex_math.hpp **** {
+  48:../../Lib/compute/ex_math.hpp **** public:
+  49:../../Lib/compute/ex_math.hpp ****     bool init(uint8_t win_size);
+  50:../../Lib/compute/ex_math.hpp ****     float filter(float value);
+  51:../../Lib/compute/ex_math.hpp ****     void clear(void);
+  52:../../Lib/compute/ex_math.hpp **** 
+  53:../../Lib/compute/ex_math.hpp ****     inline uint8_t get_count(void) { return count; }
+  54:../../Lib/compute/ex_math.hpp ****     inline float get_sum(void) { return sum; }
+  55:../../Lib/compute/ex_math.hpp ****     inline float get_avg(void) { return avg; }
+  56:../../Lib/compute/ex_math.hpp **** 
+  57:../../Lib/compute/ex_math.hpp **** private:
+  58:../../Lib/compute/ex_math.hpp ****     uint8_t win_size;
+  59:../../Lib/compute/ex_math.hpp ****     float *pData;
+  60:../../Lib/compute/ex_math.hpp ****     uint8_t index;
+  61:../../Lib/compute/ex_math.hpp ****     uint8_t count;
+  62:../../Lib/compute/ex_math.hpp ****     float sum;
+  63:../../Lib/compute/ex_math.hpp ****     float avg;
+  64:../../Lib/compute/ex_math.hpp **** };
+  65:../../Lib/compute/ex_math.hpp **** 
+  66:../../Lib/compute/ex_math.hpp **** class LowpassFilter
+  67:../../Lib/compute/ex_math.hpp **** {
+  68:../../Lib/compute/ex_math.hpp **** public:
+  69:../../Lib/compute/ex_math.hpp ****     void init(float alpha = 0.2f);
+  70:../../Lib/compute/ex_math.hpp ****     float filter(float value);
+  71:../../Lib/compute/ex_math.hpp ****     float filter_with_alpha(float value, float alpha);
+  72:../../Lib/compute/ex_math.hpp ****     void clear(void);
+  73:../../Lib/compute/ex_math.hpp ****     void set_alpha(float alpha) { _alpha = alpha; }
+  74:../../Lib/compute/ex_math.hpp **** 
+  75:../../Lib/compute/ex_math.hpp **** private:
+  76:../../Lib/compute/ex_math.hpp ****     float _alpha;
+  77:../../Lib/compute/ex_math.hpp ****     float _prev_value;
+  78:../../Lib/compute/ex_math.hpp **** };
+  79:../../Lib/compute/ex_math.hpp **** 
+  80:../../Lib/compute/ex_math.hpp **** class AvgFilter
+  81:../../Lib/compute/ex_math.hpp **** {
+  82:../../Lib/compute/ex_math.hpp **** public:
+  83:../../Lib/compute/ex_math.hpp ****     bool init(uint8_t win_size);
+  84:../../Lib/compute/ex_math.hpp ****     float filter(float value);
+  85:../../Lib/compute/ex_math.hpp ****     void clear(void);
+  86:../../Lib/compute/ex_math.hpp **** 
+  87:../../Lib/compute/ex_math.hpp ****     inline uint8_t get_count(void) { return _count; }
+ARM GAS  /tmp/ccHplcPD.s 			page 3
+
+
+  88:../../Lib/compute/ex_math.hpp ****     inline float get_sum(void) { return _sum; }
+  89:../../Lib/compute/ex_math.hpp ****     inline float get_avg(void) { return _avg; }
+  90:../../Lib/compute/ex_math.hpp **** 
+  91:../../Lib/compute/ex_math.hpp **** private:
+  92:../../Lib/compute/ex_math.hpp ****     uint8_t _size;
+  93:../../Lib/compute/ex_math.hpp ****     float *pData;
+  94:../../Lib/compute/ex_math.hpp ****     uint8_t _index;
+  95:../../Lib/compute/ex_math.hpp ****     uint8_t _count;
+  96:../../Lib/compute/ex_math.hpp ****     float _sum;
+  97:../../Lib/compute/ex_math.hpp ****     float _avg;
+  98:../../Lib/compute/ex_math.hpp ****     float _max;
+  99:../../Lib/compute/ex_math.hpp ****     float _min;
+ 100:../../Lib/compute/ex_math.hpp **** };
+ 101:../../Lib/compute/ex_math.hpp **** 
+ 102:../../Lib/compute/ex_math.hpp **** static inline float polynomial(float x, float *coeff, uint16_t degree)
+ 103:../../Lib/compute/ex_math.hpp **** {
+  29              		.loc 2 103 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  34              		.loc 2 103 1 is_stmt 0 view .LVU1
+  35 0000 B0EE407A 		vmov.f32	s14, s0
+ 104:../../Lib/compute/ex_math.hpp ****     if (coeff == NULL || degree == 0)
+  36              		.loc 2 104 5 is_stmt 1 view .LVU2
+  37 0004 0029     		cmp	r1, #0
+  38 0006 18BF     		it	ne
+  39 0008 0028     		cmpne	r0, #0
+  40 000a 14D0     		beq	.L5
+ 105:../../Lib/compute/ex_math.hpp ****         return 0.f;
+ 106:../../Lib/compute/ex_math.hpp **** 
+ 107:../../Lib/compute/ex_math.hpp ****     // 按照霍纳法则，从最高次项开始逐步计算
+ 108:../../Lib/compute/ex_math.hpp ****     float result = coeff[degree - 1];
+  41              		.loc 2 108 5 view .LVU3
+  42              		.loc 2 108 36 is_stmt 0 view .LVU4
+  43 000c 6FF04043 		mvn	r3, #-1073741824
+  44 0010 0B44     		add	r3, r3, r1
+  45 0012 00EB8303 		add	r3, r0, r3, lsl #2
+  46              		.loc 2 108 11 view .LVU5
+  47 0016 93ED000A 		vldr.32	s0, [r3]
+  48              	.LVL1:
+ 109:../../Lib/compute/ex_math.hpp ****     for (int i = degree - 2; i >= 0; i--)
+  49              		.loc 2 109 5 is_stmt 1 view .LVU6
+  50              	.LBB2:
+  51              		.loc 2 109 14 is_stmt 0 view .LVU7
+  52 001a 0239     		subs	r1, r1, #2
+  53              	.LVL2:
+  54              		.loc 2 109 5 view .LVU8
+  55 001c 08E0     		b	.L3
+  56              	.LVL3:
+  57              	.L4:
+ 110:../../Lib/compute/ex_math.hpp ****     {
+ 111:../../Lib/compute/ex_math.hpp ****         result = result * x + coeff[i];
+  58              		.loc 2 111 9 is_stmt 1 view .LVU9
+  59              		.loc 2 111 25 is_stmt 0 view .LVU10
+  60 001e 20EE070A 		vmul.f32	s0, s0, s14
+  61              	.LVL4:
+ARM GAS  /tmp/ccHplcPD.s 			page 4
+
+
+  62              		.loc 2 111 38 view .LVU11
+  63 0022 00EB8103 		add	r3, r0, r1, lsl #2
+  64 0026 D3ED007A 		vldr.32	s15, [r3]
+  65              		.loc 2 111 16 view .LVU12
+  66 002a 30EE270A 		vadd.f32	s0, s0, s15
+  67              	.LVL5:
+ 109:../../Lib/compute/ex_math.hpp ****     for (int i = degree - 2; i >= 0; i--)
+  68              		.loc 2 109 5 is_stmt 1 discriminator 3 view .LVU13
+  69 002e 0139     		subs	r1, r1, #1
+  70              	.LVL6:
+  71              	.L3:
+ 109:../../Lib/compute/ex_math.hpp ****     for (int i = degree - 2; i >= 0; i--)
+  72              		.loc 2 109 32 discriminator 1 view .LVU14
+  73 0030 0029     		cmp	r1, #0
+  74 0032 F4DA     		bge	.L4
+ 109:../../Lib/compute/ex_math.hpp ****     for (int i = degree - 2; i >= 0; i--)
+  75              		.loc 2 109 32 is_stmt 0 discriminator 1 view .LVU15
+  76 0034 7047     		bx	lr
+  77              	.LVL7:
+  78              	.L5:
+ 109:../../Lib/compute/ex_math.hpp ****     for (int i = degree - 2; i >= 0; i--)
+  79              		.loc 2 109 32 discriminator 1 view .LVU16
+  80              	.LBE2:
+ 105:../../Lib/compute/ex_math.hpp **** 
+  81              		.loc 2 105 16 view .LVU17
+  82 0036 9FED010A 		vldr.32	s0, .L6
+  83              	.LVL8:
+ 112:../../Lib/compute/ex_math.hpp ****     }
+ 113:../../Lib/compute/ex_math.hpp **** 
+ 114:../../Lib/compute/ex_math.hpp ****     return result;
+ 115:../../Lib/compute/ex_math.hpp **** }
+  84              		.loc 2 115 1 view .LVU18
+  85 003a 7047     		bx	lr
+  86              	.L7:
+  87              		.align	2
+  88              	.L6:
+  89 003c 00000000 		.word	0
+  90              		.cfi_endproc
+  91              	.LFE977:
+  93              		.section	.text._ZN10DynamicPID18config_common_funcEPK20dpid_common_config_t,"ax",%progbits
+  94              		.align	1
+  95              		.global	_ZN10DynamicPID18config_common_funcEPK20dpid_common_config_t
+  96              		.syntax unified
+  97              		.thumb
+  98              		.thumb_func
+ 100              	_ZN10DynamicPID18config_common_funcEPK20dpid_common_config_t:
+ 101              	.LVL9:
+ 102              	.LFB1003:
+   1:../../Lib/compute/pid/dynamic_pid.cpp **** #include "dynamic_pid.hpp"
+   2:../../Lib/compute/pid/dynamic_pid.cpp **** 
+   3:../../Lib/compute/pid/dynamic_pid.cpp **** #include <string.h>
+   4:../../Lib/compute/pid/dynamic_pid.cpp **** 
+   5:../../Lib/compute/pid/dynamic_pid.cpp **** // 初始化：选定模式并复位
+   6:../../Lib/compute/pid/dynamic_pid.cpp **** void DynamicPID::init(DPID_FuncType type)
+   7:../../Lib/compute/pid/dynamic_pid.cpp **** {
+   8:../../Lib/compute/pid/dynamic_pid.cpp ****     _func_type = type;
+   9:../../Lib/compute/pid/dynamic_pid.cpp ****     reset();
+ARM GAS  /tmp/ccHplcPD.s 			page 5
+
+
+  10:../../Lib/compute/pid/dynamic_pid.cpp **** }
+  11:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  12:../../Lib/compute/pid/dynamic_pid.cpp **** // 配置 COMMON 模式参数
+  13:../../Lib/compute/pid/dynamic_pid.cpp **** bool DynamicPID::config_common_func(const dpid_common_config_t *cfg)
+  14:../../Lib/compute/pid/dynamic_pid.cpp **** {
+ 103              		.loc 1 14 1 is_stmt 1 view -0
+ 104              		.cfi_startproc
+ 105              		@ args = 0, pretend = 0, frame = 0
+ 106              		@ frame_needed = 0, uses_anonymous_args = 0
+  15:../../Lib/compute/pid/dynamic_pid.cpp ****     if (cfg == NULL)
+ 107              		.loc 1 15 5 view .LVU20
+ 108 0000 71B1     		cbz	r1, .L10
+  14:../../Lib/compute/pid/dynamic_pid.cpp ****     if (cfg == NULL)
+ 109              		.loc 1 14 1 is_stmt 0 view .LVU21
+ 110 0002 00B5     		push	{lr}
+ 111              	.LCFI0:
+ 112              		.cfi_def_cfa_offset 4
+ 113              		.cfi_offset 14, -4
+ 114 0004 8E46     		mov	lr, r1
+  16:../../Lib/compute/pid/dynamic_pid.cpp ****         return false;
+  17:../../Lib/compute/pid/dynamic_pid.cpp ****     _common_cfg = *cfg;
+ 115              		.loc 1 17 5 is_stmt 1 view .LVU22
+ 116              		.loc 1 17 17 is_stmt 0 view .LVU23
+ 117 0006 00F10C0C 		add	ip, r0, #12
+ 118 000a BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
+ 119              	.LVL10:
+ 120              		.loc 1 17 17 view .LVU24
+ 121 000e ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 122              	.LVL11:
+ 123              		.loc 1 17 17 view .LVU25
+ 124 0012 9EE80700 		ldm	lr, {r0, r1, r2}
+ 125 0016 8CE80700 		stm	ip, {r0, r1, r2}
+  18:../../Lib/compute/pid/dynamic_pid.cpp ****     return true;
+ 126              		.loc 1 18 5 is_stmt 1 view .LVU26
+ 127              		.loc 1 18 12 is_stmt 0 view .LVU27
+ 128 001a 0120     		movs	r0, #1
+  19:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 129              		.loc 1 19 1 view .LVU28
+ 130 001c 5DF804FB 		ldr	pc, [sp], #4
+ 131              	.LVL12:
+ 132              	.L10:
+ 133              	.LCFI1:
+ 134              		.cfi_def_cfa_offset 0
+ 135              		.cfi_restore 14
+  16:../../Lib/compute/pid/dynamic_pid.cpp ****         return false;
+ 136              		.loc 1 16 16 view .LVU29
+ 137 0020 0020     		movs	r0, #0
+ 138              	.LVL13:
+ 139              		.loc 1 19 1 view .LVU30
+ 140 0022 7047     		bx	lr
+ 141              		.cfi_endproc
+ 142              	.LFE1003:
+ 144              		.section	.text._ZN10DynamicPID16config_step_funcEPK18dpid_step_config_tPfb,"ax",%progbits
+ 145              		.align	1
+ 146              		.global	_ZN10DynamicPID16config_step_funcEPK18dpid_step_config_tPfb
+ 147              		.syntax unified
+ 148              		.thumb
+ARM GAS  /tmp/ccHplcPD.s 			page 6
+
+
+ 149              		.thumb_func
+ 151              	_ZN10DynamicPID16config_step_funcEPK18dpid_step_config_tPfb:
+ 152              	.LVL14:
+ 153              	.LFB1004:
+  20:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  21:../../Lib/compute/pid/dynamic_pid.cpp **** // 配置 STEP 分段 PID
+  22:../../Lib/compute/pid/dynamic_pid.cpp **** //   determinant: 判定量指针，NULL=用 error，非 NULL=用指定变量（如速度）
+  23:../../Lib/compute/pid/dynamic_pid.cpp **** //   absolute:    true=取绝对值匹配区间（正负误差共用一组增益）
+  24:../../Lib/compute/pid/dynamic_pid.cpp **** bool DynamicPID::config_step_func(const dpid_step_config_t *cfg, float *determinant, bool absolute)
+  25:../../Lib/compute/pid/dynamic_pid.cpp **** {
+ 154              		.loc 1 25 1 is_stmt 1 view -0
+ 155              		.cfi_startproc
+ 156              		@ args = 0, pretend = 0, frame = 0
+ 157              		@ frame_needed = 0, uses_anonymous_args = 0
+  26:../../Lib/compute/pid/dynamic_pid.cpp ****     if (cfg == NULL)
+ 158              		.loc 1 26 5 view .LVU32
+ 159 0000 59B1     		cbz	r1, .L17
+  25:../../Lib/compute/pid/dynamic_pid.cpp ****     if (cfg == NULL)
+ 160              		.loc 1 25 1 is_stmt 0 view .LVU33
+ 161 0002 70B5     		push	{r4, r5, r6, lr}
+ 162              	.LCFI2:
+ 163              		.cfi_def_cfa_offset 16
+ 164              		.cfi_offset 4, -16
+ 165              		.cfi_offset 5, -12
+ 166              		.cfi_offset 6, -8
+ 167              		.cfi_offset 14, -4
+ 168 0004 0446     		mov	r4, r0
+ 169 0006 1646     		mov	r6, r2
+ 170 0008 1D46     		mov	r5, r3
+  27:../../Lib/compute/pid/dynamic_pid.cpp ****         return false;
+  28:../../Lib/compute/pid/dynamic_pid.cpp ****     _step_cfg = *cfg;
+ 171              		.loc 1 28 5 is_stmt 1 view .LVU34
+ 172              		.loc 1 28 15 is_stmt 0 view .LVU35
+ 173 000a 8C22     		movs	r2, #140
+ 174              	.LVL15:
+ 175              		.loc 1 28 15 view .LVU36
+ 176 000c 2830     		adds	r0, r0, #40
+ 177              	.LVL16:
+ 178              		.loc 1 28 15 view .LVU37
+ 179 000e FFF7FEFF 		bl	memcpy
+ 180              	.LVL17:
+  29:../../Lib/compute/pid/dynamic_pid.cpp ****     _determinant = determinant;
+ 181              		.loc 1 29 5 is_stmt 1 view .LVU38
+ 182              		.loc 1 29 18 is_stmt 0 view .LVU39
+ 183 0012 6660     		str	r6, [r4, #4]
+  30:../../Lib/compute/pid/dynamic_pid.cpp ****     _absolute = absolute;
+ 184              		.loc 1 30 5 is_stmt 1 view .LVU40
+ 185              		.loc 1 30 15 is_stmt 0 view .LVU41
+ 186 0014 2572     		strb	r5, [r4, #8]
+  31:../../Lib/compute/pid/dynamic_pid.cpp ****     return true;
+ 187              		.loc 1 31 5 is_stmt 1 view .LVU42
+ 188              		.loc 1 31 12 is_stmt 0 view .LVU43
+ 189 0016 0120     		movs	r0, #1
+  32:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 190              		.loc 1 32 1 view .LVU44
+ 191 0018 70BD     		pop	{r4, r5, r6, pc}
+ 192              	.LVL18:
+ARM GAS  /tmp/ccHplcPD.s 			page 7
+
+
+ 193              	.L17:
+ 194              	.LCFI3:
+ 195              		.cfi_def_cfa_offset 0
+ 196              		.cfi_restore 4
+ 197              		.cfi_restore 5
+ 198              		.cfi_restore 6
+ 199              		.cfi_restore 14
+  27:../../Lib/compute/pid/dynamic_pid.cpp ****     _step_cfg = *cfg;
+ 200              		.loc 1 27 16 view .LVU45
+ 201 001a 0020     		movs	r0, #0
+ 202              	.LVL19:
+ 203              		.loc 1 32 1 view .LVU46
+ 204 001c 7047     		bx	lr
+ 205              		.cfi_endproc
+ 206              	.LFE1004:
+ 208              		.section	.text._ZN10DynamicPID17config_slope_funcEPK19dpid_slope_config_t,"ax",%progbits
+ 209              		.align	1
+ 210              		.global	_ZN10DynamicPID17config_slope_funcEPK19dpid_slope_config_t
+ 211              		.syntax unified
+ 212              		.thumb
+ 213              		.thumb_func
+ 215              	_ZN10DynamicPID17config_slope_funcEPK19dpid_slope_config_t:
+ 216              	.LVL20:
+ 217              	.LFB1005:
+  33:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  34:../../Lib/compute/pid/dynamic_pid.cpp **** // 配置 SLOPE 模式（预留，未实现）
+  35:../../Lib/compute/pid/dynamic_pid.cpp **** bool DynamicPID::config_slope_func(const dpid_slope_config_t *cfg)
+  36:../../Lib/compute/pid/dynamic_pid.cpp **** {
+ 218              		.loc 1 36 1 is_stmt 1 view -0
+ 219              		.cfi_startproc
+ 220              		@ args = 0, pretend = 0, frame = 0
+ 221              		@ frame_needed = 0, uses_anonymous_args = 0
+ 222              		@ link register save eliminated.
+  37:../../Lib/compute/pid/dynamic_pid.cpp ****     if (cfg == NULL)
+ 223              		.loc 1 37 5 view .LVU48
+ 224 0000 09B1     		cbz	r1, .L24
+  38:../../Lib/compute/pid/dynamic_pid.cpp ****         return false;
+  39:../../Lib/compute/pid/dynamic_pid.cpp ****     _slope_cfg = *cfg;
+  40:../../Lib/compute/pid/dynamic_pid.cpp ****     return true;
+ 225              		.loc 1 40 12 is_stmt 0 view .LVU49
+ 226 0002 0120     		movs	r0, #1
+ 227              	.LVL21:
+ 228              		.loc 1 40 12 view .LVU50
+ 229 0004 7047     		bx	lr
+ 230              	.LVL22:
+ 231              	.L24:
+  38:../../Lib/compute/pid/dynamic_pid.cpp ****         return false;
+ 232              		.loc 1 38 16 view .LVU51
+ 233 0006 0020     		movs	r0, #0
+ 234              	.LVL23:
+  41:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 235              		.loc 1 41 1 view .LVU52
+ 236 0008 7047     		bx	lr
+ 237              		.cfi_endproc
+ 238              	.LFE1005:
+ 240              		.section	.text._ZN10DynamicPID16config_poly_funcEPK18dpid_poly_config_t,"ax",%progbits
+ 241              		.align	1
+ARM GAS  /tmp/ccHplcPD.s 			page 8
+
+
+ 242              		.global	_ZN10DynamicPID16config_poly_funcEPK18dpid_poly_config_t
+ 243              		.syntax unified
+ 244              		.thumb
+ 245              		.thumb_func
+ 247              	_ZN10DynamicPID16config_poly_funcEPK18dpid_poly_config_t:
+ 248              	.LVL24:
+ 249              	.LFB1006:
+  42:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  43:../../Lib/compute/pid/dynamic_pid.cpp **** // 配置 POLY 模式参数
+  44:../../Lib/compute/pid/dynamic_pid.cpp **** bool DynamicPID::config_poly_func(const dpid_poly_config_t *cfg)
+  45:../../Lib/compute/pid/dynamic_pid.cpp **** {
+ 250              		.loc 1 45 1 is_stmt 1 view -0
+ 251              		.cfi_startproc
+ 252              		@ args = 0, pretend = 0, frame = 0
+ 253              		@ frame_needed = 0, uses_anonymous_args = 0
+  46:../../Lib/compute/pid/dynamic_pid.cpp ****     if (cfg == NULL)
+ 254              		.loc 1 46 5 view .LVU54
+ 255 0000 31B1     		cbz	r1, .L27
+  45:../../Lib/compute/pid/dynamic_pid.cpp ****     if (cfg == NULL)
+ 256              		.loc 1 45 1 is_stmt 0 view .LVU55
+ 257 0002 08B5     		push	{r3, lr}
+ 258              	.LCFI4:
+ 259              		.cfi_def_cfa_offset 8
+ 260              		.cfi_offset 3, -8
+ 261              		.cfi_offset 14, -4
+  47:../../Lib/compute/pid/dynamic_pid.cpp ****         return false;
+  48:../../Lib/compute/pid/dynamic_pid.cpp ****     _poly_cfg = *cfg;
+ 262              		.loc 1 48 5 is_stmt 1 view .LVU56
+ 263              		.loc 1 48 15 is_stmt 0 view .LVU57
+ 264 0004 5822     		movs	r2, #88
+ 265 0006 B830     		adds	r0, r0, #184
+ 266              	.LVL25:
+ 267              		.loc 1 48 15 view .LVU58
+ 268 0008 FFF7FEFF 		bl	memcpy
+ 269              	.LVL26:
+  49:../../Lib/compute/pid/dynamic_pid.cpp ****     return true;
+ 270              		.loc 1 49 5 is_stmt 1 view .LVU59
+ 271              		.loc 1 49 12 is_stmt 0 view .LVU60
+ 272 000c 0120     		movs	r0, #1
+  50:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 273              		.loc 1 50 1 view .LVU61
+ 274 000e 08BD     		pop	{r3, pc}
+ 275              	.LVL27:
+ 276              	.L27:
+ 277              	.LCFI5:
+ 278              		.cfi_def_cfa_offset 0
+ 279              		.cfi_restore 3
+ 280              		.cfi_restore 14
+  47:../../Lib/compute/pid/dynamic_pid.cpp ****         return false;
+ 281              		.loc 1 47 16 view .LVU62
+ 282 0010 0020     		movs	r0, #0
+ 283              	.LVL28:
+ 284              		.loc 1 50 1 view .LVU63
+ 285 0012 7047     		bx	lr
+ 286              		.cfi_endproc
+ 287              	.LFE1006:
+ 289              		.section	.text._ZN10DynamicPID5resetEv,"ax",%progbits
+ARM GAS  /tmp/ccHplcPD.s 			page 9
+
+
+ 290              		.align	1
+ 291              		.global	_ZN10DynamicPID5resetEv
+ 292              		.syntax unified
+ 293              		.thumb
+ 294              		.thumb_func
+ 296              	_ZN10DynamicPID5resetEv:
+ 297              	.LVL29:
+ 298              	.LFB1009:
+  51:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  52:../../Lib/compute/pid/dynamic_pid.cpp **** // 运行时切换模式（会清零状态）
+  53:../../Lib/compute/pid/dynamic_pid.cpp **** void DynamicPID::change_func_type(DPID_FuncType type)
+  54:../../Lib/compute/pid/dynamic_pid.cpp **** {
+  55:../../Lib/compute/pid/dynamic_pid.cpp ****     _func_type = type;
+  56:../../Lib/compute/pid/dynamic_pid.cpp ****     reset();
+  57:../../Lib/compute/pid/dynamic_pid.cpp **** }
+  58:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  59:../../Lib/compute/pid/dynamic_pid.cpp **** // 主入口：给定误差，计算 PID 输出
+  60:../../Lib/compute/pid/dynamic_pid.cpp **** float DynamicPID::update(float error, float nudge)
+  61:../../Lib/compute/pid/dynamic_pid.cpp **** {
+  62:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.error = error;
+  63:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.nudge = nudge;
+  64:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  65:../../Lib/compute/pid/dynamic_pid.cpp ****     // 按当前模式刷新 kp/ki/kd 到 _param
+  66:../../Lib/compute/pid/dynamic_pid.cpp ****     _update_params();
+  67:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  68:../../Lib/compute/pid/dynamic_pid.cpp ****     // P 项
+  69:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.P = _param.kp * error;
+  70:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  71:../../Lib/compute/pid/dynamic_pid.cpp ****     // I 项（带防饱和加速 + 限幅）
+  72:../../Lib/compute/pid/dynamic_pid.cpp ****     _update_I();
+  73:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  74:../../Lib/compute/pid/dynamic_pid.cpp ****     // D 项（差分微分）
+  75:../../Lib/compute/pid/dynamic_pid.cpp ****     float derivative = (error - _info.prev_error) / _param.dt;
+  76:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.D = _param.kd * derivative;
+  77:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  78:../../Lib/compute/pid/dynamic_pid.cpp ****     // 前馈项
+  79:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.FF = _param.kff * (derivative + error);
+  80:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  81:../../Lib/compute/pid/dynamic_pid.cpp ****     // 输出 = P + I - D + nudge
+  82:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.output = _info.P + _info.I - _info.D + nudge;
+  83:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  84:../../Lib/compute/pid/dynamic_pid.cpp ****     // 输出限幅
+  85:../../Lib/compute/pid/dynamic_pid.cpp ****     if (_info.output > _param.max)
+  86:../../Lib/compute/pid/dynamic_pid.cpp ****         _info.output = _param.max;
+  87:../../Lib/compute/pid/dynamic_pid.cpp ****     else if (_info.output < _param.min)
+  88:../../Lib/compute/pid/dynamic_pid.cpp ****         _info.output = _param.min;
+  89:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  90:../../Lib/compute/pid/dynamic_pid.cpp ****     // 保存误差供下次微分
+  91:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.prev_error = error;
+  92:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  93:../../Lib/compute/pid/dynamic_pid.cpp ****     return _info.output;
+  94:../../Lib/compute/pid/dynamic_pid.cpp **** }
+  95:../../Lib/compute/pid/dynamic_pid.cpp **** 
+  96:../../Lib/compute/pid/dynamic_pid.cpp **** // 复位：清零所有运行状态
+  97:../../Lib/compute/pid/dynamic_pid.cpp **** void DynamicPID::reset(void)
+  98:../../Lib/compute/pid/dynamic_pid.cpp **** {
+ 299              		.loc 1 98 1 is_stmt 1 view -0
+ARM GAS  /tmp/ccHplcPD.s 			page 10
+
+
+ 300              		.cfi_startproc
+ 301              		@ args = 0, pretend = 0, frame = 0
+ 302              		@ frame_needed = 0, uses_anonymous_args = 0
+ 303              		.loc 1 98 1 is_stmt 0 view .LVU65
+ 304 0000 08B5     		push	{r3, lr}
+ 305              	.LCFI6:
+ 306              		.cfi_def_cfa_offset 8
+ 307              		.cfi_offset 3, -8
+ 308              		.cfi_offset 14, -4
+  99:../../Lib/compute/pid/dynamic_pid.cpp ****     memset(&_info, 0, sizeof(_info));
+ 309              		.loc 1 99 5 is_stmt 1 view .LVU66
+ 310              		.loc 1 99 11 is_stmt 0 view .LVU67
+ 311 0002 2022     		movs	r2, #32
+ 312 0004 0021     		movs	r1, #0
+ 313 0006 00F59870 		add	r0, r0, #304
+ 314              	.LVL30:
+ 315              		.loc 1 99 11 view .LVU68
+ 316 000a FFF7FEFF 		bl	memset
+ 317              	.LVL31:
+ 100:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 318              		.loc 1 100 1 view .LVU69
+ 319 000e 08BD     		pop	{r3, pc}
+ 320              		.cfi_endproc
+ 321              	.LFE1009:
+ 323              		.section	.text._ZN10DynamicPID4initE13DPID_FuncType,"ax",%progbits
+ 324              		.align	1
+ 325              		.global	_ZN10DynamicPID4initE13DPID_FuncType
+ 326              		.syntax unified
+ 327              		.thumb
+ 328              		.thumb_func
+ 330              	_ZN10DynamicPID4initE13DPID_FuncType:
+ 331              	.LVL32:
+ 332              	.LFB1002:
+   7:../../Lib/compute/pid/dynamic_pid.cpp ****     _func_type = type;
+ 333              		.loc 1 7 1 is_stmt 1 view -0
+ 334              		.cfi_startproc
+ 335              		@ args = 0, pretend = 0, frame = 0
+ 336              		@ frame_needed = 0, uses_anonymous_args = 0
+   7:../../Lib/compute/pid/dynamic_pid.cpp ****     _func_type = type;
+ 337              		.loc 1 7 1 is_stmt 0 view .LVU71
+ 338 0000 08B5     		push	{r3, lr}
+ 339              	.LCFI7:
+ 340              		.cfi_def_cfa_offset 8
+ 341              		.cfi_offset 3, -8
+ 342              		.cfi_offset 14, -4
+   8:../../Lib/compute/pid/dynamic_pid.cpp ****     reset();
+ 343              		.loc 1 8 5 is_stmt 1 view .LVU72
+   8:../../Lib/compute/pid/dynamic_pid.cpp ****     reset();
+ 344              		.loc 1 8 16 is_stmt 0 view .LVU73
+ 345 0002 0170     		strb	r1, [r0]
+   9:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 346              		.loc 1 9 5 is_stmt 1 view .LVU74
+   9:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 347              		.loc 1 9 10 is_stmt 0 view .LVU75
+ 348 0004 FFF7FEFF 		bl	_ZN10DynamicPID5resetEv
+ 349              	.LVL33:
+  10:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ARM GAS  /tmp/ccHplcPD.s 			page 11
+
+
+ 350              		.loc 1 10 1 view .LVU76
+ 351 0008 08BD     		pop	{r3, pc}
+ 352              		.cfi_endproc
+ 353              	.LFE1002:
+ 355              		.section	.text._ZN10DynamicPID16change_func_typeE13DPID_FuncType,"ax",%progbits
+ 356              		.align	1
+ 357              		.global	_ZN10DynamicPID16change_func_typeE13DPID_FuncType
+ 358              		.syntax unified
+ 359              		.thumb
+ 360              		.thumb_func
+ 362              	_ZN10DynamicPID16change_func_typeE13DPID_FuncType:
+ 363              	.LVL34:
+ 364              	.LFB1007:
+  54:../../Lib/compute/pid/dynamic_pid.cpp ****     _func_type = type;
+ 365              		.loc 1 54 1 is_stmt 1 view -0
+ 366              		.cfi_startproc
+ 367              		@ args = 0, pretend = 0, frame = 0
+ 368              		@ frame_needed = 0, uses_anonymous_args = 0
+  54:../../Lib/compute/pid/dynamic_pid.cpp ****     _func_type = type;
+ 369              		.loc 1 54 1 is_stmt 0 view .LVU78
+ 370 0000 08B5     		push	{r3, lr}
+ 371              	.LCFI8:
+ 372              		.cfi_def_cfa_offset 8
+ 373              		.cfi_offset 3, -8
+ 374              		.cfi_offset 14, -4
+  55:../../Lib/compute/pid/dynamic_pid.cpp ****     reset();
+ 375              		.loc 1 55 5 is_stmt 1 view .LVU79
+  55:../../Lib/compute/pid/dynamic_pid.cpp ****     reset();
+ 376              		.loc 1 55 16 is_stmt 0 view .LVU80
+ 377 0002 0170     		strb	r1, [r0]
+  56:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 378              		.loc 1 56 5 is_stmt 1 view .LVU81
+  56:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 379              		.loc 1 56 10 is_stmt 0 view .LVU82
+ 380 0004 FFF7FEFF 		bl	_ZN10DynamicPID5resetEv
+ 381              	.LVL35:
+  57:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 382              		.loc 1 57 1 view .LVU83
+ 383 0008 08BD     		pop	{r3, pc}
+ 384              		.cfi_endproc
+ 385              	.LFE1007:
+ 387              		.section	.text._ZN10DynamicPID9_update_IEv,"ax",%progbits
+ 388              		.align	1
+ 389              		.global	_ZN10DynamicPID9_update_IEv
+ 390              		.syntax unified
+ 391              		.thumb
+ 392              		.thumb_func
+ 394              	_ZN10DynamicPID9_update_IEv:
+ 395              	.LVL36:
+ 396              	.LFB1010:
+ 101:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 102:../../Lib/compute/pid/dynamic_pid.cpp **** // 积分更新
+ 103:../../Lib/compute/pid/dynamic_pid.cpp **** //   积分与误差反号时加速积分（×1.4），同号正常积分
+ 104:../../Lib/compute/pid/dynamic_pid.cpp **** //   最后限幅到 ±i_max 防积分饱和
+ 105:../../Lib/compute/pid/dynamic_pid.cpp **** void DynamicPID::_update_I(void)
+ 106:../../Lib/compute/pid/dynamic_pid.cpp **** {
+ 397              		.loc 1 106 1 is_stmt 1 view -0
+ARM GAS  /tmp/ccHplcPD.s 			page 12
+
+
+ 398              		.cfi_startproc
+ 399              		@ args = 0, pretend = 0, frame = 0
+ 400              		@ frame_needed = 0, uses_anonymous_args = 0
+ 401              		@ link register save eliminated.
+ 107:../../Lib/compute/pid/dynamic_pid.cpp ****     if ((_info.I > 0.0f && _info.error < 0.0f) ||
+ 402              		.loc 1 107 5 view .LVU85
+ 403              		.loc 1 107 16 is_stmt 0 view .LVU86
+ 404 0000 D0ED517A 		vldr.32	s15, [r0, #324]
+ 405              		.loc 1 107 5 view .LVU87
+ 406 0004 F5EEC07A 		vcmpe.f32	s15, #0
+ 407 0008 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 408 000c 06DD     		ble	.L39
+ 409              		.loc 1 107 34 discriminator 1 view .LVU88
+ 410 000e 90ED4D7A 		vldr.32	s14, [r0, #308]
+ 411              		.loc 1 107 25 discriminator 1 view .LVU89
+ 412 0012 B5EEC07A 		vcmpe.f32	s14, #0
+ 413 0016 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 414 001a 2CD4     		bmi	.L41
+ 415              	.L39:
+ 108:../../Lib/compute/pid/dynamic_pid.cpp ****         (_info.error > 0.0f && _info.I < 0.0f))
+ 416              		.loc 1 108 16 view .LVU90
+ 417 001c 90ED4D7A 		vldr.32	s14, [r0, #308]
+ 107:../../Lib/compute/pid/dynamic_pid.cpp ****     if ((_info.I > 0.0f && _info.error < 0.0f) ||
+ 418              		.loc 1 107 48 discriminator 3 view .LVU91
+ 419 0020 B5EEC07A 		vcmpe.f32	s14, #0
+ 420 0024 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 421 0028 04DD     		ble	.L42
+ 422              		.loc 1 108 29 view .LVU92
+ 423 002a F5EEC07A 		vcmpe.f32	s15, #0
+ 424 002e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 425 0032 20D4     		bmi	.L41
+ 426              	.L42:
+ 109:../../Lib/compute/pid/dynamic_pid.cpp ****     {
+ 110:../../Lib/compute/pid/dynamic_pid.cpp ****         _info.I += _param.ki * _info.error * _param.dt * 1.4f;
+ 111:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 112:../../Lib/compute/pid/dynamic_pid.cpp ****     else
+ 113:../../Lib/compute/pid/dynamic_pid.cpp ****     {
+ 114:../../Lib/compute/pid/dynamic_pid.cpp ****         _info.I += _param.ki * _info.error * _param.dt;
+ 427              		.loc 1 114 9 is_stmt 1 view .LVU93
+ 428              		.loc 1 114 27 is_stmt 0 view .LVU94
+ 429 0034 D0ED456A 		vldr.32	s13, [r0, #276]
+ 430              		.loc 1 114 30 view .LVU95
+ 431 0038 27EE267A 		vmul.f32	s14, s14, s13
+ 432              		.loc 1 114 53 view .LVU96
+ 433 003c D0ED476A 		vldr.32	s13, [r0, #284]
+ 434              		.loc 1 114 44 view .LVU97
+ 435 0040 27EE267A 		vmul.f32	s14, s14, s13
+ 436              		.loc 1 114 17 view .LVU98
+ 437 0044 77EE877A 		vadd.f32	s15, s15, s14
+ 438 0048 C0ED517A 		vstr.32	s15, [r0, #324]
+ 439              	.L45:
+ 115:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 116:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.I = constraint_value(_info.I, -_param.i_max, _param.i_max);
+ 440              		.loc 1 116 5 is_stmt 1 view .LVU99
+ 441              		.loc 1 116 15 is_stmt 0 view .LVU100
+ 442 004c 90ED517A 		vldr.32	s14, [r0, #324]
+ 443 0050 D0ED4A6A 		vldr.32	s13, [r0, #296]
+ARM GAS  /tmp/ccHplcPD.s 			page 13
+
+
+ 444 0054 F1EE667A 		vneg.f32	s15, s13
+ 445 0058 B4EEE77A 		vcmpe.f32	s14, s15
+ 446 005c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 447 0060 06D4     		bmi	.L46
+ 448              		.loc 1 116 15 discriminator 2 view .LVU101
+ 449 0062 B4EEE67A 		vcmpe.f32	s14, s13
+ 450 0066 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 451 006a 17DD     		ble	.L52
+ 452              		.loc 1 116 15 discriminator 4 view .LVU102
+ 453 006c F0EE667A 		vmov.f32	s15, s13
+ 454              	.L46:
+ 455              		.loc 1 116 13 discriminator 8 view .LVU103
+ 456 0070 C0ED517A 		vstr.32	s15, [r0, #324]
+ 117:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 457              		.loc 1 117 1 view .LVU104
+ 458 0074 7047     		bx	lr
+ 459              	.L41:
+ 110:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 460              		.loc 1 110 9 is_stmt 1 view .LVU105
+ 110:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 461              		.loc 1 110 27 is_stmt 0 view .LVU106
+ 462 0076 90ED457A 		vldr.32	s14, [r0, #276]
+ 110:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 463              		.loc 1 110 38 view .LVU107
+ 464 007a D0ED4D6A 		vldr.32	s13, [r0, #308]
+ 110:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 465              		.loc 1 110 30 view .LVU108
+ 466 007e 27EE267A 		vmul.f32	s14, s14, s13
+ 110:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 467              		.loc 1 110 53 view .LVU109
+ 468 0082 D0ED476A 		vldr.32	s13, [r0, #284]
+ 110:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 469              		.loc 1 110 44 view .LVU110
+ 470 0086 27EE267A 		vmul.f32	s14, s14, s13
+ 110:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 471              		.loc 1 110 56 view .LVU111
+ 472 008a DFED066A 		vldr.32	s13, .L53
+ 473 008e 27EE267A 		vmul.f32	s14, s14, s13
+ 110:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 474              		.loc 1 110 17 view .LVU112
+ 475 0092 77EE877A 		vadd.f32	s15, s15, s14
+ 476 0096 C0ED517A 		vstr.32	s15, [r0, #324]
+ 477 009a D7E7     		b	.L45
+ 478              	.L52:
+ 116:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 479              		.loc 1 116 15 discriminator 5 view .LVU113
+ 480 009c F0EE477A 		vmov.f32	s15, s14
+ 481 00a0 E6E7     		b	.L46
+ 482              	.L54:
+ 483 00a2 00BF     		.align	2
+ 484              	.L53:
+ 485 00a4 3333B33F 		.word	1068708659
+ 486              		.cfi_endproc
+ 487              	.LFE1010:
+ 489              		.section	.text._ZN10DynamicPID8_reset_IEv,"ax",%progbits
+ 490              		.align	1
+ 491              		.global	_ZN10DynamicPID8_reset_IEv
+ARM GAS  /tmp/ccHplcPD.s 			page 14
+
+
+ 492              		.syntax unified
+ 493              		.thumb
+ 494              		.thumb_func
+ 496              	_ZN10DynamicPID8_reset_IEv:
+ 497              	.LVL37:
+ 498              	.LFB1011:
+ 118:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 119:../../Lib/compute/pid/dynamic_pid.cpp **** // 仅清零积分项
+ 120:../../Lib/compute/pid/dynamic_pid.cpp **** void DynamicPID::_reset_I(void)
+ 121:../../Lib/compute/pid/dynamic_pid.cpp **** {
+ 499              		.loc 1 121 1 is_stmt 1 view -0
+ 500              		.cfi_startproc
+ 501              		@ args = 0, pretend = 0, frame = 0
+ 502              		@ frame_needed = 0, uses_anonymous_args = 0
+ 503              		@ link register save eliminated.
+ 122:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.I = 0.0f;
+ 504              		.loc 1 122 5 view .LVU115
+ 505              		.loc 1 122 13 is_stmt 0 view .LVU116
+ 506 0000 0023     		movs	r3, #0
+ 507 0002 C0F84431 		str	r3, [r0, #324]	@ float
+ 123:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 508              		.loc 1 123 1 view .LVU117
+ 509 0006 7047     		bx	lr
+ 510              		.cfi_endproc
+ 511              	.LFE1011:
+ 513              		.section	.text._ZN10DynamicPID29_update_params_by_common_funcEv,"ax",%progbits
+ 514              		.align	1
+ 515              		.global	_ZN10DynamicPID29_update_params_by_common_funcEv
+ 516              		.syntax unified
+ 517              		.thumb
+ 518              		.thumb_func
+ 520              	_ZN10DynamicPID29_update_params_by_common_funcEv:
+ 521              	.LVL38:
+ 522              	.LFB1013:
+ 124:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 125:../../Lib/compute/pid/dynamic_pid.cpp **** // 根据模式分发参数更新
+ 126:../../Lib/compute/pid/dynamic_pid.cpp **** void DynamicPID::_update_params(void)
+ 127:../../Lib/compute/pid/dynamic_pid.cpp **** {
+ 128:../../Lib/compute/pid/dynamic_pid.cpp ****     switch (_func_type)
+ 129:../../Lib/compute/pid/dynamic_pid.cpp ****     {
+ 130:../../Lib/compute/pid/dynamic_pid.cpp ****     case DPID_FuncType::COMMON:
+ 131:../../Lib/compute/pid/dynamic_pid.cpp ****         _update_params_by_common_func();
+ 132:../../Lib/compute/pid/dynamic_pid.cpp ****         break;
+ 133:../../Lib/compute/pid/dynamic_pid.cpp ****     case DPID_FuncType::STEP:
+ 134:../../Lib/compute/pid/dynamic_pid.cpp ****         _update_params_by_step_func();
+ 135:../../Lib/compute/pid/dynamic_pid.cpp ****         break;
+ 136:../../Lib/compute/pid/dynamic_pid.cpp ****     case DPID_FuncType::SLOPE:
+ 137:../../Lib/compute/pid/dynamic_pid.cpp ****         _update_params_by_slope_func();
+ 138:../../Lib/compute/pid/dynamic_pid.cpp ****         break;
+ 139:../../Lib/compute/pid/dynamic_pid.cpp ****     case DPID_FuncType::POLY:
+ 140:../../Lib/compute/pid/dynamic_pid.cpp ****         _update_params_by_poly_func();
+ 141:../../Lib/compute/pid/dynamic_pid.cpp ****         break;
+ 142:../../Lib/compute/pid/dynamic_pid.cpp ****     default:
+ 143:../../Lib/compute/pid/dynamic_pid.cpp ****         break;
+ 144:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 145:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 146:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ARM GAS  /tmp/ccHplcPD.s 			page 15
+
+
+ 147:../../Lib/compute/pid/dynamic_pid.cpp **** // COMMON：直接复制固定参数
+ 148:../../Lib/compute/pid/dynamic_pid.cpp **** void DynamicPID::_update_params_by_common_func(void)
+ 149:../../Lib/compute/pid/dynamic_pid.cpp **** {
+ 523              		.loc 1 149 1 is_stmt 1 view -0
+ 524              		.cfi_startproc
+ 525              		@ args = 0, pretend = 0, frame = 0
+ 526              		@ frame_needed = 0, uses_anonymous_args = 0
+ 527              		@ link register save eliminated.
+ 150:../../Lib/compute/pid/dynamic_pid.cpp ****     _param.kp = _common_cfg.param.kp;
+ 528              		.loc 1 150 5 view .LVU119
+ 529              		.loc 1 150 35 is_stmt 0 view .LVU120
+ 530 0000 C368     		ldr	r3, [r0, #12]	@ float
+ 531              		.loc 1 150 15 view .LVU121
+ 532 0002 C0F81031 		str	r3, [r0, #272]	@ float
+ 151:../../Lib/compute/pid/dynamic_pid.cpp ****     _param.ki = _common_cfg.param.ki;
+ 533              		.loc 1 151 5 is_stmt 1 view .LVU122
+ 534              		.loc 1 151 35 is_stmt 0 view .LVU123
+ 535 0006 0369     		ldr	r3, [r0, #16]	@ float
+ 536              		.loc 1 151 15 view .LVU124
+ 537 0008 C0F81431 		str	r3, [r0, #276]	@ float
+ 152:../../Lib/compute/pid/dynamic_pid.cpp ****     _param.kd = _common_cfg.param.kd;
+ 538              		.loc 1 152 5 is_stmt 1 view .LVU125
+ 539              		.loc 1 152 35 is_stmt 0 view .LVU126
+ 540 000c 4369     		ldr	r3, [r0, #20]	@ float
+ 541              		.loc 1 152 15 view .LVU127
+ 542 000e C0F81831 		str	r3, [r0, #280]	@ float
+ 153:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 543              		.loc 1 153 1 view .LVU128
+ 544 0012 7047     		bx	lr
+ 545              		.cfi_endproc
+ 546              	.LFE1013:
+ 548              		.section	.text._ZN10DynamicPID27_update_params_by_step_funcEv,"ax",%progbits
+ 549              		.align	1
+ 550              		.global	_ZN10DynamicPID27_update_params_by_step_funcEv
+ 551              		.syntax unified
+ 552              		.thumb
+ 553              		.thumb_func
+ 555              	_ZN10DynamicPID27_update_params_by_step_funcEv:
+ 556              	.LVL39:
+ 557              	.LFB1014:
+ 154:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 155:../../Lib/compute/pid/dynamic_pid.cpp **** // STEP：按判定量落在哪个区间，查表切换 kp/ki/kd
+ 156:../../Lib/compute/pid/dynamic_pid.cpp **** void DynamicPID::_update_params_by_step_func(void)
+ 157:../../Lib/compute/pid/dynamic_pid.cpp **** {
+ 558              		.loc 1 157 1 is_stmt 1 view -0
+ 559              		.cfi_startproc
+ 560              		@ args = 0, pretend = 0, frame = 0
+ 561              		@ frame_needed = 0, uses_anonymous_args = 0
+ 562              		@ link register save eliminated.
+ 158:../../Lib/compute/pid/dynamic_pid.cpp ****     float deter_val;
+ 563              		.loc 1 158 5 view .LVU130
+ 159:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 160:../../Lib/compute/pid/dynamic_pid.cpp ****     // 刷新公共参数（dt/限幅等）
+ 161:../../Lib/compute/pid/dynamic_pid.cpp ****     _param.dt = _step_cfg.dt;
+ 564              		.loc 1 161 5 view .LVU131
+ 565              		.loc 1 161 27 is_stmt 0 view .LVU132
+ 566 0000 D0F8A430 		ldr	r3, [r0, #164]	@ float
+ARM GAS  /tmp/ccHplcPD.s 			page 16
+
+
+ 567              		.loc 1 161 15 view .LVU133
+ 568 0004 C0F81C31 		str	r3, [r0, #284]	@ float
+ 162:../../Lib/compute/pid/dynamic_pid.cpp ****     _param.max = _step_cfg.max;
+ 569              		.loc 1 162 5 is_stmt 1 view .LVU134
+ 570              		.loc 1 162 28 is_stmt 0 view .LVU135
+ 571 0008 D0F8AC30 		ldr	r3, [r0, #172]	@ float
+ 572              		.loc 1 162 16 view .LVU136
+ 573 000c C0F82031 		str	r3, [r0, #288]	@ float
+ 163:../../Lib/compute/pid/dynamic_pid.cpp ****     _param.min = _step_cfg.min;
+ 574              		.loc 1 163 5 is_stmt 1 view .LVU137
+ 575              		.loc 1 163 28 is_stmt 0 view .LVU138
+ 576 0010 D0F8A830 		ldr	r3, [r0, #168]	@ float
+ 577              		.loc 1 163 16 view .LVU139
+ 578 0014 C0F82431 		str	r3, [r0, #292]	@ float
+ 164:../../Lib/compute/pid/dynamic_pid.cpp ****     _param.i_max = _step_cfg.i_max;
+ 579              		.loc 1 164 5 is_stmt 1 view .LVU140
+ 580              		.loc 1 164 30 is_stmt 0 view .LVU141
+ 581 0018 D0F8B030 		ldr	r3, [r0, #176]	@ float
+ 582              		.loc 1 164 18 view .LVU142
+ 583 001c C0F82831 		str	r3, [r0, #296]	@ float
+ 165:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 166:../../Lib/compute/pid/dynamic_pid.cpp ****     // 确定判定量：determinant 为空则用 error
+ 167:../../Lib/compute/pid/dynamic_pid.cpp ****     deter_val = (_determinant == NULL) ? (_info.error) : (*_determinant);
+ 584              		.loc 1 167 5 is_stmt 1 view .LVU143
+ 585              		.loc 1 167 18 is_stmt 0 view .LVU144
+ 586 0020 4368     		ldr	r3, [r0, #4]
+ 587              		.loc 1 167 40 view .LVU145
+ 588 0022 53B1     		cbz	r3, .L69
+ 589              		.loc 1 167 40 discriminator 2 view .LVU146
+ 590 0024 93ED007A 		vldr.32	s14, [r3]
+ 591              	.L59:
+ 592              	.LVL40:
+ 168:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 169:../../Lib/compute/pid/dynamic_pid.cpp ****     // absolute=true 时取绝对值（正负误差共用一组增益）
+ 170:../../Lib/compute/pid/dynamic_pid.cpp ****     if (_absolute)
+ 593              		.loc 1 170 5 is_stmt 1 view .LVU147
+ 594              		.loc 1 170 9 is_stmt 0 view .LVU148
+ 595 0028 037A     		ldrb	r3, [r0, #8]	@ zero_extendqisi2
+ 596              		.loc 1 170 5 view .LVU149
+ 597 002a 23B1     		cbz	r3, .L60
+ 171:../../Lib/compute/pid/dynamic_pid.cpp ****     {
+ 172:../../Lib/compute/pid/dynamic_pid.cpp ****         deter_val = (deter_val >= 0.0f) ? (deter_val) : (-deter_val);
+ 598              		.loc 1 172 9 is_stmt 1 view .LVU150
+ 599              		.loc 1 172 41 is_stmt 0 view .LVU151
+ 600 002c B5EEC07A 		vcmpe.f32	s14, #0
+ 601 0030 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 602 0034 04DB     		blt	.L70
+ 603              	.LVL41:
+ 604              	.L60:
+ 173:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 174:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 175:../../Lib/compute/pid/dynamic_pid.cpp ****     // 遍历分段表，找到匹配区间
+ 176:../../Lib/compute/pid/dynamic_pid.cpp ****     for (int i = 0; i < _step_cfg.param_num; i++)
+ 605              		.loc 1 176 5 is_stmt 1 view .LVU152
+ 606              	.LBB3:
+ 607              		.loc 1 176 14 is_stmt 0 view .LVU153
+ 608 0036 0023     		movs	r3, #0
+ARM GAS  /tmp/ccHplcPD.s 			page 17
+
+
+ 609              		.loc 1 176 5 view .LVU154
+ 610 0038 06E0     		b	.L61
+ 611              	.LVL42:
+ 612              	.L69:
+ 613              		.loc 1 176 5 view .LVU155
+ 614              	.LBE3:
+ 167:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 615              		.loc 1 167 40 discriminator 1 view .LVU156
+ 616 003a 90ED4D7A 		vldr.32	s14, [r0, #308]
+ 617 003e F3E7     		b	.L59
+ 618              	.LVL43:
+ 619              	.L70:
+ 172:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 620              		.loc 1 172 41 discriminator 2 view .LVU157
+ 621 0040 B1EE477A 		vneg.f32	s14, s14
+ 622              	.LVL44:
+ 172:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 623              		.loc 1 172 41 discriminator 2 view .LVU158
+ 624 0044 F7E7     		b	.L60
+ 625              	.LVL45:
+ 626              	.L62:
+ 627              	.LBB4:
+ 628              		.loc 1 176 5 is_stmt 1 discriminator 2 view .LVU159
+ 629 0046 0133     		adds	r3, r3, #1
+ 630              	.LVL46:
+ 631              	.L61:
+ 632              		.loc 1 176 23 discriminator 1 view .LVU160
+ 633              		.loc 1 176 35 is_stmt 0 discriminator 1 view .LVU161
+ 634 0048 D0F8A020 		ldr	r2, [r0, #160]
+ 635              		.loc 1 176 23 discriminator 1 view .LVU162
+ 636 004c 9A42     		cmp	r2, r3
+ 637 004e 27DD     		ble	.L71
+ 177:../../Lib/compute/pid/dynamic_pid.cpp ****     {
+ 178:../../Lib/compute/pid/dynamic_pid.cpp ****         if ((deter_val >= _step_cfg.param[i].min_error) &&
+ 638              		.loc 1 178 9 is_stmt 1 view .LVU163
+ 639              		.loc 1 178 46 is_stmt 0 view .LVU164
+ 640 0050 03EB8302 		add	r2, r3, r3, lsl #2
+ 641 0054 00EB8202 		add	r2, r0, r2, lsl #2
+ 642 0058 D2ED0F7A 		vldr.32	s15, [r2, #60]
+ 643              		.loc 1 178 9 view .LVU165
+ 644 005c F4EEC77A 		vcmpe.f32	s15, s14
+ 645 0060 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 646 0064 EFD8     		bhi	.L62
+ 179:../../Lib/compute/pid/dynamic_pid.cpp ****             (deter_val < _step_cfg.param[i].max_error))
+ 647              		.loc 1 179 45 view .LVU166
+ 648 0066 03EB8302 		add	r2, r3, r3, lsl #2
+ 649 006a 00EB8202 		add	r2, r0, r2, lsl #2
+ 650 006e D2ED107A 		vldr.32	s15, [r2, #64]
+ 178:../../Lib/compute/pid/dynamic_pid.cpp ****             (deter_val < _step_cfg.param[i].max_error))
+ 651              		.loc 1 178 57 discriminator 1 view .LVU167
+ 652 0072 F4EEC77A 		vcmpe.f32	s15, s14
+ 653 0076 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 654 007a E4DD     		ble	.L62
+ 180:../../Lib/compute/pid/dynamic_pid.cpp ****         {
+ 181:../../Lib/compute/pid/dynamic_pid.cpp ****             _param.kp = _step_cfg.param[i].kp;
+ 655              		.loc 1 181 13 is_stmt 1 view .LVU168
+ 656              		.loc 1 181 44 is_stmt 0 view .LVU169
+ARM GAS  /tmp/ccHplcPD.s 			page 18
+
+
+ 657 007c 03EB8302 		add	r2, r3, r3, lsl #2
+ 658 0080 00EB8202 		add	r2, r0, r2, lsl #2
+ 659 0084 516C     		ldr	r1, [r2, #68]	@ float
+ 660              		.loc 1 181 23 view .LVU170
+ 661 0086 C0F81011 		str	r1, [r0, #272]	@ float
+ 182:../../Lib/compute/pid/dynamic_pid.cpp ****             _param.ki = _step_cfg.param[i].ki;
+ 662              		.loc 1 182 13 is_stmt 1 view .LVU171
+ 663              		.loc 1 182 44 is_stmt 0 view .LVU172
+ 664 008a 926C     		ldr	r2, [r2, #72]	@ float
+ 665              		.loc 1 182 23 view .LVU173
+ 666 008c C0F81421 		str	r2, [r0, #276]	@ float
+ 183:../../Lib/compute/pid/dynamic_pid.cpp ****             _param.kd = _step_cfg.param[i].kd;
+ 667              		.loc 1 183 13 is_stmt 1 view .LVU174
+ 668              		.loc 1 183 44 is_stmt 0 view .LVU175
+ 669 0090 03EB8303 		add	r3, r3, r3, lsl #2
+ 670              	.LVL47:
+ 671              		.loc 1 183 44 view .LVU176
+ 672 0094 00EB8303 		add	r3, r0, r3, lsl #2
+ 673 0098 DB6C     		ldr	r3, [r3, #76]	@ float
+ 674              		.loc 1 183 23 view .LVU177
+ 675 009a C0F81831 		str	r3, [r0, #280]	@ float
+ 184:../../Lib/compute/pid/dynamic_pid.cpp ****             return;
+ 676              		.loc 1 184 13 is_stmt 1 view .LVU178
+ 677 009e 7047     		bx	lr
+ 678              	.LVL48:
+ 679              	.L71:
+ 680              		.loc 1 184 13 is_stmt 0 view .LVU179
+ 681              	.LBE4:
+ 185:../../Lib/compute/pid/dynamic_pid.cpp ****         }
+ 186:../../Lib/compute/pid/dynamic_pid.cpp ****     }
+ 187:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 188:../../Lib/compute/pid/dynamic_pid.cpp ****     // 所有区间都不匹配 → 用兜底参数
+ 189:../../Lib/compute/pid/dynamic_pid.cpp ****     _param.kp = _step_cfg.default_param.kp;
+ 682              		.loc 1 189 5 is_stmt 1 view .LVU180
+ 683              		.loc 1 189 41 is_stmt 0 view .LVU181
+ 684 00a0 036B     		ldr	r3, [r0, #48]	@ float
+ 685              	.LVL49:
+ 686              		.loc 1 189 15 view .LVU182
+ 687 00a2 C0F81031 		str	r3, [r0, #272]	@ float
+ 190:../../Lib/compute/pid/dynamic_pid.cpp ****     _param.ki = _step_cfg.default_param.ki;
+ 688              		.loc 1 190 5 is_stmt 1 view .LVU183
+ 689              		.loc 1 190 41 is_stmt 0 view .LVU184
+ 690 00a6 436B     		ldr	r3, [r0, #52]	@ float
+ 691              		.loc 1 190 15 view .LVU185
+ 692 00a8 C0F81431 		str	r3, [r0, #276]	@ float
+ 191:../../Lib/compute/pid/dynamic_pid.cpp ****     _param.kd = _step_cfg.default_param.kd;
+ 693              		.loc 1 191 5 is_stmt 1 view .LVU186
+ 694              		.loc 1 191 41 is_stmt 0 view .LVU187
+ 695 00ac 836B     		ldr	r3, [r0, #56]	@ float
+ 696              		.loc 1 191 15 view .LVU188
+ 697 00ae C0F81831 		str	r3, [r0, #280]	@ float
+ 192:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 698              		.loc 1 192 1 view .LVU189
+ 699 00b2 7047     		bx	lr
+ 700              		.cfi_endproc
+ 701              	.LFE1014:
+ 703              		.section	.text._ZN10DynamicPID28_update_params_by_slope_funcEv,"ax",%progbits
+ARM GAS  /tmp/ccHplcPD.s 			page 19
+
+
+ 704              		.align	1
+ 705              		.global	_ZN10DynamicPID28_update_params_by_slope_funcEv
+ 706              		.syntax unified
+ 707              		.thumb
+ 708              		.thumb_func
+ 710              	_ZN10DynamicPID28_update_params_by_slope_funcEv:
+ 711              	.LVL50:
+ 712              	.LFB1015:
+ 193:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 194:../../Lib/compute/pid/dynamic_pid.cpp **** // SLOPE：斜坡函数渐变（未实现）
+ 195:../../Lib/compute/pid/dynamic_pid.cpp **** void DynamicPID::_update_params_by_slope_func(void)
+ 196:../../Lib/compute/pid/dynamic_pid.cpp **** {
+ 713              		.loc 1 196 1 is_stmt 1 view -0
+ 714              		.cfi_startproc
+ 715              		@ args = 0, pretend = 0, frame = 0
+ 716              		@ frame_needed = 0, uses_anonymous_args = 0
+ 717              		@ link register save eliminated.
+ 197:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 718              		.loc 1 197 1 is_stmt 0 view .LVU191
+ 719 0000 7047     		bx	lr
+ 720              		.cfi_endproc
+ 721              	.LFE1015:
+ 723              		.section	.text._ZN10DynamicPID27_update_params_by_poly_funcEv,"ax",%progbits
+ 724              		.align	1
+ 725              		.global	_ZN10DynamicPID27_update_params_by_poly_funcEv
+ 726              		.syntax unified
+ 727              		.thumb
+ 728              		.thumb_func
+ 730              	_ZN10DynamicPID27_update_params_by_poly_funcEv:
+ 731              	.LVL51:
+ 732              	.LFB1016:
+ 198:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 199:../../Lib/compute/pid/dynamic_pid.cpp **** // POLY：kp/ki/kd 各自用 error 的多项式计算
+ 200:../../Lib/compute/pid/dynamic_pid.cpp **** void DynamicPID::_update_params_by_poly_func(void)
+ 201:../../Lib/compute/pid/dynamic_pid.cpp **** {
+ 733              		.loc 1 201 1 is_stmt 1 view -0
+ 734              		.cfi_startproc
+ 735              		@ args = 0, pretend = 0, frame = 0
+ 736              		@ frame_needed = 0, uses_anonymous_args = 0
+ 737              		.loc 1 201 1 is_stmt 0 view .LVU193
+ 738 0000 10B5     		push	{r4, lr}
+ 739              	.LCFI9:
+ 740              		.cfi_def_cfa_offset 8
+ 741              		.cfi_offset 4, -8
+ 742              		.cfi_offset 14, -4
+ 743 0002 2DED028B 		vpush.64	{d8}
+ 744              	.LCFI10:
+ 745              		.cfi_def_cfa_offset 16
+ 746              		.cfi_offset 80, -16
+ 747              		.cfi_offset 81, -12
+ 748 0006 0446     		mov	r4, r0
+ 202:../../Lib/compute/pid/dynamic_pid.cpp ****     _param.kp = polynomial(_info.error, _poly_cfg.coef_kp.coef, _poly_cfg.coef_kp.num);
+ 749              		.loc 1 202 5 is_stmt 1 view .LVU194
+ 750              		.loc 1 202 27 is_stmt 0 view .LVU195
+ 751 0008 90ED4D8A 		vldr.32	s16, [r0, #308]
+ 752 000c 90F8CC10 		ldrb	r1, [r0, #204]	@ zero_extendqisi2
+ 753 0010 B830     		adds	r0, r0, #184
+ARM GAS  /tmp/ccHplcPD.s 			page 20
+
+
+ 754              	.LVL52:
+ 755              		.loc 1 202 27 view .LVU196
+ 756 0012 B0EE480A 		vmov.f32	s0, s16
+ 757 0016 FFF7FEFF 		bl	_ZL10polynomialfPft
+ 758              	.LVL53:
+ 759              		.loc 1 202 15 discriminator 1 view .LVU197
+ 760 001a 84ED440A 		vstr.32	s0, [r4, #272]
+ 203:../../Lib/compute/pid/dynamic_pid.cpp ****     _param.ki = polynomial(_info.error, _poly_cfg.coef_ki.coef, _poly_cfg.coef_ki.num);
+ 761              		.loc 1 203 5 is_stmt 1 view .LVU198
+ 762              		.loc 1 203 27 is_stmt 0 view .LVU199
+ 763 001e 94F8E410 		ldrb	r1, [r4, #228]	@ zero_extendqisi2
+ 764 0022 04F1D000 		add	r0, r4, #208
+ 765 0026 B0EE480A 		vmov.f32	s0, s16
+ 766 002a FFF7FEFF 		bl	_ZL10polynomialfPft
+ 767              	.LVL54:
+ 768              		.loc 1 203 15 discriminator 1 view .LVU200
+ 769 002e 84ED450A 		vstr.32	s0, [r4, #276]
+ 204:../../Lib/compute/pid/dynamic_pid.cpp ****     _param.kd = polynomial(_info.error, _poly_cfg.coef_kd.coef, _poly_cfg.coef_kd.num);
+ 770              		.loc 1 204 5 is_stmt 1 view .LVU201
+ 771              		.loc 1 204 27 is_stmt 0 view .LVU202
+ 772 0032 94F8FC10 		ldrb	r1, [r4, #252]	@ zero_extendqisi2
+ 773 0036 04F1E800 		add	r0, r4, #232
+ 774 003a B0EE480A 		vmov.f32	s0, s16
+ 775 003e FFF7FEFF 		bl	_ZL10polynomialfPft
+ 776              	.LVL55:
+ 777              		.loc 1 204 15 discriminator 1 view .LVU203
+ 778 0042 84ED460A 		vstr.32	s0, [r4, #280]
+ 205:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 779              		.loc 1 205 1 view .LVU204
+ 780 0046 BDEC028B 		vldm	sp!, {d8}
+ 781              	.LCFI11:
+ 782              		.cfi_restore 80
+ 783              		.cfi_restore 81
+ 784              		.cfi_def_cfa_offset 8
+ 785 004a 10BD     		pop	{r4, pc}
+ 786              		.loc 1 205 1 view .LVU205
+ 787              		.cfi_endproc
+ 788              	.LFE1016:
+ 790              		.section	.text._ZN10DynamicPID14_update_paramsEv,"ax",%progbits
+ 791              		.align	1
+ 792              		.global	_ZN10DynamicPID14_update_paramsEv
+ 793              		.syntax unified
+ 794              		.thumb
+ 795              		.thumb_func
+ 797              	_ZN10DynamicPID14_update_paramsEv:
+ 798              	.LVL56:
+ 799              	.LFB1012:
+ 127:../../Lib/compute/pid/dynamic_pid.cpp ****     switch (_func_type)
+ 800              		.loc 1 127 1 is_stmt 1 view -0
+ 801              		.cfi_startproc
+ 802              		@ args = 0, pretend = 0, frame = 0
+ 803              		@ frame_needed = 0, uses_anonymous_args = 0
+ 127:../../Lib/compute/pid/dynamic_pid.cpp ****     switch (_func_type)
+ 804              		.loc 1 127 1 is_stmt 0 view .LVU207
+ 805 0000 08B5     		push	{r3, lr}
+ 806              	.LCFI12:
+ 807              		.cfi_def_cfa_offset 8
+ARM GAS  /tmp/ccHplcPD.s 			page 21
+
+
+ 808              		.cfi_offset 3, -8
+ 809              		.cfi_offset 14, -4
+ 128:../../Lib/compute/pid/dynamic_pid.cpp ****     {
+ 810              		.loc 1 128 5 is_stmt 1 view .LVU208
+ 128:../../Lib/compute/pid/dynamic_pid.cpp ****     {
+ 811              		.loc 1 128 13 is_stmt 0 view .LVU209
+ 812 0002 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 128:../../Lib/compute/pid/dynamic_pid.cpp ****     {
+ 813              		.loc 1 128 5 view .LVU210
+ 814 0004 012B     		cmp	r3, #1
+ 815 0006 08D0     		beq	.L76
+ 816 0008 022B     		cmp	r3, #2
+ 817 000a 03D0     		beq	.L77
+ 818 000c 0BB9     		cbnz	r3, .L75
+ 130:../../Lib/compute/pid/dynamic_pid.cpp ****         _update_params_by_common_func();
+ 819              		.loc 1 130 5 is_stmt 1 view .LVU211
+ 131:../../Lib/compute/pid/dynamic_pid.cpp ****         break;
+ 820              		.loc 1 131 9 view .LVU212
+ 131:../../Lib/compute/pid/dynamic_pid.cpp ****         break;
+ 821              		.loc 1 131 38 is_stmt 0 view .LVU213
+ 822 000e FFF7FEFF 		bl	_ZN10DynamicPID29_update_params_by_common_funcEv
+ 823              	.LVL57:
+ 132:../../Lib/compute/pid/dynamic_pid.cpp ****     case DPID_FuncType::STEP:
+ 824              		.loc 1 132 9 is_stmt 1 view .LVU214
+ 825              	.L75:
+ 145:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 826              		.loc 1 145 1 is_stmt 0 view .LVU215
+ 827 0012 08BD     		pop	{r3, pc}
+ 828              	.LVL58:
+ 829              	.L77:
+ 133:../../Lib/compute/pid/dynamic_pid.cpp ****         _update_params_by_step_func();
+ 830              		.loc 1 133 5 is_stmt 1 view .LVU216
+ 134:../../Lib/compute/pid/dynamic_pid.cpp ****         break;
+ 831              		.loc 1 134 9 view .LVU217
+ 134:../../Lib/compute/pid/dynamic_pid.cpp ****         break;
+ 832              		.loc 1 134 36 is_stmt 0 view .LVU218
+ 833 0014 FFF7FEFF 		bl	_ZN10DynamicPID27_update_params_by_step_funcEv
+ 834              	.LVL59:
+ 135:../../Lib/compute/pid/dynamic_pid.cpp ****     case DPID_FuncType::SLOPE:
+ 835              		.loc 1 135 9 is_stmt 1 view .LVU219
+ 836 0018 FBE7     		b	.L75
+ 837              	.LVL60:
+ 838              	.L76:
+ 139:../../Lib/compute/pid/dynamic_pid.cpp ****         _update_params_by_poly_func();
+ 839              		.loc 1 139 5 view .LVU220
+ 140:../../Lib/compute/pid/dynamic_pid.cpp ****         break;
+ 840              		.loc 1 140 9 view .LVU221
+ 140:../../Lib/compute/pid/dynamic_pid.cpp ****         break;
+ 841              		.loc 1 140 36 is_stmt 0 view .LVU222
+ 842 001a FFF7FEFF 		bl	_ZN10DynamicPID27_update_params_by_poly_funcEv
+ 843              	.LVL61:
+ 141:../../Lib/compute/pid/dynamic_pid.cpp ****     default:
+ 844              		.loc 1 141 9 is_stmt 1 view .LVU223
+ 145:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 845              		.loc 1 145 1 is_stmt 0 view .LVU224
+ 846 001e F8E7     		b	.L75
+ 847              		.cfi_endproc
+ARM GAS  /tmp/ccHplcPD.s 			page 22
+
+
+ 848              	.LFE1012:
+ 850              		.section	.text._ZN10DynamicPID6updateEff,"ax",%progbits
+ 851              		.align	1
+ 852              		.global	_ZN10DynamicPID6updateEff
+ 853              		.syntax unified
+ 854              		.thumb
+ 855              		.thumb_func
+ 857              	_ZN10DynamicPID6updateEff:
+ 858              	.LVL62:
+ 859              	.LFB1008:
+  61:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.error = error;
+ 860              		.loc 1 61 1 is_stmt 1 view -0
+ 861              		.cfi_startproc
+ 862              		@ args = 0, pretend = 0, frame = 0
+ 863              		@ frame_needed = 0, uses_anonymous_args = 0
+  61:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.error = error;
+ 864              		.loc 1 61 1 is_stmt 0 view .LVU226
+ 865 0000 10B5     		push	{r4, lr}
+ 866              	.LCFI13:
+ 867              		.cfi_def_cfa_offset 8
+ 868              		.cfi_offset 4, -8
+ 869              		.cfi_offset 14, -4
+ 870 0002 2DED028B 		vpush.64	{d8}
+ 871              	.LCFI14:
+ 872              		.cfi_def_cfa_offset 16
+ 873              		.cfi_offset 80, -16
+ 874              		.cfi_offset 81, -12
+ 875 0006 0446     		mov	r4, r0
+ 876 0008 B0EE408A 		vmov.f32	s16, s0
+ 877 000c F0EE608A 		vmov.f32	s17, s1
+  62:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.nudge = nudge;
+ 878              		.loc 1 62 5 is_stmt 1 view .LVU227
+  62:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.nudge = nudge;
+ 879              		.loc 1 62 17 is_stmt 0 view .LVU228
+ 880 0010 80ED4D0A 		vstr.32	s0, [r0, #308]
+  63:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 881              		.loc 1 63 5 is_stmt 1 view .LVU229
+  63:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 882              		.loc 1 63 17 is_stmt 0 view .LVU230
+ 883 0014 C0ED4E0A 		vstr.32	s1, [r0, #312]
+  66:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 884              		.loc 1 66 5 is_stmt 1 view .LVU231
+  66:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 885              		.loc 1 66 19 is_stmt 0 view .LVU232
+ 886 0018 FFF7FEFF 		bl	_ZN10DynamicPID14_update_paramsEv
+ 887              	.LVL63:
+  69:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 888              		.loc 1 69 5 is_stmt 1 view .LVU233
+  69:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 889              		.loc 1 69 22 is_stmt 0 view .LVU234
+ 890 001c D4ED447A 		vldr.32	s15, [r4, #272]
+  69:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 891              		.loc 1 69 25 view .LVU235
+ 892 0020 67EE887A 		vmul.f32	s15, s15, s16
+  69:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 893              		.loc 1 69 13 view .LVU236
+ 894 0024 C4ED507A 		vstr.32	s15, [r4, #320]
+ARM GAS  /tmp/ccHplcPD.s 			page 23
+
+
+  72:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 895              		.loc 1 72 5 is_stmt 1 view .LVU237
+  72:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 896              		.loc 1 72 14 is_stmt 0 view .LVU238
+ 897 0028 2046     		mov	r0, r4
+ 898 002a FFF7FEFF 		bl	_ZN10DynamicPID9_update_IEv
+ 899              	.LVL64:
+  75:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.D = _param.kd * derivative;
+ 900              		.loc 1 75 5 is_stmt 1 view .LVU239
+  75:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.D = _param.kd * derivative;
+ 901              		.loc 1 75 39 is_stmt 0 view .LVU240
+ 902 002e 94ED4C7A 		vldr.32	s14, [r4, #304]
+  75:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.D = _param.kd * derivative;
+ 903              		.loc 1 75 31 view .LVU241
+ 904 0032 38EE477A 		vsub.f32	s14, s16, s14
+  75:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.D = _param.kd * derivative;
+ 905              		.loc 1 75 60 view .LVU242
+ 906 0036 D4ED476A 		vldr.32	s13, [r4, #284]
+  75:../../Lib/compute/pid/dynamic_pid.cpp ****     _info.D = _param.kd * derivative;
+ 907              		.loc 1 75 11 view .LVU243
+ 908 003a C7EE267A 		vdiv.f32	s15, s14, s13
+ 909              	.LVL65:
+  76:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 910              		.loc 1 76 5 is_stmt 1 view .LVU244
+  76:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 911              		.loc 1 76 22 is_stmt 0 view .LVU245
+ 912 003e 94ED467A 		vldr.32	s14, [r4, #280]
+  76:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 913              		.loc 1 76 25 view .LVU246
+ 914 0042 27EE277A 		vmul.f32	s14, s14, s15
+  76:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 915              		.loc 1 76 13 view .LVU247
+ 916 0046 84ED527A 		vstr.32	s14, [r4, #328]
+  79:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 917              		.loc 1 79 5 is_stmt 1 view .LVU248
+  79:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 918              		.loc 1 79 23 is_stmt 0 view .LVU249
+ 919 004a D4ED4B6A 		vldr.32	s13, [r4, #300]
+  79:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 920              		.loc 1 79 41 view .LVU250
+ 921 004e 78EE277A 		vadd.f32	s15, s16, s15
+ 922              	.LVL66:
+  79:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 923              		.loc 1 79 27 view .LVU251
+ 924 0052 66EEA77A 		vmul.f32	s15, s13, s15
+  79:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 925              		.loc 1 79 14 view .LVU252
+ 926 0056 C4ED537A 		vstr.32	s15, [r4, #332]
+  82:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 927              		.loc 1 82 5 is_stmt 1 view .LVU253
+  82:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 928              		.loc 1 82 26 is_stmt 0 view .LVU254
+ 929 005a D4ED507A 		vldr.32	s15, [r4, #320]
+  82:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 930              		.loc 1 82 36 view .LVU255
+ 931 005e D4ED516A 		vldr.32	s13, [r4, #324]
+  82:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ARM GAS  /tmp/ccHplcPD.s 			page 24
+
+
+ 932              		.loc 1 82 28 view .LVU256
+ 933 0062 77EEA67A 		vadd.f32	s15, s15, s13
+  82:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 934              		.loc 1 82 38 view .LVU257
+ 935 0066 77EEC77A 		vsub.f32	s15, s15, s14
+  82:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 936              		.loc 1 82 48 view .LVU258
+ 937 006a 77EEA80A 		vadd.f32	s1, s15, s17
+  82:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 938              		.loc 1 82 18 view .LVU259
+ 939 006e C4ED4F0A 		vstr.32	s1, [r4, #316]
+  85:../../Lib/compute/pid/dynamic_pid.cpp ****         _info.output = _param.max;
+ 940              		.loc 1 85 5 is_stmt 1 view .LVU260
+  85:../../Lib/compute/pid/dynamic_pid.cpp ****         _info.output = _param.max;
+ 941              		.loc 1 85 31 is_stmt 0 view .LVU261
+ 942 0072 D4ED487A 		vldr.32	s15, [r4, #288]
+  85:../../Lib/compute/pid/dynamic_pid.cpp ****         _info.output = _param.max;
+ 943              		.loc 1 85 5 view .LVU262
+ 944 0076 F4EEE70A 		vcmpe.f32	s1, s15
+ 945 007a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 946 007e 08DD     		ble	.L87
+  86:../../Lib/compute/pid/dynamic_pid.cpp ****     else if (_info.output < _param.min)
+ 947              		.loc 1 86 9 is_stmt 1 view .LVU263
+  86:../../Lib/compute/pid/dynamic_pid.cpp ****     else if (_info.output < _param.min)
+ 948              		.loc 1 86 22 is_stmt 0 view .LVU264
+ 949 0080 C4ED4F7A 		vstr.32	s15, [r4, #316]
+ 950              	.L83:
+  91:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 951              		.loc 1 91 5 is_stmt 1 view .LVU265
+  91:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 952              		.loc 1 91 22 is_stmt 0 view .LVU266
+ 953 0084 84ED4C8A 		vstr.32	s16, [r4, #304]
+ 954              	.LVL67:
+  93:../../Lib/compute/pid/dynamic_pid.cpp **** }
+ 955              		.loc 1 93 5 is_stmt 1 view .LVU267
+  94:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 956              		.loc 1 94 1 is_stmt 0 view .LVU268
+ 957 0088 94ED4F0A 		vldr.32	s0, [r4, #316]
+ 958 008c BDEC028B 		vldm	sp!, {d8}
+ 959              	.LCFI15:
+ 960              		.cfi_remember_state
+ 961              		.cfi_restore 80
+ 962              		.cfi_restore 81
+ 963              		.cfi_def_cfa_offset 8
+ 964              	.LVL68:
+  94:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 965              		.loc 1 94 1 view .LVU269
+ 966 0090 10BD     		pop	{r4, pc}
+ 967              	.LVL69:
+ 968              	.L87:
+ 969              	.LCFI16:
+ 970              		.cfi_restore_state
+  87:../../Lib/compute/pid/dynamic_pid.cpp ****         _info.output = _param.min;
+ 971              		.loc 1 87 10 is_stmt 1 view .LVU270
+  87:../../Lib/compute/pid/dynamic_pid.cpp ****         _info.output = _param.min;
+ 972              		.loc 1 87 36 is_stmt 0 view .LVU271
+ 973 0092 D4ED497A 		vldr.32	s15, [r4, #292]
+ARM GAS  /tmp/ccHplcPD.s 			page 25
+
+
+  87:../../Lib/compute/pid/dynamic_pid.cpp ****         _info.output = _param.min;
+ 974              		.loc 1 87 10 view .LVU272
+ 975 0096 F4EEE70A 		vcmpe.f32	s1, s15
+ 976 009a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 977 009e F1D5     		bpl	.L83
+  88:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 978              		.loc 1 88 9 is_stmt 1 view .LVU273
+  88:../../Lib/compute/pid/dynamic_pid.cpp **** 
+ 979              		.loc 1 88 22 is_stmt 0 view .LVU274
+ 980 00a0 C4ED4F7A 		vstr.32	s15, [r4, #316]
+ 981 00a4 EEE7     		b	.L83
+ 982              		.cfi_endproc
+ 983              	.LFE1008:
+ 985              		.text
+ 986              	.Letext0:
+ 987              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 988              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 989              		.file 5 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 990              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 991              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 992              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 993              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+dp
+ 994              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 995              		.file 11 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
+ 996              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 997              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 998              		.file 14 "../../Lib/compute/pid/dynamic_pid.hpp"
+ 999              		.file 15 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/string.h"
+ARM GAS  /tmp/ccHplcPD.s 			page 26
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 dynamic_pid.cpp
+     /tmp/ccHplcPD.s:20     .text._ZL10polynomialfPft:00000000 $t
+     /tmp/ccHplcPD.s:25     .text._ZL10polynomialfPft:00000000 _ZL10polynomialfPft
+     /tmp/ccHplcPD.s:89     .text._ZL10polynomialfPft:0000003c $d
+     /tmp/ccHplcPD.s:94     .text._ZN10DynamicPID18config_common_funcEPK20dpid_common_config_t:00000000 $t
+     /tmp/ccHplcPD.s:100    .text._ZN10DynamicPID18config_common_funcEPK20dpid_common_config_t:00000000 _ZN10DynamicPID18config_common_funcEPK20dpid_common_config_t
+     /tmp/ccHplcPD.s:145    .text._ZN10DynamicPID16config_step_funcEPK18dpid_step_config_tPfb:00000000 $t
+     /tmp/ccHplcPD.s:151    .text._ZN10DynamicPID16config_step_funcEPK18dpid_step_config_tPfb:00000000 _ZN10DynamicPID16config_step_funcEPK18dpid_step_config_tPfb
+     /tmp/ccHplcPD.s:209    .text._ZN10DynamicPID17config_slope_funcEPK19dpid_slope_config_t:00000000 $t
+     /tmp/ccHplcPD.s:215    .text._ZN10DynamicPID17config_slope_funcEPK19dpid_slope_config_t:00000000 _ZN10DynamicPID17config_slope_funcEPK19dpid_slope_config_t
+     /tmp/ccHplcPD.s:241    .text._ZN10DynamicPID16config_poly_funcEPK18dpid_poly_config_t:00000000 $t
+     /tmp/ccHplcPD.s:247    .text._ZN10DynamicPID16config_poly_funcEPK18dpid_poly_config_t:00000000 _ZN10DynamicPID16config_poly_funcEPK18dpid_poly_config_t
+     /tmp/ccHplcPD.s:290    .text._ZN10DynamicPID5resetEv:00000000 $t
+     /tmp/ccHplcPD.s:296    .text._ZN10DynamicPID5resetEv:00000000 _ZN10DynamicPID5resetEv
+     /tmp/ccHplcPD.s:324    .text._ZN10DynamicPID4initE13DPID_FuncType:00000000 $t
+     /tmp/ccHplcPD.s:330    .text._ZN10DynamicPID4initE13DPID_FuncType:00000000 _ZN10DynamicPID4initE13DPID_FuncType
+     /tmp/ccHplcPD.s:356    .text._ZN10DynamicPID16change_func_typeE13DPID_FuncType:00000000 $t
+     /tmp/ccHplcPD.s:362    .text._ZN10DynamicPID16change_func_typeE13DPID_FuncType:00000000 _ZN10DynamicPID16change_func_typeE13DPID_FuncType
+     /tmp/ccHplcPD.s:388    .text._ZN10DynamicPID9_update_IEv:00000000 $t
+     /tmp/ccHplcPD.s:394    .text._ZN10DynamicPID9_update_IEv:00000000 _ZN10DynamicPID9_update_IEv
+     /tmp/ccHplcPD.s:485    .text._ZN10DynamicPID9_update_IEv:000000a4 $d
+     /tmp/ccHplcPD.s:490    .text._ZN10DynamicPID8_reset_IEv:00000000 $t
+     /tmp/ccHplcPD.s:496    .text._ZN10DynamicPID8_reset_IEv:00000000 _ZN10DynamicPID8_reset_IEv
+     /tmp/ccHplcPD.s:514    .text._ZN10DynamicPID29_update_params_by_common_funcEv:00000000 $t
+     /tmp/ccHplcPD.s:520    .text._ZN10DynamicPID29_update_params_by_common_funcEv:00000000 _ZN10DynamicPID29_update_params_by_common_funcEv
+     /tmp/ccHplcPD.s:549    .text._ZN10DynamicPID27_update_params_by_step_funcEv:00000000 $t
+     /tmp/ccHplcPD.s:555    .text._ZN10DynamicPID27_update_params_by_step_funcEv:00000000 _ZN10DynamicPID27_update_params_by_step_funcEv
+     /tmp/ccHplcPD.s:704    .text._ZN10DynamicPID28_update_params_by_slope_funcEv:00000000 $t
+     /tmp/ccHplcPD.s:710    .text._ZN10DynamicPID28_update_params_by_slope_funcEv:00000000 _ZN10DynamicPID28_update_params_by_slope_funcEv
+     /tmp/ccHplcPD.s:724    .text._ZN10DynamicPID27_update_params_by_poly_funcEv:00000000 $t
+     /tmp/ccHplcPD.s:730    .text._ZN10DynamicPID27_update_params_by_poly_funcEv:00000000 _ZN10DynamicPID27_update_params_by_poly_funcEv
+     /tmp/ccHplcPD.s:791    .text._ZN10DynamicPID14_update_paramsEv:00000000 $t
+     /tmp/ccHplcPD.s:797    .text._ZN10DynamicPID14_update_paramsEv:00000000 _ZN10DynamicPID14_update_paramsEv
+     /tmp/ccHplcPD.s:851    .text._ZN10DynamicPID6updateEff:00000000 $t
+     /tmp/ccHplcPD.s:857    .text._ZN10DynamicPID6updateEff:00000000 _ZN10DynamicPID6updateEff
+
+UNDEFINED SYMBOLS
+memcpy
+memset

@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cciabaJ2.s 			page 1
+ARM GAS  /tmp/cceEAXeG.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
   28:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****                         ##### How to use this driver #####
   29:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****  ==============================================================================
   30:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   [..] This driver provides functions to configure and program the FLASH memory
-ARM GAS  /tmp/cciabaJ2.s 			page 2
+ARM GAS  /tmp/cceEAXeG.s 			page 2
 
 
   31:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****        of all STM32H7xx devices. It includes
@@ -118,7 +118,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
   85:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** #include "stm32h7xx_hal.h"
   86:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
   87:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** /** @addtogroup STM32H7xx_HAL_Driver
-ARM GAS  /tmp/cciabaJ2.s 			page 3
+ARM GAS  /tmp/cceEAXeG.s 			page 3
 
 
   88:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @{
@@ -178,7 +178,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  142:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
  143:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** #if defined (FLASH_OPTSR2_TCM_AXI_SHARED)
  144:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** static void FLASH_OB_SharedRAM_Config(uint32_t SharedRamConfig);
-ARM GAS  /tmp/cciabaJ2.s 			page 4
+ARM GAS  /tmp/cceEAXeG.s 			page 4
 
 
  145:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** static uint32_t FLASH_OB_SharedRAM_GetConfig(void);
@@ -238,7 +238,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  199:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   assert_param(IS_FLASH_BANK(pEraseInit->Banks));
  200:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
  201:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   /* Process Locked */
-ARM GAS  /tmp/cciabaJ2.s 			page 5
+ARM GAS  /tmp/cceEAXeG.s 			page 5
 
 
  202:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   __HAL_LOCK(&pFlash);
@@ -298,7 +298,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  256:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     }
  257:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     else
  258:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     {
-ARM GAS  /tmp/cciabaJ2.s 			page 6
+ARM GAS  /tmp/cceEAXeG.s 			page 6
 
 
  259:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       /*Initialization of SectorError variable*/
@@ -358,7 +358,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  313:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @retval HAL Status
  314:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   */
  315:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** HAL_StatusTypeDef HAL_FLASHEx_Erase_IT(FLASH_EraseInitTypeDef *pEraseInit)
-ARM GAS  /tmp/cciabaJ2.s 			page 7
+ARM GAS  /tmp/cceEAXeG.s 			page 7
 
 
  316:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** {
@@ -418,7 +418,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  370:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       /* Enable End of Operation and Error interrupts for Bank 2 */
  371:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** #if defined (FLASH_CR_OPERRIE)
  372:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       __HAL_FLASH_ENABLE_IT_BANK2(FLASH_IT_EOP_BANK2     | FLASH_IT_WRPERR_BANK2 | FLASH_IT_PGSERR_
-ARM GAS  /tmp/cciabaJ2.s 			page 8
+ARM GAS  /tmp/cceEAXeG.s 			page 8
 
 
  373:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****                                   FLASH_IT_STRBERR_BANK2 | FLASH_IT_INCERR_BANK2 | FLASH_IT_OPERR_B
@@ -478,7 +478,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  427:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** }
  428:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
  429:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** /**
-ARM GAS  /tmp/cciabaJ2.s 			page 9
+ARM GAS  /tmp/cceEAXeG.s 			page 9
 
 
  430:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @brief  Program option bytes
@@ -538,7 +538,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  484:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     /* Read protection configuration */
  485:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     if((pOBInit->OptionType & OPTIONBYTE_RDP) != 0U)
  486:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     {
-ARM GAS  /tmp/cciabaJ2.s 			page 10
+ARM GAS  /tmp/cceEAXeG.s 			page 10
 
 
  487:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       /* Configure the Read protection level */
@@ -598,7 +598,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  541:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     if((pOBInit->OptionType & OPTIONBYTE_OTP_LOCK) == OPTIONBYTE_OTP_LOCK)
  542:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     {
  543:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       FLASH_OB_OTP_LockConfig(pOBInit->OTPBlockLock);
-ARM GAS  /tmp/cciabaJ2.s 			page 11
+ARM GAS  /tmp/cceEAXeG.s 			page 11
 
 
  544:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     }
@@ -658,7 +658,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  598:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     pOBInit->OptionType |= (OPTIONBYTE_WRP | OPTIONBYTE_PCROP | OPTIONBYTE_SECURE_AREA);
  599:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
  600:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     /* Get write protection on the selected area */
-ARM GAS  /tmp/cciabaJ2.s 			page 12
+ARM GAS  /tmp/cceEAXeG.s 			page 12
 
 
  601:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     FLASH_OB_GetWRP(&(pOBInit->WRPState), &(pOBInit->WRPSector), pOBInit->Banks);
@@ -718,7 +718,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  655:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     /* Verify Flash Bank1 is unlocked */
  656:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     if (READ_BIT(FLASH->CR1, FLASH_CR_LOCK) != 0U)
  657:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     {
-ARM GAS  /tmp/cciabaJ2.s 			page 13
+ARM GAS  /tmp/cceEAXeG.s 			page 13
 
 
  658:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       return HAL_ERROR;
@@ -778,7 +778,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  712:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @brief  Perform a CRC computation on the specified FLASH memory area
  713:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @param  pCRCInit pointer to an FLASH_CRCInitTypeDef structure that
  714:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *         contains the configuration information for the CRC computation.
-ARM GAS  /tmp/cciabaJ2.s 			page 14
+ARM GAS  /tmp/cceEAXeG.s 			page 14
 
 
  715:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @note   CRC computation uses CRC-32 (Ethernet) polynomial 0x4C11DB7
@@ -838,7 +838,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  769:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
  770:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       /* Start the CRC calculation */
  771:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       FLASH->CRCCR1 |= FLASH_CRCCR_START_CRC;
-ARM GAS  /tmp/cciabaJ2.s 			page 15
+ARM GAS  /tmp/cceEAXeG.s 			page 15
 
 
  772:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
@@ -898,7 +898,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  826:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       /* Return CRC result */
  827:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       (*CRC_Result) = FLASH->CRCDATA;
  828:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
-ARM GAS  /tmp/cciabaJ2.s 			page 16
+ARM GAS  /tmp/cceEAXeG.s 			page 16
 
 
  829:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       /* Disable CRC feature */
@@ -958,7 +958,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  883:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
  884:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** #if defined (DUAL_BANK)
  885:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   __HAL_FLASH_DISABLE_IT(FLASH_IT_SNECCERR_BANK2);
-ARM GAS  /tmp/cciabaJ2.s 			page 17
+ARM GAS  /tmp/cceEAXeG.s 			page 17
 
 
  886:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** #endif /* DUAL_BANK */
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  940:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** #if defined (DUAL_BANK)
  941:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   __HAL_FLASH_ENABLE_IT(FLASH_IT_DBECCERR_BANK2);
  942:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** #endif /* DUAL_BANK */
-ARM GAS  /tmp/cciabaJ2.s 			page 18
+ARM GAS  /tmp/cceEAXeG.s 			page 18
 
 
  943:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** }
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  997:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   __HAL_FLASH_DISABLE_IT(FLASH_IT_DBECCERR_BANK2);
  998:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** }
  999:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** #endif /* DUAL_BANK */
-ARM GAS  /tmp/cciabaJ2.s 			page 19
+ARM GAS  /tmp/cceEAXeG.s 			page 19
 
 
 1000:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1054:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
 1055:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     /* Clear Bank 2 ECC double detection error flag
 1056:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     note : this step will clear all the information related to the flash ECC detection
-ARM GAS  /tmp/cciabaJ2.s 			page 20
+ARM GAS  /tmp/cceEAXeG.s 			page 20
 
 
 1057:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     */
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1111:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *            @arg FLASH_BANK_1: Bank1 to be erased
 1112:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *            @arg FLASH_BANK_2: Bank2 to be erased
 1113:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *            @arg FLASH_BANK_BOTH: Bank1 and Bank2 to be erased
-ARM GAS  /tmp/cciabaJ2.s 			page 21
+ARM GAS  /tmp/cceEAXeG.s 			page 21
 
 
 1114:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1151:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       /* Set Program/erase VoltageRange for Bank1 */
 1152:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       FLASH->CR1 &= (~FLASH_CR_PSIZE);
   46              		.loc 1 1152 7 is_stmt 1 view .LVU8
-ARM GAS  /tmp/cciabaJ2.s 			page 22
+ARM GAS  /tmp/cceEAXeG.s 			page 22
 
 
   47              		.loc 1 1152 12 is_stmt 0 view .LVU9
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
   83              		.loc 1 1170 7 is_stmt 1 view .LVU25
   84              		.loc 1 1170 12 is_stmt 0 view .LVU26
   85 0044 D3F80C21 		ldr	r2, [r3, #268]
-ARM GAS  /tmp/cciabaJ2.s 			page 23
+ARM GAS  /tmp/cceEAXeG.s 			page 23
 
 
   86              		.loc 1 1170 18 view .LVU27
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  121              		.loc 1 1142 18 view .LVU43
  122 007a 42F01002 		orr	r2, r2, #16
  123 007e 9A61     		str	r2, [r3, #24]
-ARM GAS  /tmp/cciabaJ2.s 			page 24
+ARM GAS  /tmp/cceEAXeG.s 			page 24
 
 
  124 0080 7047     		bx	lr
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1214:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
 1215:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     FLASH->CR1 |= (FLASH_CR_SER | (Sector << FLASH_CR_SNB_Pos) | FLASH_CR_START);
 1216:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** #endif /* FLASH_CR_PSIZE */
-ARM GAS  /tmp/cciabaJ2.s 			page 25
+ARM GAS  /tmp/cceEAXeG.s 			page 25
 
 
 1217:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   }
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1260:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     FLASH->WPSN_PRG1 &= (~(WRPSector & FLASH_WPSN_WRPSN));
  152              		.loc 1 1260 5 is_stmt 1 view .LVU49
  153              		.loc 1 1260 10 is_stmt 0 view .LVU50
-ARM GAS  /tmp/cciabaJ2.s 			page 26
+ARM GAS  /tmp/cceEAXeG.s 			page 26
 
 
  154 0006 094A     		ldr	r2, .L11
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1276:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *            @arg WRPSector:  A combination of FLASH_OB_WRP_SECTOR_0 to FLASH_OB_WRP_SECTOR_7 or 
 1277:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *
 1278:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @param  Banks the specific bank to apply WRP sectors
-ARM GAS  /tmp/cciabaJ2.s 			page 27
+ARM GAS  /tmp/cceEAXeG.s 			page 27
 
 
 1279:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *          This parameter can be one of the following values:
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  225 0020 C0B2     		uxtb	r0, r0
  226              	.LVL4:
  227              		.loc 1 1302 22 view .LVU74
-ARM GAS  /tmp/cciabaJ2.s 			page 28
+ARM GAS  /tmp/cceEAXeG.s 			page 28
 
 
  228 0022 0343     		orrs	r3, r3, r0
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  257 0000 012A     		cmp	r2, #1
  258 0002 08D0     		beq	.L24
 1330:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   {
-ARM GAS  /tmp/cciabaJ2.s 			page 29
+ARM GAS  /tmp/cceEAXeG.s 			page 29
 
 
 1331:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     regvalue = FLASH->WPSN_CUR1;
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1337:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   }
  294              		.loc 1 1337 14 is_stmt 0 view .LVU94
  295 001c 034B     		ldr	r3, .L26
-ARM GAS  /tmp/cciabaJ2.s 			page 30
+ARM GAS  /tmp/cceEAXeG.s 			page 30
 
 
  296 001e D3F83831 		ldr	r3, [r3, #312]
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  324              		.loc 1 1372 1 is_stmt 1 view -0
  325              		.cfi_startproc
  326              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  /tmp/cciabaJ2.s 			page 31
+ARM GAS  /tmp/cceEAXeG.s 			page 31
 
 
  327              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1391:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   
 1392:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   if ((rdp_level != OB_RDP_LEVEL_0) && (rdp_level != OB_RDP_LEVEL_2))
  365              		.loc 1 1392 3 is_stmt 1 view .LVU107
-ARM GAS  /tmp/cciabaJ2.s 			page 32
+ARM GAS  /tmp/cceEAXeG.s 			page 32
 
 
  366              		.loc 1 1392 6 is_stmt 0 view .LVU108
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1415:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @param  UserConfig The FLASH User Option Bytes values:
 1416:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *         IWDG1_SW(Bit4), IWDG2_SW(Bit 5), nRST_STOP_D1(Bit 6), nRST_STDY_D1(Bit 7),
 1417:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *         FZ_IWDG_STOP(Bit 17), FZ_IWDG_SDBY(Bit 18), ST_RAM_SIZE(Bit[19:20]),
-ARM GAS  /tmp/cciabaJ2.s 			page 33
+ARM GAS  /tmp/cceEAXeG.s 			page 33
 
 
 1418:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *         SECURITY(Bit 21), BCM4(Bit 22), BCM7(Bit 23), nRST_STOP_D2(Bit 24),
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1455:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     assert_param(IS_OB_IWDG1_SOURCE(UserConfig & FLASH_OPTSR_IWDG1_SW));
  415              		.loc 1 1455 5 is_stmt 1 view .LVU119
 1456:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
-ARM GAS  /tmp/cciabaJ2.s 			page 34
+ARM GAS  /tmp/cceEAXeG.s 			page 34
 
 
 1457:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     /* Set value and mask for IWDG_HW option byte */
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  448 002a 01F04003 		and	r3, r1, #64
  449              		.loc 1 1478 18 view .LVU137
  450 002e 4CEA030C 		orr	ip, ip, r3
-ARM GAS  /tmp/cciabaJ2.s 			page 35
+ARM GAS  /tmp/cceEAXeG.s 			page 35
 
 
  451              	.LVL25:
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  484              		.loc 1 1499 5 is_stmt 1 view .LVU154
  485              		.loc 1 1499 19 is_stmt 0 view .LVU155
  486 0056 4EF4003E 		orr	lr, lr, #131072
-ARM GAS  /tmp/cciabaJ2.s 			page 36
+ARM GAS  /tmp/cceEAXeG.s 			page 36
 
 
  487              	.LVL30:
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1520:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   }
 1521:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
 1522:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   if((UserType & OB_USER_SECURITY) != 0U)
-ARM GAS  /tmp/cciabaJ2.s 			page 37
+ARM GAS  /tmp/cceEAXeG.s 			page 37
 
 
  521              		.loc 1 1522 3 is_stmt 1 view .LVU172
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  554              		.loc 1 1543 5 is_stmt 0 view .LVU189
  555 00a2 10F4006F 		tst	r0, #2048
  556 00a6 05D0     		beq	.L46
-ARM GAS  /tmp/cciabaJ2.s 			page 38
+ARM GAS  /tmp/cceEAXeG.s 			page 38
 
 
 1544:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   {
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1566:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   {
 1567:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     /* NRST_STDBY option byte should be modified */
 1568:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     assert_param(IS_OB_STDBY_D2_RESET(UserConfig & FLASH_OPTSR_NRST_STBY_D2));
-ARM GAS  /tmp/cciabaJ2.s 			page 39
+ARM GAS  /tmp/cceEAXeG.s 			page 39
 
 
  589              		.loc 1 1568 5 is_stmt 1 view .LVU206
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1591:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     assert_param(IS_OB_USER_IOHSLV(UserConfig & FLASH_OPTSR_IO_HSLV));
  621              		.loc 1 1591 5 is_stmt 1 view .LVU222
 1592:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
-ARM GAS  /tmp/cciabaJ2.s 			page 40
+ARM GAS  /tmp/cceEAXeG.s 			page 40
 
 
 1593:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     /* Set value and mask for IOHSLV_OPT option byte */
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  656              		.syntax unified
  657              		.thumb
  658              		.thumb_func
-ARM GAS  /tmp/cciabaJ2.s 			page 41
+ARM GAS  /tmp/cceEAXeG.s 			page 41
 
 
  660              	FLASH_OB_GetUser:
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  689              		.align	1
  690              		.syntax unified
  691              		.thumb
-ARM GAS  /tmp/cciabaJ2.s 			page 42
+ARM GAS  /tmp/cceEAXeG.s 			page 42
 
 
  692              		.thumb_func
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  713 0006 0AD0     		beq	.L59
 1673:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   {
 1674:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     assert_param(IS_FLASH_PROGRAM_ADDRESS_BANK1(PCROPStartAddr));
-ARM GAS  /tmp/cciabaJ2.s 			page 43
+ARM GAS  /tmp/cceEAXeG.s 			page 43
 
 
  714              		.loc 1 1674 5 is_stmt 1 view .LVU244
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  749              		.loc 1 1691 66 view .LVU262
  750 002e 1204     		lsls	r2, r2, #16
 1690:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****                        (((PCROPEndAddr - FLASH_BANK2_BASE) >> 8) << FLASH_PRAR_PROT_AREA_END_Pos) |
-ARM GAS  /tmp/cciabaJ2.s 			page 44
+ARM GAS  /tmp/cceEAXeG.s 			page 44
 
 
  751              		.loc 1 1690 99 view .LVU263
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1711:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *            @arg FLASH_BANK_BOTH: is  not allowed here
 1712:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *
 1713:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @retval None
-ARM GAS  /tmp/cciabaJ2.s 			page 45
+ARM GAS  /tmp/cceEAXeG.s 			page 45
 
 
 1714:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   */
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  817              		.loc 1 1736 64 is_stmt 0 view .LVU280
  818 0016 0C48     		ldr	r0, .L71
  819              	.LVL63:
-ARM GAS  /tmp/cciabaJ2.s 			page 46
+ARM GAS  /tmp/cceEAXeG.s 			page 46
 
 
  820              		.loc 1 1736 64 view .LVU281
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  863              		.loc 1 1729 14 is_stmt 0 view .LVU298
  864 003c 034B     		ldr	r3, .L71+4
  865              	.LVL69:
-ARM GAS  /tmp/cciabaJ2.s 			page 47
+ARM GAS  /tmp/cceEAXeG.s 			page 47
 
 
 1729:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     bankBase = FLASH_BANK2_BASE;
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1757:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** }
  902              		.loc 1 1757 1 is_stmt 0 view .LVU305
  903 000c 7047     		bx	lr
-ARM GAS  /tmp/cciabaJ2.s 			page 48
+ARM GAS  /tmp/cceEAXeG.s 			page 48
 
 
  904              	.L75:
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1773:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** /**
 1774:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @brief  Set Boot address
 1775:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @param  BootOption Boot address option byte to be programmed,
-ARM GAS  /tmp/cciabaJ2.s 			page 49
+ARM GAS  /tmp/cceEAXeG.s 			page 49
 
 
 1776:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *                     This parameter must be a value of @ref FLASHEx_OB_BOOT_OPTION
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1803:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     /* Check the parameters */
 1804:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     assert_param(IS_BOOT_ADDRESS(BootAddress1));
  974              		.loc 1 1804 5 is_stmt 1 view .LVU319
-ARM GAS  /tmp/cciabaJ2.s 			page 50
+ARM GAS  /tmp/cceEAXeG.s 			page 50
 
 
 1805:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
@@ -2998,7 +2998,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1824:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
 1825:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** #if defined(DUAL_CORE)
 1826:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   regvalue = FLASH->BOOT7_CUR;
-ARM GAS  /tmp/cciabaJ2.s 			page 51
+ARM GAS  /tmp/cceEAXeG.s 			page 51
 
 
  1012              		.loc 1 1826 3 view .LVU325
@@ -3058,7 +3058,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1849:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** static void FLASH_OB_CM4BootAddConfig(uint32_t BootOption, uint32_t BootAddress0, uint32_t BootAddr
 1850:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** {
  1046              		.loc 1 1850 1 is_stmt 1 view -0
-ARM GAS  /tmp/cciabaJ2.s 			page 52
+ARM GAS  /tmp/cceEAXeG.s 			page 52
 
 
  1047              		.cfi_startproc
@@ -3118,7 +3118,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1081 0024 CB64     		str	r3, [r1, #76]
  1082              	.L88:
 1871:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   }
-ARM GAS  /tmp/cciabaJ2.s 			page 53
+ARM GAS  /tmp/cceEAXeG.s 			page 53
 
 
 1872:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** }
@@ -3178,7 +3178,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1123 0008 6FF30F03 		bfc	r3, #0, #16
  1124              	.LVL81:
  1125              		.loc 1 1887 19 view .LVU356
-ARM GAS  /tmp/cciabaJ2.s 			page 54
+ARM GAS  /tmp/cceEAXeG.s 			page 54
 
 
  1126 000c 0B60     		str	r3, [r1]
@@ -3238,7 +3238,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1158              		.loc 1 1911 3 view .LVU362
  1159              		.loc 1 1911 5 is_stmt 0 view .LVU363
  1160 0002 13F0010F 		tst	r3, #1
-ARM GAS  /tmp/cciabaJ2.s 			page 55
+ARM GAS  /tmp/cceEAXeG.s 			page 55
 
 
  1161 0006 0CD0     		beq	.L98
@@ -3298,7 +3298,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1192              	.LVL83:
 1932:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****                        (((SecureAreaEndAddr - FLASH_BANK2_BASE) >> 8) << FLASH_SCAR_SEC_AREA_END_Po
  1193              		.loc 1 1932 45 view .LVU381
-ARM GAS  /tmp/cciabaJ2.s 			page 56
+ARM GAS  /tmp/cceEAXeG.s 			page 56
 
 
  1194 002c A2F10162 		sub	r2, r2, #135266304
@@ -3358,7 +3358,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1941:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   *         when RDP level decreased from Level 1 to Level 0 or during a mass erase.
 1942:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @param  SecureAreaStartAddr gives the secure area start address
 1943:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @param  SecureAreaEndAddr gives the secure area end address
-ARM GAS  /tmp/cciabaJ2.s 			page 57
+ARM GAS  /tmp/cceEAXeG.s 			page 57
 
 
 1944:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   * @param  Bank Specifies the Bank
@@ -3418,7 +3418,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1267 0014 0460     		str	r4, [r0]
 1969:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   (*SecureAreaStartAddr) = ((regvalue & FLASH_SCAR_SEC_AREA_START) << 8) + bankBase;
  1268              		.loc 1 1969 3 is_stmt 1 view .LVU401
-ARM GAS  /tmp/cciabaJ2.s 			page 58
+ARM GAS  /tmp/cceEAXeG.s 			page 58
 
 
  1269              		.loc 1 1969 68 is_stmt 0 view .LVU402
@@ -3478,7 +3478,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1962:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     bankBase = FLASH_BANK2_BASE;
  1314              		.loc 1 1962 5 is_stmt 1 view .LVU419
 1962:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     bankBase = FLASH_BANK2_BASE;
-ARM GAS  /tmp/cciabaJ2.s 			page 59
+ARM GAS  /tmp/cceEAXeG.s 			page 59
 
 
  1315              		.loc 1 1962 14 is_stmt 0 view .LVU420
@@ -3538,7 +3538,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1989:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
 1990:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     /* Select CRC Sector and activate ADD_SECT bit */
 1991:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     FLASH->CRCCR1 |= Sector | FLASH_CRCCR_ADD_SECT;
-ARM GAS  /tmp/cciabaJ2.s 			page 60
+ARM GAS  /tmp/cceEAXeG.s 			page 60
 
 
 1992:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   }
@@ -3598,7 +3598,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1388              		.cfi_endproc
  1389              	.LFE162:
  1391              		.section	.text.FLASH_CRC_SelectAddress,"ax",%progbits
-ARM GAS  /tmp/cciabaJ2.s 			page 61
+ARM GAS  /tmp/cceEAXeG.s 			page 61
 
 
  1392              		.align	1
@@ -3658,7 +3658,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 2033:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** #endif /* DUAL_BANK */
 2034:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** }
  1418              		.loc 1 2034 1 view .LVU450
-ARM GAS  /tmp/cciabaJ2.s 			page 62
+ARM GAS  /tmp/cceEAXeG.s 			page 62
 
 
  1419 000e 7047     		bx	lr
@@ -3718,7 +3718,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1463              		.loc 1 444 3 view .LVU462
  1464 0002 3A4B     		ldr	r3, .L147
  1465 0004 1B7D     		ldrb	r3, [r3, #20]	@ zero_extendqisi2
-ARM GAS  /tmp/cciabaJ2.s 			page 63
+ARM GAS  /tmp/cceEAXeG.s 			page 63
 
 
  1466 0006 012B     		cmp	r3, #1
@@ -3778,7 +3778,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  455:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   {
  1505              		.loc 1 455 11 is_stmt 0 view .LVU478
  1506 002c 0221     		movs	r1, #2
-ARM GAS  /tmp/cciabaJ2.s 			page 64
+ARM GAS  /tmp/cceEAXeG.s 			page 64
 
 
  1507 002e 4CF25030 		movw	r0, #50000
@@ -3838,7 +3838,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1545 005a 2368     		ldr	r3, [r4]
  492:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     {
  1546              		.loc 1 492 7 view .LVU495
-ARM GAS  /tmp/cciabaJ2.s 			page 65
+ARM GAS  /tmp/cceEAXeG.s 			page 65
 
 
  1547 005c 13F0040F 		tst	r3, #4
@@ -3898,7 +3898,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1585 008a E369     		ldr	r3, [r4, #28]
  1586 008c E26C     		ldr	r2, [r4, #76]
  1587 008e A16C     		ldr	r1, [r4, #72]
-ARM GAS  /tmp/cciabaJ2.s 			page 66
+ARM GAS  /tmp/cceEAXeG.s 			page 66
 
 
  1588 0090 606C     		ldr	r0, [r4, #68]
@@ -3958,7 +3958,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1635 00d4 D1E7     		b	.L133
  1636              	.L146:
  523:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     }
-ARM GAS  /tmp/cciabaJ2.s 			page 67
+ARM GAS  /tmp/cceEAXeG.s 			page 67
 
 
  1637              		.loc 1 523 7 view .LVU519
@@ -4018,7 +4018,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1686              		.loc 1 584 3 is_stmt 1 view .LVU526
  584:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
  1687              		.loc 1 584 23 is_stmt 0 view .LVU527
-ARM GAS  /tmp/cciabaJ2.s 			page 68
+ARM GAS  /tmp/cceEAXeG.s 			page 68
 
 
  1688 0008 FFF7FEFF 		bl	FLASH_OB_GetRDP
@@ -4078,7 +4078,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1726 003a 04F13C00 		add	r0, r4, #60
  1727 003e FFF7FEFF 		bl	FLASH_OB_GetCM4BootAdd
  1728              	.LVL125:
-ARM GAS  /tmp/cciabaJ2.s 			page 69
+ARM GAS  /tmp/cceEAXeG.s 			page 69
 
 
  641:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
@@ -4138,7 +4138,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1776              		.loc 1 649 3 view .LVU552
  649:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   {
  1777              		.loc 1 649 6 is_stmt 0 view .LVU553
-ARM GAS  /tmp/cciabaJ2.s 			page 70
+ARM GAS  /tmp/cceEAXeG.s 			page 70
 
 
  1778 0000 0A4B     		ldr	r3, .L157
@@ -4198,7 +4198,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1824              		.loc 1 670 1 is_stmt 1 view -0
  1825              		.cfi_startproc
  1826              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  /tmp/cciabaJ2.s 			page 71
+ARM GAS  /tmp/cceEAXeG.s 			page 71
 
 
  1827              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -4258,7 +4258,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1873              		.loc 1 690 5 view .LVU573
  690:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     {
  1874              		.loc 1 690 9 is_stmt 0 view .LVU574
-ARM GAS  /tmp/cciabaJ2.s 			page 72
+ARM GAS  /tmp/cceEAXeG.s 			page 72
 
 
  1875 001c D3F80C31 		ldr	r3, [r3, #268]
@@ -4318,7 +4318,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1923              	.L169:
  1924 0014 00200052 		.word	1375739904
  1925              		.cfi_endproc
-ARM GAS  /tmp/cciabaJ2.s 			page 73
+ARM GAS  /tmp/cceEAXeG.s 			page 73
 
 
  1926              	.LFE141:
@@ -4378,7 +4378,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  1969 0014 A368     		ldr	r3, [r4, #8]
  736:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     {
  1970              		.loc 1 736 8 view .LVU596
-ARM GAS  /tmp/cciabaJ2.s 			page 74
+ARM GAS  /tmp/cceEAXeG.s 			page 74
 
 
  1971 0016 012B     		cmp	r3, #1
@@ -4438,7 +4438,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  798:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       {
  2008              		.loc 1 798 10 view .LVU614
  2009 0056 B3F5807F 		cmp	r3, #256
-ARM GAS  /tmp/cciabaJ2.s 			page 75
+ARM GAS  /tmp/cceEAXeG.s 			page 75
 
 
  2010 005a 58D0     		beq	.L186
@@ -4498,7 +4498,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2047              		.loc 1 746 56 view .LVU631
  2048 0090 6168     		ldr	r1, [r4, #4]
  746:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
-ARM GAS  /tmp/cciabaJ2.s 			page 76
+ARM GAS  /tmp/cceEAXeG.s 			page 76
 
 
  2049              		.loc 1 746 78 view .LVU632
@@ -4558,7 +4558,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  754:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****         {
  2088              		.loc 1 754 9 view .LVU648
  2089 00c4 04E0     		b	.L175
-ARM GAS  /tmp/cciabaJ2.s 			page 77
+ARM GAS  /tmp/cceEAXeG.s 			page 77
 
 
  2090              	.L176:
@@ -4618,7 +4618,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2129 00ee E36D     		ldr	r3, [r4, #92]
  777:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
  2130              		.loc 1 777 21 view .LVU664
-ARM GAS  /tmp/cciabaJ2.s 			page 78
+ARM GAS  /tmp/cceEAXeG.s 			page 78
 
 
  2131 00f0 3360     		str	r3, [r6]
@@ -4678,7 +4678,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2172 0128 0135     		adds	r5, r5, #1
  2173              	.LVL143:
  2174              	.L180:
-ARM GAS  /tmp/cciabaJ2.s 			page 79
+ARM GAS  /tmp/cceEAXeG.s 			page 79
 
 
  804:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****         {
@@ -4738,7 +4738,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2212 0158 C4F80C31 		str	r3, [r4, #268]
  833:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     }
  2213              		.loc 1 833 7 is_stmt 1 view .LVU695
-ARM GAS  /tmp/cciabaJ2.s 			page 80
+ARM GAS  /tmp/cceEAXeG.s 			page 80
 
 
  2214 015c 4FF0C053 		mov	r3, #402653184
@@ -4798,7 +4798,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2261              		.loc 1 1204 3 view .LVU704
 1204:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   {
  2262              		.loc 1 1204 5 is_stmt 0 view .LVU705
-ARM GAS  /tmp/cciabaJ2.s 			page 81
+ARM GAS  /tmp/cceEAXeG.s 			page 81
 
 
  2263 0002 11F0010F 		tst	r1, #1
@@ -4858,7 +4858,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
 1226:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** #else
  2301              		.loc 1 1226 16 view .LVU722
  2302 003e 1343     		orrs	r3, r3, r2
-ARM GAS  /tmp/cciabaJ2.s 			page 82
+ARM GAS  /tmp/cceEAXeG.s 			page 82
 
 
  2303 0040 43F08403 		orr	r3, r3, #132
@@ -4918,7 +4918,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2350 0002 474B     		ldr	r3, .L223
  2351 0004 1B7D     		ldrb	r3, [r3, #20]	@ zero_extendqisi2
  2352 0006 012B     		cmp	r3, #1
-ARM GAS  /tmp/cciabaJ2.s 			page 83
+ARM GAS  /tmp/cceEAXeG.s 			page 83
 
 
  2353 0008 00F08880 		beq	.L210
@@ -4978,7 +4978,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  260:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
  2391              		.loc 1 260 7 is_stmt 1 view .LVU748
  260:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
-ARM GAS  /tmp/cciabaJ2.s 			page 84
+ARM GAS  /tmp/cceEAXeG.s 			page 84
 
 
  2392              		.loc 1 260 20 is_stmt 0 view .LVU749
@@ -5038,7 +5038,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2433              	.LVL163:
  2434              	.L200:
  297:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
-ARM GAS  /tmp/cciabaJ2.s 			page 85
+ARM GAS  /tmp/cceEAXeG.s 			page 85
 
 
  2435              		.loc 1 297 3 is_stmt 1 view .LVU763
@@ -5098,7 +5098,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  250:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****         }
  2475              		.loc 1 250 18 view .LVU778
  2476 0090 0125     		movs	r5, #1
-ARM GAS  /tmp/cciabaJ2.s 			page 86
+ARM GAS  /tmp/cceEAXeG.s 			page 86
 
 
  2477              	.LVL168:
@@ -5158,7 +5158,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2518              		.loc 1 273 11 is_stmt 1 view .LVU791
  273:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****         }
  2519              		.loc 1 273 16 is_stmt 0 view .LVU792
-ARM GAS  /tmp/cciabaJ2.s 			page 87
+ARM GAS  /tmp/cceEAXeG.s 			page 87
 
 
  2520 00c8 164A     		ldr	r2, .L223+4
@@ -5218,7 +5218,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2559              		.loc 1 276 23 is_stmt 0 view .LVU807
  2560 00f4 6368     		ldr	r3, [r4, #4]
  276:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****         {
-ARM GAS  /tmp/cciabaJ2.s 			page 88
+ARM GAS  /tmp/cceEAXeG.s 			page 88
 
 
  2561              		.loc 1 276 11 view .LVU808
@@ -5278,7 +5278,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2608              	HAL_FLASHEx_Erase_IT:
  2609              	.LVL179:
  2610              	.LFB135:
-ARM GAS  /tmp/cciabaJ2.s 			page 89
+ARM GAS  /tmp/cceEAXeG.s 			page 89
 
 
  316:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
@@ -5338,7 +5338,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2650 001e 0025     		movs	r5, #0
  2651              	.LVL181:
  2652              	.L227:
-ARM GAS  /tmp/cciabaJ2.s 			page 90
+ARM GAS  /tmp/cceEAXeG.s 			page 90
 
 
  340:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****   {
@@ -5398,7 +5398,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2693              	.LVL187:
  2694              	.L245:
  342:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     {
-ARM GAS  /tmp/cciabaJ2.s 			page 91
+ARM GAS  /tmp/cceEAXeG.s 			page 91
 
 
  2695              		.loc 1 342 5 is_stmt 1 view .LVU847
@@ -5458,7 +5458,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  381:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     {
  2736              		.loc 1 381 18 is_stmt 0 view .LVU861
  2737 0082 2368     		ldr	r3, [r4]
-ARM GAS  /tmp/cciabaJ2.s 			page 92
+ARM GAS  /tmp/cceEAXeG.s 			page 92
 
 
  381:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****     {
@@ -5518,7 +5518,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  384:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       {
  2776              		.loc 1 384 7 view .LVU878
  384:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c ****       {
-ARM GAS  /tmp/cciabaJ2.s 			page 93
+ARM GAS  /tmp/cceEAXeG.s 			page 93
 
 
  2777              		.loc 1 384 20 is_stmt 0 view .LVU879
@@ -5578,7 +5578,7 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2819              	.L239:
  324:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c **** 
  2820              		.loc 1 324 3 discriminator 1 view .LVU892
-ARM GAS  /tmp/cciabaJ2.s 			page 94
+ARM GAS  /tmp/cceEAXeG.s 			page 94
 
 
  2821 00dc 0225     		movs	r5, #2
@@ -5598,103 +5598,103 @@ ARM GAS  /tmp/cciabaJ2.s 			page 1
  2836              		.file 5 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
  2837              		.file 6 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_flash.h"
  2838              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_flash_ex.h"
-ARM GAS  /tmp/cciabaJ2.s 			page 95
+ARM GAS  /tmp/cceEAXeG.s 			page 95
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32h7xx_hal_flash_ex.c
-     /tmp/cciabaJ2.s:21     .text.FLASH_MassErase:00000000 $t
-     /tmp/cciabaJ2.s:26     .text.FLASH_MassErase:00000000 FLASH_MassErase
-     /tmp/cciabaJ2.s:128    .text.FLASH_MassErase:00000084 $d
-     /tmp/cciabaJ2.s:133    .text.FLASH_OB_EnableWRP:00000000 $t
-     /tmp/cciabaJ2.s:138    .text.FLASH_OB_EnableWRP:00000000 FLASH_OB_EnableWRP
-     /tmp/cciabaJ2.s:182    .text.FLASH_OB_EnableWRP:0000002c $d
-     /tmp/cciabaJ2.s:187    .text.FLASH_OB_DisableWRP:00000000 $t
-     /tmp/cciabaJ2.s:192    .text.FLASH_OB_DisableWRP:00000000 FLASH_OB_DisableWRP
-     /tmp/cciabaJ2.s:236    .text.FLASH_OB_DisableWRP:0000002c $d
-     /tmp/cciabaJ2.s:241    .text.FLASH_OB_GetWRP:00000000 $t
-     /tmp/cciabaJ2.s:246    .text.FLASH_OB_GetWRP:00000000 FLASH_OB_GetWRP
-     /tmp/cciabaJ2.s:311    .text.FLASH_OB_GetWRP:0000002c $d
-     /tmp/cciabaJ2.s:316    .text.FLASH_OB_RDPConfig:00000000 $t
-     /tmp/cciabaJ2.s:321    .text.FLASH_OB_RDPConfig:00000000 FLASH_OB_RDPConfig
-     /tmp/cciabaJ2.s:341    .text.FLASH_OB_RDPConfig:00000010 $d
-     /tmp/cciabaJ2.s:346    .text.FLASH_OB_GetRDP:00000000 $t
-     /tmp/cciabaJ2.s:351    .text.FLASH_OB_GetRDP:00000000 FLASH_OB_GetRDP
-     /tmp/cciabaJ2.s:385    .text.FLASH_OB_GetRDP:0000001c $d
-     /tmp/cciabaJ2.s:390    .text.FLASH_OB_UserConfig:00000000 $t
-     /tmp/cciabaJ2.s:395    .text.FLASH_OB_UserConfig:00000000 FLASH_OB_UserConfig
-     /tmp/cciabaJ2.s:650    .text.FLASH_OB_UserConfig:00000114 $d
-     /tmp/cciabaJ2.s:655    .text.FLASH_OB_GetUser:00000000 $t
-     /tmp/cciabaJ2.s:660    .text.FLASH_OB_GetUser:00000000 FLASH_OB_GetUser
-     /tmp/cciabaJ2.s:683    .text.FLASH_OB_GetUser:0000000c $d
-     /tmp/cciabaJ2.s:689    .text.FLASH_OB_PCROPConfig:00000000 $t
-     /tmp/cciabaJ2.s:694    .text.FLASH_OB_PCROPConfig:00000000 FLASH_OB_PCROPConfig
-     /tmp/cciabaJ2.s:773    .text.FLASH_OB_PCROPConfig:00000040 $d
-     /tmp/cciabaJ2.s:778    .text.FLASH_OB_GetPCROP:00000000 $t
-     /tmp/cciabaJ2.s:783    .text.FLASH_OB_GetPCROP:00000000 FLASH_OB_GetPCROP
-     /tmp/cciabaJ2.s:876    .text.FLASH_OB_GetPCROP:00000048 $d
-     /tmp/cciabaJ2.s:882    .text.FLASH_OB_BOR_LevelConfig:00000000 $t
-     /tmp/cciabaJ2.s:887    .text.FLASH_OB_BOR_LevelConfig:00000000 FLASH_OB_BOR_LevelConfig
-     /tmp/cciabaJ2.s:907    .text.FLASH_OB_BOR_LevelConfig:00000010 $d
-     /tmp/cciabaJ2.s:912    .text.FLASH_OB_GetBOR:00000000 $t
-     /tmp/cciabaJ2.s:917    .text.FLASH_OB_GetBOR:00000000 FLASH_OB_GetBOR
-     /tmp/cciabaJ2.s:934    .text.FLASH_OB_GetBOR:0000000c $d
-     /tmp/cciabaJ2.s:939    .text.FLASH_OB_BootAddConfig:00000000 $t
-     /tmp/cciabaJ2.s:944    .text.FLASH_OB_BootAddConfig:00000000 FLASH_OB_BootAddConfig
-     /tmp/cciabaJ2.s:993    .text.FLASH_OB_BootAddConfig:0000002c $d
-     /tmp/cciabaJ2.s:998    .text.FLASH_OB_GetBootAdd:00000000 $t
-     /tmp/cciabaJ2.s:1003   .text.FLASH_OB_GetBootAdd:00000000 FLASH_OB_GetBootAdd
-     /tmp/cciabaJ2.s:1033   .text.FLASH_OB_GetBootAdd:00000010 $d
-     /tmp/cciabaJ2.s:1038   .text.FLASH_OB_CM4BootAddConfig:00000000 $t
-     /tmp/cciabaJ2.s:1043   .text.FLASH_OB_CM4BootAddConfig:00000000 FLASH_OB_CM4BootAddConfig
-     /tmp/cciabaJ2.s:1092   .text.FLASH_OB_CM4BootAddConfig:0000002c $d
-     /tmp/cciabaJ2.s:1097   .text.FLASH_OB_GetCM4BootAdd:00000000 $t
-     /tmp/cciabaJ2.s:1102   .text.FLASH_OB_GetCM4BootAdd:00000000 FLASH_OB_GetCM4BootAdd
-     /tmp/cciabaJ2.s:1132   .text.FLASH_OB_GetCM4BootAdd:00000010 $d
-     /tmp/cciabaJ2.s:1137   .text.FLASH_OB_SecureAreaConfig:00000000 $t
-     /tmp/cciabaJ2.s:1142   .text.FLASH_OB_SecureAreaConfig:00000000 FLASH_OB_SecureAreaConfig
-     /tmp/cciabaJ2.s:1225   .text.FLASH_OB_SecureAreaConfig:00000048 $d
-     /tmp/cciabaJ2.s:1230   .text.FLASH_OB_GetSecureArea:00000000 $t
-     /tmp/cciabaJ2.s:1235   .text.FLASH_OB_GetSecureArea:00000000 FLASH_OB_GetSecureArea
-     /tmp/cciabaJ2.s:1328   .text.FLASH_OB_GetSecureArea:00000048 $d
-     /tmp/cciabaJ2.s:1334   .text.FLASH_CRC_AddSector:00000000 $t
-ARM GAS  /tmp/cciabaJ2.s 			page 96
+     /tmp/cceEAXeG.s:21     .text.FLASH_MassErase:00000000 $t
+     /tmp/cceEAXeG.s:26     .text.FLASH_MassErase:00000000 FLASH_MassErase
+     /tmp/cceEAXeG.s:128    .text.FLASH_MassErase:00000084 $d
+     /tmp/cceEAXeG.s:133    .text.FLASH_OB_EnableWRP:00000000 $t
+     /tmp/cceEAXeG.s:138    .text.FLASH_OB_EnableWRP:00000000 FLASH_OB_EnableWRP
+     /tmp/cceEAXeG.s:182    .text.FLASH_OB_EnableWRP:0000002c $d
+     /tmp/cceEAXeG.s:187    .text.FLASH_OB_DisableWRP:00000000 $t
+     /tmp/cceEAXeG.s:192    .text.FLASH_OB_DisableWRP:00000000 FLASH_OB_DisableWRP
+     /tmp/cceEAXeG.s:236    .text.FLASH_OB_DisableWRP:0000002c $d
+     /tmp/cceEAXeG.s:241    .text.FLASH_OB_GetWRP:00000000 $t
+     /tmp/cceEAXeG.s:246    .text.FLASH_OB_GetWRP:00000000 FLASH_OB_GetWRP
+     /tmp/cceEAXeG.s:311    .text.FLASH_OB_GetWRP:0000002c $d
+     /tmp/cceEAXeG.s:316    .text.FLASH_OB_RDPConfig:00000000 $t
+     /tmp/cceEAXeG.s:321    .text.FLASH_OB_RDPConfig:00000000 FLASH_OB_RDPConfig
+     /tmp/cceEAXeG.s:341    .text.FLASH_OB_RDPConfig:00000010 $d
+     /tmp/cceEAXeG.s:346    .text.FLASH_OB_GetRDP:00000000 $t
+     /tmp/cceEAXeG.s:351    .text.FLASH_OB_GetRDP:00000000 FLASH_OB_GetRDP
+     /tmp/cceEAXeG.s:385    .text.FLASH_OB_GetRDP:0000001c $d
+     /tmp/cceEAXeG.s:390    .text.FLASH_OB_UserConfig:00000000 $t
+     /tmp/cceEAXeG.s:395    .text.FLASH_OB_UserConfig:00000000 FLASH_OB_UserConfig
+     /tmp/cceEAXeG.s:650    .text.FLASH_OB_UserConfig:00000114 $d
+     /tmp/cceEAXeG.s:655    .text.FLASH_OB_GetUser:00000000 $t
+     /tmp/cceEAXeG.s:660    .text.FLASH_OB_GetUser:00000000 FLASH_OB_GetUser
+     /tmp/cceEAXeG.s:683    .text.FLASH_OB_GetUser:0000000c $d
+     /tmp/cceEAXeG.s:689    .text.FLASH_OB_PCROPConfig:00000000 $t
+     /tmp/cceEAXeG.s:694    .text.FLASH_OB_PCROPConfig:00000000 FLASH_OB_PCROPConfig
+     /tmp/cceEAXeG.s:773    .text.FLASH_OB_PCROPConfig:00000040 $d
+     /tmp/cceEAXeG.s:778    .text.FLASH_OB_GetPCROP:00000000 $t
+     /tmp/cceEAXeG.s:783    .text.FLASH_OB_GetPCROP:00000000 FLASH_OB_GetPCROP
+     /tmp/cceEAXeG.s:876    .text.FLASH_OB_GetPCROP:00000048 $d
+     /tmp/cceEAXeG.s:882    .text.FLASH_OB_BOR_LevelConfig:00000000 $t
+     /tmp/cceEAXeG.s:887    .text.FLASH_OB_BOR_LevelConfig:00000000 FLASH_OB_BOR_LevelConfig
+     /tmp/cceEAXeG.s:907    .text.FLASH_OB_BOR_LevelConfig:00000010 $d
+     /tmp/cceEAXeG.s:912    .text.FLASH_OB_GetBOR:00000000 $t
+     /tmp/cceEAXeG.s:917    .text.FLASH_OB_GetBOR:00000000 FLASH_OB_GetBOR
+     /tmp/cceEAXeG.s:934    .text.FLASH_OB_GetBOR:0000000c $d
+     /tmp/cceEAXeG.s:939    .text.FLASH_OB_BootAddConfig:00000000 $t
+     /tmp/cceEAXeG.s:944    .text.FLASH_OB_BootAddConfig:00000000 FLASH_OB_BootAddConfig
+     /tmp/cceEAXeG.s:993    .text.FLASH_OB_BootAddConfig:0000002c $d
+     /tmp/cceEAXeG.s:998    .text.FLASH_OB_GetBootAdd:00000000 $t
+     /tmp/cceEAXeG.s:1003   .text.FLASH_OB_GetBootAdd:00000000 FLASH_OB_GetBootAdd
+     /tmp/cceEAXeG.s:1033   .text.FLASH_OB_GetBootAdd:00000010 $d
+     /tmp/cceEAXeG.s:1038   .text.FLASH_OB_CM4BootAddConfig:00000000 $t
+     /tmp/cceEAXeG.s:1043   .text.FLASH_OB_CM4BootAddConfig:00000000 FLASH_OB_CM4BootAddConfig
+     /tmp/cceEAXeG.s:1092   .text.FLASH_OB_CM4BootAddConfig:0000002c $d
+     /tmp/cceEAXeG.s:1097   .text.FLASH_OB_GetCM4BootAdd:00000000 $t
+     /tmp/cceEAXeG.s:1102   .text.FLASH_OB_GetCM4BootAdd:00000000 FLASH_OB_GetCM4BootAdd
+     /tmp/cceEAXeG.s:1132   .text.FLASH_OB_GetCM4BootAdd:00000010 $d
+     /tmp/cceEAXeG.s:1137   .text.FLASH_OB_SecureAreaConfig:00000000 $t
+     /tmp/cceEAXeG.s:1142   .text.FLASH_OB_SecureAreaConfig:00000000 FLASH_OB_SecureAreaConfig
+     /tmp/cceEAXeG.s:1225   .text.FLASH_OB_SecureAreaConfig:00000048 $d
+     /tmp/cceEAXeG.s:1230   .text.FLASH_OB_GetSecureArea:00000000 $t
+     /tmp/cceEAXeG.s:1235   .text.FLASH_OB_GetSecureArea:00000000 FLASH_OB_GetSecureArea
+     /tmp/cceEAXeG.s:1328   .text.FLASH_OB_GetSecureArea:00000048 $d
+     /tmp/cceEAXeG.s:1334   .text.FLASH_CRC_AddSector:00000000 $t
+ARM GAS  /tmp/cceEAXeG.s 			page 96
 
 
-     /tmp/cciabaJ2.s:1339   .text.FLASH_CRC_AddSector:00000000 FLASH_CRC_AddSector
-     /tmp/cciabaJ2.s:1387   .text.FLASH_CRC_AddSector:00000038 $d
-     /tmp/cciabaJ2.s:1392   .text.FLASH_CRC_SelectAddress:00000000 $t
-     /tmp/cciabaJ2.s:1397   .text.FLASH_CRC_SelectAddress:00000000 FLASH_CRC_SelectAddress
-     /tmp/cciabaJ2.s:1434   .text.FLASH_CRC_SelectAddress:00000018 $d
-     /tmp/cciabaJ2.s:1439   .text.HAL_FLASHEx_OBProgram:00000000 $t
-     /tmp/cciabaJ2.s:1445   .text.HAL_FLASHEx_OBProgram:00000000 HAL_FLASHEx_OBProgram
-     /tmp/cciabaJ2.s:1657   .text.HAL_FLASHEx_OBProgram:000000ec $d
-     /tmp/cciabaJ2.s:1662   .text.HAL_FLASHEx_OBGetConfig:00000000 $t
-     /tmp/cciabaJ2.s:1668   .text.HAL_FLASHEx_OBGetConfig:00000000 HAL_FLASHEx_OBGetConfig
-     /tmp/cciabaJ2.s:1763   .text.HAL_FLASHEx_Unlock_Bank1:00000000 $t
-     /tmp/cciabaJ2.s:1769   .text.HAL_FLASHEx_Unlock_Bank1:00000000 HAL_FLASHEx_Unlock_Bank1
-     /tmp/cciabaJ2.s:1810   .text.HAL_FLASHEx_Unlock_Bank1:0000002c $d
-     /tmp/cciabaJ2.s:1816   .text.HAL_FLASHEx_Lock_Bank1:00000000 $t
-     /tmp/cciabaJ2.s:1822   .text.HAL_FLASHEx_Lock_Bank1:00000000 HAL_FLASHEx_Lock_Bank1
-     /tmp/cciabaJ2.s:1841   .text.HAL_FLASHEx_Lock_Bank1:00000010 $d
-     /tmp/cciabaJ2.s:1846   .text.HAL_FLASHEx_Unlock_Bank2:00000000 $t
-     /tmp/cciabaJ2.s:1852   .text.HAL_FLASHEx_Unlock_Bank2:00000000 HAL_FLASHEx_Unlock_Bank2
-     /tmp/cciabaJ2.s:1893   .text.HAL_FLASHEx_Unlock_Bank2:00000034 $d
-     /tmp/cciabaJ2.s:1899   .text.HAL_FLASHEx_Lock_Bank2:00000000 $t
-     /tmp/cciabaJ2.s:1905   .text.HAL_FLASHEx_Lock_Bank2:00000000 HAL_FLASHEx_Lock_Bank2
-     /tmp/cciabaJ2.s:1924   .text.HAL_FLASHEx_Lock_Bank2:00000014 $d
-     /tmp/cciabaJ2.s:1929   .text.HAL_FLASHEx_ComputeCRC:00000000 $t
-     /tmp/cciabaJ2.s:1935   .text.HAL_FLASHEx_ComputeCRC:00000000 HAL_FLASHEx_ComputeCRC
-     /tmp/cciabaJ2.s:2233   .text.HAL_FLASHEx_ComputeCRC:00000174 $d
-     /tmp/cciabaJ2.s:2239   .text.FLASH_Erase_Sector:00000000 $t
-     /tmp/cciabaJ2.s:2245   .text.FLASH_Erase_Sector:00000000 FLASH_Erase_Sector
-     /tmp/cciabaJ2.s:2315   .text.FLASH_Erase_Sector:00000050 $d
-     /tmp/cciabaJ2.s:2320   .text.HAL_FLASHEx_Erase:00000000 $t
-     /tmp/cciabaJ2.s:2326   .text.HAL_FLASHEx_Erase:00000000 HAL_FLASHEx_Erase
-     /tmp/cciabaJ2.s:2595   .text.HAL_FLASHEx_Erase:00000120 $d
-     /tmp/cciabaJ2.s:2602   .text.HAL_FLASHEx_Erase_IT:00000000 $t
-     /tmp/cciabaJ2.s:2608   .text.HAL_FLASHEx_Erase_IT:00000000 HAL_FLASHEx_Erase_IT
-     /tmp/cciabaJ2.s:2826   .text.HAL_FLASHEx_Erase_IT:000000e0 $d
+     /tmp/cceEAXeG.s:1339   .text.FLASH_CRC_AddSector:00000000 FLASH_CRC_AddSector
+     /tmp/cceEAXeG.s:1387   .text.FLASH_CRC_AddSector:00000038 $d
+     /tmp/cceEAXeG.s:1392   .text.FLASH_CRC_SelectAddress:00000000 $t
+     /tmp/cceEAXeG.s:1397   .text.FLASH_CRC_SelectAddress:00000000 FLASH_CRC_SelectAddress
+     /tmp/cceEAXeG.s:1434   .text.FLASH_CRC_SelectAddress:00000018 $d
+     /tmp/cceEAXeG.s:1439   .text.HAL_FLASHEx_OBProgram:00000000 $t
+     /tmp/cceEAXeG.s:1445   .text.HAL_FLASHEx_OBProgram:00000000 HAL_FLASHEx_OBProgram
+     /tmp/cceEAXeG.s:1657   .text.HAL_FLASHEx_OBProgram:000000ec $d
+     /tmp/cceEAXeG.s:1662   .text.HAL_FLASHEx_OBGetConfig:00000000 $t
+     /tmp/cceEAXeG.s:1668   .text.HAL_FLASHEx_OBGetConfig:00000000 HAL_FLASHEx_OBGetConfig
+     /tmp/cceEAXeG.s:1763   .text.HAL_FLASHEx_Unlock_Bank1:00000000 $t
+     /tmp/cceEAXeG.s:1769   .text.HAL_FLASHEx_Unlock_Bank1:00000000 HAL_FLASHEx_Unlock_Bank1
+     /tmp/cceEAXeG.s:1810   .text.HAL_FLASHEx_Unlock_Bank1:0000002c $d
+     /tmp/cceEAXeG.s:1816   .text.HAL_FLASHEx_Lock_Bank1:00000000 $t
+     /tmp/cceEAXeG.s:1822   .text.HAL_FLASHEx_Lock_Bank1:00000000 HAL_FLASHEx_Lock_Bank1
+     /tmp/cceEAXeG.s:1841   .text.HAL_FLASHEx_Lock_Bank1:00000010 $d
+     /tmp/cceEAXeG.s:1846   .text.HAL_FLASHEx_Unlock_Bank2:00000000 $t
+     /tmp/cceEAXeG.s:1852   .text.HAL_FLASHEx_Unlock_Bank2:00000000 HAL_FLASHEx_Unlock_Bank2
+     /tmp/cceEAXeG.s:1893   .text.HAL_FLASHEx_Unlock_Bank2:00000034 $d
+     /tmp/cceEAXeG.s:1899   .text.HAL_FLASHEx_Lock_Bank2:00000000 $t
+     /tmp/cceEAXeG.s:1905   .text.HAL_FLASHEx_Lock_Bank2:00000000 HAL_FLASHEx_Lock_Bank2
+     /tmp/cceEAXeG.s:1924   .text.HAL_FLASHEx_Lock_Bank2:00000014 $d
+     /tmp/cceEAXeG.s:1929   .text.HAL_FLASHEx_ComputeCRC:00000000 $t
+     /tmp/cceEAXeG.s:1935   .text.HAL_FLASHEx_ComputeCRC:00000000 HAL_FLASHEx_ComputeCRC
+     /tmp/cceEAXeG.s:2233   .text.HAL_FLASHEx_ComputeCRC:00000174 $d
+     /tmp/cceEAXeG.s:2239   .text.FLASH_Erase_Sector:00000000 $t
+     /tmp/cceEAXeG.s:2245   .text.FLASH_Erase_Sector:00000000 FLASH_Erase_Sector
+     /tmp/cceEAXeG.s:2315   .text.FLASH_Erase_Sector:00000050 $d
+     /tmp/cceEAXeG.s:2320   .text.HAL_FLASHEx_Erase:00000000 $t
+     /tmp/cceEAXeG.s:2326   .text.HAL_FLASHEx_Erase:00000000 HAL_FLASHEx_Erase
+     /tmp/cceEAXeG.s:2595   .text.HAL_FLASHEx_Erase:00000120 $d
+     /tmp/cceEAXeG.s:2602   .text.HAL_FLASHEx_Erase_IT:00000000 $t
+     /tmp/cceEAXeG.s:2608   .text.HAL_FLASHEx_Erase_IT:00000000 HAL_FLASHEx_Erase_IT
+     /tmp/cceEAXeG.s:2826   .text.HAL_FLASHEx_Erase_IT:000000e0 $d
 
 UNDEFINED SYMBOLS
 FLASH_WaitForLastOperation

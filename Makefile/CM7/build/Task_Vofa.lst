@@ -1,0 +1,129 @@
+ARM GAS  /tmp/cchu6iYL.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"Task_Vofa.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/Task/Task_Vofa.cpp"
+  19              		.section	.text._Z11Task_VofaTxPv,"ax",%progbits
+  20              		.align	1
+  21              		.global	_Z11Task_VofaTxPv
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_Z11Task_VofaTxPv:
+  27              	.LFB1128:
+   1:../../My_Top/Task/Task_Vofa.cpp **** 
+   2:../../My_Top/Task/Task_Vofa.cpp **** #include "FreeRTOS.h"
+   3:../../My_Top/Task/Task_Vofa.cpp **** #include "task.h"
+   4:../../My_Top/Task/Task_Vofa.cpp **** #include "My_Vofa.hpp"
+   5:../../My_Top/Task/Task_Vofa.cpp **** #include "MC_Serial.hpp"
+   6:../../My_Top/Task/Task_Vofa.cpp **** #include "uorb.hpp"
+   7:../../My_Top/Task/Task_Vofa.cpp **** 
+   8:../../My_Top/Task/Task_Vofa.cpp **** // ===== Vofa 发送任务 =====
+   9:../../My_Top/Task/Task_Vofa.cpp **** void Task_VofaTx(void *argument)
+  10:../../My_Top/Task/Task_Vofa.cpp **** {
+  28              		.loc 1 10 1 view -0
+  29              		.cfi_startproc
+  30              		@ Volatile: function does not return.
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              	.LVL0:
+  34              		.loc 1 10 1 is_stmt 0 view .LVU1
+  35 0000 00B5     		push	{lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 4
+  38              		.cfi_offset 14, -4
+  39 0002 83B0     		sub	sp, sp, #12
+  40              	.LCFI1:
+  41              		.cfi_def_cfa_offset 16
+  42              	.LVL1:
+  43              	.L2:
+  11:../../My_Top/Task/Task_Vofa.cpp ****     while (1)
+  44              		.loc 1 11 5 is_stmt 1 view .LVU2
+  12:../../My_Top/Task/Task_Vofa.cpp ****     {
+  13:../../My_Top/Task/Task_Vofa.cpp ****         Vofa_SendFireWater_VA(Vofa_huart,2,1.65f,3.256f);
+  45              		.loc 1 13 9 view .LVU3
+ARM GAS  /tmp/cchu6iYL.s 			page 2
+
+
+  46              		.loc 1 13 30 is_stmt 0 view .LVU4
+  47 0004 09A3     		adr	r3, .L4+4
+  48 0006 D3E90023 		ldrd	r2, [r3]
+  49 000a CDE90023 		strd	r2, [sp]
+  50 000e 09A3     		adr	r3, .L4+12
+  51 0010 D3E90023 		ldrd	r2, [r3]
+  52 0014 0221     		movs	r1, #2
+  53 0016 0448     		ldr	r0, .L4
+  54 0018 FFF7FEFF 		bl	_Z21Vofa_SendFireWater_VAP20__UART_HandleTypeDeftz
+  55              	.LVL2:
+  14:../../My_Top/Task/Task_Vofa.cpp ****         vTaskDelay(pdMS_TO_TICKS(10));
+  56              		.loc 1 14 9 is_stmt 1 discriminator 1 view .LVU5
+  57              		.loc 1 14 19 is_stmt 0 discriminator 1 view .LVU6
+  58 001c 0A20     		movs	r0, #10
+  59 001e FFF7FEFF 		bl	vTaskDelay
+  60              	.LVL3:
+  11:../../My_Top/Task/Task_Vofa.cpp ****     while (1)
+  61              		.loc 1 11 5 is_stmt 1 view .LVU7
+  62 0022 EFE7     		b	.L2
+  63              	.L5:
+  64 0024 AFF30080 		.align	3
+  65              	.L4:
+  66 0028 00000000 		.word	huart4
+  67 002c 000000C0 		.word	-1073741824
+  68 0030 490C0A40 		.word	1074400329
+  69 0034 00000060 		.word	1610612736
+  70 0038 6666FA3F 		.word	1073374822
+  71              		.cfi_endproc
+  72              	.LFE1128:
+  74              		.text
+  75              	.Letext0:
+  76              		.file 2 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
+  77              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+  78              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+  79              		.file 5 "../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+  80              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cstdlib"
+  81              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+  82              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+  83              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+  84              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+  85              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+d
+  86              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+  87              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/stdlib.h"
+  88              		.file 14 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/stdlib.h"
+  89              		.file 15 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+  90              		.file 16 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+  91              		.file 17 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+  92              		.file 18 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+  93              		.file 19 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+  94              		.file 20 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
+  95              		.file 21 "../../Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+  96              		.file 22 "../../My_Top/MC/My_Vofa.hpp"
+  97              		.file 23 "../../CM7/Core/Inc/usart.h"
+ARM GAS  /tmp/cchu6iYL.s 			page 3
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 Task_Vofa.cpp
+     /tmp/cchu6iYL.s:20     .text._Z11Task_VofaTxPv:00000000 $t
+     /tmp/cchu6iYL.s:26     .text._Z11Task_VofaTxPv:00000000 _Z11Task_VofaTxPv
+     /tmp/cchu6iYL.s:66     .text._Z11Task_VofaTxPv:00000028 $d
+
+UNDEFINED SYMBOLS
+_Z21Vofa_SendFireWater_VAP20__UART_HandleTypeDeftz
+vTaskDelay
+huart4

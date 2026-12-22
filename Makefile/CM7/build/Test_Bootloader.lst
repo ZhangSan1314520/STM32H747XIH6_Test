@@ -1,0 +1,360 @@
+ARM GAS  /tmp/ccLWE620.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"Test_Bootloader.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/Bootloader/Test_Bootloader.cpp"
+  19              		.section	.text._Z22My_Bootloader_CallbackP20__UART_HandleTypeDeft,"ax",%progbits
+  20              		.align	1
+  21              		.global	_Z22My_Bootloader_CallbackP20__UART_HandleTypeDeft
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_Z22My_Bootloader_CallbackP20__UART_HandleTypeDeft:
+  27              	.LVL0:
+  28              	.LFB1111:
+   1:../../My_Top/Bootloader/Test_Bootloader.cpp **** #include "Test_Bootloader.hpp"
+   2:../../My_Top/Bootloader/Test_Bootloader.cpp **** 
+   3:../../My_Top/Bootloader/Test_Bootloader.cpp **** 
+   4:../../My_Top/Bootloader/Test_Bootloader.cpp **** 
+   5:../../My_Top/Bootloader/Test_Bootloader.cpp **** RAM_D1_BUF uint8_t Boot_DMA_RxBuff[50]={};
+   6:../../My_Top/Bootloader/Test_Bootloader.cpp **** volatile uint32_t RX_CNT_ALL = 0;
+   7:../../My_Top/Bootloader/Test_Bootloader.cpp **** 
+   8:../../My_Top/Bootloader/Test_Bootloader.cpp **** void My_Bootloader_Callback(UART_HandleTypeDef *huart, uint16_t Size)
+   9:../../My_Top/Bootloader/Test_Bootloader.cpp **** {
+  29              		.loc 1 9 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		.loc 1 9 1 is_stmt 0 view .LVU1
+  34 0000 10B5     		push	{r4, lr}
+  35              	.LCFI0:
+  36              		.cfi_def_cfa_offset 8
+  37              		.cfi_offset 4, -8
+  38              		.cfi_offset 14, -4
+  39 0002 0446     		mov	r4, r0
+  10:../../My_Top/Bootloader/Test_Bootloader.cpp ****     RX_CNT_ALL += Size; // 累计接收字节数
+  40              		.loc 1 10 5 is_stmt 1 view .LVU2
+  41              		.loc 1 10 16 is_stmt 0 view .LVU3
+  42 0004 224B     		ldr	r3, .L6
+  43 0006 1A68     		ldr	r2, [r3]
+  44 0008 1144     		add	r1, r1, r2
+  45              	.LVL1:
+  46              		.loc 1 10 16 view .LVU4
+  47 000a 1960     		str	r1, [r3]
+  11:../../My_Top/Bootloader/Test_Bootloader.cpp ****     HAL_UARTEx_ReceiveToIdle_DMA(huart, Boot_DMA_RxBuff, sizeof(Boot_DMA_RxBuff));
+ARM GAS  /tmp/ccLWE620.s 			page 2
+
+
+  48              		.loc 1 11 5 is_stmt 1 view .LVU5
+  49              		.loc 1 11 33 is_stmt 0 view .LVU6
+  50 000c 3222     		movs	r2, #50
+  51 000e 2149     		ldr	r1, .L6+4
+  52 0010 FFF7FEFF 		bl	HAL_UARTEx_ReceiveToIdle_DMA
+  53              	.LVL2:
+  12:../../My_Top/Bootloader/Test_Bootloader.cpp ****     __HAL_DMA_DISABLE_IT(huart->hdmarx, DMA_IT_HT);
+  54              		.loc 1 12 5 is_stmt 1 view .LVU7
+  55 0014 D4F88030 		ldr	r3, [r4, #128]
+  56 0018 1B68     		ldr	r3, [r3]
+  57 001a 1F4A     		ldr	r2, .L6+8
+  58 001c 9342     		cmp	r3, r2
+  59 001e 32D0     		beq	.L2
+  60              		.loc 1 12 5 is_stmt 0 discriminator 2 view .LVU8
+  61 0020 1832     		adds	r2, r2, #24
+  62 0022 9342     		cmp	r3, r2
+  63 0024 2FD0     		beq	.L2
+  64              		.loc 1 12 5 discriminator 4 view .LVU9
+  65 0026 1832     		adds	r2, r2, #24
+  66 0028 9342     		cmp	r3, r2
+  67 002a 2CD0     		beq	.L2
+  68              		.loc 1 12 5 discriminator 6 view .LVU10
+  69 002c 1832     		adds	r2, r2, #24
+  70 002e 9342     		cmp	r3, r2
+  71 0030 29D0     		beq	.L2
+  72              		.loc 1 12 5 discriminator 8 view .LVU11
+  73 0032 1832     		adds	r2, r2, #24
+  74 0034 9342     		cmp	r3, r2
+  75 0036 26D0     		beq	.L2
+  76              		.loc 1 12 5 discriminator 10 view .LVU12
+  77 0038 1832     		adds	r2, r2, #24
+  78 003a 9342     		cmp	r3, r2
+  79 003c 23D0     		beq	.L2
+  80              		.loc 1 12 5 discriminator 12 view .LVU13
+  81 003e 1832     		adds	r2, r2, #24
+  82 0040 9342     		cmp	r3, r2
+  83 0042 20D0     		beq	.L2
+  84              		.loc 1 12 5 discriminator 14 view .LVU14
+  85 0044 1832     		adds	r2, r2, #24
+  86 0046 9342     		cmp	r3, r2
+  87 0048 1DD0     		beq	.L2
+  88              		.loc 1 12 5 discriminator 16 view .LVU15
+  89 004a 02F55672 		add	r2, r2, #856
+  90 004e 9342     		cmp	r3, r2
+  91 0050 19D0     		beq	.L2
+  92              		.loc 1 12 5 discriminator 18 view .LVU16
+  93 0052 1832     		adds	r2, r2, #24
+  94 0054 9342     		cmp	r3, r2
+  95 0056 16D0     		beq	.L2
+  96              		.loc 1 12 5 discriminator 20 view .LVU17
+  97 0058 1832     		adds	r2, r2, #24
+  98 005a 9342     		cmp	r3, r2
+  99 005c 13D0     		beq	.L2
+ 100              		.loc 1 12 5 discriminator 22 view .LVU18
+ 101 005e 1832     		adds	r2, r2, #24
+ 102 0060 9342     		cmp	r3, r2
+ 103 0062 10D0     		beq	.L2
+ARM GAS  /tmp/ccLWE620.s 			page 3
+
+
+ 104              		.loc 1 12 5 discriminator 24 view .LVU19
+ 105 0064 1832     		adds	r2, r2, #24
+ 106 0066 9342     		cmp	r3, r2
+ 107 0068 0DD0     		beq	.L2
+ 108              		.loc 1 12 5 discriminator 26 view .LVU20
+ 109 006a 1832     		adds	r2, r2, #24
+ 110 006c 9342     		cmp	r3, r2
+ 111 006e 0AD0     		beq	.L2
+ 112              		.loc 1 12 5 discriminator 28 view .LVU21
+ 113 0070 1832     		adds	r2, r2, #24
+ 114 0072 9342     		cmp	r3, r2
+ 115 0074 07D0     		beq	.L2
+ 116              		.loc 1 12 5 discriminator 30 view .LVU22
+ 117 0076 1832     		adds	r2, r2, #24
+ 118 0078 9342     		cmp	r3, r2
+ 119 007a 04D0     		beq	.L2
+ 120              		.loc 1 12 5 discriminator 32 view .LVU23
+ 121 007c 1A68     		ldr	r2, [r3]
+ 122 007e 22F00402 		bic	r2, r2, #4
+ 123 0082 1A60     		str	r2, [r3]
+  13:../../My_Top/Bootloader/Test_Bootloader.cpp **** }
+ 124              		.loc 1 13 1 view .LVU24
+ 125 0084 03E0     		b	.L1
+ 126              	.L2:
+  12:../../My_Top/Bootloader/Test_Bootloader.cpp ****     __HAL_DMA_DISABLE_IT(huart->hdmarx, DMA_IT_HT);
+ 127              		.loc 1 12 5 discriminator 31 view .LVU25
+ 128 0086 1A68     		ldr	r2, [r3]
+ 129 0088 22F00802 		bic	r2, r2, #8
+ 130 008c 1A60     		str	r2, [r3]
+ 131              	.L1:
+ 132              		.loc 1 13 1 view .LVU26
+ 133 008e 10BD     		pop	{r4, pc}
+ 134              	.LVL3:
+ 135              	.L7:
+ 136              		.loc 1 13 1 view .LVU27
+ 137              		.align	2
+ 138              	.L6:
+ 139 0090 00000000 		.word	RX_CNT_ALL
+ 140 0094 00000000 		.word	Boot_DMA_RxBuff
+ 141 0098 10000240 		.word	1073872912
+ 142              		.cfi_endproc
+ 143              	.LFE1111:
+ 145              		.section	.text._Z15Bootloader_InitP20__UART_HandleTypeDef,"ax",%progbits
+ 146              		.align	1
+ 147              		.global	_Z15Bootloader_InitP20__UART_HandleTypeDef
+ 148              		.syntax unified
+ 149              		.thumb
+ 150              		.thumb_func
+ 152              	_Z15Bootloader_InitP20__UART_HandleTypeDef:
+ 153              	.LVL4:
+ 154              	.LFB1112:
+  14:../../My_Top/Bootloader/Test_Bootloader.cpp **** 
+  15:../../My_Top/Bootloader/Test_Bootloader.cpp **** 
+  16:../../My_Top/Bootloader/Test_Bootloader.cpp **** 
+  17:../../My_Top/Bootloader/Test_Bootloader.cpp **** void Bootloader_Init(UART_HandleTypeDef *huart)
+  18:../../My_Top/Bootloader/Test_Bootloader.cpp **** {
+ 155              		.loc 1 18 1 is_stmt 1 view -0
+ARM GAS  /tmp/ccLWE620.s 			page 4
+
+
+ 156              		.cfi_startproc
+ 157              		@ args = 0, pretend = 0, frame = 0
+ 158              		@ frame_needed = 0, uses_anonymous_args = 0
+ 159              		.loc 1 18 1 is_stmt 0 view .LVU29
+ 160 0000 10B5     		push	{r4, lr}
+ 161              	.LCFI1:
+ 162              		.cfi_def_cfa_offset 8
+ 163              		.cfi_offset 4, -8
+ 164              		.cfi_offset 14, -4
+ 165 0002 0446     		mov	r4, r0
+  19:../../My_Top/Bootloader/Test_Bootloader.cpp ****     huart->RxEventCallback = My_Bootloader_Callback; //绑定Bootloader串口3回调函数
+ 166              		.loc 1 19 5 is_stmt 1 view .LVU30
+ 167              		.loc 1 19 28 is_stmt 0 view .LVU31
+ 168 0004 234B     		ldr	r3, .L13
+ 169 0006 C0F8C030 		str	r3, [r0, #192]
+  20:../../My_Top/Bootloader/Test_Bootloader.cpp ****     HAL_UART_AbortReceive(huart);  // 清除残留状态和错误指针 防止第一次接受到错
+ 170              		.loc 1 20 5 is_stmt 1 view .LVU32
+ 171              		.loc 1 20 26 is_stmt 0 view .LVU33
+ 172 000a FFF7FEFF 		bl	HAL_UART_AbortReceive
+ 173              	.LVL5:
+  21:../../My_Top/Bootloader/Test_Bootloader.cpp ****     HAL_UARTEx_ReceiveToIdle_DMA(huart, Boot_DMA_RxBuff, sizeof(Boot_DMA_RxBuff));
+ 174              		.loc 1 21 5 is_stmt 1 view .LVU34
+ 175              		.loc 1 21 33 is_stmt 0 view .LVU35
+ 176 000e 3222     		movs	r2, #50
+ 177 0010 2149     		ldr	r1, .L13+4
+ 178 0012 2046     		mov	r0, r4
+ 179 0014 FFF7FEFF 		bl	HAL_UARTEx_ReceiveToIdle_DMA
+ 180              	.LVL6:
+  22:../../My_Top/Bootloader/Test_Bootloader.cpp ****     __HAL_DMA_DISABLE_IT(huart->hdmarx, DMA_IT_HT); // 禁止半传输中断
+ 181              		.loc 1 22 5 is_stmt 1 view .LVU36
+ 182 0018 D4F88030 		ldr	r3, [r4, #128]
+ 183 001c 1B68     		ldr	r3, [r3]
+ 184 001e 1F4A     		ldr	r2, .L13+8
+ 185 0020 9342     		cmp	r3, r2
+ 186 0022 32D0     		beq	.L9
+ 187              		.loc 1 22 5 is_stmt 0 discriminator 2 view .LVU37
+ 188 0024 1832     		adds	r2, r2, #24
+ 189 0026 9342     		cmp	r3, r2
+ 190 0028 2FD0     		beq	.L9
+ 191              		.loc 1 22 5 discriminator 4 view .LVU38
+ 192 002a 1832     		adds	r2, r2, #24
+ 193 002c 9342     		cmp	r3, r2
+ 194 002e 2CD0     		beq	.L9
+ 195              		.loc 1 22 5 discriminator 6 view .LVU39
+ 196 0030 1832     		adds	r2, r2, #24
+ 197 0032 9342     		cmp	r3, r2
+ 198 0034 29D0     		beq	.L9
+ 199              		.loc 1 22 5 discriminator 8 view .LVU40
+ 200 0036 1832     		adds	r2, r2, #24
+ 201 0038 9342     		cmp	r3, r2
+ 202 003a 26D0     		beq	.L9
+ 203              		.loc 1 22 5 discriminator 10 view .LVU41
+ 204 003c 1832     		adds	r2, r2, #24
+ 205 003e 9342     		cmp	r3, r2
+ 206 0040 23D0     		beq	.L9
+ 207              		.loc 1 22 5 discriminator 12 view .LVU42
+ 208 0042 1832     		adds	r2, r2, #24
+ARM GAS  /tmp/ccLWE620.s 			page 5
+
+
+ 209 0044 9342     		cmp	r3, r2
+ 210 0046 20D0     		beq	.L9
+ 211              		.loc 1 22 5 discriminator 14 view .LVU43
+ 212 0048 1832     		adds	r2, r2, #24
+ 213 004a 9342     		cmp	r3, r2
+ 214 004c 1DD0     		beq	.L9
+ 215              		.loc 1 22 5 discriminator 16 view .LVU44
+ 216 004e 02F55672 		add	r2, r2, #856
+ 217 0052 9342     		cmp	r3, r2
+ 218 0054 19D0     		beq	.L9
+ 219              		.loc 1 22 5 discriminator 18 view .LVU45
+ 220 0056 1832     		adds	r2, r2, #24
+ 221 0058 9342     		cmp	r3, r2
+ 222 005a 16D0     		beq	.L9
+ 223              		.loc 1 22 5 discriminator 20 view .LVU46
+ 224 005c 1832     		adds	r2, r2, #24
+ 225 005e 9342     		cmp	r3, r2
+ 226 0060 13D0     		beq	.L9
+ 227              		.loc 1 22 5 discriminator 22 view .LVU47
+ 228 0062 1832     		adds	r2, r2, #24
+ 229 0064 9342     		cmp	r3, r2
+ 230 0066 10D0     		beq	.L9
+ 231              		.loc 1 22 5 discriminator 24 view .LVU48
+ 232 0068 1832     		adds	r2, r2, #24
+ 233 006a 9342     		cmp	r3, r2
+ 234 006c 0DD0     		beq	.L9
+ 235              		.loc 1 22 5 discriminator 26 view .LVU49
+ 236 006e 1832     		adds	r2, r2, #24
+ 237 0070 9342     		cmp	r3, r2
+ 238 0072 0AD0     		beq	.L9
+ 239              		.loc 1 22 5 discriminator 28 view .LVU50
+ 240 0074 1832     		adds	r2, r2, #24
+ 241 0076 9342     		cmp	r3, r2
+ 242 0078 07D0     		beq	.L9
+ 243              		.loc 1 22 5 discriminator 30 view .LVU51
+ 244 007a 1832     		adds	r2, r2, #24
+ 245 007c 9342     		cmp	r3, r2
+ 246 007e 04D0     		beq	.L9
+ 247              		.loc 1 22 5 discriminator 32 view .LVU52
+ 248 0080 1A68     		ldr	r2, [r3]
+ 249 0082 22F00402 		bic	r2, r2, #4
+ 250 0086 1A60     		str	r2, [r3]
+  23:../../My_Top/Bootloader/Test_Bootloader.cpp **** }
+ 251              		.loc 1 23 1 view .LVU53
+ 252 0088 03E0     		b	.L8
+ 253              	.L9:
+  22:../../My_Top/Bootloader/Test_Bootloader.cpp ****     __HAL_DMA_DISABLE_IT(huart->hdmarx, DMA_IT_HT); // 禁止半传输中断
+ 254              		.loc 1 22 5 discriminator 31 view .LVU54
+ 255 008a 1A68     		ldr	r2, [r3]
+ 256 008c 22F00802 		bic	r2, r2, #8
+ 257 0090 1A60     		str	r2, [r3]
+ 258              	.L8:
+ 259              		.loc 1 23 1 view .LVU55
+ 260 0092 10BD     		pop	{r4, pc}
+ 261              	.LVL7:
+ 262              	.L14:
+ 263              		.loc 1 23 1 view .LVU56
+ARM GAS  /tmp/ccLWE620.s 			page 6
+
+
+ 264              		.align	2
+ 265              	.L13:
+ 266 0094 00000000 		.word	_Z22My_Bootloader_CallbackP20__UART_HandleTypeDeft
+ 267 0098 00000000 		.word	Boot_DMA_RxBuff
+ 268 009c 10000240 		.word	1073872912
+ 269              		.cfi_endproc
+ 270              	.LFE1112:
+ 272              		.global	RX_CNT_ALL
+ 273              		.section	.bss.RX_CNT_ALL,"aw",%nobits
+ 274              		.align	2
+ 277              	RX_CNT_ALL:
+ 278 0000 00000000 		.space	4
+ 279              		.global	Boot_DMA_RxBuff
+ 280              		.section	.RAM_D1,"aw"
+ 281              		.align	5
+ 284              	Boot_DMA_RxBuff:
+ 285 0000 00000000 		.space	50
+ 285      00000000 
+ 285      00000000 
+ 285      00000000 
+ 285      00000000 
+ 286              		.text
+ 287              	.Letext0:
+ 288              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 289              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 290              		.file 4 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 291              		.file 5 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 292              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 293              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 294              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 295              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+dp
+ 296              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 297              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 298              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 299              		.file 13 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 300              		.file 14 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 301              		.file 15 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
+ 302              		.file 16 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h"
+ARM GAS  /tmp/ccLWE620.s 			page 7
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 Test_Bootloader.cpp
+     /tmp/ccLWE620.s:20     .text._Z22My_Bootloader_CallbackP20__UART_HandleTypeDeft:00000000 $t
+     /tmp/ccLWE620.s:26     .text._Z22My_Bootloader_CallbackP20__UART_HandleTypeDeft:00000000 _Z22My_Bootloader_CallbackP20__UART_HandleTypeDeft
+     /tmp/ccLWE620.s:139    .text._Z22My_Bootloader_CallbackP20__UART_HandleTypeDeft:00000090 $d
+     /tmp/ccLWE620.s:277    .bss.RX_CNT_ALL:00000000 RX_CNT_ALL
+     /tmp/ccLWE620.s:284    .RAM_D1:00000000 Boot_DMA_RxBuff
+     /tmp/ccLWE620.s:146    .text._Z15Bootloader_InitP20__UART_HandleTypeDef:00000000 $t
+     /tmp/ccLWE620.s:152    .text._Z15Bootloader_InitP20__UART_HandleTypeDef:00000000 _Z15Bootloader_InitP20__UART_HandleTypeDef
+     /tmp/ccLWE620.s:266    .text._Z15Bootloader_InitP20__UART_HandleTypeDef:00000094 $d
+     /tmp/ccLWE620.s:274    .bss.RX_CNT_ALL:00000000 $d
+     /tmp/ccLWE620.s:281    .RAM_D1:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_UARTEx_ReceiveToIdle_DMA
+HAL_UART_AbortReceive

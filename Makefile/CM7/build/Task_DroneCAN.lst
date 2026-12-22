@@ -1,0 +1,365 @@
+ARM GAS  /tmp/ccN4sux0.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"Task_DroneCAN.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/Task/Task_DroneCAN.cpp"
+  19              		.section	.rodata._Z13Task_DroneCANPv.str1.4,"aMS",%progbits,1
+  20              		.align	2
+  21              	.LC0:
+  22 0000 E888B5E6 		.ascii	"\350\210\265\346\234\272\346\214\207\344\273\244\000"
+  22      9CBAE68C 
+  22      87E4BBA4 
+  22      00
+  23 000d 000000   		.align	2
+  24              	.LC1:
+  25 0010 69645B25 		.ascii	"id[%d] = %.3f  \000"
+  25      645D203D 
+  25      20252E33 
+  25      66202000 
+  26              		.align	2
+  27              	.LC2:
+  28 0020 0D0A00   		.ascii	"\015\012\000"
+  29 0023 00       		.align	2
+  30              	.LC3:
+  31 0024 25642025 		.ascii	"%d %d  %d  %d  %d\015\012\000"
+  31      64202025 
+  31      64202025 
+  31      64202025 
+  31      640D0A00 
+  32              		.section	.text._Z13Task_DroneCANPv,"ax",%progbits
+  33              		.align	1
+  34              		.global	_Z13Task_DroneCANPv
+  35              		.syntax unified
+  36              		.thumb
+  37              		.thumb_func
+  39              	_Z13Task_DroneCANPv:
+  40              	.LVL0:
+  41              	.LFB1132:
+   1:../../My_Top/Task/Task_DroneCAN.cpp **** 
+   2:../../My_Top/Task/Task_DroneCAN.cpp **** #include "FreeRTOS.h"
+   3:../../My_Top/Task/Task_DroneCAN.cpp **** #include "task.h"
+   4:../../My_Top/Task/Task_DroneCAN.cpp **** #include "MC_Serial.hpp"
+   5:../../My_Top/Task/Task_DroneCAN.cpp **** #include "dronecan_jiexi.hpp"
+   6:../../My_Top/Task/Task_DroneCAN.cpp **** #include "my_uav_can.hpp"
+   7:../../My_Top/Task/Task_DroneCAN.cpp **** 
+ARM GAS  /tmp/ccN4sux0.s 			page 2
+
+
+   8:../../My_Top/Task/Task_DroneCAN.cpp **** float duoji[] = {30.0, 45.0, 99.0, 360.0, 300.0, 250.0, 200.0, 150.0};
+   9:../../My_Top/Task/Task_DroneCAN.cpp **** uint16_t duoji_len = sizeof(duoji) / sizeof(duoji[0]);
+  10:../../My_Top/Task/Task_DroneCAN.cpp **** 
+  11:../../My_Top/Task/Task_DroneCAN.cpp **** int16_t diantiao[] = {-60, 20, 100, 30, -600, 100, 200, 300, -200, -300, -400, 500, 600, 700, 800};
+  12:../../My_Top/Task/Task_DroneCAN.cpp **** uint16_t diantiao_len = sizeof(diantiao) / sizeof(diantiao[0]);
+  13:../../My_Top/Task/Task_DroneCAN.cpp **** 
+  14:../../My_Top/Task/Task_DroneCAN.cpp **** 
+  15:../../My_Top/Task/Task_DroneCAN.cpp **** void Task_DroneCAN(void *argument)
+  16:../../My_Top/Task/Task_DroneCAN.cpp **** {
+  42              		.loc 1 16 1 view -0
+  43              		.cfi_startproc
+  44              		@ args = 0, pretend = 0, frame = 0
+  45              		@ frame_needed = 0, uses_anonymous_args = 0
+  46              		.loc 1 16 1 is_stmt 0 view .LVU1
+  47 0000 10B5     		push	{r4, lr}
+  48              	.LCFI0:
+  49              		.cfi_def_cfa_offset 8
+  50              		.cfi_offset 4, -8
+  51              		.cfi_offset 14, -4
+  52 0002 82B0     		sub	sp, sp, #8
+  53              	.LCFI1:
+  54              		.cfi_def_cfa_offset 16
+  17:../../My_Top/Task/Task_DroneCAN.cpp ****     My_Canard_Init();   // ← 初始化 Canard 协议栈 + 设置节点 ID (91)
+  55              		.loc 1 17 5 is_stmt 1 view .LVU2
+  56              		.loc 1 17 19 is_stmt 0 view .LVU3
+  57 0004 FFF7FEFF 		bl	_Z14My_Canard_Initv
+  58              	.LVL1:
+  18:../../My_Top/Task/Task_DroneCAN.cpp ****     vTaskDelay(pdMS_TO_TICKS(50));
+  59              		.loc 1 18 5 is_stmt 1 view .LVU4
+  60              		.loc 1 18 15 is_stmt 0 view .LVU5
+  61 0008 3220     		movs	r0, #50
+  62 000a FFF7FEFF 		bl	vTaskDelay
+  63              	.LVL2:
+  64 000e 2EE0     		b	.L6
+  65              	.L8:
+  66              	.LBB2:
+  67              	.LBB3:
+  68              	.LBB4:
+  19:../../My_Top/Task/Task_DroneCAN.cpp ****     while (1)
+  20:../../My_Top/Task/Task_DroneCAN.cpp ****     {
+  21:../../My_Top/Task/Task_DroneCAN.cpp ****         DroneCan_Send_Servo(duoji, duoji_len); //
+  22:../../My_Top/Task/Task_DroneCAN.cpp ****         // DroneCan_Send_Heartbeat(); // 发送心跳包
+  23:../../My_Top/Task/Task_DroneCAN.cpp ****         if (drone_servo.updated)
+  24:../../My_Top/Task/Task_DroneCAN.cpp ****         {
+  25:../../My_Top/Task/Task_DroneCAN.cpp ****             printf("舵机指令");
+  69              		.loc 1 25 13 is_stmt 1 view .LVU6
+  70              		.loc 1 25 19 is_stmt 0 view .LVU7
+  71 0010 1E48     		ldr	r0, .L10
+  72 0012 FFF7FEFF 		bl	printf_
+  73              	.LVL3:
+  26:../../My_Top/Task/Task_DroneCAN.cpp ****             for (uint16_t i = 0; i < drone_servo.cmd_cnt; i++)
+  74              		.loc 1 26 13 is_stmt 1 view .LVU8
+  75              	.LBB5:
+  76              		.loc 1 26 27 is_stmt 0 view .LVU9
+  77 0016 0024     		movs	r4, #0
+  78              		.loc 1 26 13 view .LVU10
+  79 0018 0EE0     		b	.L3
+ARM GAS  /tmp/ccN4sux0.s 			page 3
+
+
+  80              	.LVL4:
+  81              	.L4:
+  27:../../My_Top/Task/Task_DroneCAN.cpp ****             {
+  28:../../My_Top/Task/Task_DroneCAN.cpp ****                 printf("id[%d] = %.3f  ", drone_servo.cmd[i].actuator_id, drone_servo.cmd[i].comman
+  82              		.loc 1 28 17 is_stmt 1 view .LVU11
+  83              		.loc 1 28 62 is_stmt 0 view .LVU12
+  84 001a 1D49     		ldr	r1, .L10+4
+  85 001c 01EBC401 		add	r1, r1, r4, lsl #3
+  86              		.loc 1 28 94 view .LVU13
+  87 0020 D1ED027A 		vldr.32	s15, [r1, #8]
+  88              		.loc 1 28 23 view .LVU14
+  89 0024 B7EEE77A 		vcvt.f64.f32	d7, s15
+  90 0028 53EC172B 		vmov	r2, r3, d7
+  91 002c 0979     		ldrb	r1, [r1, #4]	@ zero_extendqisi2
+  92 002e 1948     		ldr	r0, .L10+8
+  93 0030 FFF7FEFF 		bl	printf_
+  94              	.LVL5:
+  26:../../My_Top/Task/Task_DroneCAN.cpp ****             for (uint16_t i = 0; i < drone_servo.cmd_cnt; i++)
+  95              		.loc 1 26 13 is_stmt 1 discriminator 3 view .LVU15
+  96 0034 0134     		adds	r4, r4, #1
+  97              	.LVL6:
+  26:../../My_Top/Task/Task_DroneCAN.cpp ****             for (uint16_t i = 0; i < drone_servo.cmd_cnt; i++)
+  98              		.loc 1 26 13 is_stmt 0 discriminator 3 view .LVU16
+  99 0036 A4B2     		uxth	r4, r4
+ 100              	.LVL7:
+ 101              	.L3:
+  26:../../My_Top/Task/Task_DroneCAN.cpp ****             for (uint16_t i = 0; i < drone_servo.cmd_cnt; i++)
+ 102              		.loc 1 26 36 is_stmt 1 discriminator 1 view .LVU17
+  26:../../My_Top/Task/Task_DroneCAN.cpp ****             for (uint16_t i = 0; i < drone_servo.cmd_cnt; i++)
+ 103              		.loc 1 26 50 is_stmt 0 discriminator 1 view .LVU18
+ 104 0038 154B     		ldr	r3, .L10+4
+ 105 003a 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+  26:../../My_Top/Task/Task_DroneCAN.cpp ****             for (uint16_t i = 0; i < drone_servo.cmd_cnt; i++)
+ 106              		.loc 1 26 36 discriminator 1 view .LVU19
+ 107 003c A342     		cmp	r3, r4
+ 108 003e ECD8     		bhi	.L4
+ 109              	.LBE5:
+  29:../../My_Top/Task/Task_DroneCAN.cpp ****             }
+  30:../../My_Top/Task/Task_DroneCAN.cpp ****             printf("\r\n");
+ 110              		.loc 1 30 13 is_stmt 1 view .LVU20
+ 111              		.loc 1 30 19 is_stmt 0 view .LVU21
+ 112 0040 1548     		ldr	r0, .L10+12
+ 113 0042 FFF7FEFF 		bl	printf_
+ 114              	.LVL8:
+  31:../../My_Top/Task/Task_DroneCAN.cpp ****             drone_servo.updated = false;
+ 115              		.loc 1 31 13 is_stmt 1 view .LVU22
+ 116              		.loc 1 31 33 is_stmt 0 view .LVU23
+ 117 0046 124B     		ldr	r3, .L10+4
+ 118 0048 0022     		movs	r2, #0
+ 119 004a 83F87C20 		strb	r2, [r3, #124]
+ 120              	.LBE4:
+ 121 004e 18E0     		b	.L2
+ 122              	.LVL9:
+ 123              	.L9:
+ 124              		.loc 1 31 33 view .LVU24
+ 125              	.LBE3:
+  32:../../My_Top/Task/Task_DroneCAN.cpp ****         }
+ARM GAS  /tmp/ccN4sux0.s 			page 4
+
+
+  33:../../My_Top/Task/Task_DroneCAN.cpp **** 
+  34:../../My_Top/Task/Task_DroneCAN.cpp ****         if (drone_heartbeat.updated)
+  35:../../My_Top/Task/Task_DroneCAN.cpp ****         {
+  36:../../My_Top/Task/Task_DroneCAN.cpp ****             printf("%d %d  %d  %d  %d\r\n",
+ 126              		.loc 1 36 13 is_stmt 1 view .LVU25
+  37:../../My_Top/Task/Task_DroneCAN.cpp ****                 drone_heartbeat.uptime_sec   ,   // 飞控运行了多久
+  38:../../My_Top/Task/Task_DroneCAN.cpp ****                 drone_heartbeat.health    ,   
+ 127              		.loc 1 38 33 is_stmt 0 view .LVU26
+ 128 0050 124C     		ldr	r4, .L10+16
+  39:../../My_Top/Task/Task_DroneCAN.cpp ****                 drone_heartbeat.mode    ,
+  40:../../My_Top/Task/Task_DroneCAN.cpp ****                 drone_heartbeat.vendor_status,
+ 129              		.loc 1 40 33 view .LVU27
+ 130 0052 2289     		ldrh	r2, [r4, #8]
+  36:../../My_Top/Task/Task_DroneCAN.cpp ****                 drone_heartbeat.uptime_sec   ,   // 飞控运行了多久
+ 131              		.loc 1 36 19 view .LVU28
+ 132 0054 0193     		str	r3, [sp, #4]
+ 133 0056 0092     		str	r2, [sp]
+ 134 0058 6379     		ldrb	r3, [r4, #5]	@ zero_extendqisi2
+ 135 005a 2279     		ldrb	r2, [r4, #4]	@ zero_extendqisi2
+ 136 005c 2168     		ldr	r1, [r4]
+ 137 005e 1048     		ldr	r0, .L10+20
+ 138 0060 FFF7FEFF 		bl	printf_
+ 139              	.LVL10:
+  41:../../My_Top/Task/Task_DroneCAN.cpp ****                 drone_heartbeat.updated);
+  42:../../My_Top/Task/Task_DroneCAN.cpp ****             drone_heartbeat.updated = false;
+ 140              		.loc 1 42 13 is_stmt 1 view .LVU29
+ 141              		.loc 1 42 37 is_stmt 0 view .LVU30
+ 142 0064 0023     		movs	r3, #0
+ 143 0066 A372     		strb	r3, [r4, #10]
+ 144              	.L5:
+  43:../../My_Top/Task/Task_DroneCAN.cpp ****         }
+  44:../../My_Top/Task/Task_DroneCAN.cpp ****         vTaskDelay(pdMS_TO_TICKS(10));
+ 145              		.loc 1 44 9 is_stmt 1 view .LVU31
+ 146              		.loc 1 44 19 is_stmt 0 view .LVU32
+ 147 0068 0A20     		movs	r0, #10
+ 148 006a FFF7FEFF 		bl	vTaskDelay
+ 149              	.LVL11:
+ 150              	.LBE2:
+  19:../../My_Top/Task/Task_DroneCAN.cpp ****     {
+ 151              		.loc 1 19 5 is_stmt 1 view .LVU33
+ 152              	.L6:
+  19:../../My_Top/Task/Task_DroneCAN.cpp ****     {
+ 153              		.loc 1 19 5 view .LVU34
+ 154              	.LBB7:
+  21:../../My_Top/Task/Task_DroneCAN.cpp ****         // DroneCan_Send_Heartbeat(); // 发送心跳包
+ 155              		.loc 1 21 9 view .LVU35
+  21:../../My_Top/Task/Task_DroneCAN.cpp ****         // DroneCan_Send_Heartbeat(); // 发送心跳包
+ 156              		.loc 1 21 28 is_stmt 0 view .LVU36
+ 157 006e 0D4B     		ldr	r3, .L10+24
+ 158 0070 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 159 0072 0D48     		ldr	r0, .L10+28
+ 160 0074 FFF7FEFF 		bl	_Z19DroneCan_Send_ServoPfh
+ 161              	.LVL12:
+  23:../../My_Top/Task/Task_DroneCAN.cpp ****         {
+ 162              		.loc 1 23 9 is_stmt 1 view .LVU37
+ 163              	.LBB6:
+  23:../../My_Top/Task/Task_DroneCAN.cpp ****         {
+ARM GAS  /tmp/ccN4sux0.s 			page 5
+
+
+ 164              		.loc 1 23 25 is_stmt 0 view .LVU38
+ 165 0078 054B     		ldr	r3, .L10+4
+ 166 007a 93F87C30 		ldrb	r3, [r3, #124]	@ zero_extendqisi2
+  23:../../My_Top/Task/Task_DroneCAN.cpp ****         {
+ 167              		.loc 1 23 9 view .LVU39
+ 168 007e 002B     		cmp	r3, #0
+ 169 0080 C6D1     		bne	.L8
+ 170              	.L2:
+ 171              	.LBE6:
+  34:../../My_Top/Task/Task_DroneCAN.cpp ****         {
+ 172              		.loc 1 34 9 is_stmt 1 view .LVU40
+  34:../../My_Top/Task/Task_DroneCAN.cpp ****         {
+ 173              		.loc 1 34 29 is_stmt 0 view .LVU41
+ 174 0082 064B     		ldr	r3, .L10+16
+ 175 0084 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+  34:../../My_Top/Task/Task_DroneCAN.cpp ****         {
+ 176              		.loc 1 34 9 view .LVU42
+ 177 0086 002B     		cmp	r3, #0
+ 178 0088 E2D1     		bne	.L9
+ 179 008a EDE7     		b	.L5
+ 180              	.L11:
+ 181              		.align	2
+ 182              	.L10:
+ 183 008c 00000000 		.word	.LC0
+ 184 0090 00000000 		.word	drone_servo
+ 185 0094 10000000 		.word	.LC1
+ 186 0098 20000000 		.word	.LC2
+ 187 009c 00000000 		.word	drone_heartbeat
+ 188 00a0 24000000 		.word	.LC3
+ 189 00a4 00000000 		.word	duoji_len
+ 190 00a8 00000000 		.word	duoji
+ 191              	.LBE7:
+ 192              		.cfi_endproc
+ 193              	.LFE1132:
+ 195              		.global	diantiao_len
+ 196              		.section	.data.diantiao_len,"aw"
+ 197              		.align	1
+ 200              	diantiao_len:
+ 201 0000 0F00     		.short	15
+ 202              		.global	diantiao
+ 203              		.section	.data.diantiao,"aw"
+ 204              		.align	2
+ 207              	diantiao:
+ 208 0000 C4FF     		.short	-60
+ 209 0002 1400     		.short	20
+ 210 0004 6400     		.short	100
+ 211 0006 1E00     		.short	30
+ 212 0008 A8FD     		.short	-600
+ 213 000a 6400     		.short	100
+ 214 000c C800     		.short	200
+ 215 000e 2C01     		.short	300
+ 216 0010 38FF     		.short	-200
+ 217 0012 D4FE     		.short	-300
+ 218 0014 70FE     		.short	-400
+ 219 0016 F401     		.short	500
+ 220 0018 5802     		.short	600
+ 221 001a BC02     		.short	700
+ARM GAS  /tmp/ccN4sux0.s 			page 6
+
+
+ 222 001c 2003     		.short	800
+ 223              		.global	duoji_len
+ 224              		.section	.data.duoji_len,"aw"
+ 225              		.align	1
+ 228              	duoji_len:
+ 229 0000 0800     		.short	8
+ 230              		.global	duoji
+ 231              		.section	.data.duoji,"aw"
+ 232              		.align	2
+ 235              	duoji:
+ 236 0000 0000F041 		.word	1106247680
+ 237 0004 00003442 		.word	1110704128
+ 238 0008 0000C642 		.word	1120272384
+ 239 000c 0000B443 		.word	1135869952
+ 240 0010 00009643 		.word	1133903872
+ 241 0014 00007A43 		.word	1132068864
+ 242 0018 00004843 		.word	1128792064
+ 243 001c 00001643 		.word	1125515264
+ 244              		.text
+ 245              	.Letext0:
+ 246              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 247              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 248              		.file 4 "../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+ 249              		.file 5 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 250              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 251              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 252              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 253              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+dp
+ 254              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 255              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 256              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 257              		.file 13 "../../My_Top/Drone_CAN/canard.h"
+ 258              		.file 14 "../../My_Top/Drone_CAN/dronecan_jiexi.hpp"
+ 259              		.file 15 "../../Lib/serial/printf.h"
+ 260              		.file 16 "../../My_Top/Drone_CAN/my_dronecan.hpp"
+ 261              		.file 17 "../../Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ 262              		.file 18 "../../My_Top/Drone_CAN/my_uav_can.hpp"
+ARM GAS  /tmp/ccN4sux0.s 			page 7
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 Task_DroneCAN.cpp
+     /tmp/ccN4sux0.s:20     .rodata._Z13Task_DroneCANPv.str1.4:00000000 $d
+     /tmp/ccN4sux0.s:33     .text._Z13Task_DroneCANPv:00000000 $t
+     /tmp/ccN4sux0.s:39     .text._Z13Task_DroneCANPv:00000000 _Z13Task_DroneCANPv
+     /tmp/ccN4sux0.s:183    .text._Z13Task_DroneCANPv:0000008c $d
+     /tmp/ccN4sux0.s:228    .data.duoji_len:00000000 duoji_len
+     /tmp/ccN4sux0.s:235    .data.duoji:00000000 duoji
+     /tmp/ccN4sux0.s:200    .data.diantiao_len:00000000 diantiao_len
+     /tmp/ccN4sux0.s:197    .data.diantiao_len:00000000 $d
+     /tmp/ccN4sux0.s:207    .data.diantiao:00000000 diantiao
+     /tmp/ccN4sux0.s:204    .data.diantiao:00000000 $d
+     /tmp/ccN4sux0.s:225    .data.duoji_len:00000000 $d
+     /tmp/ccN4sux0.s:232    .data.duoji:00000000 $d
+
+UNDEFINED SYMBOLS
+_Z14My_Canard_Initv
+vTaskDelay
+printf_
+_Z19DroneCan_Send_ServoPfh
+drone_servo
+drone_heartbeat

@@ -9,15 +9,12 @@
 #include "My_Vofa.hpp"
 
 
+
 /* Task Handle */
 TaskHandle_t SystemInitHandle;
 TaskHandle_t TestHandle;
-TaskHandle_t Task_VofaRxHandle;
-TaskHandle_t  DroneCANHandle;
-TaskHandle_t MotorPubHandle;
 TaskHandle_t CLIHandle;
 TaskHandle_t VofaTxHandle;
-TaskHandle_t XlinkHandle;
 
 
 /* Task Function */
@@ -25,11 +22,12 @@ extern void Task_SystemInit(void *argument);
 extern void Task_Test(void *argument);
 extern void Task_CLI(void *argument);
 extern void Task_Xlink(void *argument);
+extern void Task_VofaTx(void *argument);
+extern void Task_DroneCAN(void *argument);
 
 QueueHandle_t vofaRxQueue;   // VOFA接收队列句柄
 
-
-void MC_TaskStart(void)
+extern "C" void MC_TaskStart(void)
 {
 
     /* 创建 VOFA 接收队列：队列长度 8，每项一帧数据 */
@@ -40,6 +38,7 @@ void MC_TaskStart(void)
     xTaskCreate(Task_CLI, "Task_CLI", 256, NULL, osPriorityNormal, &CLIHandle); //CLI任务
     xTaskCreate(Task_VofaTx,"VofaTx",  512, NULL, osPriorityLow4, &VofaTxHandle); //Vofa发送任务
     xTaskCreate(Task_Test, "Test", 256, NULL, osPriorityLow, &TestHandle); //测试任务 
+    xTaskCreate(Task_DroneCAN, "DroneCAN", 512, NULL, osPriorityLow, NULL); //DroneCAN任务
 }
 
 extern "C" void MC_ScheduleStart(void)

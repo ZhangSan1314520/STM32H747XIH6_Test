@@ -1,0 +1,485 @@
+ARM GAS  /tmp/cclCa6H6.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"avg_filter.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../Lib/compute/filter/avg_filter.cpp"
+  19              		.section	.text._ZN9AvgFilter4initEh,"ax",%progbits
+  20              		.align	1
+  21              		.global	_ZN9AvgFilter4initEh
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_ZN9AvgFilter4initEh:
+  27              	.LVL0:
+  28              	.LFB982:
+   1:../../Lib/compute/filter/avg_filter.cpp **** #include "ex_math.hpp"   // 包含自定义数学工具头文件（可能包含一些辅助宏或�
+   2:../../Lib/compute/filter/avg_filter.cpp **** #include "FreeRTOS.h"    // 包含 FreeRTOS 内核头文件，用于使用 pvPortMalloc 动态内�
+   3:../../Lib/compute/filter/avg_filter.cpp **** #include "string.h"
+   4:../../Lib/compute/filter/avg_filter.cpp **** // ============================================================
+   5:../../Lib/compute/filter/avg_filter.cpp **** // 类名: AvgFilter
+   6:../../Lib/compute/filter/avg_filter.cpp **** // 功能: 实现滑动窗口平均滤波，窗口满后自动去掉一个最大值和一个最小�
+   7:../../Lib/compute/filter/avg_filter.cpp **** //       再对剩余数据求平均，以消除异常值干扰。
+   8:../../Lib/compute/filter/avg_filter.cpp **** //       内部使用 FreeRTOS 的 pvPortMalloc 动态申请环形缓冲区。
+   9:../../Lib/compute/filter/avg_filter.cpp **** // ============================================================
+  10:../../Lib/compute/filter/avg_filter.cpp **** 
+  11:../../Lib/compute/filter/avg_filter.cpp **** // 初始化滤波器
+  12:../../Lib/compute/filter/avg_filter.cpp **** // 参数 win_size : 滑动窗口大小（至少为2，因为需要去掉最大最小值后至少�
+  13:../../Lib/compute/filter/avg_filter.cpp **** // 返回值: true 表示初始化成功，false 表示失败（窗口太小或内存分配失败�
+  14:../../Lib/compute/filter/avg_filter.cpp **** bool AvgFilter::init(uint8_t win_size)
+  15:../../Lib/compute/filter/avg_filter.cpp **** {
+  29              		.loc 1 15 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  16:../../Lib/compute/filter/avg_filter.cpp ****     // 窗口太小（<2）无法进行去极值平均，返回失败
+  17:../../Lib/compute/filter/avg_filter.cpp ****     if (win_size < 2)
+  33              		.loc 1 17 5 view .LVU1
+  34 0000 0129     		cmp	r1, #1
+  35 0002 13D9     		bls	.L3
+  15:../../Lib/compute/filter/avg_filter.cpp ****     // 窗口太小（<2）无法进行去极值平均，返回失败
+  36              		.loc 1 15 1 is_stmt 0 view .LVU2
+  37 0004 10B5     		push	{r4, lr}
+  38              	.LCFI0:
+  39              		.cfi_def_cfa_offset 8
+  40              		.cfi_offset 4, -8
+ARM GAS  /tmp/cclCa6H6.s 			page 2
+
+
+  41              		.cfi_offset 14, -4
+  42 0006 0446     		mov	r4, r0
+  18:../../Lib/compute/filter/avg_filter.cpp ****         return false;
+  19:../../Lib/compute/filter/avg_filter.cpp **** 
+  20:../../Lib/compute/filter/avg_filter.cpp ****     _sum = 0.f;          // 清空窗口内数据总和
+  43              		.loc 1 20 5 is_stmt 1 view .LVU3
+  44              		.loc 1 20 10 is_stmt 0 view .LVU4
+  45 0008 0023     		movs	r3, #0
+  46 000a C360     		str	r3, [r0, #12]	@ float
+  21:../../Lib/compute/filter/avg_filter.cpp ****     _size = win_size;    // 记录窗口大小
+  47              		.loc 1 21 5 is_stmt 1 view .LVU5
+  48              		.loc 1 21 11 is_stmt 0 view .LVU6
+  49 000c 0170     		strb	r1, [r0]
+  22:../../Lib/compute/filter/avg_filter.cpp ****     _index = 0;          // 环形缓冲区当前写入位置索引
+  50              		.loc 1 22 5 is_stmt 1 view .LVU7
+  51              		.loc 1 22 12 is_stmt 0 view .LVU8
+  52 000e 0023     		movs	r3, #0
+  53 0010 0372     		strb	r3, [r0, #8]
+  23:../../Lib/compute/filter/avg_filter.cpp ****     _count = 0;          // 当前已存储的数据个数（未满时 < _size）
+  54              		.loc 1 23 5 is_stmt 1 view .LVU9
+  55              		.loc 1 23 12 is_stmt 0 view .LVU10
+  56 0012 4372     		strb	r3, [r0, #9]
+  24:../../Lib/compute/filter/avg_filter.cpp **** 
+  25:../../Lib/compute/filter/avg_filter.cpp ****     // 使用 FreeRTOS 的动态内存分配函数申请 float 类型的环形缓冲区
+  26:../../Lib/compute/filter/avg_filter.cpp ****     pData = (float *)pvPortMalloc(sizeof(float) * _size);
+  57              		.loc 1 26 5 is_stmt 1 view .LVU11
+  58              		.loc 1 26 34 is_stmt 0 view .LVU12
+  59 0014 8800     		lsls	r0, r1, #2
+  60              	.LVL1:
+  61              		.loc 1 26 34 view .LVU13
+  62 0016 FFF7FEFF 		bl	pvPortMalloc
+  63              	.LVL2:
+  64              		.loc 1 26 11 discriminator 1 view .LVU14
+  65 001a 6060     		str	r0, [r4, #4]
+  27:../../Lib/compute/filter/avg_filter.cpp ****     if (pData == NULL)   // 内存分配失败
+  66              		.loc 1 27 5 is_stmt 1 view .LVU15
+  67 001c 40B1     		cbz	r0, .L4
+  28:../../Lib/compute/filter/avg_filter.cpp ****         return false;
+  29:../../Lib/compute/filter/avg_filter.cpp ****     memset(pData, 0, sizeof(float) * _size);// 清空缓冲区内容 防止随机值
+  68              		.loc 1 29 5 view .LVU16
+  69              		.loc 1 29 38 is_stmt 0 view .LVU17
+  70 001e 2278     		ldrb	r2, [r4]	@ zero_extendqisi2
+  71              		.loc 1 29 11 view .LVU18
+  72 0020 9200     		lsls	r2, r2, #2
+  73 0022 0021     		movs	r1, #0
+  74 0024 FFF7FEFF 		bl	memset
+  75              	.LVL3:
+  30:../../Lib/compute/filter/avg_filter.cpp ****     return true;         // 初始化成功
+  76              		.loc 1 30 5 is_stmt 1 view .LVU19
+  77              		.loc 1 30 12 is_stmt 0 view .LVU20
+  78 0028 0120     		movs	r0, #1
+  79              	.L2:
+  31:../../Lib/compute/filter/avg_filter.cpp **** }
+  80              		.loc 1 31 1 view .LVU21
+  81 002a 10BD     		pop	{r4, pc}
+  82              	.LVL4:
+  83              	.L3:
+ARM GAS  /tmp/cclCa6H6.s 			page 3
+
+
+  84              	.LCFI1:
+  85              		.cfi_def_cfa_offset 0
+  86              		.cfi_restore 4
+  87              		.cfi_restore 14
+  18:../../Lib/compute/filter/avg_filter.cpp **** 
+  88              		.loc 1 18 16 view .LVU22
+  89 002c 0020     		movs	r0, #0
+  90              	.LVL5:
+  91              		.loc 1 31 1 view .LVU23
+  92 002e 7047     		bx	lr
+  93              	.LVL6:
+  94              	.L4:
+  95              	.LCFI2:
+  96              		.cfi_def_cfa_offset 8
+  97              		.cfi_offset 4, -8
+  98              		.cfi_offset 14, -4
+  28:../../Lib/compute/filter/avg_filter.cpp ****     memset(pData, 0, sizeof(float) * _size);// 清空缓冲区内容 防止随机值
+  99              		.loc 1 28 16 view .LVU24
+ 100 0030 0020     		movs	r0, #0
+ 101 0032 FAE7     		b	.L2
+ 102              		.cfi_endproc
+ 103              	.LFE982:
+ 105              		.section	.text._ZN9AvgFilter6filterEf,"ax",%progbits
+ 106              		.align	1
+ 107              		.global	_ZN9AvgFilter6filterEf
+ 108              		.syntax unified
+ 109              		.thumb
+ 110              		.thumb_func
+ 112              	_ZN9AvgFilter6filterEf:
+ 113              	.LVL7:
+ 114              	.LFB983:
+  32:../../Lib/compute/filter/avg_filter.cpp **** 
+  33:../../Lib/compute/filter/avg_filter.cpp **** // 滤波核心函数：向滤波器输入一个新值，返回滤波后的结果
+  34:../../Lib/compute/filter/avg_filter.cpp **** // 参数 value : 新采样的原始数据
+  35:../../Lib/compute/filter/avg_filter.cpp **** // 返回值     : 滤波后的平均值
+  36:../../Lib/compute/filter/avg_filter.cpp **** float AvgFilter::filter(float value)
+  37:../../Lib/compute/filter/avg_filter.cpp **** {
+ 115              		.loc 1 37 1 is_stmt 1 view -0
+ 116              		.cfi_startproc
+ 117              		@ args = 0, pretend = 0, frame = 0
+ 118              		@ frame_needed = 0, uses_anonymous_args = 0
+ 119              		@ link register save eliminated.
+  38:../../Lib/compute/filter/avg_filter.cpp ****     // 1. 更新数据计数（未满时增加，满了后保持为 _size）
+  39:../../Lib/compute/filter/avg_filter.cpp ****     _count = _count < _size ? _count + 1 : _size;
+ 120              		.loc 1 39 5 view .LVU26
+ 121              		.loc 1 39 14 is_stmt 0 view .LVU27
+ 122 0000 427A     		ldrb	r2, [r0, #9]	@ zero_extendqisi2
+ 123              		.loc 1 39 23 view .LVU28
+ 124 0002 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 125              		.loc 1 39 12 view .LVU29
+ 126 0004 9A42     		cmp	r2, r3
+ 127 0006 01D2     		bcs	.L10
+ 128              		.loc 1 39 12 discriminator 1 view .LVU30
+ 129 0008 0132     		adds	r2, r2, #1
+ 130 000a D3B2     		uxtb	r3, r2
+ 131              	.L10:
+ 132              		.loc 1 39 12 discriminator 4 view .LVU31
+ARM GAS  /tmp/cclCa6H6.s 			page 4
+
+
+ 133 000c 4372     		strb	r3, [r0, #9]
+  40:../../Lib/compute/filter/avg_filter.cpp **** 
+  41:../../Lib/compute/filter/avg_filter.cpp ****     // 2. 更新总和：减去即将被覆盖的旧值，加上新值
+  42:../../Lib/compute/filter/avg_filter.cpp ****     _sum = _sum - pData[_index] + value; //将被覆盖的最老数据从总和中剔除。
+ 134              		.loc 1 42 5 is_stmt 1 view .LVU32
+ 135              		.loc 1 42 12 is_stmt 0 view .LVU33
+ 136 000e D0ED037A 		vldr.32	s15, [r0, #12]
+ 137              		.loc 1 42 19 view .LVU34
+ 138 0012 4368     		ldr	r3, [r0, #4]
+ 139              		.loc 1 42 25 view .LVU35
+ 140 0014 027A     		ldrb	r2, [r0, #8]	@ zero_extendqisi2
+ 141              		.loc 1 42 31 view .LVU36
+ 142 0016 03EB8203 		add	r3, r3, r2, lsl #2
+ 143 001a 93ED007A 		vldr.32	s14, [r3]
+ 144              		.loc 1 42 17 view .LVU37
+ 145 001e 77EEC77A 		vsub.f32	s15, s15, s14
+ 146              		.loc 1 42 33 view .LVU38
+ 147 0022 77EE807A 		vadd.f32	s15, s15, s0
+ 148              		.loc 1 42 10 view .LVU39
+ 149 0026 C0ED037A 		vstr.32	s15, [r0, #12]
+  43:../../Lib/compute/filter/avg_filter.cpp **** 
+  44:../../Lib/compute/filter/avg_filter.cpp ****     // 3. 将新值存入当前槽位
+  45:../../Lib/compute/filter/avg_filter.cpp ****     pData[_index] = value; 
+ 150              		.loc 1 45 5 is_stmt 1 view .LVU40
+ 151              		.loc 1 45 19 is_stmt 0 view .LVU41
+ 152 002a 83ED000A 		vstr.32	s0, [r3]
+  46:../../Lib/compute/filter/avg_filter.cpp **** 
+  47:../../Lib/compute/filter/avg_filter.cpp ****     // 4. 环形缓冲区指针向前移动，并取模实现循环
+  48:../../Lib/compute/filter/avg_filter.cpp ****     _index = (_index + 1) % _size;
+ 153              		.loc 1 48 5 is_stmt 1 view .LVU42
+ 154              		.loc 1 48 15 is_stmt 0 view .LVU43
+ 155 002e 037A     		ldrb	r3, [r0, #8]	@ zero_extendqisi2
+ 156              		.loc 1 48 22 view .LVU44
+ 157 0030 0133     		adds	r3, r3, #1
+ 158              		.loc 1 48 29 view .LVU45
+ 159 0032 0178     		ldrb	r1, [r0]	@ zero_extendqisi2
+ 160              		.loc 1 48 27 view .LVU46
+ 161 0034 93FBF1F2 		sdiv	r2, r3, r1
+ 162 0038 01FB1233 		mls	r3, r1, r2, r3
+ 163              		.loc 1 48 12 view .LVU47
+ 164 003c 0372     		strb	r3, [r0, #8]
+  49:../../Lib/compute/filter/avg_filter.cpp **** 
+  50:../../Lib/compute/filter/avg_filter.cpp ****     // 5. 初始化极值（用于后续查找最大最小值）
+  51:../../Lib/compute/filter/avg_filter.cpp ****     _max = _min = value;
+ 165              		.loc 1 51 5 is_stmt 1 view .LVU48
+ 166              		.loc 1 51 17 is_stmt 0 view .LVU49
+ 167 003e 80ED060A 		vstr.32	s0, [r0, #24]
+ 168              		.loc 1 51 10 view .LVU50
+ 169 0042 80ED050A 		vstr.32	s0, [r0, #20]
+  52:../../Lib/compute/filter/avg_filter.cpp **** 
+  53:../../Lib/compute/filter/avg_filter.cpp ****     // 6. 判断是否已填满窗口
+  54:../../Lib/compute/filter/avg_filter.cpp ****     if (_count == _size)
+ 170              		.loc 1 54 5 is_stmt 1 view .LVU51
+ 171              	.LBB2:
+ 172              		.loc 1 54 9 is_stmt 0 view .LVU52
+ 173 0046 437A     		ldrb	r3, [r0, #9]	@ zero_extendqisi2
+ 174              		.loc 1 54 5 view .LVU53
+ARM GAS  /tmp/cclCa6H6.s 			page 5
+
+
+ 175 0048 9942     		cmp	r1, r3
+ 176 004a 29D0     		beq	.L23
+  55:../../Lib/compute/filter/avg_filter.cpp ****     {
+  56:../../Lib/compute/filter/avg_filter.cpp ****         // 窗口已满：遍历所有数据，找出最大值和最小值
+  57:../../Lib/compute/filter/avg_filter.cpp ****         for (int i = 0; i < _size; i++)
+  58:../../Lib/compute/filter/avg_filter.cpp ****         {
+  59:../../Lib/compute/filter/avg_filter.cpp ****             if (pData[i] > _max)
+  60:../../Lib/compute/filter/avg_filter.cpp ****                 _max = pData[i];
+  61:../../Lib/compute/filter/avg_filter.cpp ****             if (pData[i] < _min)
+  62:../../Lib/compute/filter/avg_filter.cpp ****                 _min = pData[i];
+  63:../../Lib/compute/filter/avg_filter.cpp ****         }
+  64:../../Lib/compute/filter/avg_filter.cpp ****         // 计算去极值平均：总和减去最大最小值，再除以 (窗口大小 - 2)
+  65:../../Lib/compute/filter/avg_filter.cpp ****         _avg = (_sum - _max - _min) / (_size - 2);
+  66:../../Lib/compute/filter/avg_filter.cpp ****     }
+  67:../../Lib/compute/filter/avg_filter.cpp ****     else
+  68:../../Lib/compute/filter/avg_filter.cpp ****     {
+  69:../../Lib/compute/filter/avg_filter.cpp ****         // 窗口未满：直接计算普通平均值（总和 / 当前数据个数）
+  70:../../Lib/compute/filter/avg_filter.cpp ****         _avg = _sum / _count;
+ 177              		.loc 1 70 9 is_stmt 1 view .LVU54
+ 178              		.loc 1 70 16 is_stmt 0 view .LVU55
+ 179 004c D0ED036A 		vldr.32	s13, [r0, #12]
+ 180              		.loc 1 70 21 view .LVU56
+ 181 0050 07EE903A 		vmov	s15, r3	@ int
+ 182 0054 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 183 0058 86EEA77A 		vdiv.f32	s14, s13, s15
+ 184              		.loc 1 70 14 view .LVU57
+ 185 005c 80ED047A 		vstr.32	s14, [r0, #16]
+ 186              	.L18:
+ 187              		.loc 1 70 14 view .LVU58
+ 188              	.LBE2:
+  71:../../Lib/compute/filter/avg_filter.cpp ****     }
+  72:../../Lib/compute/filter/avg_filter.cpp **** 
+  73:../../Lib/compute/filter/avg_filter.cpp ****     // 返回滤波结果
+  74:../../Lib/compute/filter/avg_filter.cpp ****     return _avg;
+ 189              		.loc 1 74 5 is_stmt 1 view .LVU59
+  75:../../Lib/compute/filter/avg_filter.cpp **** }
+ 190              		.loc 1 75 1 is_stmt 0 view .LVU60
+ 191 0060 90ED040A 		vldr.32	s0, [r0, #16]
+ 192              	.LVL8:
+ 193              		.loc 1 75 1 view .LVU61
+ 194 0064 7047     		bx	lr
+ 195              	.LVL9:
+ 196              	.L15:
+ 197              	.LBB5:
+ 198              	.LBB3:
+ 199              	.LBB4:
+  57:../../Lib/compute/filter/avg_filter.cpp ****         {
+ 200              		.loc 1 57 9 is_stmt 1 discriminator 2 view .LVU62
+ 201 0066 0132     		adds	r2, r2, #1
+ 202              	.LVL10:
+ 203              	.L11:
+  57:../../Lib/compute/filter/avg_filter.cpp ****         {
+ 204              		.loc 1 57 27 discriminator 1 view .LVU63
+ 205 0068 9142     		cmp	r1, r2
+ 206 006a 1BDD     		ble	.L24
+  59:../../Lib/compute/filter/avg_filter.cpp ****                 _max = pData[i];
+ 207              		.loc 1 59 13 view .LVU64
+ARM GAS  /tmp/cclCa6H6.s 			page 6
+
+
+  59:../../Lib/compute/filter/avg_filter.cpp ****                 _max = pData[i];
+ 208              		.loc 1 59 17 is_stmt 0 view .LVU65
+ 209 006c 4368     		ldr	r3, [r0, #4]
+  59:../../Lib/compute/filter/avg_filter.cpp ****                 _max = pData[i];
+ 210              		.loc 1 59 24 view .LVU66
+ 211 006e 03EB8203 		add	r3, r3, r2, lsl #2
+ 212 0072 D3ED007A 		vldr.32	s15, [r3]
+  59:../../Lib/compute/filter/avg_filter.cpp ****                 _max = pData[i];
+ 213              		.loc 1 59 28 view .LVU67
+ 214 0076 90ED057A 		vldr.32	s14, [r0, #20]
+  59:../../Lib/compute/filter/avg_filter.cpp ****                 _max = pData[i];
+ 215              		.loc 1 59 13 view .LVU68
+ 216 007a F4EEC77A 		vcmpe.f32	s15, s14
+ 217 007e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 218 0082 01DD     		ble	.L13
+  60:../../Lib/compute/filter/avg_filter.cpp ****             if (pData[i] < _min)
+ 219              		.loc 1 60 17 is_stmt 1 view .LVU69
+  60:../../Lib/compute/filter/avg_filter.cpp ****             if (pData[i] < _min)
+ 220              		.loc 1 60 22 is_stmt 0 view .LVU70
+ 221 0084 C0ED057A 		vstr.32	s15, [r0, #20]
+ 222              	.L13:
+  61:../../Lib/compute/filter/avg_filter.cpp ****                 _min = pData[i];
+ 223              		.loc 1 61 13 is_stmt 1 view .LVU71
+  61:../../Lib/compute/filter/avg_filter.cpp ****                 _min = pData[i];
+ 224              		.loc 1 61 24 is_stmt 0 view .LVU72
+ 225 0088 D3ED007A 		vldr.32	s15, [r3]
+  61:../../Lib/compute/filter/avg_filter.cpp ****                 _min = pData[i];
+ 226              		.loc 1 61 28 view .LVU73
+ 227 008c 90ED067A 		vldr.32	s14, [r0, #24]
+  61:../../Lib/compute/filter/avg_filter.cpp ****                 _min = pData[i];
+ 228              		.loc 1 61 13 view .LVU74
+ 229 0090 F4EEC77A 		vcmpe.f32	s15, s14
+ 230 0094 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 231 0098 E5D5     		bpl	.L15
+  62:../../Lib/compute/filter/avg_filter.cpp ****         }
+ 232              		.loc 1 62 17 is_stmt 1 view .LVU75
+  62:../../Lib/compute/filter/avg_filter.cpp ****         }
+ 233              		.loc 1 62 22 is_stmt 0 view .LVU76
+ 234 009a C0ED067A 		vstr.32	s15, [r0, #24]
+ 235 009e E2E7     		b	.L15
+ 236              	.LVL11:
+ 237              	.L23:
+  57:../../Lib/compute/filter/avg_filter.cpp ****         {
+ 238              		.loc 1 57 18 view .LVU77
+ 239 00a0 0022     		movs	r2, #0
+ 240 00a2 E1E7     		b	.L11
+ 241              	.LVL12:
+ 242              	.L24:
+  57:../../Lib/compute/filter/avg_filter.cpp ****         {
+ 243              		.loc 1 57 18 view .LVU78
+ 244              	.LBE4:
+  65:../../Lib/compute/filter/avg_filter.cpp ****     }
+ 245              		.loc 1 65 9 is_stmt 1 view .LVU79
+  65:../../Lib/compute/filter/avg_filter.cpp ****     }
+ 246              		.loc 1 65 17 is_stmt 0 view .LVU80
+ 247 00a4 90ED037A 		vldr.32	s14, [r0, #12]
+  65:../../Lib/compute/filter/avg_filter.cpp ****     }
+ARM GAS  /tmp/cclCa6H6.s 			page 7
+
+
+ 248              		.loc 1 65 24 view .LVU81
+ 249 00a8 D0ED057A 		vldr.32	s15, [r0, #20]
+  65:../../Lib/compute/filter/avg_filter.cpp ****     }
+ 250              		.loc 1 65 22 view .LVU82
+ 251 00ac 37EE677A 		vsub.f32	s14, s14, s15
+  65:../../Lib/compute/filter/avg_filter.cpp ****     }
+ 252              		.loc 1 65 31 view .LVU83
+ 253 00b0 D0ED067A 		vldr.32	s15, [r0, #24]
+  65:../../Lib/compute/filter/avg_filter.cpp ****     }
+ 254              		.loc 1 65 29 view .LVU84
+ 255 00b4 37EE677A 		vsub.f32	s14, s14, s15
+  65:../../Lib/compute/filter/avg_filter.cpp ****     }
+ 256              		.loc 1 65 46 view .LVU85
+ 257 00b8 0239     		subs	r1, r1, #2
+  65:../../Lib/compute/filter/avg_filter.cpp ****     }
+ 258              		.loc 1 65 37 view .LVU86
+ 259 00ba 07EE901A 		vmov	s15, r1	@ int
+ 260 00be F8EEE77A 		vcvt.f32.s32	s15, s15
+ 261 00c2 C7EE276A 		vdiv.f32	s13, s14, s15
+  65:../../Lib/compute/filter/avg_filter.cpp ****     }
+ 262              		.loc 1 65 14 view .LVU87
+ 263 00c6 C0ED046A 		vstr.32	s13, [r0, #16]
+ 264              	.LBE3:
+ 265 00ca C9E7     		b	.L18
+ 266              	.LBE5:
+ 267              		.cfi_endproc
+ 268              	.LFE983:
+ 270              		.section	.text._ZN9AvgFilter5clearEv,"ax",%progbits
+ 271              		.align	1
+ 272              		.global	_ZN9AvgFilter5clearEv
+ 273              		.syntax unified
+ 274              		.thumb
+ 275              		.thumb_func
+ 277              	_ZN9AvgFilter5clearEv:
+ 278              	.LVL13:
+ 279              	.LFB984:
+  76:../../Lib/compute/filter/avg_filter.cpp **** 
+  77:../../Lib/compute/filter/avg_filter.cpp **** // 清空滤波器状态，重置所有内部变量，但不释放内存（保留已申请的缓冲
+  78:../../Lib/compute/filter/avg_filter.cpp **** void AvgFilter::clear(void)
+  79:../../Lib/compute/filter/avg_filter.cpp **** {
+ 280              		.loc 1 79 1 is_stmt 1 view -0
+ 281              		.cfi_startproc
+ 282              		@ args = 0, pretend = 0, frame = 0
+ 283              		@ frame_needed = 0, uses_anonymous_args = 0
+ 284              		.loc 1 79 1 is_stmt 0 view .LVU89
+ 285 0000 08B5     		push	{r3, lr}
+ 286              	.LCFI3:
+ 287              		.cfi_def_cfa_offset 8
+ 288              		.cfi_offset 3, -8
+ 289              		.cfi_offset 14, -4
+  80:../../Lib/compute/filter/avg_filter.cpp ****     _index = 0;          // 重置写入位置
+ 290              		.loc 1 80 5 is_stmt 1 view .LVU90
+ 291              		.loc 1 80 12 is_stmt 0 view .LVU91
+ 292 0002 0021     		movs	r1, #0
+ 293 0004 0172     		strb	r1, [r0, #8]
+  81:../../Lib/compute/filter/avg_filter.cpp ****     _count = 0;          // 重置数据计数
+ 294              		.loc 1 81 5 is_stmt 1 view .LVU92
+ARM GAS  /tmp/cclCa6H6.s 			page 8
+
+
+ 295              		.loc 1 81 12 is_stmt 0 view .LVU93
+ 296 0006 4172     		strb	r1, [r0, #9]
+  82:../../Lib/compute/filter/avg_filter.cpp ****     _sum = 0.f;          // 重置总和
+ 297              		.loc 1 82 5 is_stmt 1 view .LVU94
+ 298              		.loc 1 82 10 is_stmt 0 view .LVU95
+ 299 0008 0023     		movs	r3, #0
+ 300 000a C360     		str	r3, [r0, #12]	@ float
+  83:../../Lib/compute/filter/avg_filter.cpp ****     _max = 0.f;          // 重置最大值（仅用于临时计算）
+ 301              		.loc 1 83 5 is_stmt 1 view .LVU96
+ 302              		.loc 1 83 10 is_stmt 0 view .LVU97
+ 303 000c 4361     		str	r3, [r0, #20]	@ float
+  84:../../Lib/compute/filter/avg_filter.cpp ****     _min = 0.f;          // 重置最小值（仅用于临时计算）
+ 304              		.loc 1 84 5 is_stmt 1 view .LVU98
+ 305              		.loc 1 84 10 is_stmt 0 view .LVU99
+ 306 000e 8361     		str	r3, [r0, #24]	@ float
+  85:../../Lib/compute/filter/avg_filter.cpp ****     memset(pData,0,sizeof(float)*_size); // 清空缓冲区内容
+ 307              		.loc 1 85 5 is_stmt 1 view .LVU100
+ 308              		.loc 1 85 34 is_stmt 0 view .LVU101
+ 309 0010 0278     		ldrb	r2, [r0]	@ zero_extendqisi2
+ 310              		.loc 1 85 11 view .LVU102
+ 311 0012 9200     		lsls	r2, r2, #2
+ 312 0014 4068     		ldr	r0, [r0, #4]
+ 313              	.LVL14:
+ 314              		.loc 1 85 11 view .LVU103
+ 315 0016 FFF7FEFF 		bl	memset
+ 316              	.LVL15:
+  86:../../Lib/compute/filter/avg_filter.cpp **** }
+ 317              		.loc 1 86 1 view .LVU104
+ 318 001a 08BD     		pop	{r3, pc}
+ 319              		.cfi_endproc
+ 320              	.LFE984:
+ 322              		.text
+ 323              	.Letext0:
+ 324              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 325              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 326              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 327              		.file 5 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 328              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 329              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 330              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+dp
+ 331              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 332              		.file 10 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
+ 333              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 334              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 335              		.file 13 "../../Lib/compute/ex_math.hpp"
+ 336              		.file 14 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/string.h"
+ 337              		.file 15 "../../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h"
+ARM GAS  /tmp/cclCa6H6.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 avg_filter.cpp
+     /tmp/cclCa6H6.s:20     .text._ZN9AvgFilter4initEh:00000000 $t
+     /tmp/cclCa6H6.s:26     .text._ZN9AvgFilter4initEh:00000000 _ZN9AvgFilter4initEh
+     /tmp/cclCa6H6.s:106    .text._ZN9AvgFilter6filterEf:00000000 $t
+     /tmp/cclCa6H6.s:112    .text._ZN9AvgFilter6filterEf:00000000 _ZN9AvgFilter6filterEf
+     /tmp/cclCa6H6.s:271    .text._ZN9AvgFilter5clearEv:00000000 $t
+     /tmp/cclCa6H6.s:277    .text._ZN9AvgFilter5clearEv:00000000 _ZN9AvgFilter5clearEv
+
+UNDEFINED SYMBOLS
+pvPortMalloc
+memset

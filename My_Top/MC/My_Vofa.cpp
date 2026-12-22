@@ -5,8 +5,8 @@
 // 定义双缓冲区，防止连续发送时覆盖 
 #define MAX_VOFA_FLOATS 30 // 临时缓冲区，最多发送 30 个浮点数 
 #define VOFA_BUFFER_SIZE (MAX_VOFA_FLOATS * sizeof(float) + 4)  // 最多20个浮点数 + 4字节帧尾
-static uint8_t vofa_buf1[VOFA_BUFFER_SIZE];
-static uint8_t vofa_buf2[VOFA_BUFFER_SIZE];
+RAM_D1_BUF static uint8_t vofa_buf1[VOFA_BUFFER_SIZE];
+RAM_D1_BUF static uint8_t vofa_buf2[VOFA_BUFFER_SIZE];
 static uint8_t vofa_buf_sel = 0;  // 简单轮换选择
 
 static const uint8_t tail[4] = {0x00, 0x00, 0x80, 0x7F};
@@ -57,7 +57,7 @@ void Vofa_SendFireWater_VA(UART_HandleTypeDef *huart,uint16_t count, ...)//发�
 
 //2.接受部分
 VoFA_Rx vofa1 = {};
-uint8_t DMA_RxBuff[VOFA_RX_BUF_SIZE]={};
+RAM_D1_BUF uint8_t DMA_RxBuff[VOFA_RX_BUF_SIZE]={};
 
 void My_Vofa_Callback(UART_HandleTypeDef *huart, uint16_t Size)
 {

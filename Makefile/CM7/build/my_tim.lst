@@ -1,0 +1,543 @@
+ARM GAS  /tmp/cchEpyu5.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"my_tim.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/Control/my_tim.cpp"
+  19              		.section	.text._ZN6My_TimC2EP19__TIM_HandleTypeDef,"ax",%progbits
+  20              		.align	1
+  21              		.global	_ZN6My_TimC2EP19__TIM_HandleTypeDef
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_ZN6My_TimC2EP19__TIM_HandleTypeDef:
+  27              	.LVL0:
+  28              	.LFB1112:
+   1:../../My_Top/Control/my_tim.cpp **** #include "my_tim.hpp"
+   2:../../My_Top/Control/my_tim.cpp **** 
+   3:../../My_Top/Control/my_tim.cpp **** My_Tim *My_Tim::_list[4] = {nullptr};
+   4:../../My_Top/Control/my_tim.cpp **** uint8_t My_Tim::_num = 0;
+   5:../../My_Top/Control/my_tim.cpp **** 
+   6:../../My_Top/Control/my_tim.cpp **** // 全局实例：M1 绑 htim1，M2 绑 htim3
+   7:../../My_Top/Control/my_tim.cpp **** My_Tim M1_TIM(my_htim1);
+   8:../../My_Top/Control/my_tim.cpp **** My_Tim M2_TIM(my_htim3);
+   9:../../My_Top/Control/my_tim.cpp **** 
+  10:../../My_Top/Control/my_tim.cpp **** 
+  11:../../My_Top/Control/my_tim.cpp **** My_Tim::My_Tim(TIM_HandleTypeDef *htim) : _htim(htim)
+  29              		.loc 1 11 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  34              	.LBB2:
+  35              		.loc 1 11 53 is_stmt 0 view .LVU1
+  36 0000 0023     		movs	r3, #0
+  37 0002 0360     		str	r3, [r0]
+  38              		.loc 1 11 43 view .LVU2
+  39 0004 4160     		str	r1, [r0, #4]
+  40              		.loc 1 11 53 view .LVU3
+  41 0006 0381     		strh	r3, [r0, #8]	@ movhi
+  42 0008 C360     		str	r3, [r0, #12]
+  43 000a 0361     		str	r3, [r0, #16]
+  12:../../My_Top/Control/my_tim.cpp **** {
+  13:../../My_Top/Control/my_tim.cpp ****     if (_num < 4) { _list[_num++] = this; }   // 构造即注册
+  44              		.loc 1 13 5 is_stmt 1 view .LVU4
+  45              		.loc 1 13 14 is_stmt 0 view .LVU5
+ARM GAS  /tmp/cchEpyu5.s 			page 2
+
+
+  46 000c 054B     		ldr	r3, .L3
+  47 000e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+  48              		.loc 1 13 5 view .LVU6
+  49 0010 032B     		cmp	r3, #3
+  50 0012 05D8     		bhi	.L2
+  51              		.loc 1 13 21 is_stmt 1 discriminator 1 view .LVU7
+  52              		.loc 1 13 31 is_stmt 0 discriminator 1 view .LVU8
+  53 0014 591C     		adds	r1, r3, #1
+  54              	.LVL1:
+  55              		.loc 1 13 31 discriminator 1 view .LVU9
+  56 0016 034A     		ldr	r2, .L3
+  57 0018 1170     		strb	r1, [r2]
+  58              		.loc 1 13 35 discriminator 1 view .LVU10
+  59 001a 034A     		ldr	r2, .L3+4
+  60 001c 42F82300 		str	r0, [r2, r3, lsl #2]
+  61              	.LVL2:
+  62              	.L2:
+  63              		.loc 1 13 35 discriminator 1 view .LVU11
+  64              	.LBE2:
+  14:../../My_Top/Control/my_tim.cpp **** }
+  65              		.loc 1 14 1 view .LVU12
+  66 0020 7047     		bx	lr
+  67              	.L4:
+  68 0022 00BF     		.align	2
+  69              	.L3:
+  70 0024 00000000 		.word	_ZN6My_Tim4_numE
+  71 0028 00000000 		.word	_ZN6My_Tim5_listE
+  72              		.cfi_endproc
+  73              	.LFE1112:
+  75              		.global	_ZN6My_TimC1EP19__TIM_HandleTypeDef
+  76              		.thumb_set _ZN6My_TimC1EP19__TIM_HandleTypeDef,_ZN6My_TimC2EP19__TIM_HandleTypeDef
+  77              		.section	.text._Z41__static_initialization_and_destruction_0v,"ax",%progbits
+  78              		.align	1
+  79              		.syntax unified
+  80              		.thumb
+  81              		.thumb_func
+  83              	_Z41__static_initialization_and_destruction_0v:
+  84              	.LFB1267:
+  15:../../My_Top/Control/my_tim.cpp **** 
+  16:../../My_Top/Control/my_tim.cpp **** void My_Tim::init()
+  17:../../My_Top/Control/my_tim.cpp **** {
+  18:../../My_Top/Control/my_tim.cpp ****     _htim->PeriodElapsedCallback = My_Tim_Callback;   // 设置定时器周期结束回调函数
+  19:../../My_Top/Control/my_tim.cpp ****     HAL_TIM_Base_Start_IT(_htim);                      // 启动定时器周期中断
+  20:../../My_Top/Control/my_tim.cpp ****     __HAL_TIM_ENABLE_IT(_htim, TIM_IT_CC4);            // 打开 CC4 中断
+  21:../../My_Top/Control/my_tim.cpp ****     __HAL_TIM_ENABLE(_htim);                           // 启动定时器
+  22:../../My_Top/Control/my_tim.cpp **** }
+  23:../../My_Top/Control/my_tim.cpp **** 
+  24:../../My_Top/Control/my_tim.cpp **** // 静态桥接：按 htim 找到实例，转发
+  25:../../My_Top/Control/my_tim.cpp **** void My_Tim::My_Tim_Callback(TIM_HandleTypeDef *htim)
+  26:../../My_Top/Control/my_tim.cpp **** {
+  27:../../My_Top/Control/my_tim.cpp ****     for (uint8_t i = 0; i < _num; i++)
+  28:../../My_Top/Control/my_tim.cpp ****         if (_list[i] != nullptr && _list[i]->_htim == htim)
+  29:../../My_Top/Control/my_tim.cpp ****         {
+  30:../../My_Top/Control/my_tim.cpp ****             _list[i]->Tim_Callback();
+  31:../../My_Top/Control/my_tim.cpp ****             return;
+  32:../../My_Top/Control/my_tim.cpp ****         }
+  33:../../My_Top/Control/my_tim.cpp **** }
+ARM GAS  /tmp/cchEpyu5.s 			page 3
+
+
+  34:../../My_Top/Control/my_tim.cpp **** 
+  35:../../My_Top/Control/my_tim.cpp **** 
+  36:../../My_Top/Control/my_tim.cpp **** void My_Tim::Tim_Callback()
+  37:../../My_Top/Control/my_tim.cpp **** {
+  38:../../My_Top/Control/my_tim.cpp ****     _count = (_count % 16000) + 1;
+  39:../../My_Top/Control/my_tim.cpp ****     if (_count % 10 == 0) // 10次中断执行一次
+  40:../../My_Top/Control/my_tim.cpp ****     {
+  41:../../My_Top/Control/my_tim.cpp ****         start_time = HAL_System::get_tick_us(); // 获取系统时间
+  42:../../My_Top/Control/my_tim.cpp ****         time_off = start_time - last_time;
+  43:../../My_Top/Control/my_tim.cpp ****         last_time = start_time;    // 计算持续时间
+  44:../../My_Top/Control/my_tim.cpp ****     }
+  45:../../My_Top/Control/my_tim.cpp **** }
+  85              		.loc 1 45 1 is_stmt 1 view -0
+  86              		.cfi_startproc
+  87              		@ args = 0, pretend = 0, frame = 0
+  88              		@ frame_needed = 0, uses_anonymous_args = 0
+  89 0000 08B5     		push	{r3, lr}
+  90              	.LCFI0:
+  91              		.cfi_def_cfa_offset 8
+  92              		.cfi_offset 3, -8
+  93              		.cfi_offset 14, -4
+   7:../../My_Top/Control/my_tim.cpp **** My_Tim M2_TIM(my_htim3);
+  94              		.loc 1 7 23 is_stmt 0 view .LVU14
+  95 0002 0449     		ldr	r1, .L7
+  96 0004 0448     		ldr	r0, .L7+4
+  97 0006 FFF7FEFF 		bl	_ZN6My_TimC1EP19__TIM_HandleTypeDef
+  98              	.LVL3:
+   8:../../My_Top/Control/my_tim.cpp **** 
+  99              		.loc 1 8 23 view .LVU15
+ 100 000a 0449     		ldr	r1, .L7+8
+ 101 000c 0448     		ldr	r0, .L7+12
+ 102 000e FFF7FEFF 		bl	_ZN6My_TimC1EP19__TIM_HandleTypeDef
+ 103              	.LVL4:
+ 104              		.loc 1 45 1 view .LVU16
+ 105 0012 08BD     		pop	{r3, pc}
+ 106              	.L8:
+ 107              		.align	2
+ 108              	.L7:
+ 109 0014 00000000 		.word	htim1
+ 110 0018 00000000 		.word	M1_TIM
+ 111 001c 00000000 		.word	htim3
+ 112 0020 00000000 		.word	M2_TIM
+ 113              		.cfi_endproc
+ 114              	.LFE1267:
+ 116              		.section	.text._ZN6My_Tim4initEv,"ax",%progbits
+ 117              		.align	1
+ 118              		.global	_ZN6My_Tim4initEv
+ 119              		.syntax unified
+ 120              		.thumb
+ 121              		.thumb_func
+ 123              	_ZN6My_Tim4initEv:
+ 124              	.LVL5:
+ 125              	.LFB1114:
+  17:../../My_Top/Control/my_tim.cpp ****     _htim->PeriodElapsedCallback = My_Tim_Callback;   // 设置定时器周期结束回调函数
+ 126              		.loc 1 17 1 is_stmt 1 view -0
+ 127              		.cfi_startproc
+ 128              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  /tmp/cchEpyu5.s 			page 4
+
+
+ 129              		@ frame_needed = 0, uses_anonymous_args = 0
+  17:../../My_Top/Control/my_tim.cpp ****     _htim->PeriodElapsedCallback = My_Tim_Callback;   // 设置定时器周期结束回调函数
+ 130              		.loc 1 17 1 is_stmt 0 view .LVU18
+ 131 0000 10B5     		push	{r4, lr}
+ 132              	.LCFI1:
+ 133              		.cfi_def_cfa_offset 8
+ 134              		.cfi_offset 4, -8
+ 135              		.cfi_offset 14, -4
+ 136 0002 0446     		mov	r4, r0
+  18:../../My_Top/Control/my_tim.cpp ****     HAL_TIM_Base_Start_IT(_htim);                      // 启动定时器周期中断
+ 137              		.loc 1 18 5 is_stmt 1 view .LVU19
+ 138 0004 4368     		ldr	r3, [r0, #4]
+  18:../../My_Top/Control/my_tim.cpp ****     HAL_TIM_Base_Start_IT(_htim);                      // 启动定时器周期中断
+ 139              		.loc 1 18 34 is_stmt 0 view .LVU20
+ 140 0006 094A     		ldr	r2, .L11
+ 141 0008 C3F88420 		str	r2, [r3, #132]
+  19:../../My_Top/Control/my_tim.cpp ****     __HAL_TIM_ENABLE_IT(_htim, TIM_IT_CC4);            // 打开 CC4 中断
+ 142              		.loc 1 19 5 is_stmt 1 view .LVU21
+  19:../../My_Top/Control/my_tim.cpp ****     __HAL_TIM_ENABLE_IT(_htim, TIM_IT_CC4);            // 打开 CC4 中断
+ 143              		.loc 1 19 26 is_stmt 0 view .LVU22
+ 144 000c 4068     		ldr	r0, [r0, #4]
+ 145              	.LVL6:
+  19:../../My_Top/Control/my_tim.cpp ****     __HAL_TIM_ENABLE_IT(_htim, TIM_IT_CC4);            // 打开 CC4 中断
+ 146              		.loc 1 19 26 view .LVU23
+ 147 000e FFF7FEFF 		bl	HAL_TIM_Base_Start_IT
+ 148              	.LVL7:
+  20:../../My_Top/Control/my_tim.cpp ****     __HAL_TIM_ENABLE(_htim);                           // 启动定时器
+ 149              		.loc 1 20 5 is_stmt 1 view .LVU24
+ 150 0012 6368     		ldr	r3, [r4, #4]
+ 151 0014 1A68     		ldr	r2, [r3]
+ 152 0016 D368     		ldr	r3, [r2, #12]
+ 153 0018 43F01003 		orr	r3, r3, #16
+ 154 001c D360     		str	r3, [r2, #12]
+  21:../../My_Top/Control/my_tim.cpp **** }
+ 155              		.loc 1 21 5 view .LVU25
+ 156 001e 6368     		ldr	r3, [r4, #4]
+ 157 0020 1A68     		ldr	r2, [r3]
+ 158 0022 1368     		ldr	r3, [r2]
+ 159 0024 43F00103 		orr	r3, r3, #1
+ 160 0028 1360     		str	r3, [r2]
+  22:../../My_Top/Control/my_tim.cpp **** 
+ 161              		.loc 1 22 1 is_stmt 0 view .LVU26
+ 162 002a 10BD     		pop	{r4, pc}
+ 163              	.LVL8:
+ 164              	.L12:
+  22:../../My_Top/Control/my_tim.cpp **** 
+ 165              		.loc 1 22 1 view .LVU27
+ 166              		.align	2
+ 167              	.L11:
+ 168 002c 00000000 		.word	_ZN6My_Tim15My_Tim_CallbackEP19__TIM_HandleTypeDef
+ 169              		.cfi_endproc
+ 170              	.LFE1114:
+ 172              		.section	.text._ZN6My_Tim12Tim_CallbackEv,"ax",%progbits
+ 173              		.align	1
+ 174              		.global	_ZN6My_Tim12Tim_CallbackEv
+ 175              		.syntax unified
+ 176              		.thumb
+ARM GAS  /tmp/cchEpyu5.s 			page 5
+
+
+ 177              		.thumb_func
+ 179              	_ZN6My_Tim12Tim_CallbackEv:
+ 180              	.LVL9:
+ 181              	.LFB1116:
+  37:../../My_Top/Control/my_tim.cpp ****     _count = (_count % 16000) + 1;
+ 182              		.loc 1 37 1 is_stmt 1 view -0
+ 183              		.cfi_startproc
+ 184              		@ args = 0, pretend = 0, frame = 0
+ 185              		@ frame_needed = 0, uses_anonymous_args = 0
+  38:../../My_Top/Control/my_tim.cpp ****     if (_count % 10 == 0) // 10次中断执行一次
+ 186              		.loc 1 38 5 view .LVU29
+  38:../../My_Top/Control/my_tim.cpp ****     if (_count % 10 == 0) // 10次中断执行一次
+ 187              		.loc 1 38 15 is_stmt 0 view .LVU30
+ 188 0000 0389     		ldrh	r3, [r0, #8]
+  38:../../My_Top/Control/my_tim.cpp ****     if (_count % 10 == 0) // 10次中断执行一次
+ 189              		.loc 1 38 22 view .LVU31
+ 190 0002 104A     		ldr	r2, .L20
+ 191 0004 A2FB0312 		umull	r1, r2, r2, r3
+ 192 0008 920A     		lsrs	r2, r2, #10
+ 193 000a 4FF47A51 		mov	r1, #16000
+ 194 000e 01FB1233 		mls	r3, r1, r2, r3
+ 195 0012 9BB2     		uxth	r3, r3
+  38:../../My_Top/Control/my_tim.cpp ****     if (_count % 10 == 0) // 10次中断执行一次
+ 196              		.loc 1 38 31 view .LVU32
+ 197 0014 0133     		adds	r3, r3, #1
+ 198 0016 9BB2     		uxth	r3, r3
+  38:../../My_Top/Control/my_tim.cpp ****     if (_count % 10 == 0) // 10次中断执行一次
+ 199              		.loc 1 38 12 view .LVU33
+ 200 0018 0381     		strh	r3, [r0, #8]	@ movhi
+  39:../../My_Top/Control/my_tim.cpp ****     {
+ 201              		.loc 1 39 5 is_stmt 1 view .LVU34
+  39:../../My_Top/Control/my_tim.cpp ****     {
+ 202              		.loc 1 39 16 is_stmt 0 view .LVU35
+ 203 001a 0B4A     		ldr	r2, .L20+4
+ 204 001c A2FB0312 		umull	r1, r2, r2, r3
+ 205 0020 D208     		lsrs	r2, r2, #3
+ 206 0022 02EB8202 		add	r2, r2, r2, lsl #2
+ 207 0026 A3EB4203 		sub	r3, r3, r2, lsl #1
+ 208 002a 9BB2     		uxth	r3, r3
+  39:../../My_Top/Control/my_tim.cpp ****     {
+ 209              		.loc 1 39 5 view .LVU36
+ 210 002c 03B1     		cbz	r3, .L19
+ 211 002e 7047     		bx	lr
+ 212              	.L19:
+  37:../../My_Top/Control/my_tim.cpp ****     _count = (_count % 16000) + 1;
+ 213              		.loc 1 37 1 view .LVU37
+ 214 0030 10B5     		push	{r4, lr}
+ 215              	.LCFI2:
+ 216              		.cfi_def_cfa_offset 8
+ 217              		.cfi_offset 4, -8
+ 218              		.cfi_offset 14, -4
+ 219 0032 0446     		mov	r4, r0
+  41:../../My_Top/Control/my_tim.cpp ****         time_off = start_time - last_time;
+ 220              		.loc 1 41 9 is_stmt 1 view .LVU38
+  41:../../My_Top/Control/my_tim.cpp ****         time_off = start_time - last_time;
+ 221              		.loc 1 41 45 is_stmt 0 view .LVU39
+ 222 0034 FFF7FEFF 		bl	_ZN10HAL_System11get_tick_usEv
+ARM GAS  /tmp/cchEpyu5.s 			page 6
+
+
+ 223              	.LVL10:
+  41:../../My_Top/Control/my_tim.cpp ****         time_off = start_time - last_time;
+ 224              		.loc 1 41 20 discriminator 1 view .LVU40
+ 225 0038 E060     		str	r0, [r4, #12]
+  42:../../My_Top/Control/my_tim.cpp ****         last_time = start_time;    // 计算持续时间
+ 226              		.loc 1 42 9 is_stmt 1 view .LVU41
+  42:../../My_Top/Control/my_tim.cpp ****         last_time = start_time;    // 计算持续时间
+ 227              		.loc 1 42 33 is_stmt 0 view .LVU42
+ 228 003a 2369     		ldr	r3, [r4, #16]
+  42:../../My_Top/Control/my_tim.cpp ****         last_time = start_time;    // 计算持续时间
+ 229              		.loc 1 42 31 view .LVU43
+ 230 003c C31A     		subs	r3, r0, r3
+  42:../../My_Top/Control/my_tim.cpp ****         last_time = start_time;    // 计算持续时间
+ 231              		.loc 1 42 18 view .LVU44
+ 232 003e 2360     		str	r3, [r4]
+  43:../../My_Top/Control/my_tim.cpp ****     }
+ 233              		.loc 1 43 9 is_stmt 1 view .LVU45
+  43:../../My_Top/Control/my_tim.cpp ****     }
+ 234              		.loc 1 43 19 is_stmt 0 view .LVU46
+ 235 0040 2061     		str	r0, [r4, #16]
+ 236              		.loc 1 45 1 view .LVU47
+ 237 0042 10BD     		pop	{r4, pc}
+ 238              	.LVL11:
+ 239              	.L21:
+ 240              		.loc 1 45 1 view .LVU48
+ 241              		.align	2
+ 242              	.L20:
+ 243 0044 D34D6210 		.word	274877907
+ 244 0048 CDCCCCCC 		.word	-858993459
+ 245              		.cfi_endproc
+ 246              	.LFE1116:
+ 248              		.section	.text._ZN6My_Tim15My_Tim_CallbackEP19__TIM_HandleTypeDef,"ax",%progbits
+ 249              		.align	1
+ 250              		.global	_ZN6My_Tim15My_Tim_CallbackEP19__TIM_HandleTypeDef
+ 251              		.syntax unified
+ 252              		.thumb
+ 253              		.thumb_func
+ 255              	_ZN6My_Tim15My_Tim_CallbackEP19__TIM_HandleTypeDef:
+ 256              	.LVL12:
+ 257              	.LFB1115:
+  26:../../My_Top/Control/my_tim.cpp ****     for (uint8_t i = 0; i < _num; i++)
+ 258              		.loc 1 26 1 is_stmt 1 view -0
+ 259              		.cfi_startproc
+ 260              		@ args = 0, pretend = 0, frame = 0
+ 261              		@ frame_needed = 0, uses_anonymous_args = 0
+  26:../../My_Top/Control/my_tim.cpp ****     for (uint8_t i = 0; i < _num; i++)
+ 262              		.loc 1 26 1 is_stmt 0 view .LVU50
+ 263 0000 08B5     		push	{r3, lr}
+ 264              	.LCFI3:
+ 265              		.cfi_def_cfa_offset 8
+ 266              		.cfi_offset 3, -8
+ 267              		.cfi_offset 14, -4
+ 268 0002 0146     		mov	r1, r0
+  27:../../My_Top/Control/my_tim.cpp ****         if (_list[i] != nullptr && _list[i]->_htim == htim)
+ 269              		.loc 1 27 5 is_stmt 1 view .LVU51
+ 270              	.LVL13:
+ 271              	.LBB3:
+ARM GAS  /tmp/cchEpyu5.s 			page 7
+
+
+  27:../../My_Top/Control/my_tim.cpp ****         if (_list[i] != nullptr && _list[i]->_htim == htim)
+ 272              		.loc 1 27 18 is_stmt 0 view .LVU52
+ 273 0004 0023     		movs	r3, #0
+  27:../../My_Top/Control/my_tim.cpp ****         if (_list[i] != nullptr && _list[i]->_htim == htim)
+ 274              		.loc 1 27 5 view .LVU53
+ 275 0006 01E0     		b	.L23
+ 276              	.LVL14:
+ 277              	.L24:
+  27:../../My_Top/Control/my_tim.cpp ****         if (_list[i] != nullptr && _list[i]->_htim == htim)
+ 278              		.loc 1 27 5 is_stmt 1 discriminator 2 view .LVU54
+ 279 0008 0133     		adds	r3, r3, #1
+ 280              	.LVL15:
+  27:../../My_Top/Control/my_tim.cpp ****         if (_list[i] != nullptr && _list[i]->_htim == htim)
+ 281              		.loc 1 27 5 is_stmt 0 discriminator 2 view .LVU55
+ 282 000a DBB2     		uxtb	r3, r3
+ 283              	.LVL16:
+ 284              	.L23:
+  27:../../My_Top/Control/my_tim.cpp ****         if (_list[i] != nullptr && _list[i]->_htim == htim)
+ 285              		.loc 1 27 27 is_stmt 1 discriminator 1 view .LVU56
+ 286 000c 074A     		ldr	r2, .L28
+ 287 000e 1278     		ldrb	r2, [r2]	@ zero_extendqisi2
+ 288 0010 9A42     		cmp	r2, r3
+ 289 0012 09D9     		bls	.L22
+  28:../../My_Top/Control/my_tim.cpp ****         {
+ 290              		.loc 1 28 9 view .LVU57
+  28:../../My_Top/Control/my_tim.cpp ****         {
+ 291              		.loc 1 28 20 is_stmt 0 view .LVU58
+ 292 0014 064A     		ldr	r2, .L28+4
+ 293 0016 52F82300 		ldr	r0, [r2, r3, lsl #2]
+  28:../../My_Top/Control/my_tim.cpp ****         {
+ 294              		.loc 1 28 9 view .LVU59
+ 295 001a 0028     		cmp	r0, #0
+ 296 001c F4D0     		beq	.L24
+  28:../../My_Top/Control/my_tim.cpp ****         {
+ 297              		.loc 1 28 46 discriminator 1 view .LVU60
+ 298 001e 4268     		ldr	r2, [r0, #4]
+  28:../../My_Top/Control/my_tim.cpp ****         {
+ 299              		.loc 1 28 33 discriminator 1 view .LVU61
+ 300 0020 8A42     		cmp	r2, r1
+ 301 0022 F1D1     		bne	.L24
+  30:../../My_Top/Control/my_tim.cpp ****             return;
+ 302              		.loc 1 30 13 is_stmt 1 view .LVU62
+  30:../../My_Top/Control/my_tim.cpp ****             return;
+ 303              		.loc 1 30 35 is_stmt 0 view .LVU63
+ 304 0024 FFF7FEFF 		bl	_ZN6My_Tim12Tim_CallbackEv
+ 305              	.LVL17:
+  31:../../My_Top/Control/my_tim.cpp ****         }
+ 306              		.loc 1 31 13 is_stmt 1 view .LVU64
+ 307              	.L22:
+  31:../../My_Top/Control/my_tim.cpp ****         }
+ 308              		.loc 1 31 13 is_stmt 0 view .LVU65
+ 309              	.LBE3:
+  33:../../My_Top/Control/my_tim.cpp **** 
+ 310              		.loc 1 33 1 view .LVU66
+ 311 0028 08BD     		pop	{r3, pc}
+ 312              	.L29:
+ 313 002a 00BF     		.align	2
+ARM GAS  /tmp/cchEpyu5.s 			page 8
+
+
+ 314              	.L28:
+ 315 002c 00000000 		.word	_ZN6My_Tim4_numE
+ 316 0030 00000000 		.word	_ZN6My_Tim5_listE
+ 317              		.cfi_endproc
+ 318              	.LFE1115:
+ 320              		.section	.text._GLOBAL__sub_I__ZN6My_Tim5_listE,"ax",%progbits
+ 321              		.align	1
+ 322              		.syntax unified
+ 323              		.thumb
+ 324              		.thumb_func
+ 326              	_GLOBAL__sub_I__ZN6My_Tim5_listE:
+ 327              	.LFB1268:
+ 328              		.loc 1 45 1 is_stmt 1 view -0
+ 329              		.cfi_startproc
+ 330              		@ args = 0, pretend = 0, frame = 0
+ 331              		@ frame_needed = 0, uses_anonymous_args = 0
+ 332 0000 08B5     		push	{r3, lr}
+ 333              	.LCFI4:
+ 334              		.cfi_def_cfa_offset 8
+ 335              		.cfi_offset 3, -8
+ 336              		.cfi_offset 14, -4
+ 337              		.loc 1 45 1 is_stmt 0 view .LVU68
+ 338 0002 FFF7FEFF 		bl	_Z41__static_initialization_and_destruction_0v
+ 339              	.LVL18:
+ 340 0006 08BD     		pop	{r3, pc}
+ 341              		.cfi_endproc
+ 342              	.LFE1268:
+ 344              		.section	.init_array,"aw",%init_array
+ 345              		.align	2
+ 346 0000 00000000 		.word	_GLOBAL__sub_I__ZN6My_Tim5_listE(target1)
+ 347              		.global	M2_TIM
+ 348              		.section	.bss.M2_TIM,"aw",%nobits
+ 349              		.align	2
+ 352              	M2_TIM:
+ 353 0000 00000000 		.space	20
+ 353      00000000 
+ 353      00000000 
+ 353      00000000 
+ 353      00000000 
+ 354              		.global	M1_TIM
+ 355              		.section	.bss.M1_TIM,"aw",%nobits
+ 356              		.align	2
+ 359              	M1_TIM:
+ 360 0000 00000000 		.space	20
+ 360      00000000 
+ 360      00000000 
+ 360      00000000 
+ 360      00000000 
+ 361              		.global	_ZN6My_Tim4_numE
+ 362              		.section	.bss._ZN6My_Tim4_numE,"aw",%nobits
+ 365              	_ZN6My_Tim4_numE:
+ 366 0000 00       		.space	1
+ 367              		.global	_ZN6My_Tim5_listE
+ 368              		.section	.bss._ZN6My_Tim5_listE,"aw",%nobits
+ 369              		.align	2
+ 372              	_ZN6My_Tim5_listE:
+ 373 0000 00000000 		.space	16
+ARM GAS  /tmp/cchEpyu5.s 			page 9
+
+
+ 373      00000000 
+ 373      00000000 
+ 373      00000000 
+ 374              		.text
+ 375              	.Letext0:
+ 376              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 377              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 378              		.file 4 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 379              		.file 5 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 380              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 381              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 382              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 383              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+dp
+ 384              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 385              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 386              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 387              		.file 13 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 388              		.file 14 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 389              		.file 15 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+ 390              		.file 16 "../../CM7/Core/Inc/tim.h"
+ 391              		.file 17 "../../My_Top/System/HAL_System.hpp"
+ 392              		.file 18 "../../My_Top/Control/my_tim.hpp"
+ARM GAS  /tmp/cchEpyu5.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 my_tim.cpp
+     /tmp/cchEpyu5.s:20     .text._ZN6My_TimC2EP19__TIM_HandleTypeDef:00000000 $t
+     /tmp/cchEpyu5.s:26     .text._ZN6My_TimC2EP19__TIM_HandleTypeDef:00000000 _ZN6My_TimC2EP19__TIM_HandleTypeDef
+     /tmp/cchEpyu5.s:70     .text._ZN6My_TimC2EP19__TIM_HandleTypeDef:00000024 $d
+     /tmp/cchEpyu5.s:365    .bss._ZN6My_Tim4_numE:00000000 _ZN6My_Tim4_numE
+     /tmp/cchEpyu5.s:372    .bss._ZN6My_Tim5_listE:00000000 _ZN6My_Tim5_listE
+     /tmp/cchEpyu5.s:26     .text._ZN6My_TimC2EP19__TIM_HandleTypeDef:00000000 _ZN6My_TimC1EP19__TIM_HandleTypeDef
+     /tmp/cchEpyu5.s:78     .text._Z41__static_initialization_and_destruction_0v:00000000 $t
+     /tmp/cchEpyu5.s:83     .text._Z41__static_initialization_and_destruction_0v:00000000 _Z41__static_initialization_and_destruction_0v
+     /tmp/cchEpyu5.s:109    .text._Z41__static_initialization_and_destruction_0v:00000014 $d
+     /tmp/cchEpyu5.s:359    .bss.M1_TIM:00000000 M1_TIM
+     /tmp/cchEpyu5.s:352    .bss.M2_TIM:00000000 M2_TIM
+     /tmp/cchEpyu5.s:117    .text._ZN6My_Tim4initEv:00000000 $t
+     /tmp/cchEpyu5.s:123    .text._ZN6My_Tim4initEv:00000000 _ZN6My_Tim4initEv
+     /tmp/cchEpyu5.s:168    .text._ZN6My_Tim4initEv:0000002c $d
+     /tmp/cchEpyu5.s:255    .text._ZN6My_Tim15My_Tim_CallbackEP19__TIM_HandleTypeDef:00000000 _ZN6My_Tim15My_Tim_CallbackEP19__TIM_HandleTypeDef
+     /tmp/cchEpyu5.s:173    .text._ZN6My_Tim12Tim_CallbackEv:00000000 $t
+     /tmp/cchEpyu5.s:179    .text._ZN6My_Tim12Tim_CallbackEv:00000000 _ZN6My_Tim12Tim_CallbackEv
+     /tmp/cchEpyu5.s:243    .text._ZN6My_Tim12Tim_CallbackEv:00000044 $d
+     /tmp/cchEpyu5.s:249    .text._ZN6My_Tim15My_Tim_CallbackEP19__TIM_HandleTypeDef:00000000 $t
+     /tmp/cchEpyu5.s:315    .text._ZN6My_Tim15My_Tim_CallbackEP19__TIM_HandleTypeDef:0000002c $d
+     /tmp/cchEpyu5.s:321    .text._GLOBAL__sub_I__ZN6My_Tim5_listE:00000000 $t
+     /tmp/cchEpyu5.s:326    .text._GLOBAL__sub_I__ZN6My_Tim5_listE:00000000 _GLOBAL__sub_I__ZN6My_Tim5_listE
+     /tmp/cchEpyu5.s:345    .init_array:00000000 $d
+     /tmp/cchEpyu5.s:349    .bss.M2_TIM:00000000 $d
+     /tmp/cchEpyu5.s:356    .bss.M1_TIM:00000000 $d
+     /tmp/cchEpyu5.s:366    .bss._ZN6My_Tim4_numE:00000000 $d
+     /tmp/cchEpyu5.s:369    .bss._ZN6My_Tim5_listE:00000000 $d
+
+UNDEFINED SYMBOLS
+htim1
+htim3
+HAL_TIM_Base_Start_IT
+_ZN10HAL_System11get_tick_usEv

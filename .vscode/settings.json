@@ -1,5 +1,6 @@
 {
     "cmake.sourceDirectory": "/home/zgj/servo_project/zgj_project/STM32H747XIH6_Test/Drivers/CMSIS/NN",
     "cortex-debug.armToolchainPath": "/opt/arm-gnu-toolchain-14.2/bin",
-    "cortex-debug.openocdPath": "/usr/bin/openocd"
+    "cortex-debug.openocdPath": "/usr/bin/openocd",
+    "cortex-debug.variableUseNaturalFormat": false
 }

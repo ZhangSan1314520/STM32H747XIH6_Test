@@ -2,7 +2,7 @@
 
 
 
-uint8_t Boot_DMA_RxBuff[50]={};
+RAM_D1_BUF uint8_t Boot_DMA_RxBuff[50]={};
 volatile uint32_t RX_CNT_ALL = 0;
 
 void My_Bootloader_Callback(UART_HandleTypeDef *huart, uint16_t Size)

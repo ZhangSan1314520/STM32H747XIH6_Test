@@ -1,0 +1,999 @@
+ARM GAS  /tmp/ccppVwrx.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"parameter.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../Lib/parameter/parameter.cpp"
+  19              		.section	.text._ZN9Parameter4initEiP12param_init_t,"ax",%progbits
+  20              		.align	1
+  21              		.global	_ZN9Parameter4initEiP12param_init_t
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_ZN9Parameter4initEiP12param_init_t:
+  27              	.LVL0:
+  28              	.LFB988:
+   1:../../Lib/parameter/parameter.cpp **** #include "parameter.hpp"
+   2:../../Lib/parameter/parameter.cpp **** 
+   3:../../Lib/parameter/parameter.cpp **** void Parameter::init(int index, param_init_t pi)
+   4:../../Lib/parameter/parameter.cpp **** {
+   5:../../Lib/parameter/parameter.cpp ****     init(index, &pi);
+   6:../../Lib/parameter/parameter.cpp **** }
+   7:../../Lib/parameter/parameter.cpp **** 
+   8:../../Lib/parameter/parameter.cpp **** void Parameter::init(int index, param_init_t *pi)
+   9:../../Lib/parameter/parameter.cpp **** {
+  29              		.loc 1 9 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  10:../../Lib/parameter/parameter.cpp ****     _index = index;
+  34              		.loc 1 10 5 view .LVU1
+  35              		.loc 1 10 12 is_stmt 0 view .LVU2
+  36 0000 0160     		str	r1, [r0]
+  11:../../Lib/parameter/parameter.cpp ****     _id = pi->id;
+  37              		.loc 1 11 5 is_stmt 1 view .LVU3
+  38              		.loc 1 11 15 is_stmt 0 view .LVU4
+  39 0002 1368     		ldr	r3, [r2]
+  40              		.loc 1 11 9 view .LVU5
+  41 0004 4360     		str	r3, [r0, #4]
+  12:../../Lib/parameter/parameter.cpp ****     _type = pi->type;
+  42              		.loc 1 12 5 is_stmt 1 view .LVU6
+  43              		.loc 1 12 17 is_stmt 0 view .LVU7
+  44 0006 1379     		ldrb	r3, [r2, #4]	@ zero_extendqisi2
+  45              		.loc 1 12 11 view .LVU8
+  46 0008 0372     		strb	r3, [r0, #8]
+ARM GAS  /tmp/ccppVwrx.s 			page 2
+
+
+  13:../../Lib/parameter/parameter.cpp ****     _dest_ptr = pi->dest_ptr;
+  47              		.loc 1 13 5 is_stmt 1 view .LVU9
+  48              		.loc 1 13 21 is_stmt 0 view .LVU10
+  49 000a 9368     		ldr	r3, [r2, #8]
+  50              		.loc 1 13 15 view .LVU11
+  51 000c 0361     		str	r3, [r0, #16]
+  14:../../Lib/parameter/parameter.cpp ****     _default_value = pi->default_value;
+  52              		.loc 1 14 5 is_stmt 1 view .LVU12
+  53              		.loc 1 14 26 is_stmt 0 view .LVU13
+  54 000e D368     		ldr	r3, [r2, #12]	@ float
+  55              		.loc 1 14 20 view .LVU14
+  56 0010 4361     		str	r3, [r0, #20]	@ float
+  15:../../Lib/parameter/parameter.cpp ****     _min_value = pi->min_value;
+  57              		.loc 1 15 5 is_stmt 1 view .LVU15
+  58              		.loc 1 15 22 is_stmt 0 view .LVU16
+  59 0012 1369     		ldr	r3, [r2, #16]	@ float
+  60              		.loc 1 15 16 view .LVU17
+  61 0014 8361     		str	r3, [r0, #24]	@ float
+  16:../../Lib/parameter/parameter.cpp ****     _max_value = pi->max_value;
+  62              		.loc 1 16 5 is_stmt 1 view .LVU18
+  63              		.loc 1 16 22 is_stmt 0 view .LVU19
+  64 0016 5369     		ldr	r3, [r2, #20]	@ float
+  65              		.loc 1 16 16 view .LVU20
+  66 0018 C361     		str	r3, [r0, #28]	@ float
+  17:../../Lib/parameter/parameter.cpp ****     _step = pi->step;
+  67              		.loc 1 17 5 is_stmt 1 view .LVU21
+  68              		.loc 1 17 17 is_stmt 0 view .LVU22
+  69 001a 9369     		ldr	r3, [r2, #24]	@ float
+  70              		.loc 1 17 11 view .LVU23
+  71 001c 0362     		str	r3, [r0, #32]	@ float
+  18:../../Lib/parameter/parameter.cpp **** #if PARAM_USE_CN_DESCRIPTION
+  19:../../Lib/parameter/parameter.cpp ****     _description = pi->desc_cn;
+  72              		.loc 1 19 5 is_stmt 1 view .LVU24
+  73              		.loc 1 19 24 is_stmt 0 view .LVU25
+  74 001e 136A     		ldr	r3, [r2, #32]
+  75              		.loc 1 19 18 view .LVU26
+  76 0020 4362     		str	r3, [r0, #36]
+  20:../../Lib/parameter/parameter.cpp **** #else
+  21:../../Lib/parameter/parameter.cpp ****     _description = pi->description;
+  22:../../Lib/parameter/parameter.cpp **** #endif
+  23:../../Lib/parameter/parameter.cpp **** }
+  77              		.loc 1 23 1 view .LVU27
+  78 0022 7047     		bx	lr
+  79              		.cfi_endproc
+  80              	.LFE988:
+  82              		.section	.text._ZN9Parameter4initEi12param_init_t,"ax",%progbits
+  83              		.align	1
+  84              		.global	_ZN9Parameter4initEi12param_init_t
+  85              		.syntax unified
+  86              		.thumb
+  87              		.thumb_func
+  89              	_ZN9Parameter4initEi12param_init_t:
+  90              	.LVL1:
+  91              	.LFB987:
+   4:../../Lib/parameter/parameter.cpp ****     init(index, &pi);
+  92              		.loc 1 4 1 is_stmt 1 view -0
+  93              		.cfi_startproc
+ARM GAS  /tmp/ccppVwrx.s 			page 3
+
+
+  94              		@ args = 36, pretend = 8, frame = 0
+  95              		@ frame_needed = 0, uses_anonymous_args = 0
+   4:../../Lib/parameter/parameter.cpp ****     init(index, &pi);
+  96              		.loc 1 4 1 is_stmt 0 view .LVU29
+  97 0000 82B0     		sub	sp, sp, #8
+  98              	.LCFI0:
+  99              		.cfi_def_cfa_offset 8
+ 100 0002 08B5     		push	{r3, lr}
+ 101              	.LCFI1:
+ 102              		.cfi_def_cfa_offset 16
+ 103              		.cfi_offset 3, -16
+ 104              		.cfi_offset 14, -12
+ 105 0004 0DF1080C 		add	ip, sp, #8
+ 106 0008 8CE80C00 		stm	ip, {r2, r3}
+   5:../../Lib/parameter/parameter.cpp **** }
+ 107              		.loc 1 5 5 is_stmt 1 view .LVU30
+   5:../../Lib/parameter/parameter.cpp **** }
+ 108              		.loc 1 5 9 is_stmt 0 view .LVU31
+ 109 000c 6246     		mov	r2, ip
+ 110 000e FFF7FEFF 		bl	_ZN9Parameter4initEiP12param_init_t
+ 111              	.LVL2:
+   6:../../Lib/parameter/parameter.cpp **** 
+ 112              		.loc 1 6 1 view .LVU32
+ 113 0012 BDE80840 		pop	{r3, lr}
+ 114              	.LCFI2:
+ 115              		.cfi_restore 14
+ 116              		.cfi_restore 3
+ 117              		.cfi_def_cfa_offset 8
+ 118 0016 02B0     		add	sp, sp, #8
+ 119              	.LCFI3:
+ 120              		.cfi_def_cfa_offset 0
+ 121 0018 7047     		bx	lr
+ 122              		.cfi_endproc
+ 123              	.LFE987:
+ 125              		.section	.text._ZN9Parameter6updateEf,"ax",%progbits
+ 126              		.align	1
+ 127              		.global	_ZN9Parameter6updateEf
+ 128              		.syntax unified
+ 129              		.thumb
+ 130              		.thumb_func
+ 132              	_ZN9Parameter6updateEf:
+ 133              	.LVL3:
+ 134              	.LFB989:
+  24:../../Lib/parameter/parameter.cpp **** 
+  25:../../Lib/parameter/parameter.cpp **** void Parameter::update(float value)
+  26:../../Lib/parameter/parameter.cpp **** {
+ 135              		.loc 1 26 1 is_stmt 1 view -0
+ 136              		.cfi_startproc
+ 137              		@ args = 0, pretend = 0, frame = 0
+ 138              		@ frame_needed = 0, uses_anonymous_args = 0
+ 139              		@ link register save eliminated.
+  27:../../Lib/parameter/parameter.cpp ****     _value = constraint_value(value, _min_value, _max_value);
+ 140              		.loc 1 27 5 view .LVU34
+ 141              		.loc 1 27 14 is_stmt 0 view .LVU35
+ 142 0000 D0ED067A 		vldr.32	s15, [r0, #24]
+ 143 0004 F4EEC07A 		vcmpe.f32	s15, s0
+ 144 0008 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ARM GAS  /tmp/ccppVwrx.s 			page 4
+
+
+ 145 000c 08DC     		bgt	.L5
+ 146              		.loc 1 27 14 discriminator 2 view .LVU36
+ 147 000e D0ED077A 		vldr.32	s15, [r0, #28]
+ 148 0012 F4EEC07A 		vcmpe.f32	s15, s0
+ 149 0016 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 150 001a 01D4     		bmi	.L5
+ 151              		.loc 1 27 14 discriminator 5 view .LVU37
+ 152 001c F0EE407A 		vmov.f32	s15, s0
+ 153              	.L5:
+ 154              		.loc 1 27 12 discriminator 8 view .LVU38
+ 155 0020 C0ED037A 		vstr.32	s15, [r0, #12]
+  28:../../Lib/parameter/parameter.cpp **** }
+ 156              		.loc 1 28 1 view .LVU39
+ 157 0024 7047     		bx	lr
+ 158              		.cfi_endproc
+ 159              	.LFE989:
+ 161              		.section	.text._ZN9Parameter4loadEv,"ax",%progbits
+ 162              		.align	1
+ 163              		.global	_ZN9Parameter4loadEv
+ 164              		.syntax unified
+ 165              		.thumb
+ 166              		.thumb_func
+ 168              	_ZN9Parameter4loadEv:
+ 169              	.LVL4:
+ 170              	.LFB990:
+  29:../../Lib/parameter/parameter.cpp **** 
+  30:../../Lib/parameter/parameter.cpp **** bool Parameter::load(void)
+  31:../../Lib/parameter/parameter.cpp **** {
+ 171              		.loc 1 31 1 is_stmt 1 view -0
+ 172              		.cfi_startproc
+ 173              		@ args = 0, pretend = 0, frame = 0
+ 174              		@ frame_needed = 0, uses_anonymous_args = 0
+ 175              		.loc 1 31 1 is_stmt 0 view .LVU41
+ 176 0000 10B5     		push	{r4, lr}
+ 177              	.LCFI4:
+ 178              		.cfi_def_cfa_offset 8
+ 179              		.cfi_offset 4, -8
+ 180              		.cfi_offset 14, -4
+  32:../../Lib/parameter/parameter.cpp ****     if (_dest_ptr == nullptr)
+ 181              		.loc 1 32 5 is_stmt 1 view .LVU42
+ 182              		.loc 1 32 9 is_stmt 0 view .LVU43
+ 183 0002 0469     		ldr	r4, [r0, #16]
+ 184              		.loc 1 32 5 view .LVU44
+ 185 0004 002C     		cmp	r4, #0
+ 186 0006 58D0     		beq	.L19
+  33:../../Lib/parameter/parameter.cpp ****         return false;
+  34:../../Lib/parameter/parameter.cpp **** 
+  35:../../Lib/parameter/parameter.cpp ****     switch (_type)
+ 187              		.loc 1 35 5 is_stmt 1 view .LVU45
+ 188              		.loc 1 35 13 is_stmt 0 view .LVU46
+ 189 0008 037A     		ldrb	r3, [r0, #8]	@ zero_extendqisi2
+ 190              		.loc 1 35 5 view .LVU47
+ 191 000a 013B     		subs	r3, r3, #1
+ 192 000c 092B     		cmp	r3, #9
+ 193 000e 56D8     		bhi	.L20
+ 194 0010 DFE803F0 		tbb	[pc, r3]
+ 195              	.L9:
+ARM GAS  /tmp/ccppVwrx.s 			page 5
+
+
+ 196 0014 05       		.byte	(.L18-.L9)/2
+ 197 0015 0E       		.byte	(.L17-.L9)/2
+ 198 0016 17       		.byte	(.L16-.L9)/2
+ 199 0017 20       		.byte	(.L15-.L9)/2
+ 200 0018 29       		.byte	(.L14-.L9)/2
+ 201 0019 31       		.byte	(.L13-.L9)/2
+ 202 001a 39       		.byte	(.L12-.L9)/2
+ 203 001b 40       		.byte	(.L11-.L9)/2
+ 204 001c 47       		.byte	(.L10-.L9)/2
+ 205 001d 4B       		.byte	(.L8-.L9)/2
+ 206              		.p2align 1
+ 207              	.L18:
+  36:../../Lib/parameter/parameter.cpp ****     {
+  37:../../Lib/parameter/parameter.cpp ****     case Param_Type::U8: /* uint8_t type */
+ 208              		.loc 1 37 5 is_stmt 1 view .LVU48
+  38:../../Lib/parameter/parameter.cpp ****         *(uint8_t *)_dest_ptr = (uint8_t)_value;
+ 209              		.loc 1 38 9 view .LVU49
+ 210              		.loc 1 38 42 is_stmt 0 view .LVU50
+ 211 001e D0ED037A 		vldr.32	s15, [r0, #12]
+ 212              		.loc 1 38 33 view .LVU51
+ 213 0022 FCEEE77A 		vcvt.u32.f32	s15, s15
+ 214 0026 17EE903A 		vmov	r3, s15	@ int
+ 215              		.loc 1 38 31 view .LVU52
+ 216 002a 2370     		strb	r3, [r4]
+  39:../../Lib/parameter/parameter.cpp ****         break;
+ 217              		.loc 1 39 9 is_stmt 1 view .LVU53
+  40:../../Lib/parameter/parameter.cpp ****     case Param_Type::I8: /* int8_t type */
+  41:../../Lib/parameter/parameter.cpp ****         *(int8_t *)_dest_ptr = (int8_t)_value;
+  42:../../Lib/parameter/parameter.cpp ****         break;
+  43:../../Lib/parameter/parameter.cpp ****     case Param_Type::U16: /* uint16_t type */
+  44:../../Lib/parameter/parameter.cpp ****         *(uint16_t *)_dest_ptr = (uint16_t)_value;
+  45:../../Lib/parameter/parameter.cpp ****         break;
+  46:../../Lib/parameter/parameter.cpp ****     case Param_Type::I16: /* int16_t type */
+  47:../../Lib/parameter/parameter.cpp ****         *(int16_t *)_dest_ptr = (int16_t)_value;
+  48:../../Lib/parameter/parameter.cpp ****         break;
+  49:../../Lib/parameter/parameter.cpp ****     case Param_Type::U32: /* uint32_t type */
+  50:../../Lib/parameter/parameter.cpp ****         *(uint32_t *)_dest_ptr = (uint32_t)_value;
+  51:../../Lib/parameter/parameter.cpp ****         break;
+  52:../../Lib/parameter/parameter.cpp ****     case Param_Type::I32: /* int32_t type */
+  53:../../Lib/parameter/parameter.cpp ****         *(int32_t *)_dest_ptr = (int32_t)_value;
+  54:../../Lib/parameter/parameter.cpp ****         break;
+  55:../../Lib/parameter/parameter.cpp ****     case Param_Type::U64: /* uint64_t type */
+  56:../../Lib/parameter/parameter.cpp ****         *(uint64_t *)_dest_ptr = (uint64_t)_value;
+  57:../../Lib/parameter/parameter.cpp ****         break;
+  58:../../Lib/parameter/parameter.cpp ****     case Param_Type::I64: /* int64_t type */
+  59:../../Lib/parameter/parameter.cpp ****         *(int64_t *)_dest_ptr = (int64_t)_value;
+  60:../../Lib/parameter/parameter.cpp ****         break;
+  61:../../Lib/parameter/parameter.cpp ****     case Param_Type::F32: /* float type */
+  62:../../Lib/parameter/parameter.cpp ****         *(float *)_dest_ptr = (float)_value;
+  63:../../Lib/parameter/parameter.cpp ****         break;
+  64:../../Lib/parameter/parameter.cpp ****     case Param_Type::F64: /* double type */
+  65:../../Lib/parameter/parameter.cpp ****         *(double *)_dest_ptr = (double)_value;
+  66:../../Lib/parameter/parameter.cpp ****         break;
+  67:../../Lib/parameter/parameter.cpp ****     default:
+  68:../../Lib/parameter/parameter.cpp ****         return false;
+  69:../../Lib/parameter/parameter.cpp ****     }
+  70:../../Lib/parameter/parameter.cpp **** 
+ARM GAS  /tmp/ccppVwrx.s 			page 6
+
+
+  71:../../Lib/parameter/parameter.cpp ****     return true;
+ 218              		.loc 1 71 12 is_stmt 0 view .LVU54
+ 219 002c 0120     		movs	r0, #1
+ 220              	.LVL5:
+  39:../../Lib/parameter/parameter.cpp ****         break;
+ 221              		.loc 1 39 9 view .LVU55
+ 222 002e 45E0     		b	.L7
+ 223              	.LVL6:
+ 224              	.L17:
+  40:../../Lib/parameter/parameter.cpp ****     case Param_Type::I8: /* int8_t type */
+ 225              		.loc 1 40 5 is_stmt 1 view .LVU56
+  41:../../Lib/parameter/parameter.cpp ****         break;
+ 226              		.loc 1 41 9 view .LVU57
+  41:../../Lib/parameter/parameter.cpp ****         break;
+ 227              		.loc 1 41 40 is_stmt 0 view .LVU58
+ 228 0030 D0ED037A 		vldr.32	s15, [r0, #12]
+  41:../../Lib/parameter/parameter.cpp ****         break;
+ 229              		.loc 1 41 32 view .LVU59
+ 230 0034 FDEEE77A 		vcvt.s32.f32	s15, s15
+ 231 0038 17EE903A 		vmov	r3, s15	@ int
+  41:../../Lib/parameter/parameter.cpp ****         break;
+ 232              		.loc 1 41 30 view .LVU60
+ 233 003c 2370     		strb	r3, [r4]
+  42:../../Lib/parameter/parameter.cpp ****     case Param_Type::U16: /* uint16_t type */
+ 234              		.loc 1 42 9 is_stmt 1 view .LVU61
+ 235              		.loc 1 71 12 is_stmt 0 view .LVU62
+ 236 003e 0120     		movs	r0, #1
+ 237              	.LVL7:
+  42:../../Lib/parameter/parameter.cpp ****     case Param_Type::U16: /* uint16_t type */
+ 238              		.loc 1 42 9 view .LVU63
+ 239 0040 3CE0     		b	.L7
+ 240              	.LVL8:
+ 241              	.L16:
+  43:../../Lib/parameter/parameter.cpp ****         *(uint16_t *)_dest_ptr = (uint16_t)_value;
+ 242              		.loc 1 43 5 is_stmt 1 view .LVU64
+  44:../../Lib/parameter/parameter.cpp ****         break;
+ 243              		.loc 1 44 9 view .LVU65
+  44:../../Lib/parameter/parameter.cpp ****         break;
+ 244              		.loc 1 44 44 is_stmt 0 view .LVU66
+ 245 0042 D0ED037A 		vldr.32	s15, [r0, #12]
+  44:../../Lib/parameter/parameter.cpp ****         break;
+ 246              		.loc 1 44 34 view .LVU67
+ 247 0046 FCEEE77A 		vcvt.u32.f32	s15, s15
+  44:../../Lib/parameter/parameter.cpp ****         break;
+ 248              		.loc 1 44 32 view .LVU68
+ 249 004a 17EE903A 		vmov	r3, s15	@ int
+ 250 004e 2380     		strh	r3, [r4]	@ movhi
+  45:../../Lib/parameter/parameter.cpp ****     case Param_Type::I16: /* int16_t type */
+ 251              		.loc 1 45 9 is_stmt 1 view .LVU69
+ 252              		.loc 1 71 12 is_stmt 0 view .LVU70
+ 253 0050 0120     		movs	r0, #1
+ 254              	.LVL9:
+  45:../../Lib/parameter/parameter.cpp ****     case Param_Type::I16: /* int16_t type */
+ 255              		.loc 1 45 9 view .LVU71
+ 256 0052 33E0     		b	.L7
+ 257              	.LVL10:
+ 258              	.L15:
+ARM GAS  /tmp/ccppVwrx.s 			page 7
+
+
+  46:../../Lib/parameter/parameter.cpp ****         *(int16_t *)_dest_ptr = (int16_t)_value;
+ 259              		.loc 1 46 5 is_stmt 1 view .LVU72
+  47:../../Lib/parameter/parameter.cpp ****         break;
+ 260              		.loc 1 47 9 view .LVU73
+  47:../../Lib/parameter/parameter.cpp ****         break;
+ 261              		.loc 1 47 42 is_stmt 0 view .LVU74
+ 262 0054 D0ED037A 		vldr.32	s15, [r0, #12]
+  47:../../Lib/parameter/parameter.cpp ****         break;
+ 263              		.loc 1 47 33 view .LVU75
+ 264 0058 FDEEE77A 		vcvt.s32.f32	s15, s15
+  47:../../Lib/parameter/parameter.cpp ****         break;
+ 265              		.loc 1 47 31 view .LVU76
+ 266 005c 17EE903A 		vmov	r3, s15	@ int
+ 267 0060 2380     		strh	r3, [r4]	@ movhi
+  48:../../Lib/parameter/parameter.cpp ****     case Param_Type::U32: /* uint32_t type */
+ 268              		.loc 1 48 9 is_stmt 1 view .LVU77
+ 269              		.loc 1 71 12 is_stmt 0 view .LVU78
+ 270 0062 0120     		movs	r0, #1
+ 271              	.LVL11:
+  48:../../Lib/parameter/parameter.cpp ****     case Param_Type::U32: /* uint32_t type */
+ 272              		.loc 1 48 9 view .LVU79
+ 273 0064 2AE0     		b	.L7
+ 274              	.LVL12:
+ 275              	.L14:
+  49:../../Lib/parameter/parameter.cpp ****         *(uint32_t *)_dest_ptr = (uint32_t)_value;
+ 276              		.loc 1 49 5 is_stmt 1 view .LVU80
+  50:../../Lib/parameter/parameter.cpp ****         break;
+ 277              		.loc 1 50 9 view .LVU81
+  50:../../Lib/parameter/parameter.cpp ****         break;
+ 278              		.loc 1 50 44 is_stmt 0 view .LVU82
+ 279 0066 D0ED037A 		vldr.32	s15, [r0, #12]
+  50:../../Lib/parameter/parameter.cpp ****         break;
+ 280              		.loc 1 50 34 view .LVU83
+ 281 006a FCEEE77A 		vcvt.u32.f32	s15, s15
+  50:../../Lib/parameter/parameter.cpp ****         break;
+ 282              		.loc 1 50 32 view .LVU84
+ 283 006e C4ED007A 		vstr.32	s15, [r4]	@ int
+  51:../../Lib/parameter/parameter.cpp ****     case Param_Type::I32: /* int32_t type */
+ 284              		.loc 1 51 9 is_stmt 1 view .LVU85
+ 285              		.loc 1 71 12 is_stmt 0 view .LVU86
+ 286 0072 0120     		movs	r0, #1
+ 287              	.LVL13:
+  51:../../Lib/parameter/parameter.cpp ****     case Param_Type::I32: /* int32_t type */
+ 288              		.loc 1 51 9 view .LVU87
+ 289 0074 22E0     		b	.L7
+ 290              	.LVL14:
+ 291              	.L13:
+  52:../../Lib/parameter/parameter.cpp ****         *(int32_t *)_dest_ptr = (int32_t)_value;
+ 292              		.loc 1 52 5 is_stmt 1 view .LVU88
+  53:../../Lib/parameter/parameter.cpp ****         break;
+ 293              		.loc 1 53 9 view .LVU89
+  53:../../Lib/parameter/parameter.cpp ****         break;
+ 294              		.loc 1 53 42 is_stmt 0 view .LVU90
+ 295 0076 D0ED037A 		vldr.32	s15, [r0, #12]
+  53:../../Lib/parameter/parameter.cpp ****         break;
+ 296              		.loc 1 53 33 view .LVU91
+ 297 007a FDEEE77A 		vcvt.s32.f32	s15, s15
+ARM GAS  /tmp/ccppVwrx.s 			page 8
+
+
+  53:../../Lib/parameter/parameter.cpp ****         break;
+ 298              		.loc 1 53 31 view .LVU92
+ 299 007e C4ED007A 		vstr.32	s15, [r4]	@ int
+  54:../../Lib/parameter/parameter.cpp ****     case Param_Type::U64: /* uint64_t type */
+ 300              		.loc 1 54 9 is_stmt 1 view .LVU93
+ 301              		.loc 1 71 12 is_stmt 0 view .LVU94
+ 302 0082 0120     		movs	r0, #1
+ 303              	.LVL15:
+  54:../../Lib/parameter/parameter.cpp ****     case Param_Type::U64: /* uint64_t type */
+ 304              		.loc 1 54 9 view .LVU95
+ 305 0084 1AE0     		b	.L7
+ 306              	.LVL16:
+ 307              	.L12:
+  55:../../Lib/parameter/parameter.cpp ****         *(uint64_t *)_dest_ptr = (uint64_t)_value;
+ 308              		.loc 1 55 5 is_stmt 1 view .LVU96
+  56:../../Lib/parameter/parameter.cpp ****         break;
+ 309              		.loc 1 56 9 view .LVU97
+  56:../../Lib/parameter/parameter.cpp ****         break;
+ 310              		.loc 1 56 34 is_stmt 0 view .LVU98
+ 311 0086 C068     		ldr	r0, [r0, #12]	@ float
+ 312              	.LVL17:
+  56:../../Lib/parameter/parameter.cpp ****         break;
+ 313              		.loc 1 56 34 view .LVU99
+ 314 0088 FFF7FEFF 		bl	__aeabi_f2ulz
+ 315              	.LVL18:
+  56:../../Lib/parameter/parameter.cpp ****         break;
+ 316              		.loc 1 56 32 view .LVU100
+ 317 008c C4E90001 		strd	r0, [r4]
+  57:../../Lib/parameter/parameter.cpp ****     case Param_Type::I64: /* int64_t type */
+ 318              		.loc 1 57 9 is_stmt 1 view .LVU101
+ 319              		.loc 1 71 12 is_stmt 0 view .LVU102
+ 320 0090 0120     		movs	r0, #1
+  57:../../Lib/parameter/parameter.cpp ****     case Param_Type::I64: /* int64_t type */
+ 321              		.loc 1 57 9 view .LVU103
+ 322 0092 13E0     		b	.L7
+ 323              	.LVL19:
+ 324              	.L11:
+  58:../../Lib/parameter/parameter.cpp ****         *(int64_t *)_dest_ptr = (int64_t)_value;
+ 325              		.loc 1 58 5 is_stmt 1 view .LVU104
+  59:../../Lib/parameter/parameter.cpp ****         break;
+ 326              		.loc 1 59 9 view .LVU105
+  59:../../Lib/parameter/parameter.cpp ****         break;
+ 327              		.loc 1 59 33 is_stmt 0 view .LVU106
+ 328 0094 C068     		ldr	r0, [r0, #12]	@ float
+ 329              	.LVL20:
+  59:../../Lib/parameter/parameter.cpp ****         break;
+ 330              		.loc 1 59 33 view .LVU107
+ 331 0096 FFF7FEFF 		bl	__aeabi_f2lz
+ 332              	.LVL21:
+  59:../../Lib/parameter/parameter.cpp ****         break;
+ 333              		.loc 1 59 31 view .LVU108
+ 334 009a C4E90001 		strd	r0, [r4]
+  60:../../Lib/parameter/parameter.cpp ****     case Param_Type::F32: /* float type */
+ 335              		.loc 1 60 9 is_stmt 1 view .LVU109
+ 336              		.loc 1 71 12 is_stmt 0 view .LVU110
+ 337 009e 0120     		movs	r0, #1
+  60:../../Lib/parameter/parameter.cpp ****     case Param_Type::F32: /* float type */
+ARM GAS  /tmp/ccppVwrx.s 			page 9
+
+
+ 338              		.loc 1 60 9 view .LVU111
+ 339 00a0 0CE0     		b	.L7
+ 340              	.LVL22:
+ 341              	.L10:
+  61:../../Lib/parameter/parameter.cpp ****         *(float *)_dest_ptr = (float)_value;
+ 342              		.loc 1 61 5 is_stmt 1 view .LVU112
+  62:../../Lib/parameter/parameter.cpp ****         break;
+ 343              		.loc 1 62 9 view .LVU113
+  62:../../Lib/parameter/parameter.cpp ****         break;
+ 344              		.loc 1 62 38 is_stmt 0 view .LVU114
+ 345 00a2 C368     		ldr	r3, [r0, #12]	@ float
+  62:../../Lib/parameter/parameter.cpp ****         break;
+ 346              		.loc 1 62 29 view .LVU115
+ 347 00a4 2360     		str	r3, [r4]	@ float
+  63:../../Lib/parameter/parameter.cpp ****     case Param_Type::F64: /* double type */
+ 348              		.loc 1 63 9 is_stmt 1 view .LVU116
+ 349              		.loc 1 71 12 is_stmt 0 view .LVU117
+ 350 00a6 0120     		movs	r0, #1
+ 351              	.LVL23:
+  63:../../Lib/parameter/parameter.cpp ****     case Param_Type::F64: /* double type */
+ 352              		.loc 1 63 9 view .LVU118
+ 353 00a8 08E0     		b	.L7
+ 354              	.LVL24:
+ 355              	.L8:
+  64:../../Lib/parameter/parameter.cpp ****         *(double *)_dest_ptr = (double)_value;
+ 356              		.loc 1 64 5 is_stmt 1 view .LVU119
+  65:../../Lib/parameter/parameter.cpp ****         break;
+ 357              		.loc 1 65 9 view .LVU120
+  65:../../Lib/parameter/parameter.cpp ****         break;
+ 358              		.loc 1 65 40 is_stmt 0 view .LVU121
+ 359 00aa 90ED037A 		vldr.32	s14, [r0, #12]
+  65:../../Lib/parameter/parameter.cpp ****         break;
+ 360              		.loc 1 65 32 view .LVU122
+ 361 00ae B7EEC77A 		vcvt.f64.f32	d7, s14
+  65:../../Lib/parameter/parameter.cpp ****         break;
+ 362              		.loc 1 65 30 view .LVU123
+ 363 00b2 84ED007B 		vstr.64	d7, [r4]
+  66:../../Lib/parameter/parameter.cpp ****     default:
+ 364              		.loc 1 66 9 is_stmt 1 view .LVU124
+ 365              		.loc 1 71 12 is_stmt 0 view .LVU125
+ 366 00b6 0120     		movs	r0, #1
+ 367              	.LVL25:
+  66:../../Lib/parameter/parameter.cpp ****     default:
+ 368              		.loc 1 66 9 view .LVU126
+ 369 00b8 00E0     		b	.L7
+ 370              	.LVL26:
+ 371              	.L19:
+  33:../../Lib/parameter/parameter.cpp **** 
+ 372              		.loc 1 33 16 view .LVU127
+ 373 00ba 0020     		movs	r0, #0
+ 374              	.LVL27:
+ 375              	.L7:
+  72:../../Lib/parameter/parameter.cpp **** }
+ 376              		.loc 1 72 1 view .LVU128
+ 377 00bc 10BD     		pop	{r4, pc}
+ 378              	.LVL28:
+ 379              	.L20:
+ARM GAS  /tmp/ccppVwrx.s 			page 10
+
+
+  35:../../Lib/parameter/parameter.cpp ****     {
+ 380              		.loc 1 35 5 view .LVU129
+ 381 00be 0020     		movs	r0, #0
+ 382              	.LVL29:
+  35:../../Lib/parameter/parameter.cpp ****     {
+ 383              		.loc 1 35 5 view .LVU130
+ 384 00c0 FCE7     		b	.L7
+ 385              		.cfi_endproc
+ 386              	.LFE990:
+ 388              		.section	.text._ZN9Parameter7extractEv,"ax",%progbits
+ 389              		.align	1
+ 390              		.global	_ZN9Parameter7extractEv
+ 391              		.syntax unified
+ 392              		.thumb
+ 393              		.thumb_func
+ 395              	_ZN9Parameter7extractEv:
+ 396              	.LVL30:
+ 397              	.LFB991:
+  73:../../Lib/parameter/parameter.cpp **** 
+  74:../../Lib/parameter/parameter.cpp **** bool Parameter::extract(void)
+  75:../../Lib/parameter/parameter.cpp **** {
+ 398              		.loc 1 75 1 is_stmt 1 view -0
+ 399              		.cfi_startproc
+ 400              		@ args = 0, pretend = 0, frame = 0
+ 401              		@ frame_needed = 0, uses_anonymous_args = 0
+  76:../../Lib/parameter/parameter.cpp ****     if (_dest_ptr == nullptr)
+ 402              		.loc 1 76 5 view .LVU132
+ 403              		.loc 1 76 9 is_stmt 0 view .LVU133
+ 404 0000 0269     		ldr	r2, [r0, #16]
+ 405              		.loc 1 76 5 view .LVU134
+ 406 0002 002A     		cmp	r2, #0
+ 407 0004 5CD0     		beq	.L35
+  75:../../Lib/parameter/parameter.cpp ****     if (_dest_ptr == nullptr)
+ 408              		.loc 1 75 1 view .LVU135
+ 409 0006 10B5     		push	{r4, lr}
+ 410              	.LCFI5:
+ 411              		.cfi_def_cfa_offset 8
+ 412              		.cfi_offset 4, -8
+ 413              		.cfi_offset 14, -4
+ 414 0008 0446     		mov	r4, r0
+  77:../../Lib/parameter/parameter.cpp ****         return false;
+  78:../../Lib/parameter/parameter.cpp **** 
+  79:../../Lib/parameter/parameter.cpp ****     switch (_type)
+ 415              		.loc 1 79 5 is_stmt 1 view .LVU136
+ 416              		.loc 1 79 13 is_stmt 0 view .LVU137
+ 417 000a 037A     		ldrb	r3, [r0, #8]	@ zero_extendqisi2
+ 418              		.loc 1 79 5 view .LVU138
+ 419 000c 013B     		subs	r3, r3, #1
+ 420 000e 092B     		cmp	r3, #9
+ 421 0010 58D8     		bhi	.L36
+ 422 0012 DFE803F0 		tbb	[pc, r3]
+ 423              	.L25:
+ 424 0016 05       		.byte	(.L34-.L25)/2
+ 425 0017 0E       		.byte	(.L33-.L25)/2
+ 426 0018 18       		.byte	(.L32-.L25)/2
+ 427 0019 21       		.byte	(.L31-.L25)/2
+ 428 001a 2B       		.byte	(.L30-.L25)/2
+ARM GAS  /tmp/ccppVwrx.s 			page 11
+
+
+ 429 001b 33       		.byte	(.L29-.L25)/2
+ 430 001c 3B       		.byte	(.L28-.L25)/2
+ 431 001d 42       		.byte	(.L27-.L25)/2
+ 432 001e 49       		.byte	(.L26-.L25)/2
+ 433 001f 4D       		.byte	(.L24-.L25)/2
+ 434              		.p2align 1
+ 435              	.L34:
+  80:../../Lib/parameter/parameter.cpp ****     {
+  81:../../Lib/parameter/parameter.cpp ****     case Param_Type::U8: /* uint8_t type */
+ 436              		.loc 1 81 5 is_stmt 1 view .LVU139
+  82:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(uint8_t *)_dest_ptr);
+ 437              		.loc 1 82 9 view .LVU140
+ 438              		.loc 1 82 26 is_stmt 0 view .LVU141
+ 439 0020 1378     		ldrb	r3, [r2]	@ zero_extendqisi2
+ 440 0022 07EE903A 		vmov	s15, r3	@ int
+ 441              		.loc 1 82 18 view .LVU142
+ 442 0026 F8EE677A 		vcvt.f32.u32	s15, s15
+ 443              		.loc 1 82 16 view .LVU143
+ 444 002a C0ED037A 		vstr.32	s15, [r0, #12]
+  83:../../Lib/parameter/parameter.cpp ****         break;
+ 445              		.loc 1 83 9 is_stmt 1 view .LVU144
+  84:../../Lib/parameter/parameter.cpp ****     case Param_Type::I8: /* int8_t type */
+  85:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(int8_t *)_dest_ptr);
+  86:../../Lib/parameter/parameter.cpp ****         break;
+  87:../../Lib/parameter/parameter.cpp ****     case Param_Type::U16: /* uint16_t type */
+  88:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(uint16_t *)_dest_ptr);
+  89:../../Lib/parameter/parameter.cpp ****         break;
+  90:../../Lib/parameter/parameter.cpp ****     case Param_Type::I16: /* int16_t type */
+  91:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(int16_t *)_dest_ptr);
+  92:../../Lib/parameter/parameter.cpp ****         break;
+  93:../../Lib/parameter/parameter.cpp ****     case Param_Type::U32: /* uint32_t type */
+  94:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(uint32_t *)_dest_ptr);
+  95:../../Lib/parameter/parameter.cpp ****         break;
+  96:../../Lib/parameter/parameter.cpp ****     case Param_Type::I32: /* int32_t type */
+  97:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(int32_t *)_dest_ptr);
+  98:../../Lib/parameter/parameter.cpp ****         break;
+  99:../../Lib/parameter/parameter.cpp ****     case Param_Type::U64: /* uint64_t type */
+ 100:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(uint64_t *)_dest_ptr);
+ 101:../../Lib/parameter/parameter.cpp ****         break;
+ 102:../../Lib/parameter/parameter.cpp ****     case Param_Type::I64: /* int64_t type */
+ 103:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(int64_t *)_dest_ptr);
+ 104:../../Lib/parameter/parameter.cpp ****         break;
+ 105:../../Lib/parameter/parameter.cpp ****     case Param_Type::F32: /* float type */
+ 106:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(float *)_dest_ptr);
+ 107:../../Lib/parameter/parameter.cpp ****         break;
+ 108:../../Lib/parameter/parameter.cpp ****     case Param_Type::F64: /* double type */
+ 109:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(double *)_dest_ptr);
+ 110:../../Lib/parameter/parameter.cpp ****         break;
+ 111:../../Lib/parameter/parameter.cpp ****     default:
+ 112:../../Lib/parameter/parameter.cpp ****         return false;
+ 113:../../Lib/parameter/parameter.cpp ****     }
+ 114:../../Lib/parameter/parameter.cpp **** 
+ 115:../../Lib/parameter/parameter.cpp ****     return true;
+ 446              		.loc 1 115 12 is_stmt 0 view .LVU145
+ 447 002e 0120     		movs	r0, #1
+ 448              	.LVL31:
+ 449              	.L23:
+ARM GAS  /tmp/ccppVwrx.s 			page 12
+
+
+ 116:../../Lib/parameter/parameter.cpp **** }
+ 450              		.loc 1 116 1 view .LVU146
+ 451 0030 10BD     		pop	{r4, pc}
+ 452              	.LVL32:
+ 453              	.L33:
+  84:../../Lib/parameter/parameter.cpp ****     case Param_Type::I8: /* int8_t type */
+ 454              		.loc 1 84 5 is_stmt 1 view .LVU147
+  85:../../Lib/parameter/parameter.cpp ****         break;
+ 455              		.loc 1 85 9 view .LVU148
+  85:../../Lib/parameter/parameter.cpp ****         break;
+ 456              		.loc 1 85 26 is_stmt 0 view .LVU149
+ 457 0032 92F90030 		ldrsb	r3, [r2]
+ 458 0036 07EE903A 		vmov	s15, r3	@ int
+  85:../../Lib/parameter/parameter.cpp ****         break;
+ 459              		.loc 1 85 18 view .LVU150
+ 460 003a F8EEE77A 		vcvt.f32.s32	s15, s15
+  85:../../Lib/parameter/parameter.cpp ****         break;
+ 461              		.loc 1 85 16 view .LVU151
+ 462 003e C0ED037A 		vstr.32	s15, [r0, #12]
+  86:../../Lib/parameter/parameter.cpp ****     case Param_Type::U16: /* uint16_t type */
+ 463              		.loc 1 86 9 is_stmt 1 view .LVU152
+ 115:../../Lib/parameter/parameter.cpp **** }
+ 464              		.loc 1 115 12 is_stmt 0 view .LVU153
+ 465 0042 0120     		movs	r0, #1
+ 466              	.LVL33:
+  86:../../Lib/parameter/parameter.cpp ****     case Param_Type::U16: /* uint16_t type */
+ 467              		.loc 1 86 9 view .LVU154
+ 468 0044 F4E7     		b	.L23
+ 469              	.LVL34:
+ 470              	.L32:
+  87:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(uint16_t *)_dest_ptr);
+ 471              		.loc 1 87 5 is_stmt 1 view .LVU155
+  88:../../Lib/parameter/parameter.cpp ****         break;
+ 472              		.loc 1 88 9 view .LVU156
+  88:../../Lib/parameter/parameter.cpp ****         break;
+ 473              		.loc 1 88 26 is_stmt 0 view .LVU157
+ 474 0046 1388     		ldrh	r3, [r2]
+ 475 0048 07EE903A 		vmov	s15, r3	@ int
+  88:../../Lib/parameter/parameter.cpp ****         break;
+ 476              		.loc 1 88 18 view .LVU158
+ 477 004c F8EE677A 		vcvt.f32.u32	s15, s15
+  88:../../Lib/parameter/parameter.cpp ****         break;
+ 478              		.loc 1 88 16 view .LVU159
+ 479 0050 C0ED037A 		vstr.32	s15, [r0, #12]
+  89:../../Lib/parameter/parameter.cpp ****     case Param_Type::I16: /* int16_t type */
+ 480              		.loc 1 89 9 is_stmt 1 view .LVU160
+ 115:../../Lib/parameter/parameter.cpp **** }
+ 481              		.loc 1 115 12 is_stmt 0 view .LVU161
+ 482 0054 0120     		movs	r0, #1
+ 483              	.LVL35:
+  89:../../Lib/parameter/parameter.cpp ****     case Param_Type::I16: /* int16_t type */
+ 484              		.loc 1 89 9 view .LVU162
+ 485 0056 EBE7     		b	.L23
+ 486              	.LVL36:
+ 487              	.L31:
+  90:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(int16_t *)_dest_ptr);
+ 488              		.loc 1 90 5 is_stmt 1 view .LVU163
+ARM GAS  /tmp/ccppVwrx.s 			page 13
+
+
+  91:../../Lib/parameter/parameter.cpp ****         break;
+ 489              		.loc 1 91 9 view .LVU164
+  91:../../Lib/parameter/parameter.cpp ****         break;
+ 490              		.loc 1 91 26 is_stmt 0 view .LVU165
+ 491 0058 B2F90030 		ldrsh	r3, [r2]
+ 492 005c 07EE903A 		vmov	s15, r3	@ int
+  91:../../Lib/parameter/parameter.cpp ****         break;
+ 493              		.loc 1 91 18 view .LVU166
+ 494 0060 F8EEE77A 		vcvt.f32.s32	s15, s15
+  91:../../Lib/parameter/parameter.cpp ****         break;
+ 495              		.loc 1 91 16 view .LVU167
+ 496 0064 C0ED037A 		vstr.32	s15, [r0, #12]
+  92:../../Lib/parameter/parameter.cpp ****     case Param_Type::U32: /* uint32_t type */
+ 497              		.loc 1 92 9 is_stmt 1 view .LVU168
+ 115:../../Lib/parameter/parameter.cpp **** }
+ 498              		.loc 1 115 12 is_stmt 0 view .LVU169
+ 499 0068 0120     		movs	r0, #1
+ 500              	.LVL37:
+  92:../../Lib/parameter/parameter.cpp ****     case Param_Type::U32: /* uint32_t type */
+ 501              		.loc 1 92 9 view .LVU170
+ 502 006a E1E7     		b	.L23
+ 503              	.LVL38:
+ 504              	.L30:
+  93:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(uint32_t *)_dest_ptr);
+ 505              		.loc 1 93 5 is_stmt 1 view .LVU171
+  94:../../Lib/parameter/parameter.cpp ****         break;
+ 506              		.loc 1 94 9 view .LVU172
+  94:../../Lib/parameter/parameter.cpp ****         break;
+ 507              		.loc 1 94 26 is_stmt 0 view .LVU173
+ 508 006c D2ED007A 		vldr.32	s15, [r2]	@ int
+  94:../../Lib/parameter/parameter.cpp ****         break;
+ 509              		.loc 1 94 18 view .LVU174
+ 510 0070 F8EE677A 		vcvt.f32.u32	s15, s15
+  94:../../Lib/parameter/parameter.cpp ****         break;
+ 511              		.loc 1 94 16 view .LVU175
+ 512 0074 C0ED037A 		vstr.32	s15, [r0, #12]
+  95:../../Lib/parameter/parameter.cpp ****     case Param_Type::I32: /* int32_t type */
+ 513              		.loc 1 95 9 is_stmt 1 view .LVU176
+ 115:../../Lib/parameter/parameter.cpp **** }
+ 514              		.loc 1 115 12 is_stmt 0 view .LVU177
+ 515 0078 0120     		movs	r0, #1
+ 516              	.LVL39:
+  95:../../Lib/parameter/parameter.cpp ****     case Param_Type::I32: /* int32_t type */
+ 517              		.loc 1 95 9 view .LVU178
+ 518 007a D9E7     		b	.L23
+ 519              	.LVL40:
+ 520              	.L29:
+  96:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(int32_t *)_dest_ptr);
+ 521              		.loc 1 96 5 is_stmt 1 view .LVU179
+  97:../../Lib/parameter/parameter.cpp ****         break;
+ 522              		.loc 1 97 9 view .LVU180
+  97:../../Lib/parameter/parameter.cpp ****         break;
+ 523              		.loc 1 97 26 is_stmt 0 view .LVU181
+ 524 007c D2ED007A 		vldr.32	s15, [r2]	@ int
+  97:../../Lib/parameter/parameter.cpp ****         break;
+ 525              		.loc 1 97 18 view .LVU182
+ 526 0080 F8EEE77A 		vcvt.f32.s32	s15, s15
+ARM GAS  /tmp/ccppVwrx.s 			page 14
+
+
+  97:../../Lib/parameter/parameter.cpp ****         break;
+ 527              		.loc 1 97 16 view .LVU183
+ 528 0084 C0ED037A 		vstr.32	s15, [r0, #12]
+  98:../../Lib/parameter/parameter.cpp ****     case Param_Type::U64: /* uint64_t type */
+ 529              		.loc 1 98 9 is_stmt 1 view .LVU184
+ 115:../../Lib/parameter/parameter.cpp **** }
+ 530              		.loc 1 115 12 is_stmt 0 view .LVU185
+ 531 0088 0120     		movs	r0, #1
+ 532              	.LVL41:
+  98:../../Lib/parameter/parameter.cpp ****     case Param_Type::U64: /* uint64_t type */
+ 533              		.loc 1 98 9 view .LVU186
+ 534 008a D1E7     		b	.L23
+ 535              	.LVL42:
+ 536              	.L28:
+  99:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(uint64_t *)_dest_ptr);
+ 537              		.loc 1 99 5 is_stmt 1 view .LVU187
+ 100:../../Lib/parameter/parameter.cpp ****         break;
+ 538              		.loc 1 100 9 view .LVU188
+ 100:../../Lib/parameter/parameter.cpp ****         break;
+ 539              		.loc 1 100 18 is_stmt 0 view .LVU189
+ 540 008c D2E90001 		ldrd	r0, [r2]
+ 541              	.LVL43:
+ 100:../../Lib/parameter/parameter.cpp ****         break;
+ 542              		.loc 1 100 18 view .LVU190
+ 543 0090 FFF7FEFF 		bl	__aeabi_ul2f
+ 544              	.LVL44:
+ 100:../../Lib/parameter/parameter.cpp ****         break;
+ 545              		.loc 1 100 16 view .LVU191
+ 546 0094 E060     		str	r0, [r4, #12]	@ float
+ 101:../../Lib/parameter/parameter.cpp ****     case Param_Type::I64: /* int64_t type */
+ 547              		.loc 1 101 9 is_stmt 1 view .LVU192
+ 115:../../Lib/parameter/parameter.cpp **** }
+ 548              		.loc 1 115 12 is_stmt 0 view .LVU193
+ 549 0096 0120     		movs	r0, #1
+ 101:../../Lib/parameter/parameter.cpp ****     case Param_Type::I64: /* int64_t type */
+ 550              		.loc 1 101 9 view .LVU194
+ 551 0098 CAE7     		b	.L23
+ 552              	.LVL45:
+ 553              	.L27:
+ 102:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(int64_t *)_dest_ptr);
+ 554              		.loc 1 102 5 is_stmt 1 view .LVU195
+ 103:../../Lib/parameter/parameter.cpp ****         break;
+ 555              		.loc 1 103 9 view .LVU196
+ 103:../../Lib/parameter/parameter.cpp ****         break;
+ 556              		.loc 1 103 18 is_stmt 0 view .LVU197
+ 557 009a D2E90001 		ldrd	r0, [r2]
+ 558              	.LVL46:
+ 103:../../Lib/parameter/parameter.cpp ****         break;
+ 559              		.loc 1 103 18 view .LVU198
+ 560 009e FFF7FEFF 		bl	__aeabi_l2f
+ 561              	.LVL47:
+ 103:../../Lib/parameter/parameter.cpp ****         break;
+ 562              		.loc 1 103 16 view .LVU199
+ 563 00a2 E060     		str	r0, [r4, #12]	@ float
+ 104:../../Lib/parameter/parameter.cpp ****     case Param_Type::F32: /* float type */
+ 564              		.loc 1 104 9 is_stmt 1 view .LVU200
+ 115:../../Lib/parameter/parameter.cpp **** }
+ARM GAS  /tmp/ccppVwrx.s 			page 15
+
+
+ 565              		.loc 1 115 12 is_stmt 0 view .LVU201
+ 566 00a4 0120     		movs	r0, #1
+ 104:../../Lib/parameter/parameter.cpp ****     case Param_Type::F32: /* float type */
+ 567              		.loc 1 104 9 view .LVU202
+ 568 00a6 C3E7     		b	.L23
+ 569              	.LVL48:
+ 570              	.L26:
+ 105:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(float *)_dest_ptr);
+ 571              		.loc 1 105 5 is_stmt 1 view .LVU203
+ 106:../../Lib/parameter/parameter.cpp ****         break;
+ 572              		.loc 1 106 9 view .LVU204
+ 106:../../Lib/parameter/parameter.cpp ****         break;
+ 573              		.loc 1 106 26 is_stmt 0 view .LVU205
+ 574 00a8 1368     		ldr	r3, [r2]	@ float
+ 106:../../Lib/parameter/parameter.cpp ****         break;
+ 575              		.loc 1 106 16 view .LVU206
+ 576 00aa C360     		str	r3, [r0, #12]	@ float
+ 107:../../Lib/parameter/parameter.cpp ****     case Param_Type::F64: /* double type */
+ 577              		.loc 1 107 9 is_stmt 1 view .LVU207
+ 115:../../Lib/parameter/parameter.cpp **** }
+ 578              		.loc 1 115 12 is_stmt 0 view .LVU208
+ 579 00ac 0120     		movs	r0, #1
+ 580              	.LVL49:
+ 107:../../Lib/parameter/parameter.cpp ****     case Param_Type::F64: /* double type */
+ 581              		.loc 1 107 9 view .LVU209
+ 582 00ae BFE7     		b	.L23
+ 583              	.LVL50:
+ 584              	.L24:
+ 108:../../Lib/parameter/parameter.cpp ****         _value = (float)(*(double *)_dest_ptr);
+ 585              		.loc 1 108 5 is_stmt 1 view .LVU210
+ 109:../../Lib/parameter/parameter.cpp ****         break;
+ 586              		.loc 1 109 9 view .LVU211
+ 109:../../Lib/parameter/parameter.cpp ****         break;
+ 587              		.loc 1 109 26 is_stmt 0 view .LVU212
+ 588 00b0 92ED007B 		vldr.64	d7, [r2]
+ 109:../../Lib/parameter/parameter.cpp ****         break;
+ 589              		.loc 1 109 18 view .LVU213
+ 590 00b4 B7EEC77B 		vcvt.f32.f64	s14, d7
+ 109:../../Lib/parameter/parameter.cpp ****         break;
+ 591              		.loc 1 109 16 view .LVU214
+ 592 00b8 80ED037A 		vstr.32	s14, [r0, #12]
+ 110:../../Lib/parameter/parameter.cpp ****     default:
+ 593              		.loc 1 110 9 is_stmt 1 view .LVU215
+ 115:../../Lib/parameter/parameter.cpp **** }
+ 594              		.loc 1 115 12 is_stmt 0 view .LVU216
+ 595 00bc 0120     		movs	r0, #1
+ 596              	.LVL51:
+ 110:../../Lib/parameter/parameter.cpp ****     default:
+ 597              		.loc 1 110 9 view .LVU217
+ 598 00be B7E7     		b	.L23
+ 599              	.LVL52:
+ 600              	.L35:
+ 601              	.LCFI6:
+ 602              		.cfi_def_cfa_offset 0
+ 603              		.cfi_restore 4
+ 604              		.cfi_restore 14
+  77:../../Lib/parameter/parameter.cpp **** 
+ARM GAS  /tmp/ccppVwrx.s 			page 16
+
+
+ 605              		.loc 1 77 16 view .LVU218
+ 606 00c0 0020     		movs	r0, #0
+ 607              	.LVL53:
+ 608              		.loc 1 116 1 view .LVU219
+ 609 00c2 7047     		bx	lr
+ 610              	.LVL54:
+ 611              	.L36:
+ 612              	.LCFI7:
+ 613              		.cfi_def_cfa_offset 8
+ 614              		.cfi_offset 4, -8
+ 615              		.cfi_offset 14, -4
+  79:../../Lib/parameter/parameter.cpp ****     {
+ 616              		.loc 1 79 5 view .LVU220
+ 617 00c4 0020     		movs	r0, #0
+ 618              	.LVL55:
+  79:../../Lib/parameter/parameter.cpp ****     {
+ 619              		.loc 1 79 5 view .LVU221
+ 620 00c6 B3E7     		b	.L23
+ 621              		.cfi_endproc
+ 622              	.LFE991:
+ 624              		.section	.text._ZN9Parameter19update_with_defaultEv,"ax",%progbits
+ 625              		.align	1
+ 626              		.global	_ZN9Parameter19update_with_defaultEv
+ 627              		.syntax unified
+ 628              		.thumb
+ 629              		.thumb_func
+ 631              	_ZN9Parameter19update_with_defaultEv:
+ 632              	.LVL56:
+ 633              	.LFB992:
+ 117:../../Lib/parameter/parameter.cpp **** 
+ 118:../../Lib/parameter/parameter.cpp **** void Parameter::update_with_default(void)
+ 119:../../Lib/parameter/parameter.cpp **** {
+ 634              		.loc 1 119 1 is_stmt 1 view -0
+ 635              		.cfi_startproc
+ 636              		@ args = 0, pretend = 0, frame = 0
+ 637              		@ frame_needed = 0, uses_anonymous_args = 0
+ 638              		.loc 1 119 1 is_stmt 0 view .LVU223
+ 639 0000 08B5     		push	{r3, lr}
+ 640              	.LCFI8:
+ 641              		.cfi_def_cfa_offset 8
+ 642              		.cfi_offset 3, -8
+ 643              		.cfi_offset 14, -4
+ 120:../../Lib/parameter/parameter.cpp ****     update(_default_value);
+ 644              		.loc 1 120 5 is_stmt 1 view .LVU224
+ 645              		.loc 1 120 11 is_stmt 0 view .LVU225
+ 646 0002 90ED050A 		vldr.32	s0, [r0, #20]
+ 647 0006 FFF7FEFF 		bl	_ZN9Parameter6updateEf
+ 648              	.LVL57:
+ 121:../../Lib/parameter/parameter.cpp **** }...
+ 649              		.loc 1 121 1 view .LVU226
+ 650 000a 08BD     		pop	{r3, pc}
+ 651              		.cfi_endproc
+ 652              	.LFE992:
+ 654              		.text
+ 655              	.Letext0:
+ 656              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 657              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ARM GAS  /tmp/ccppVwrx.s 			page 17
+
+
+ 658              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 659              		.file 5 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 660              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 661              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 662              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+dp
+ 663              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 664              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 665              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 666              		.file 12 "../../Lib/parameter/parameter.hpp"
+ARM GAS  /tmp/ccppVwrx.s 			page 18
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 parameter.cpp
+     /tmp/ccppVwrx.s:20     .text._ZN9Parameter4initEiP12param_init_t:00000000 $t
+     /tmp/ccppVwrx.s:26     .text._ZN9Parameter4initEiP12param_init_t:00000000 _ZN9Parameter4initEiP12param_init_t
+     /tmp/ccppVwrx.s:83     .text._ZN9Parameter4initEi12param_init_t:00000000 $t
+     /tmp/ccppVwrx.s:89     .text._ZN9Parameter4initEi12param_init_t:00000000 _ZN9Parameter4initEi12param_init_t
+     /tmp/ccppVwrx.s:126    .text._ZN9Parameter6updateEf:00000000 $t
+     /tmp/ccppVwrx.s:132    .text._ZN9Parameter6updateEf:00000000 _ZN9Parameter6updateEf
+     /tmp/ccppVwrx.s:162    .text._ZN9Parameter4loadEv:00000000 $t
+     /tmp/ccppVwrx.s:168    .text._ZN9Parameter4loadEv:00000000 _ZN9Parameter4loadEv
+     /tmp/ccppVwrx.s:196    .text._ZN9Parameter4loadEv:00000014 $d
+     /tmp/ccppVwrx.s:206    .text._ZN9Parameter4loadEv:0000001e $t
+     /tmp/ccppVwrx.s:389    .text._ZN9Parameter7extractEv:00000000 $t
+     /tmp/ccppVwrx.s:395    .text._ZN9Parameter7extractEv:00000000 _ZN9Parameter7extractEv
+     /tmp/ccppVwrx.s:424    .text._ZN9Parameter7extractEv:00000016 $d
+     /tmp/ccppVwrx.s:434    .text._ZN9Parameter7extractEv:00000020 $t
+     /tmp/ccppVwrx.s:625    .text._ZN9Parameter19update_with_defaultEv:00000000 $t
+     /tmp/ccppVwrx.s:631    .text._ZN9Parameter19update_with_defaultEv:00000000 _ZN9Parameter19update_with_defaultEv
+
+UNDEFINED SYMBOLS
+__aeabi_f2ulz
+__aeabi_f2lz
+__aeabi_ul2f
+__aeabi_l2f

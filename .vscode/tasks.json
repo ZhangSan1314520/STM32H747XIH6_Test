@@ -2,10 +2,14 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "Build CM7",
+			"label": "Rebuild CM7",
 			"type": "shell",
 			"command": "make",
 			"args": [
+				"clean",
+				"GCC_PATH=/opt/arm-gnu-toolchain-14.2/bin",
+				"&&",
+				"make",
 				"-j4",
 				"GCC_PATH=/opt/arm-gnu-toolchain-14.2/bin"
 			],
@@ -16,6 +20,22 @@
 				"kind": "build",
 				"isDefault": true
 			},
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Build CM7",
+			"type": "shell",
+			"command": "make",
+			"args": [
+				"-j4",
+				"GCC_PATH=/opt/arm-gnu-toolchain-14.2/bin"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/Makefile/CM7"
+			},
+			"group": "build",
 			"problemMatcher": [
 				"$gcc"
 			]
@@ -70,7 +90,7 @@
 				"-f",
 				"interface/stlink.cfg",
 				"-f",
-				"target/stm32h7x.cfg",
+				"target/stm32h7x_dual_bank.cfg",
 				"-c",
 				"program Makefile/CM7/build/STM32H747XIH6_Test_CM7.elf verify reset exit"
 			],
@@ -87,7 +107,7 @@
 				"-f",
 				"interface/stlink.cfg",
 				"-f",
-				"target/stm32h7x.cfg",
+				"target/stm32h7x_dual_bank.cfg",
 				"-c",
 				"program Makefile/CM4/build/STM32H747XIH6_Test_CM4.elf verify reset exit"
 			],

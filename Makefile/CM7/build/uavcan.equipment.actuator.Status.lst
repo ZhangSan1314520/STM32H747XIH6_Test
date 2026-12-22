@@ -1,0 +1,657 @@
+ARM GAS  /tmp/ccikblgW.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"uavcan.equipment.actuator.Status.c"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c"
+  19              		.section	.text.__uavcan_equipment_actuator_Status_encode,"ax",%progbits
+  20              		.align	1
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	__uavcan_equipment_actuator_Status_encode:
+  26              	.LVL0:
+  27              	.LFB2:
+  28              		.file 2 "../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h"
+   1:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #pragma once
+   2:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #include <stdbool.h>
+   3:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #include <stdint.h>
+   4:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #include <canard.h>
+   5:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+   6:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+   7:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #define UAVCAN_EQUIPMENT_ACTUATOR_STATUS_MAX_SIZE 8
+   8:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #define UAVCAN_EQUIPMENT_ACTUATOR_STATUS_SIGNATURE (0x5E9BBA44FAF1EA04ULL)
+   9:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #define UAVCAN_EQUIPMENT_ACTUATOR_STATUS_ID 1011
+  10:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  11:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #define UAVCAN_EQUIPMENT_ACTUATOR_STATUS_POWER_RATING_PCT_UNKNOWN 127
+  12:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  13:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #if defined(__cplusplus) && defined(DRONECAN_CXX_WRAPPERS)
+  14:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** class uavcan_equipment_actuator_Status_cxx_iface;
+  15:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #endif
+  16:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  17:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** struct uavcan_equipment_actuator_Status {
+  18:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #if defined(__cplusplus) && defined(DRONECAN_CXX_WRAPPERS)
+  19:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     using cxx_iface = uavcan_equipment_actuator_Status_cxx_iface;
+  20:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #endif
+  21:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     uint8_t actuator_id;
+  22:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     float position;
+  23:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     float force;
+  24:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     float speed;
+  25:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     uint8_t power_rating_pct;
+  26:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** };
+  27:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  28:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #ifdef __cplusplus
+  29:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** extern "C"
+  30:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** {
+ARM GAS  /tmp/ccikblgW.s 			page 2
+
+
+  31:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #endif
+  32:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  33:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** uint32_t _uavcan_equipment_actuator_Status_encode(struct uavcan_equipment_actuator_Status* msg, uin
+  34:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #if CANARD_ENABLE_TAO_OPTION
+  35:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     , bool tao
+  36:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #endif
+  37:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** );
+  38:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** bool _uavcan_equipment_actuator_Status_decode(const CanardRxTransfer* transfer, struct uavcan_equip
+  39:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  40:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** static inline uint32_t uavcan_equipment_actuator_Status_encode(struct uavcan_equipment_actuator_Sta
+  41:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #if CANARD_ENABLE_TAO_OPTION
+  42:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     , bool tao
+  43:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #endif
+  44:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** ) {
+  45:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  46:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     return _uavcan_equipment_actuator_Status_encode(msg, buffer
+  47:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #if CANARD_ENABLE_TAO_OPTION
+  48:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     , tao
+  49:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #endif
+  50:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     );
+  51:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  52:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** }
+  53:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  54:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** static inline bool uavcan_equipment_actuator_Status_decode(const CanardRxTransfer* transfer, struct
+  55:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  56:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     return _uavcan_equipment_actuator_Status_decode(transfer, msg);
+  57:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  58:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** }
+  59:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  60:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** #if defined(CANARD_DSDLC_INTERNAL)
+  61:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** static inline void __uavcan_equipment_actuator_Status_encode(uint8_t* buffer, uint32_t* bit_ofs, st
+  62:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** static inline bool __uavcan_equipment_actuator_Status_decode(const CanardRxTransfer* transfer, uint
+  63:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** void __uavcan_equipment_actuator_Status_encode(uint8_t* buffer, uint32_t* bit_ofs, struct uavcan_eq
+  29              		.loc 2 63 140 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 8
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		.loc 2 63 140 is_stmt 0 view .LVU1
+  34 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+  35              	.LCFI0:
+  36              		.cfi_def_cfa_offset 20
+  37              		.cfi_offset 4, -20
+  38              		.cfi_offset 5, -16
+  39              		.cfi_offset 6, -12
+  40              		.cfi_offset 7, -8
+  41              		.cfi_offset 14, -4
+  42 0002 83B0     		sub	sp, sp, #12
+  43              	.LCFI1:
+  44              		.cfi_def_cfa_offset 32
+  45 0004 0646     		mov	r6, r0
+  46 0006 0C46     		mov	r4, r1
+  47 0008 1546     		mov	r5, r2
+  64:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     (void)buffer;
+  48              		.loc 2 64 5 is_stmt 1 view .LVU2
+  65:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     (void)bit_ofs;
+  49              		.loc 2 65 5 view .LVU3
+  66:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     (void)msg;
+ARM GAS  /tmp/ccikblgW.s 			page 3
+
+
+  50              		.loc 2 66 5 view .LVU4
+  67:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     (void)tao;
+  51              		.loc 2 67 5 view .LVU5
+  68:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  69:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     canardEncodeScalar(buffer, *bit_ofs, 8, &msg->actuator_id);
+  52              		.loc 2 69 5 view .LVU6
+  53 000a 1346     		mov	r3, r2
+  54              	.LVL1:
+  55              		.loc 2 69 5 is_stmt 0 view .LVU7
+  56 000c 0822     		movs	r2, #8
+  57              	.LVL2:
+  58              		.loc 2 69 5 view .LVU8
+  59 000e 0968     		ldr	r1, [r1]
+  60              	.LVL3:
+  61              		.loc 2 69 5 view .LVU9
+  62 0010 FFF7FEFF 		bl	canardEncodeScalar
+  63              	.LVL4:
+  70:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     *bit_ofs += 8;
+  64              		.loc 2 70 5 is_stmt 1 view .LVU10
+  65 0014 2368     		ldr	r3, [r4]
+  66              		.loc 2 70 14 is_stmt 0 view .LVU11
+  67 0016 0833     		adds	r3, r3, #8
+  68 0018 2360     		str	r3, [r4]
+  69              	.LBB2:
+  71:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     {
+  72:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         uint16_t float16_val = canardConvertNativeFloatToFloat16(msg->position);
+  70              		.loc 2 72 9 is_stmt 1 view .LVU12
+  71              		.loc 2 72 32 is_stmt 0 view .LVU13
+  72 001a 95ED010A 		vldr.32	s0, [r5, #4]
+  73 001e FFF7FEFF 		bl	canardConvertNativeFloatToFloat16
+  74              	.LVL5:
+  75              		.loc 2 72 18 discriminator 1 view .LVU14
+  76 0022 ADF80600 		strh	r0, [sp, #6]	@ movhi
+  73:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         canardEncodeScalar(buffer, *bit_ofs, 16, &float16_val);
+  77              		.loc 2 73 9 is_stmt 1 view .LVU15
+  78 0026 0DF10607 		add	r7, sp, #6
+  79 002a 3B46     		mov	r3, r7
+  80 002c 1022     		movs	r2, #16
+  81 002e 2168     		ldr	r1, [r4]
+  82 0030 3046     		mov	r0, r6
+  83 0032 FFF7FEFF 		bl	canardEncodeScalar
+  84              	.LVL6:
+  85              	.LBE2:
+  74:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     }
+  75:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     *bit_ofs += 16;
+  86              		.loc 2 75 5 view .LVU16
+  87 0036 2368     		ldr	r3, [r4]
+  88              		.loc 2 75 14 is_stmt 0 view .LVU17
+  89 0038 1033     		adds	r3, r3, #16
+  90 003a 2360     		str	r3, [r4]
+  91              	.LBB3:
+  76:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     {
+  77:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         uint16_t float16_val = canardConvertNativeFloatToFloat16(msg->force);
+  92              		.loc 2 77 9 is_stmt 1 view .LVU18
+  93              		.loc 2 77 32 is_stmt 0 view .LVU19
+  94 003c 95ED020A 		vldr.32	s0, [r5, #8]
+  95 0040 FFF7FEFF 		bl	canardConvertNativeFloatToFloat16
+ARM GAS  /tmp/ccikblgW.s 			page 4
+
+
+  96              	.LVL7:
+  97              		.loc 2 77 18 discriminator 1 view .LVU20
+  98 0044 ADF80600 		strh	r0, [sp, #6]	@ movhi
+  78:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         canardEncodeScalar(buffer, *bit_ofs, 16, &float16_val);
+  99              		.loc 2 78 9 is_stmt 1 view .LVU21
+ 100 0048 3B46     		mov	r3, r7
+ 101 004a 1022     		movs	r2, #16
+ 102 004c 2168     		ldr	r1, [r4]
+ 103 004e 3046     		mov	r0, r6
+ 104 0050 FFF7FEFF 		bl	canardEncodeScalar
+ 105              	.LVL8:
+ 106              	.LBE3:
+  79:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     }
+  80:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     *bit_ofs += 16;
+ 107              		.loc 2 80 5 view .LVU22
+ 108 0054 2368     		ldr	r3, [r4]
+ 109              		.loc 2 80 14 is_stmt 0 view .LVU23
+ 110 0056 1033     		adds	r3, r3, #16
+ 111 0058 2360     		str	r3, [r4]
+ 112              	.LBB4:
+  81:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     {
+  82:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         uint16_t float16_val = canardConvertNativeFloatToFloat16(msg->speed);
+ 113              		.loc 2 82 9 is_stmt 1 view .LVU24
+ 114              		.loc 2 82 32 is_stmt 0 view .LVU25
+ 115 005a 95ED030A 		vldr.32	s0, [r5, #12]
+ 116 005e FFF7FEFF 		bl	canardConvertNativeFloatToFloat16
+ 117              	.LVL9:
+ 118              		.loc 2 82 18 discriminator 1 view .LVU26
+ 119 0062 ADF80600 		strh	r0, [sp, #6]	@ movhi
+  83:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         canardEncodeScalar(buffer, *bit_ofs, 16, &float16_val);
+ 120              		.loc 2 83 9 is_stmt 1 view .LVU27
+ 121 0066 3B46     		mov	r3, r7
+ 122 0068 1022     		movs	r2, #16
+ 123 006a 2168     		ldr	r1, [r4]
+ 124 006c 3046     		mov	r0, r6
+ 125 006e FFF7FEFF 		bl	canardEncodeScalar
+ 126              	.LVL10:
+ 127              	.LBE4:
+  84:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     }
+  85:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     *bit_ofs += 16;
+ 128              		.loc 2 85 5 view .LVU28
+ 129 0072 2168     		ldr	r1, [r4]
+ 130              		.loc 2 85 14 is_stmt 0 view .LVU29
+ 131 0074 01F11003 		add	r3, r1, #16
+ 132 0078 2360     		str	r3, [r4]
+  86:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     *bit_ofs += 1;
+ 133              		.loc 2 86 5 is_stmt 1 view .LVU30
+ 134              		.loc 2 86 14 is_stmt 0 view .LVU31
+ 135 007a 1131     		adds	r1, r1, #17
+ 136 007c 2160     		str	r1, [r4]
+  87:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     canardEncodeScalar(buffer, *bit_ofs, 7, &msg->power_rating_pct);
+ 137              		.loc 2 87 5 is_stmt 1 view .LVU32
+ 138 007e 05F11003 		add	r3, r5, #16
+ 139 0082 0722     		movs	r2, #7
+ 140 0084 3046     		mov	r0, r6
+ 141 0086 FFF7FEFF 		bl	canardEncodeScalar
+ 142              	.LVL11:
+ARM GAS  /tmp/ccikblgW.s 			page 5
+
+
+  88:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     *bit_ofs += 7;
+ 143              		.loc 2 88 5 view .LVU33
+ 144 008a 2368     		ldr	r3, [r4]
+ 145              		.loc 2 88 14 is_stmt 0 view .LVU34
+ 146 008c 0733     		adds	r3, r3, #7
+ 147 008e 2360     		str	r3, [r4]
+  89:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** }
+ 148              		.loc 2 89 1 view .LVU35
+ 149 0090 03B0     		add	sp, sp, #12
+ 150              	.LCFI2:
+ 151              		.cfi_def_cfa_offset 20
+ 152              		@ sp needed
+ 153 0092 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 154              		.loc 2 89 1 view .LVU36
+ 155              		.cfi_endproc
+ 156              	.LFE2:
+ 158              		.section	.text.__uavcan_equipment_actuator_Status_decode,"ax",%progbits
+ 159              		.align	1
+ 160              		.syntax unified
+ 161              		.thumb
+ 162              		.thumb_func
+ 164              	__uavcan_equipment_actuator_Status_decode:
+ 165              	.LVL12:
+ 166              	.LFB3:
+  90:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+  91:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** /*
+  92:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****  decode uavcan_equipment_actuator_Status, return true on failure, false on success
+  93:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** */
+  94:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** bool __uavcan_equipment_actuator_Status_decode(const CanardRxTransfer* transfer, uint32_t* bit_ofs,
+ 167              		.loc 2 94 157 is_stmt 1 view -0
+ 168              		.cfi_startproc
+ 169              		@ args = 0, pretend = 0, frame = 8
+ 170              		@ frame_needed = 0, uses_anonymous_args = 0
+ 171              		.loc 2 94 157 is_stmt 0 view .LVU38
+ 172 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 173              	.LCFI3:
+ 174              		.cfi_def_cfa_offset 20
+ 175              		.cfi_offset 4, -20
+ 176              		.cfi_offset 5, -16
+ 177              		.cfi_offset 6, -12
+ 178              		.cfi_offset 7, -8
+ 179              		.cfi_offset 14, -4
+ 180 0002 85B0     		sub	sp, sp, #20
+ 181              	.LCFI4:
+ 182              		.cfi_def_cfa_offset 40
+ 183 0004 0646     		mov	r6, r0
+ 184 0006 0C46     		mov	r4, r1
+ 185 0008 1546     		mov	r5, r2
+  95:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     (void)transfer;
+ 186              		.loc 2 95 5 is_stmt 1 view .LVU39
+  96:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     (void)bit_ofs;
+ 187              		.loc 2 96 5 view .LVU40
+  97:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     (void)msg;
+ 188              		.loc 2 97 5 view .LVU41
+  98:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     (void)tao;
+ 189              		.loc 2 98 5 view .LVU42
+  99:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     canardDecodeScalar(transfer, *bit_ofs, 8, false, &msg->actuator_id);
+ARM GAS  /tmp/ccikblgW.s 			page 6
+
+
+ 190              		.loc 2 99 5 view .LVU43
+ 191 000a 0092     		str	r2, [sp]
+ 192 000c 0023     		movs	r3, #0
+ 193              	.LVL13:
+ 194              		.loc 2 99 5 is_stmt 0 view .LVU44
+ 195 000e 0822     		movs	r2, #8
+ 196              	.LVL14:
+ 197              		.loc 2 99 5 view .LVU45
+ 198 0010 0968     		ldr	r1, [r1]
+ 199              	.LVL15:
+ 200              		.loc 2 99 5 view .LVU46
+ 201 0012 FFF7FEFF 		bl	canardDecodeScalar
+ 202              	.LVL16:
+ 100:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     *bit_ofs += 8;
+ 203              		.loc 2 100 5 is_stmt 1 view .LVU47
+ 204 0016 2168     		ldr	r1, [r4]
+ 205              		.loc 2 100 14 is_stmt 0 view .LVU48
+ 206 0018 0831     		adds	r1, r1, #8
+ 207 001a 2160     		str	r1, [r4]
+ 208              	.LBB5:
+ 101:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+ 102:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     {
+ 103:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         uint16_t float16_val;
+ 209              		.loc 2 103 9 is_stmt 1 view .LVU49
+ 104:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         canardDecodeScalar(transfer, *bit_ofs, 16, true, &float16_val);
+ 210              		.loc 2 104 9 view .LVU50
+ 211 001c 0DF10E07 		add	r7, sp, #14
+ 212 0020 0097     		str	r7, [sp]
+ 213 0022 0123     		movs	r3, #1
+ 214 0024 1022     		movs	r2, #16
+ 215 0026 3046     		mov	r0, r6
+ 216 0028 FFF7FEFF 		bl	canardDecodeScalar
+ 217              	.LVL17:
+ 105:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         msg->position = canardConvertFloat16ToNativeFloat(float16_val);
+ 218              		.loc 2 105 9 view .LVU51
+ 219              		.loc 2 105 25 is_stmt 0 view .LVU52
+ 220 002c BDF80E00 		ldrh	r0, [sp, #14]
+ 221 0030 FFF7FEFF 		bl	canardConvertFloat16ToNativeFloat
+ 222              	.LVL18:
+ 223              		.loc 2 105 23 discriminator 1 view .LVU53
+ 224 0034 85ED010A 		vstr.32	s0, [r5, #4]
+ 225              	.LBE5:
+ 106:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     }
+ 107:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     *bit_ofs += 16;
+ 226              		.loc 2 107 5 is_stmt 1 view .LVU54
+ 227 0038 2168     		ldr	r1, [r4]
+ 228              		.loc 2 107 14 is_stmt 0 view .LVU55
+ 229 003a 1031     		adds	r1, r1, #16
+ 230 003c 2160     		str	r1, [r4]
+ 231              	.LBB6:
+ 108:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+ 109:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     {
+ 110:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         uint16_t float16_val;
+ 232              		.loc 2 110 9 is_stmt 1 view .LVU56
+ 111:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         canardDecodeScalar(transfer, *bit_ofs, 16, true, &float16_val);
+ 233              		.loc 2 111 9 view .LVU57
+ 234 003e 0097     		str	r7, [sp]
+ARM GAS  /tmp/ccikblgW.s 			page 7
+
+
+ 235 0040 0123     		movs	r3, #1
+ 236 0042 1022     		movs	r2, #16
+ 237 0044 3046     		mov	r0, r6
+ 238 0046 FFF7FEFF 		bl	canardDecodeScalar
+ 239              	.LVL19:
+ 112:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         msg->force = canardConvertFloat16ToNativeFloat(float16_val);
+ 240              		.loc 2 112 9 view .LVU58
+ 241              		.loc 2 112 22 is_stmt 0 view .LVU59
+ 242 004a BDF80E00 		ldrh	r0, [sp, #14]
+ 243 004e FFF7FEFF 		bl	canardConvertFloat16ToNativeFloat
+ 244              	.LVL20:
+ 245              		.loc 2 112 20 discriminator 1 view .LVU60
+ 246 0052 85ED020A 		vstr.32	s0, [r5, #8]
+ 247              	.LBE6:
+ 113:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     }
+ 114:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     *bit_ofs += 16;
+ 248              		.loc 2 114 5 is_stmt 1 view .LVU61
+ 249 0056 2168     		ldr	r1, [r4]
+ 250              		.loc 2 114 14 is_stmt 0 view .LVU62
+ 251 0058 1031     		adds	r1, r1, #16
+ 252 005a 2160     		str	r1, [r4]
+ 253              	.LBB7:
+ 115:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+ 116:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     {
+ 117:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         uint16_t float16_val;
+ 254              		.loc 2 117 9 is_stmt 1 view .LVU63
+ 118:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         canardDecodeScalar(transfer, *bit_ofs, 16, true, &float16_val);
+ 255              		.loc 2 118 9 view .LVU64
+ 256 005c 0097     		str	r7, [sp]
+ 257 005e 0123     		movs	r3, #1
+ 258 0060 1022     		movs	r2, #16
+ 259 0062 3046     		mov	r0, r6
+ 260 0064 FFF7FEFF 		bl	canardDecodeScalar
+ 261              	.LVL21:
+ 119:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****         msg->speed = canardConvertFloat16ToNativeFloat(float16_val);
+ 262              		.loc 2 119 9 view .LVU65
+ 263              		.loc 2 119 22 is_stmt 0 view .LVU66
+ 264 0068 BDF80E00 		ldrh	r0, [sp, #14]
+ 265 006c FFF7FEFF 		bl	canardConvertFloat16ToNativeFloat
+ 266              	.LVL22:
+ 267              		.loc 2 119 20 discriminator 1 view .LVU67
+ 268 0070 85ED030A 		vstr.32	s0, [r5, #12]
+ 269              	.LBE7:
+ 120:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     }
+ 121:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     *bit_ofs += 16;
+ 270              		.loc 2 121 5 is_stmt 1 view .LVU68
+ 271 0074 2168     		ldr	r1, [r4]
+ 272              		.loc 2 121 14 is_stmt 0 view .LVU69
+ 273 0076 01F11003 		add	r3, r1, #16
+ 274 007a 2360     		str	r3, [r4]
+ 122:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+ 123:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     *bit_ofs += 1;
+ 275              		.loc 2 123 5 is_stmt 1 view .LVU70
+ 276              		.loc 2 123 14 is_stmt 0 view .LVU71
+ 277 007c 1131     		adds	r1, r1, #17
+ 278 007e 2160     		str	r1, [r4]
+ 124:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+ARM GAS  /tmp/ccikblgW.s 			page 8
+
+
+ 125:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     canardDecodeScalar(transfer, *bit_ofs, 7, false, &msg->power_rating_pct);
+ 279              		.loc 2 125 5 is_stmt 1 view .LVU72
+ 280              		.loc 2 125 54 is_stmt 0 view .LVU73
+ 281 0080 1035     		adds	r5, r5, #16
+ 282              	.LVL23:
+ 283              		.loc 2 125 5 view .LVU74
+ 284 0082 0095     		str	r5, [sp]
+ 285 0084 0023     		movs	r3, #0
+ 286 0086 0722     		movs	r2, #7
+ 287 0088 3046     		mov	r0, r6
+ 288 008a FFF7FEFF 		bl	canardDecodeScalar
+ 289              	.LVL24:
+ 126:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     *bit_ofs += 7;
+ 290              		.loc 2 126 5 is_stmt 1 view .LVU75
+ 291 008e 2368     		ldr	r3, [r4]
+ 292              		.loc 2 126 14 is_stmt 0 view .LVU76
+ 293 0090 0733     		adds	r3, r3, #7
+ 294 0092 2360     		str	r3, [r4]
+ 127:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** 
+ 128:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h ****     return false; /* success */
+ 295              		.loc 2 128 5 is_stmt 1 view .LVU77
+ 129:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.h **** }
+ 296              		.loc 2 129 1 is_stmt 0 view .LVU78
+ 297 0094 0020     		movs	r0, #0
+ 298 0096 05B0     		add	sp, sp, #20
+ 299              	.LCFI5:
+ 300              		.cfi_def_cfa_offset 20
+ 301              		@ sp needed
+ 302 0098 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 303              		.loc 2 129 1 view .LVU79
+ 304              		.cfi_endproc
+ 305              	.LFE3:
+ 307              		.section	.text._uavcan_equipment_actuator_Status_encode,"ax",%progbits
+ 308              		.align	1
+ 309              		.global	_uavcan_equipment_actuator_Status_encode
+ 310              		.syntax unified
+ 311              		.thumb
+ 312              		.thumb_func
+ 314              	_uavcan_equipment_actuator_Status_encode:
+ 315              	.LVL25:
+ 316              	.LFB4:
+   1:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #define CANARD_DSDLC_INTERNAL
+   2:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #include <uavcan.equipment.actuator.Status.h>
+   3:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #include <string.h>
+   4:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** 
+   5:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #ifdef CANARD_DSDLC_TEST_BUILD
+   6:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #include <test_helpers.h>
+   7:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #endif
+   8:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** 
+   9:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** uint32_t _uavcan_equipment_actuator_Status_encode(struct uavcan_equipment_actuator_Status* msg, uin
+  10:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #if CANARD_ENABLE_TAO_OPTION
+  11:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     , bool tao
+  12:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #endif
+  13:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** ) {
+ 317              		.loc 1 13 3 is_stmt 1 view -0
+ 318              		.cfi_startproc
+ 319              		@ args = 0, pretend = 0, frame = 8
+ARM GAS  /tmp/ccikblgW.s 			page 9
+
+
+ 320              		@ frame_needed = 0, uses_anonymous_args = 0
+ 321              		.loc 1 13 3 is_stmt 0 view .LVU81
+ 322 0000 00B5     		push	{lr}
+ 323              	.LCFI6:
+ 324              		.cfi_def_cfa_offset 4
+ 325              		.cfi_offset 14, -4
+ 326 0002 83B0     		sub	sp, sp, #12
+ 327              	.LCFI7:
+ 328              		.cfi_def_cfa_offset 16
+ 329 0004 0246     		mov	r2, r0
+ 330 0006 0846     		mov	r0, r1
+ 331              	.LVL26:
+  14:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     uint32_t bit_ofs = 0;
+ 332              		.loc 1 14 5 is_stmt 1 view .LVU82
+ 333              		.loc 1 14 14 is_stmt 0 view .LVU83
+ 334 0008 0023     		movs	r3, #0
+ 335 000a 0193     		str	r3, [sp, #4]
+  15:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     memset(buffer, 0, UAVCAN_EQUIPMENT_ACTUATOR_STATUS_MAX_SIZE);
+ 336              		.loc 1 15 5 is_stmt 1 view .LVU84
+ 337 000c 0B60     		str	r3, [r1]	@ unaligned
+ 338 000e 4B60     		str	r3, [r1, #4]	@ unaligned
+  16:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     __uavcan_equipment_actuator_Status_encode(buffer, &bit_ofs, msg,
+ 339              		.loc 1 16 5 view .LVU85
+ 340 0010 0123     		movs	r3, #1
+ 341 0012 01A9     		add	r1, sp, #4
+ 342              	.LVL27:
+ 343              		.loc 1 16 5 is_stmt 0 view .LVU86
+ 344 0014 FFF7FEFF 		bl	__uavcan_equipment_actuator_Status_encode
+ 345              	.LVL28:
+  17:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #if CANARD_ENABLE_TAO_OPTION
+  18:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     tao
+  19:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #else
+  20:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     true
+  21:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #endif
+  22:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     );
+  23:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     return ((bit_ofs+7)/8);
+ 346              		.loc 1 23 5 is_stmt 1 view .LVU87
+ 347              		.loc 1 23 21 is_stmt 0 view .LVU88
+ 348 0018 0198     		ldr	r0, [sp, #4]
+ 349 001a 0730     		adds	r0, r0, #7
+  24:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** }
+ 350              		.loc 1 24 1 view .LVU89
+ 351 001c C008     		lsrs	r0, r0, #3
+ 352 001e 03B0     		add	sp, sp, #12
+ 353              	.LCFI8:
+ 354              		.cfi_def_cfa_offset 4
+ 355              		@ sp needed
+ 356 0020 5DF804FB 		ldr	pc, [sp], #4
+ 357              		.cfi_endproc
+ 358              	.LFE4:
+ 360              		.section	.text._uavcan_equipment_actuator_Status_decode,"ax",%progbits
+ 361              		.align	1
+ 362              		.global	_uavcan_equipment_actuator_Status_decode
+ 363              		.syntax unified
+ 364              		.thumb
+ 365              		.thumb_func
+ 367              	_uavcan_equipment_actuator_Status_decode:
+ARM GAS  /tmp/ccikblgW.s 			page 10
+
+
+ 368              	.LVL29:
+ 369              	.LFB5:
+  25:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** 
+  26:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** /*
+  27:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****   return true if the decode is invalid
+  28:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****  */
+  29:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** bool _uavcan_equipment_actuator_Status_decode(const CanardRxTransfer* transfer, struct uavcan_equip
+ 370              		.loc 1 29 127 is_stmt 1 view -0
+ 371              		.cfi_startproc
+ 372              		@ args = 0, pretend = 0, frame = 8
+ 373              		@ frame_needed = 0, uses_anonymous_args = 0
+ 374              		.loc 1 29 127 is_stmt 0 view .LVU91
+ 375 0000 10B5     		push	{r4, lr}
+ 376              	.LCFI9:
+ 377              		.cfi_def_cfa_offset 8
+ 378              		.cfi_offset 4, -8
+ 379              		.cfi_offset 14, -4
+ 380 0002 82B0     		sub	sp, sp, #8
+ 381              	.LCFI10:
+ 382              		.cfi_def_cfa_offset 16
+ 383 0004 0446     		mov	r4, r0
+ 384 0006 0A46     		mov	r2, r1
+  30:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #if CANARD_ENABLE_TAO_OPTION
+  31:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     if (transfer->tao && (transfer->payload_len > UAVCAN_EQUIPMENT_ACTUATOR_STATUS_MAX_SIZE)) {
+  32:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****         return true; /* invalid payload length */
+  33:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     }
+  34:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #endif
+  35:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     uint32_t bit_ofs = 0;
+ 385              		.loc 1 35 5 is_stmt 1 view .LVU92
+ 386              		.loc 1 35 14 is_stmt 0 view .LVU93
+ 387 0008 0023     		movs	r3, #0
+ 388 000a 0193     		str	r3, [sp, #4]
+  36:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     if (__uavcan_equipment_actuator_Status_decode(transfer, &bit_ofs, msg,
+ 389              		.loc 1 36 5 is_stmt 1 view .LVU94
+ 390              		.loc 1 36 9 is_stmt 0 view .LVU95
+ 391 000c 0123     		movs	r3, #1
+ 392 000e 01A9     		add	r1, sp, #4
+ 393              	.LVL30:
+ 394              		.loc 1 36 9 view .LVU96
+ 395 0010 FFF7FEFF 		bl	__uavcan_equipment_actuator_Status_decode
+ 396              	.LVL31:
+ 397              		.loc 1 36 8 discriminator 1 view .LVU97
+ 398 0014 38B9     		cbnz	r0, .L8
+  37:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #if CANARD_ENABLE_TAO_OPTION
+  38:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     transfer->tao
+  39:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #else
+  40:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     true
+  41:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #endif
+  42:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     )) {
+  43:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****         return true; /* invalid payload */
+  44:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     }
+  45:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** 
+  46:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     const uint32_t byte_len = (bit_ofs+7U)/8U;
+ 399              		.loc 1 46 5 is_stmt 1 view .LVU98
+ 400              		.loc 1 46 39 is_stmt 0 view .LVU99
+ 401 0016 019B     		ldr	r3, [sp, #4]
+ 402 0018 0733     		adds	r3, r3, #7
+ARM GAS  /tmp/ccikblgW.s 			page 11
+
+
+ 403              	.LVL32:
+  47:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #if CANARD_ENABLE_TAO_OPTION
+  48:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     // if this could be CANFD then the dlc could indicating more bytes than
+  49:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     // we actually have
+  50:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     if (!transfer->tao) {
+  51:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****         return byte_len > transfer->payload_len;
+  52:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     }
+  53:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** #endif
+  54:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c ****     return byte_len != transfer->payload_len;
+ 404              		.loc 1 54 5 is_stmt 1 view .LVU100
+ 405              		.loc 1 54 32 is_stmt 0 view .LVU101
+ 406 001a A28A     		ldrh	r2, [r4, #20]
+ 407              		.loc 1 54 21 view .LVU102
+ 408 001c B2EBD30F 		cmp	r2, r3, lsr #3
+ 409 0020 14BF     		ite	ne
+ 410 0022 0120     		movne	r0, #1
+ 411 0024 0020     		moveq	r0, #0
+ 412              	.LVL33:
+ 413              	.L8:
+  55:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Status.c **** }
+ 414              		.loc 1 55 1 view .LVU103
+ 415 0026 02B0     		add	sp, sp, #8
+ 416              	.LCFI11:
+ 417              		.cfi_def_cfa_offset 8
+ 418              		@ sp needed
+ 419 0028 10BD     		pop	{r4, pc}
+ 420              		.loc 1 55 1 view .LVU104
+ 421              		.cfi_endproc
+ 422              	.LFE5:
+ 424              		.text
+ 425              	.Letext0:
+ 426              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 427              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 428              		.file 5 "../../My_Top/Drone_CAN/canard.h"
+ 429              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/string.h"
+ARM GAS  /tmp/ccikblgW.s 			page 12
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 uavcan.equipment.actuator.Status.c
+     /tmp/ccikblgW.s:20     .text.__uavcan_equipment_actuator_Status_encode:00000000 $t
+     /tmp/ccikblgW.s:25     .text.__uavcan_equipment_actuator_Status_encode:00000000 __uavcan_equipment_actuator_Status_encode
+     /tmp/ccikblgW.s:159    .text.__uavcan_equipment_actuator_Status_decode:00000000 $t
+     /tmp/ccikblgW.s:164    .text.__uavcan_equipment_actuator_Status_decode:00000000 __uavcan_equipment_actuator_Status_decode
+     /tmp/ccikblgW.s:308    .text._uavcan_equipment_actuator_Status_encode:00000000 $t
+     /tmp/ccikblgW.s:314    .text._uavcan_equipment_actuator_Status_encode:00000000 _uavcan_equipment_actuator_Status_encode
+     /tmp/ccikblgW.s:361    .text._uavcan_equipment_actuator_Status_decode:00000000 $t
+     /tmp/ccikblgW.s:367    .text._uavcan_equipment_actuator_Status_decode:00000000 _uavcan_equipment_actuator_Status_decode
+
+UNDEFINED SYMBOLS
+canardEncodeScalar
+canardConvertNativeFloatToFloat16
+canardDecodeScalar
+canardConvertFloat16ToNativeFloat

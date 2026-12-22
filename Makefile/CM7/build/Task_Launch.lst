@@ -1,0 +1,320 @@
+ARM GAS  /tmp/ccIXDS4Y.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"Task_Launch.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/Task/Task_Launch.cpp"
+  19              		.section	.rodata.MC_TaskStart.str1.4,"aMS",%progbits,1
+  20              		.align	2
+  21              	.LC0:
+  22 0000 53797374 		.ascii	"SystemInit\000"
+  22      656D496E 
+  22      697400
+  23 000b 00       		.align	2
+  24              	.LC1:
+  25 000c 5461736B 		.ascii	"Task_CLI\000"
+  25      5F434C49 
+  25      00
+  26 0015 000000   		.align	2
+  27              	.LC2:
+  28 0018 566F6661 		.ascii	"VofaTx\000"
+  28      547800
+  29 001f 00       		.align	2
+  30              	.LC3:
+  31 0020 54657374 		.ascii	"Test\000"
+  31      00
+  32 0025 000000   		.align	2
+  33              	.LC4:
+  34 0028 44726F6E 		.ascii	"DroneCAN\000"
+  34      6543414E 
+  34      00
+  35              		.section	.text.MC_TaskStart,"ax",%progbits
+  36              		.align	1
+  37              		.global	MC_TaskStart
+  38              		.syntax unified
+  39              		.thumb
+  40              		.thumb_func
+  42              	MC_TaskStart:
+  43              	.LFB1128:
+   1:../../My_Top/Task/Task_Launch.cpp **** 
+   2:../../My_Top/Task/Task_Launch.cpp **** /* FreeRTOS includes */
+   3:../../My_Top/Task/Task_Launch.cpp **** #include "cmsis_os2.h"
+   4:../../My_Top/Task/Task_Launch.cpp **** #include "FreeRTOS.h"
+   5:../../My_Top/Task/Task_Launch.cpp **** #include "task.h"
+   6:../../My_Top/Task/Task_Launch.cpp **** #include "timers.h"
+   7:../../My_Top/Task/Task_Launch.cpp **** #include "MC_Serial.hpp"
+ARM GAS  /tmp/ccIXDS4Y.s 			page 2
+
+
+   8:../../My_Top/Task/Task_Launch.cpp **** #include "queue.h"
+   9:../../My_Top/Task/Task_Launch.cpp **** #include "My_Vofa.hpp"
+  10:../../My_Top/Task/Task_Launch.cpp **** 
+  11:../../My_Top/Task/Task_Launch.cpp **** 
+  12:../../My_Top/Task/Task_Launch.cpp **** 
+  13:../../My_Top/Task/Task_Launch.cpp **** /* Task Handle */
+  14:../../My_Top/Task/Task_Launch.cpp **** TaskHandle_t SystemInitHandle;
+  15:../../My_Top/Task/Task_Launch.cpp **** TaskHandle_t TestHandle;
+  16:../../My_Top/Task/Task_Launch.cpp **** TaskHandle_t CLIHandle;
+  17:../../My_Top/Task/Task_Launch.cpp **** TaskHandle_t VofaTxHandle;
+  18:../../My_Top/Task/Task_Launch.cpp **** 
+  19:../../My_Top/Task/Task_Launch.cpp **** 
+  20:../../My_Top/Task/Task_Launch.cpp **** /* Task Function */
+  21:../../My_Top/Task/Task_Launch.cpp **** extern void Task_SystemInit(void *argument);
+  22:../../My_Top/Task/Task_Launch.cpp **** extern void Task_Test(void *argument);
+  23:../../My_Top/Task/Task_Launch.cpp **** extern void Task_CLI(void *argument);
+  24:../../My_Top/Task/Task_Launch.cpp **** extern void Task_Xlink(void *argument);
+  25:../../My_Top/Task/Task_Launch.cpp **** extern void Task_VofaTx(void *argument);
+  26:../../My_Top/Task/Task_Launch.cpp **** extern void Task_DroneCAN(void *argument);
+  27:../../My_Top/Task/Task_Launch.cpp **** 
+  28:../../My_Top/Task/Task_Launch.cpp **** QueueHandle_t vofaRxQueue;   // VOFA接收队列句柄
+  29:../../My_Top/Task/Task_Launch.cpp **** 
+  30:../../My_Top/Task/Task_Launch.cpp **** extern "C" void MC_TaskStart(void)
+  31:../../My_Top/Task/Task_Launch.cpp **** {
+  44              		.loc 1 31 1 view -0
+  45              		.cfi_startproc
+  46              		@ args = 0, pretend = 0, frame = 0
+  47              		@ frame_needed = 0, uses_anonymous_args = 0
+  48 0000 10B5     		push	{r4, lr}
+  49              	.LCFI0:
+  50              		.cfi_def_cfa_offset 8
+  51              		.cfi_offset 4, -8
+  52              		.cfi_offset 14, -4
+  53 0002 82B0     		sub	sp, sp, #8
+  54              	.LCFI1:
+  55              		.cfi_def_cfa_offset 16
+  32:../../My_Top/Task/Task_Launch.cpp **** 
+  33:../../My_Top/Task/Task_Launch.cpp ****     /* 创建 VOFA 接收队列：队列长度 8，每项一帧数据 */
+  34:../../My_Top/Task/Task_Launch.cpp ****     vofaRxQueue = xQueueCreate(8, sizeof(VofaRxFrame_t));
+  56              		.loc 1 34 5 view .LVU1
+  57              		.loc 1 34 19 is_stmt 0 view .LVU2
+  58 0004 0022     		movs	r2, #0
+  59 0006 8221     		movs	r1, #130
+  60 0008 0820     		movs	r0, #8
+  61 000a FFF7FEFF 		bl	xQueueGenericCreate
+  62              	.LVL0:
+  63              		.loc 1 34 17 discriminator 1 view .LVU3
+  64 000e 1C4B     		ldr	r3, .L3
+  65 0010 1860     		str	r0, [r3]
+  35:../../My_Top/Task/Task_Launch.cpp **** 
+  36:../../My_Top/Task/Task_Launch.cpp ****     /* Task 创建 */
+  37:../../My_Top/Task/Task_Launch.cpp ****     xTaskCreate(Task_SystemInit, "SystemInit", 256, NULL, osPriorityHigh, &SystemInitHandle); //系
+  66              		.loc 1 37 5 is_stmt 1 view .LVU4
+  67              		.loc 1 37 16 is_stmt 0 view .LVU5
+  68 0012 1C4B     		ldr	r3, .L3+4
+  69 0014 0193     		str	r3, [sp, #4]
+  70 0016 2823     		movs	r3, #40
+ARM GAS  /tmp/ccIXDS4Y.s 			page 3
+
+
+  71 0018 0093     		str	r3, [sp]
+  72 001a 0023     		movs	r3, #0
+  73 001c 4FF48072 		mov	r2, #256
+  74 0020 1949     		ldr	r1, .L3+8
+  75 0022 1A48     		ldr	r0, .L3+12
+  76 0024 FFF7FEFF 		bl	xTaskCreate
+  77              	.LVL1:
+  38:../../My_Top/Task/Task_Launch.cpp ****     xTaskCreate(Task_CLI, "Task_CLI", 256, NULL, osPriorityNormal, &CLIHandle); //CLI任务
+  78              		.loc 1 38 5 is_stmt 1 view .LVU6
+  79              		.loc 1 38 16 is_stmt 0 view .LVU7
+  80 0028 194B     		ldr	r3, .L3+16
+  81 002a 0193     		str	r3, [sp, #4]
+  82 002c 1823     		movs	r3, #24
+  83 002e 0093     		str	r3, [sp]
+  84 0030 0023     		movs	r3, #0
+  85 0032 4FF48072 		mov	r2, #256
+  86 0036 1749     		ldr	r1, .L3+20
+  87 0038 1748     		ldr	r0, .L3+24
+  88 003a FFF7FEFF 		bl	xTaskCreate
+  89              	.LVL2:
+  39:../../My_Top/Task/Task_Launch.cpp ****     xTaskCreate(Task_VofaTx,"VofaTx",  512, NULL, osPriorityLow4, &VofaTxHandle); //Vofa发送任�
+  90              		.loc 1 39 5 is_stmt 1 view .LVU8
+  91              		.loc 1 39 16 is_stmt 0 view .LVU9
+  92 003e 174B     		ldr	r3, .L3+28
+  93 0040 0193     		str	r3, [sp, #4]
+  94 0042 0C23     		movs	r3, #12
+  95 0044 0093     		str	r3, [sp]
+  96 0046 0023     		movs	r3, #0
+  97 0048 4FF40072 		mov	r2, #512
+  98 004c 1449     		ldr	r1, .L3+32
+  99 004e 1548     		ldr	r0, .L3+36
+ 100 0050 FFF7FEFF 		bl	xTaskCreate
+ 101              	.LVL3:
+  40:../../My_Top/Task/Task_Launch.cpp ****     xTaskCreate(Task_Test, "Test", 256, NULL, osPriorityLow, &TestHandle); //测试任务 
+ 102              		.loc 1 40 5 is_stmt 1 view .LVU10
+ 103              		.loc 1 40 16 is_stmt 0 view .LVU11
+ 104 0054 144B     		ldr	r3, .L3+40
+ 105 0056 0193     		str	r3, [sp, #4]
+ 106 0058 0824     		movs	r4, #8
+ 107 005a 0094     		str	r4, [sp]
+ 108 005c 0023     		movs	r3, #0
+ 109 005e 4FF48072 		mov	r2, #256
+ 110 0062 1249     		ldr	r1, .L3+44
+ 111 0064 1248     		ldr	r0, .L3+48
+ 112 0066 FFF7FEFF 		bl	xTaskCreate
+ 113              	.LVL4:
+  41:../../My_Top/Task/Task_Launch.cpp ****     xTaskCreate(Task_DroneCAN, "DroneCAN", 512, NULL, osPriorityLow, NULL); //DroneCAN任务
+ 114              		.loc 1 41 5 is_stmt 1 view .LVU12
+ 115              		.loc 1 41 16 is_stmt 0 view .LVU13
+ 116 006a 0023     		movs	r3, #0
+ 117 006c 0193     		str	r3, [sp, #4]
+ 118 006e 0094     		str	r4, [sp]
+ 119 0070 4FF40072 		mov	r2, #512
+ 120 0074 0F49     		ldr	r1, .L3+52
+ 121 0076 1048     		ldr	r0, .L3+56
+ 122 0078 FFF7FEFF 		bl	xTaskCreate
+ 123              	.LVL5:
+ARM GAS  /tmp/ccIXDS4Y.s 			page 4
+
+
+  42:../../My_Top/Task/Task_Launch.cpp **** }
+ 124              		.loc 1 42 1 view .LVU14
+ 125 007c 02B0     		add	sp, sp, #8
+ 126              	.LCFI2:
+ 127              		.cfi_def_cfa_offset 8
+ 128              		@ sp needed
+ 129 007e 10BD     		pop	{r4, pc}
+ 130              	.L4:
+ 131              		.align	2
+ 132              	.L3:
+ 133 0080 00000000 		.word	vofaRxQueue
+ 134 0084 00000000 		.word	SystemInitHandle
+ 135 0088 00000000 		.word	.LC0
+ 136 008c 00000000 		.word	_Z15Task_SystemInitPv
+ 137 0090 00000000 		.word	CLIHandle
+ 138 0094 0C000000 		.word	.LC1
+ 139 0098 00000000 		.word	_Z8Task_CLIPv
+ 140 009c 00000000 		.word	VofaTxHandle
+ 141 00a0 18000000 		.word	.LC2
+ 142 00a4 00000000 		.word	_Z11Task_VofaTxPv
+ 143 00a8 00000000 		.word	TestHandle
+ 144 00ac 20000000 		.word	.LC3
+ 145 00b0 00000000 		.word	_Z9Task_TestPv
+ 146 00b4 28000000 		.word	.LC4
+ 147 00b8 00000000 		.word	_Z13Task_DroneCANPv
+ 148              		.cfi_endproc
+ 149              	.LFE1128:
+ 151              		.section	.text.MC_ScheduleStart,"ax",%progbits
+ 152              		.align	1
+ 153              		.global	MC_ScheduleStart
+ 154              		.syntax unified
+ 155              		.thumb
+ 156              		.thumb_func
+ 158              	MC_ScheduleStart:
+ 159              	.LFB1129:
+  43:../../My_Top/Task/Task_Launch.cpp **** 
+  44:../../My_Top/Task/Task_Launch.cpp **** extern "C" void MC_ScheduleStart(void)
+  45:../../My_Top/Task/Task_Launch.cpp **** {
+ 160              		.loc 1 45 1 is_stmt 1 view -0
+ 161              		.cfi_startproc
+ 162              		@ args = 0, pretend = 0, frame = 0
+ 163              		@ frame_needed = 0, uses_anonymous_args = 0
+ 164 0000 08B5     		push	{r3, lr}
+ 165              	.LCFI3:
+ 166              		.cfi_def_cfa_offset 8
+ 167              		.cfi_offset 3, -8
+ 168              		.cfi_offset 14, -4
+  46:../../My_Top/Task/Task_Launch.cpp ****     MC_TaskStart();//开始任务
+ 169              		.loc 1 46 5 view .LVU16
+ 170              		.loc 1 46 17 is_stmt 0 view .LVU17
+ 171 0002 FFF7FEFF 		bl	MC_TaskStart
+ 172              	.LVL6:
+  47:../../My_Top/Task/Task_Launch.cpp **** }
+ 173              		.loc 1 47 1 view .LVU18
+ 174 0006 08BD     		pop	{r3, pc}
+ 175              		.cfi_endproc
+ 176              	.LFE1129:
+ARM GAS  /tmp/ccIXDS4Y.s 			page 5
+
+
+ 178              		.global	vofaRxQueue
+ 179              		.section	.bss.vofaRxQueue,"aw",%nobits
+ 180              		.align	2
+ 183              	vofaRxQueue:
+ 184 0000 00000000 		.space	4
+ 185              		.global	VofaTxHandle
+ 186              		.section	.bss.VofaTxHandle,"aw",%nobits
+ 187              		.align	2
+ 190              	VofaTxHandle:
+ 191 0000 00000000 		.space	4
+ 192              		.global	CLIHandle
+ 193              		.section	.bss.CLIHandle,"aw",%nobits
+ 194              		.align	2
+ 197              	CLIHandle:
+ 198 0000 00000000 		.space	4
+ 199              		.global	TestHandle
+ 200              		.section	.bss.TestHandle,"aw",%nobits
+ 201              		.align	2
+ 204              	TestHandle:
+ 205 0000 00000000 		.space	4
+ 206              		.global	SystemInitHandle
+ 207              		.section	.bss.SystemInitHandle,"aw",%nobits
+ 208              		.align	2
+ 211              	SystemInitHandle:
+ 212 0000 00000000 		.space	4
+ 213              		.text
+ 214              	.Letext0:
+ 215              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 216              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 217              		.file 4 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
+ 218              		.file 5 "../../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h"
+ 219              		.file 6 "../../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h"
+ 220              		.file 7 "../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+ 221              		.file 8 "../../Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ 222              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 223              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 224              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 225              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 226              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cstdlib"
+ 227              		.file 14 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+d
+ 228              		.file 15 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 229              		.file 16 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 230              		.file 17 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/stdlib.h"
+ 231              		.file 18 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 232              		.file 19 "../../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h"
+ 233              		.file 20 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/stdlib.h"
+ 234              		.file 21 "../../My_Top/MC/My_Vofa.hpp"
+ARM GAS  /tmp/ccIXDS4Y.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 Task_Launch.cpp
+     /tmp/ccIXDS4Y.s:20     .rodata.MC_TaskStart.str1.4:00000000 $d
+     /tmp/ccIXDS4Y.s:36     .text.MC_TaskStart:00000000 $t
+     /tmp/ccIXDS4Y.s:42     .text.MC_TaskStart:00000000 MC_TaskStart
+     /tmp/ccIXDS4Y.s:133    .text.MC_TaskStart:00000080 $d
+     /tmp/ccIXDS4Y.s:183    .bss.vofaRxQueue:00000000 vofaRxQueue
+     /tmp/ccIXDS4Y.s:211    .bss.SystemInitHandle:00000000 SystemInitHandle
+     /tmp/ccIXDS4Y.s:197    .bss.CLIHandle:00000000 CLIHandle
+     /tmp/ccIXDS4Y.s:190    .bss.VofaTxHandle:00000000 VofaTxHandle
+     /tmp/ccIXDS4Y.s:204    .bss.TestHandle:00000000 TestHandle
+     /tmp/ccIXDS4Y.s:152    .text.MC_ScheduleStart:00000000 $t
+     /tmp/ccIXDS4Y.s:158    .text.MC_ScheduleStart:00000000 MC_ScheduleStart
+     /tmp/ccIXDS4Y.s:180    .bss.vofaRxQueue:00000000 $d
+     /tmp/ccIXDS4Y.s:187    .bss.VofaTxHandle:00000000 $d
+     /tmp/ccIXDS4Y.s:194    .bss.CLIHandle:00000000 $d
+     /tmp/ccIXDS4Y.s:201    .bss.TestHandle:00000000 $d
+     /tmp/ccIXDS4Y.s:208    .bss.SystemInitHandle:00000000 $d
+
+UNDEFINED SYMBOLS
+xQueueGenericCreate
+xTaskCreate
+_Z15Task_SystemInitPv
+_Z8Task_CLIPv
+_Z11Task_VofaTxPv
+_Z9Task_TestPv
+_Z13Task_DroneCANPv

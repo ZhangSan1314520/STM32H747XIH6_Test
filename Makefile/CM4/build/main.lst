@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccccd3Yg.s 			page 1
+ARM GAS  /tmp/cckX1E1H.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -27,7 +27,7 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
   24              		.thumb
   25              		.thumb_func
   27              	main:
-  28              	.LFB134:
+  28              	.LFB138:
    1:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN Header */
    2:../../CM4/Core/Src/main.c **** /**
    3:../../CM4/Core/Src/main.c ****   ******************************************************************************
@@ -48,65 +48,69 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
   18:../../CM4/Core/Src/main.c **** /* USER CODE END Header */
   19:../../CM4/Core/Src/main.c **** /* Includes ------------------------------------------------------------------*/
   20:../../CM4/Core/Src/main.c **** #include "main.h"
-  21:../../CM4/Core/Src/main.c **** 
-  22:../../CM4/Core/Src/main.c **** /* Private includes ----------------------------------------------------------*/
-  23:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN Includes */
+  21:../../CM4/Core/Src/main.c **** #include "FreeRTOS.h"
+  22:../../CM4/Core/Src/main.c **** #include "cmsis_os2.h"
+  23:../../CM4/Core/Src/main.c **** #include "dma.h"
   24:../../CM4/Core/Src/main.c **** 
-  25:../../CM4/Core/Src/main.c **** /* USER CODE END Includes */
-  26:../../CM4/Core/Src/main.c **** 
-  27:../../CM4/Core/Src/main.c **** /* Private typedef -----------------------------------------------------------*/
-  28:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PTD */
+  25:../../CM4/Core/Src/main.c **** /* Private includes ----------------------------------------------------------*/
+  26:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN Includes */
+  27:../../CM4/Core/Src/main.c **** 
+  28:../../CM4/Core/Src/main.c **** /* USER CODE END Includes */
   29:../../CM4/Core/Src/main.c **** 
-  30:../../CM4/Core/Src/main.c **** /* USER CODE END PTD */
-ARM GAS  /tmp/ccccd3Yg.s 			page 2
+  30:../../CM4/Core/Src/main.c **** /* Private typedef -----------------------------------------------------------*/
+ARM GAS  /tmp/cckX1E1H.s 			page 2
 
 
-  31:../../CM4/Core/Src/main.c **** 
-  32:../../CM4/Core/Src/main.c **** /* Private define ------------------------------------------------------------*/
-  33:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PD */
+  31:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PTD */
+  32:../../CM4/Core/Src/main.c **** 
+  33:../../CM4/Core/Src/main.c **** /* USER CODE END PTD */
   34:../../CM4/Core/Src/main.c **** 
-  35:../../CM4/Core/Src/main.c **** /* DUAL_CORE_BOOT_SYNC_SEQUENCE: Define for dual core boot synchronization    */
-  36:../../CM4/Core/Src/main.c **** /*                             demonstration code based on hardware semaphore */
-  37:../../CM4/Core/Src/main.c **** /* This define is present in both CM7/CM4 projects                            */
-  38:../../CM4/Core/Src/main.c **** /* To comment when developping/debugging on a single core                     */
-  39:../../CM4/Core/Src/main.c **** #define DUAL_CORE_BOOT_SYNC_SEQUENCE
-  40:../../CM4/Core/Src/main.c **** 
-  41:../../CM4/Core/Src/main.c **** #if defined(DUAL_CORE_BOOT_SYNC_SEQUENCE)
-  42:../../CM4/Core/Src/main.c **** #ifndef HSEM_ID_0
-  43:../../CM4/Core/Src/main.c **** #define HSEM_ID_0 (0U) /* HW semaphore 0*/
-  44:../../CM4/Core/Src/main.c **** #endif
-  45:../../CM4/Core/Src/main.c **** #endif /* DUAL_CORE_BOOT_SYNC_SEQUENCE */
-  46:../../CM4/Core/Src/main.c **** 
-  47:../../CM4/Core/Src/main.c **** /* USER CODE END PD */
-  48:../../CM4/Core/Src/main.c **** 
-  49:../../CM4/Core/Src/main.c **** /* Private macro -------------------------------------------------------------*/
-  50:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PM */
+  35:../../CM4/Core/Src/main.c **** /* Private define ------------------------------------------------------------*/
+  36:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PD */
+  37:../../CM4/Core/Src/main.c **** 
+  38:../../CM4/Core/Src/main.c **** /* DUAL_CORE_BOOT_SYNC_SEQUENCE: Define for dual core boot synchronization    */
+  39:../../CM4/Core/Src/main.c **** /*                             demonstration code based on hardware semaphore */
+  40:../../CM4/Core/Src/main.c **** /* This define is present in both CM7/CM4 projects                            */
+  41:../../CM4/Core/Src/main.c **** /* To comment when developping/debugging on a single core                     */
+  42:../../CM4/Core/Src/main.c **** #define DUAL_CORE_BOOT_SYNC_SEQUENCE
+  43:../../CM4/Core/Src/main.c **** 
+  44:../../CM4/Core/Src/main.c **** #if defined(DUAL_CORE_BOOT_SYNC_SEQUENCE)
+  45:../../CM4/Core/Src/main.c **** #ifndef HSEM_ID_0
+  46:../../CM4/Core/Src/main.c **** #define HSEM_ID_0 (0U) /* HW semaphore 0*/
+  47:../../CM4/Core/Src/main.c **** #endif
+  48:../../CM4/Core/Src/main.c **** #endif /* DUAL_CORE_BOOT_SYNC_SEQUENCE */
+  49:../../CM4/Core/Src/main.c **** 
+  50:../../CM4/Core/Src/main.c **** /* USER CODE END PD */
   51:../../CM4/Core/Src/main.c **** 
-  52:../../CM4/Core/Src/main.c **** /* USER CODE END PM */
-  53:../../CM4/Core/Src/main.c **** 
-  54:../../CM4/Core/Src/main.c **** /* Private variables ---------------------------------------------------------*/
-  55:../../CM4/Core/Src/main.c **** 
-  56:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PV */
-  57:../../CM4/Core/Src/main.c **** 
-  58:../../CM4/Core/Src/main.c **** /* USER CODE END PV */
-  59:../../CM4/Core/Src/main.c **** 
-  60:../../CM4/Core/Src/main.c **** /* Private function prototypes -----------------------------------------------*/
-  61:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PFP */
+  52:../../CM4/Core/Src/main.c **** /* Private macro -------------------------------------------------------------*/
+  53:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PM */
+  54:../../CM4/Core/Src/main.c **** 
+  55:../../CM4/Core/Src/main.c **** /* USER CODE END PM */
+  56:../../CM4/Core/Src/main.c **** 
+  57:../../CM4/Core/Src/main.c **** /* Private variables ---------------------------------------------------------*/
+  58:../../CM4/Core/Src/main.c **** 
+  59:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PV */
+  60:../../CM4/Core/Src/main.c **** 
+  61:../../CM4/Core/Src/main.c **** /* USER CODE END PV */
   62:../../CM4/Core/Src/main.c **** 
-  63:../../CM4/Core/Src/main.c **** /* USER CODE END PFP */
-  64:../../CM4/Core/Src/main.c **** 
-  65:../../CM4/Core/Src/main.c **** /* Private user code ---------------------------------------------------------*/
-  66:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN 0 */
-  67:../../CM4/Core/Src/main.c **** 
-  68:../../CM4/Core/Src/main.c **** /* USER CODE END 0 */
-  69:../../CM4/Core/Src/main.c **** 
-  70:../../CM4/Core/Src/main.c **** /**
-  71:../../CM4/Core/Src/main.c ****   * @brief  The application entry point.
-  72:../../CM4/Core/Src/main.c ****   * @retval int
-  73:../../CM4/Core/Src/main.c ****   */
-  74:../../CM4/Core/Src/main.c **** int main(void)
-  75:../../CM4/Core/Src/main.c **** {
-  29              		.loc 1 75 1 view -0
+  63:../../CM4/Core/Src/main.c **** /* Private function prototypes -----------------------------------------------*/
+  64:../../CM4/Core/Src/main.c **** void MX_FREERTOS_Init(void);
+  65:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PFP */
+  66:../../CM4/Core/Src/main.c **** 
+  67:../../CM4/Core/Src/main.c **** /* USER CODE END PFP */
+  68:../../CM4/Core/Src/main.c **** 
+  69:../../CM4/Core/Src/main.c **** /* Private user code ---------------------------------------------------------*/
+  70:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN 0 */
+  71:../../CM4/Core/Src/main.c **** 
+  72:../../CM4/Core/Src/main.c **** /* USER CODE END 0 */
+  73:../../CM4/Core/Src/main.c **** 
+  74:../../CM4/Core/Src/main.c **** /**
+  75:../../CM4/Core/Src/main.c ****   * @brief  The application entry point.
+  76:../../CM4/Core/Src/main.c ****   * @retval int
+  77:../../CM4/Core/Src/main.c ****   */
+  78:../../CM4/Core/Src/main.c **** int main(void)
+  79:../../CM4/Core/Src/main.c **** {
+  29              		.loc 1 79 1 view -0
   30              		.cfi_startproc
   31              		@ Volatile: function does not return.
   32              		@ args = 0, pretend = 0, frame = 8
@@ -114,167 +118,261 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
   34 0000 00B5     		push	{lr}
   35              	.LCFI0:
   36              		.cfi_def_cfa_offset 4
+ARM GAS  /tmp/cckX1E1H.s 			page 3
+
+
   37              		.cfi_offset 14, -4
   38 0002 83B0     		sub	sp, sp, #12
   39              	.LCFI1:
   40              		.cfi_def_cfa_offset 16
-ARM GAS  /tmp/ccccd3Yg.s 			page 3
-
-
-  76:../../CM4/Core/Src/main.c **** 
-  77:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN 1 */
-  78:../../CM4/Core/Src/main.c **** 
-  79:../../CM4/Core/Src/main.c ****   /* USER CODE END 1 */
   80:../../CM4/Core/Src/main.c **** 
-  81:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN Boot_Mode_Sequence_1 */
-  82:../../CM4/Core/Src/main.c **** #if defined(DUAL_CORE_BOOT_SYNC_SEQUENCE)
-  83:../../CM4/Core/Src/main.c ****   /*HW semaphore Clock enable*/
-  84:../../CM4/Core/Src/main.c ****   __HAL_RCC_HSEM_CLK_ENABLE();
-  41              		.loc 1 84 3 view .LVU1
+  81:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN 1 */
+  82:../../CM4/Core/Src/main.c **** 
+  83:../../CM4/Core/Src/main.c ****   /* USER CODE END 1 */
+  84:../../CM4/Core/Src/main.c **** 
+  85:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN Boot_Mode_Sequence_1 */
+  86:../../CM4/Core/Src/main.c **** #if defined(DUAL_CORE_BOOT_SYNC_SEQUENCE)
+  87:../../CM4/Core/Src/main.c ****   /*HW semaphore Clock enable*/
+  88:../../CM4/Core/Src/main.c ****   __HAL_RCC_HSEM_CLK_ENABLE();
+  41              		.loc 1 88 3 view .LVU1
   42              	.LBB4:
-  43              		.loc 1 84 3 view .LVU2
-  44              		.loc 1 84 3 view .LVU3
-  45 0004 174B     		ldr	r3, .L7
+  43              		.loc 1 88 3 view .LVU2
+  44              		.loc 1 88 3 view .LVU3
+  45 0004 1B4B     		ldr	r3, .L7
   46 0006 D3F8E020 		ldr	r2, [r3, #224]
   47 000a 42F00072 		orr	r2, r2, #33554432
   48 000e C3F8E020 		str	r2, [r3, #224]
-  49              		.loc 1 84 3 view .LVU4
+  49              		.loc 1 88 3 view .LVU4
   50 0012 D3F8E030 		ldr	r3, [r3, #224]
   51 0016 03F00073 		and	r3, r3, #33554432
   52 001a 0193     		str	r3, [sp, #4]
-  53              		.loc 1 84 3 view .LVU5
+  53              		.loc 1 88 3 view .LVU5
   54 001c 019B     		ldr	r3, [sp, #4]
   55              	.LBE4:
-  56              		.loc 1 84 3 view .LVU6
-  85:../../CM4/Core/Src/main.c ****   /* Activate HSEM notification for Cortex-M4*/
-  86:../../CM4/Core/Src/main.c ****   HAL_HSEM_ActivateNotification(__HAL_HSEM_SEMID_TO_MASK(HSEM_ID_0));
-  57              		.loc 1 86 3 view .LVU7
+  56              		.loc 1 88 3 view .LVU6
+  89:../../CM4/Core/Src/main.c ****   /* Activate HSEM notification for Cortex-M4*/
+  90:../../CM4/Core/Src/main.c ****   HAL_HSEM_ActivateNotification(__HAL_HSEM_SEMID_TO_MASK(HSEM_ID_0));
+  57              		.loc 1 90 3 view .LVU7
   58 001e 0120     		movs	r0, #1
   59 0020 FFF7FEFF 		bl	HAL_HSEM_ActivateNotification
   60              	.LVL0:
-  87:../../CM4/Core/Src/main.c ****   /*
-  88:../../CM4/Core/Src/main.c ****   Domain D2 goes to STOP mode (Cortex-M4 in deep-sleep) waiting for Cortex-M7 to
-  89:../../CM4/Core/Src/main.c ****   perform system initialization (system clock config, external memory configuration.. )
-  90:../../CM4/Core/Src/main.c ****   */
-  91:../../CM4/Core/Src/main.c ****   HAL_PWREx_ClearPendingEvent();
-  61              		.loc 1 91 3 view .LVU8
+  91:../../CM4/Core/Src/main.c ****   /*
+  92:../../CM4/Core/Src/main.c ****   Domain D2 goes to STOP mode (Cortex-M4 in deep-sleep) waiting for Cortex-M7 to
+  93:../../CM4/Core/Src/main.c ****   perform system initialization (system clock config, external memory configuration.. )
+  94:../../CM4/Core/Src/main.c ****   */
+  95:../../CM4/Core/Src/main.c ****   HAL_PWREx_ClearPendingEvent();
+  61              		.loc 1 95 3 view .LVU8
   62 0024 FFF7FEFF 		bl	HAL_PWREx_ClearPendingEvent
   63              	.LVL1:
-  92:../../CM4/Core/Src/main.c ****   HAL_PWREx_EnterSTOPMode(PWR_MAINREGULATOR_ON, PWR_STOPENTRY_WFE, PWR_D2_DOMAIN);
-  64              		.loc 1 92 3 view .LVU9
+  96:../../CM4/Core/Src/main.c ****   HAL_PWREx_EnterSTOPMode(PWR_MAINREGULATOR_ON, PWR_STOPENTRY_WFE, PWR_D2_DOMAIN);
+  64              		.loc 1 96 3 view .LVU9
   65 0028 0122     		movs	r2, #1
   66 002a 0221     		movs	r1, #2
   67 002c 0020     		movs	r0, #0
   68 002e FFF7FEFF 		bl	HAL_PWREx_EnterSTOPMode
   69              	.LVL2:
-  93:../../CM4/Core/Src/main.c ****   /* Clear HSEM flag */
-  94:../../CM4/Core/Src/main.c ****   __HAL_HSEM_CLEAR_FLAG(__HAL_HSEM_SEMID_TO_MASK(HSEM_ID_0));
-  70              		.loc 1 94 3 view .LVU10
-  71 0032 0D4B     		ldr	r3, .L7+4
+  97:../../CM4/Core/Src/main.c ****   /* Clear HSEM flag */
+  98:../../CM4/Core/Src/main.c ****   __HAL_HSEM_CLEAR_FLAG(__HAL_HSEM_SEMID_TO_MASK(HSEM_ID_0));
+  70              		.loc 1 98 3 view .LVU10
+  71 0032 114B     		ldr	r3, .L7+4
   72 0034 1B68     		ldr	r3, [r3]
   73 0036 03F0F003 		and	r3, r3, #240
   74 003a 702B     		cmp	r3, #112
-  75 003c 09D0     		beq	.L6
-  76              		.loc 1 94 3 is_stmt 0 discriminator 2 view .LVU11
-  77 003e 0B4A     		ldr	r2, .L7+8
+ARM GAS  /tmp/cckX1E1H.s 			page 4
+
+
+  75 003c 11D0     		beq	.L6
+  76              		.loc 1 98 3 is_stmt 0 discriminator 2 view .LVU11
+  77 003e 0F4A     		ldr	r2, .L7+8
   78 0040 D2F81431 		ldr	r3, [r2, #276]
-ARM GAS  /tmp/ccccd3Yg.s 			page 4
-
-
   79 0044 43F00103 		orr	r3, r3, #1
   80 0048 C2F81431 		str	r3, [r2, #276]
   81              	.L3:
-  95:../../CM4/Core/Src/main.c **** 
-  96:../../CM4/Core/Src/main.c **** #endif /* DUAL_CORE_BOOT_SYNC_SEQUENCE */
-  97:../../CM4/Core/Src/main.c **** /* USER CODE END Boot_Mode_Sequence_1 */
-  98:../../CM4/Core/Src/main.c ****   /* MCU Configuration--------------------------------------------------------*/
   99:../../CM4/Core/Src/main.c **** 
- 100:../../CM4/Core/Src/main.c ****   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
- 101:../../CM4/Core/Src/main.c ****   HAL_Init();
-  82              		.loc 1 101 3 is_stmt 1 view .LVU12
+ 100:../../CM4/Core/Src/main.c **** #endif /* DUAL_CORE_BOOT_SYNC_SEQUENCE */
+ 101:../../CM4/Core/Src/main.c **** /* USER CODE END Boot_Mode_Sequence_1 */
+ 102:../../CM4/Core/Src/main.c ****   /* MCU Configuration--------------------------------------------------------*/
+ 103:../../CM4/Core/Src/main.c **** 
+ 104:../../CM4/Core/Src/main.c ****   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+ 105:../../CM4/Core/Src/main.c ****   HAL_Init();
+  82              		.loc 1 105 3 is_stmt 1 view .LVU12
   83 004c FFF7FEFF 		bl	HAL_Init
   84              	.LVL3:
-  85              	.L4:
- 102:../../CM4/Core/Src/main.c **** 
- 103:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN Init */
- 104:../../CM4/Core/Src/main.c **** 
- 105:../../CM4/Core/Src/main.c ****   /* USER CODE END Init */
  106:../../CM4/Core/Src/main.c **** 
- 107:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN SysInit */
+ 107:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN Init */
  108:../../CM4/Core/Src/main.c **** 
- 109:../../CM4/Core/Src/main.c ****   /* USER CODE END SysInit */
+ 109:../../CM4/Core/Src/main.c ****   /* USER CODE END Init */
  110:../../CM4/Core/Src/main.c **** 
- 111:../../CM4/Core/Src/main.c ****   /* Initialize all configured peripherals */
- 112:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN 2 */
- 113:../../CM4/Core/Src/main.c **** 
- 114:../../CM4/Core/Src/main.c ****   /* USER CODE END 2 */
- 115:../../CM4/Core/Src/main.c **** 
- 116:../../CM4/Core/Src/main.c ****   /* Infinite loop */
- 117:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN WHILE */
- 118:../../CM4/Core/Src/main.c ****   while (1)
-  86              		.loc 1 118 3 view .LVU13
- 119:../../CM4/Core/Src/main.c ****   {
- 120:../../CM4/Core/Src/main.c ****     /* USER CODE END WHILE */
- 121:../../CM4/Core/Src/main.c **** 
- 122:../../CM4/Core/Src/main.c ****     /* USER CODE BEGIN 3 */
- 123:../../CM4/Core/Src/main.c ****   }
-  87              		.loc 1 123 3 view .LVU14
- 118:../../CM4/Core/Src/main.c ****   {
-  88              		.loc 1 118 9 view .LVU15
-  89 0050 FEE7     		b	.L4
-  90              	.L6:
-  94:../../CM4/Core/Src/main.c **** 
-  91              		.loc 1 94 3 is_stmt 0 discriminator 1 view .LVU16
-  92 0052 064A     		ldr	r2, .L7+8
-  93 0054 D2F80431 		ldr	r3, [r2, #260]
-  94 0058 43F00103 		orr	r3, r3, #1
-  95 005c C2F80431 		str	r3, [r2, #260]
-  96 0060 F4E7     		b	.L3
-  97              	.L8:
-  98 0062 00BF     		.align	2
-  99              	.L7:
- 100 0064 00440258 		.word	1476543488
- 101 0068 00ED00E0 		.word	-536810240
- 102 006c 00640258 		.word	1476551680
- 103              		.cfi_endproc
- 104              	.LFE134:
-ARM GAS  /tmp/ccccd3Yg.s 			page 5
+ 111:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN SysInit */
+ 112:../../CM4/Core/Src/main.c **** 
+ 113:../../CM4/Core/Src/main.c ****   /* USER CODE END SysInit */
+ 114:../../CM4/Core/Src/main.c **** 
+ 115:../../CM4/Core/Src/main.c ****   /* Initialize all configured peripherals */
+ 116:../../CM4/Core/Src/main.c ****   MX_DMA_Init();
+  85              		.loc 1 116 3 view .LVU13
+  86 0050 FFF7FEFF 		bl	MX_DMA_Init
+  87              	.LVL4:
+ 117:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN 2 */
+ 118:../../CM4/Core/Src/main.c **** 
+ 119:../../CM4/Core/Src/main.c ****   /* USER CODE END 2 */
+ 120:../../CM4/Core/Src/main.c **** 
+ 121:../../CM4/Core/Src/main.c ****   /* Init scheduler */
+ 122:../../CM4/Core/Src/main.c ****   osKernelInitialize();  /* Call init function for freertos objects (in cmsis_os2.c) */
+  88              		.loc 1 122 3 view .LVU14
+  89 0054 FFF7FEFF 		bl	osKernelInitialize
+  90              	.LVL5:
+ 123:../../CM4/Core/Src/main.c ****   MX_FREERTOS_Init();
+  91              		.loc 1 123 3 view .LVU15
+  92 0058 FFF7FEFF 		bl	MX_FREERTOS_Init
+  93              	.LVL6:
+ 124:../../CM4/Core/Src/main.c **** 
+ 125:../../CM4/Core/Src/main.c ****   /* Start scheduler */
+ 126:../../CM4/Core/Src/main.c ****   osKernelStart();
+  94              		.loc 1 126 3 view .LVU16
+  95 005c FFF7FEFF 		bl	osKernelStart
+  96              	.LVL7:
+  97              	.L4:
+ 127:../../CM4/Core/Src/main.c **** 
+ 128:../../CM4/Core/Src/main.c ****   /* We should never get here as control is now taken by the scheduler */
+ 129:../../CM4/Core/Src/main.c **** 
+ 130:../../CM4/Core/Src/main.c ****   /* Infinite loop */
+ 131:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN WHILE */
+ 132:../../CM4/Core/Src/main.c ****   while (1)
+ARM GAS  /tmp/cckX1E1H.s 			page 5
 
 
- 106              		.section	.text.Error_Handler,"ax",%progbits
- 107              		.align	1
- 108              		.global	Error_Handler
- 109              		.syntax unified
- 110              		.thumb
- 111              		.thumb_func
- 113              	Error_Handler:
- 114              	.LFB135:
- 124:../../CM4/Core/Src/main.c ****   /* USER CODE END 3 */
- 125:../../CM4/Core/Src/main.c **** }
- 126:../../CM4/Core/Src/main.c **** 
- 127:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN 4 */
- 128:../../CM4/Core/Src/main.c **** 
- 129:../../CM4/Core/Src/main.c **** /* USER CODE END 4 */
- 130:../../CM4/Core/Src/main.c **** 
- 131:../../CM4/Core/Src/main.c **** /**
- 132:../../CM4/Core/Src/main.c ****   * @brief  This function is executed in case of error occurrence.
- 133:../../CM4/Core/Src/main.c ****   * @retval None
- 134:../../CM4/Core/Src/main.c ****   */
- 135:../../CM4/Core/Src/main.c **** void Error_Handler(void)
- 136:../../CM4/Core/Src/main.c **** {
- 115              		.loc 1 136 1 is_stmt 1 view -0
- 116              		.cfi_startproc
- 117              		@ Volatile: function does not return.
- 118              		@ args = 0, pretend = 0, frame = 0
- 119              		@ frame_needed = 0, uses_anonymous_args = 0
- 120              		@ link register save eliminated.
- 137:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN Error_Handler_Debug */
- 138:../../CM4/Core/Src/main.c ****   /* User can add his own implementation to report the HAL error return state */
- 139:../../CM4/Core/Src/main.c ****   __disable_irq();
- 121              		.loc 1 139 3 view .LVU18
- 122              	.LBB5:
- 123              	.LBI5:
- 124              		.file 2 "../../Drivers/CMSIS/Include/cmsis_gcc.h"
+  98              		.loc 1 132 3 view .LVU17
+ 133:../../CM4/Core/Src/main.c ****   {
+ 134:../../CM4/Core/Src/main.c ****     /* USER CODE END WHILE */
+ 135:../../CM4/Core/Src/main.c **** 
+ 136:../../CM4/Core/Src/main.c ****     /* USER CODE BEGIN 3 */
+ 137:../../CM4/Core/Src/main.c ****   }
+  99              		.loc 1 137 3 view .LVU18
+ 132:../../CM4/Core/Src/main.c ****   {
+ 100              		.loc 1 132 9 view .LVU19
+ 101 0060 FEE7     		b	.L4
+ 102              	.L6:
+  98:../../CM4/Core/Src/main.c **** 
+ 103              		.loc 1 98 3 is_stmt 0 discriminator 1 view .LVU20
+ 104 0062 064A     		ldr	r2, .L7+8
+ 105 0064 D2F80431 		ldr	r3, [r2, #260]
+ 106 0068 43F00103 		orr	r3, r3, #1
+ 107 006c C2F80431 		str	r3, [r2, #260]
+ 108 0070 ECE7     		b	.L3
+ 109              	.L8:
+ 110 0072 00BF     		.align	2
+ 111              	.L7:
+ 112 0074 00440258 		.word	1476543488
+ 113 0078 00ED00E0 		.word	-536810240
+ 114 007c 00640258 		.word	1476551680
+ 115              		.cfi_endproc
+ 116              	.LFE138:
+ 118              		.section	.text.HAL_TIM_PeriodElapsedCallback,"ax",%progbits
+ 119              		.align	1
+ 120              		.global	HAL_TIM_PeriodElapsedCallback
+ 121              		.syntax unified
+ 122              		.thumb
+ 123              		.thumb_func
+ 125              	HAL_TIM_PeriodElapsedCallback:
+ 126              	.LVL8:
+ 127              	.LFB139:
+ 138:../../CM4/Core/Src/main.c ****   /* USER CODE END 3 */
+ 139:../../CM4/Core/Src/main.c **** }
+ 140:../../CM4/Core/Src/main.c **** 
+ 141:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN 4 */
+ 142:../../CM4/Core/Src/main.c **** 
+ 143:../../CM4/Core/Src/main.c **** /* USER CODE END 4 */
+ 144:../../CM4/Core/Src/main.c **** 
+ 145:../../CM4/Core/Src/main.c **** /**
+ 146:../../CM4/Core/Src/main.c ****   * @brief  Period elapsed callback in non blocking mode
+ 147:../../CM4/Core/Src/main.c ****   * @note   This function is called  when TIM16 interrupt took place, inside
+ 148:../../CM4/Core/Src/main.c ****   * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+ 149:../../CM4/Core/Src/main.c ****   * a global variable "uwTick" used as application time base.
+ 150:../../CM4/Core/Src/main.c ****   * @param  htim : TIM handle
+ 151:../../CM4/Core/Src/main.c ****   * @retval None
+ 152:../../CM4/Core/Src/main.c ****   */
+ 153:../../CM4/Core/Src/main.c **** void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+ 154:../../CM4/Core/Src/main.c **** {
+ 128              		.loc 1 154 1 is_stmt 1 view -0
+ 129              		.cfi_startproc
+ 130              		@ args = 0, pretend = 0, frame = 0
+ 131              		@ frame_needed = 0, uses_anonymous_args = 0
+ 132              		.loc 1 154 1 is_stmt 0 view .LVU22
+ARM GAS  /tmp/cckX1E1H.s 			page 6
+
+
+ 133 0000 08B5     		push	{r3, lr}
+ 134              	.LCFI2:
+ 135              		.cfi_def_cfa_offset 8
+ 136              		.cfi_offset 3, -8
+ 137              		.cfi_offset 14, -4
+ 155:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN Callback 0 */
+ 156:../../CM4/Core/Src/main.c **** 
+ 157:../../CM4/Core/Src/main.c ****   /* USER CODE END Callback 0 */
+ 158:../../CM4/Core/Src/main.c ****   if (htim->Instance == TIM16)
+ 138              		.loc 1 158 3 is_stmt 1 view .LVU23
+ 139              		.loc 1 158 11 is_stmt 0 view .LVU24
+ 140 0002 0268     		ldr	r2, [r0]
+ 141              		.loc 1 158 6 view .LVU25
+ 142 0004 034B     		ldr	r3, .L13
+ 143 0006 9A42     		cmp	r2, r3
+ 144 0008 00D0     		beq	.L12
+ 145              	.LVL9:
+ 146              	.L9:
+ 159:../../CM4/Core/Src/main.c ****   {
+ 160:../../CM4/Core/Src/main.c ****     HAL_IncTick();
+ 161:../../CM4/Core/Src/main.c ****   }
+ 162:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN Callback 1 */
+ 163:../../CM4/Core/Src/main.c **** 
+ 164:../../CM4/Core/Src/main.c ****   /* USER CODE END Callback 1 */
+ 165:../../CM4/Core/Src/main.c **** }
+ 147              		.loc 1 165 1 view .LVU26
+ 148 000a 08BD     		pop	{r3, pc}
+ 149              	.LVL10:
+ 150              	.L12:
+ 160:../../CM4/Core/Src/main.c ****   }
+ 151              		.loc 1 160 5 is_stmt 1 view .LVU27
+ 152 000c FFF7FEFF 		bl	HAL_IncTick
+ 153              	.LVL11:
+ 154              		.loc 1 165 1 is_stmt 0 view .LVU28
+ 155 0010 FBE7     		b	.L9
+ 156              	.L14:
+ 157 0012 00BF     		.align	2
+ 158              	.L13:
+ 159 0014 00440140 		.word	1073824768
+ 160              		.cfi_endproc
+ 161              	.LFE139:
+ 163              		.section	.text.Error_Handler,"ax",%progbits
+ 164              		.align	1
+ 165              		.global	Error_Handler
+ 166              		.syntax unified
+ 167              		.thumb
+ 168              		.thumb_func
+ 170              	Error_Handler:
+ 171              	.LFB140:
+ 166:../../CM4/Core/Src/main.c **** 
+ 167:../../CM4/Core/Src/main.c **** /**
+ 168:../../CM4/Core/Src/main.c ****   * @brief  This function is executed in case of error occurrence.
+ 169:../../CM4/Core/Src/main.c ****   * @retval None
+ 170:../../CM4/Core/Src/main.c ****   */
+ 171:../../CM4/Core/Src/main.c **** void Error_Handler(void)
+ 172:../../CM4/Core/Src/main.c **** {
+ 172              		.loc 1 172 1 is_stmt 1 view -0
+ARM GAS  /tmp/cckX1E1H.s 			page 7
+
+
+ 173              		.cfi_startproc
+ 174              		@ Volatile: function does not return.
+ 175              		@ args = 0, pretend = 0, frame = 0
+ 176              		@ frame_needed = 0, uses_anonymous_args = 0
+ 177              		@ link register save eliminated.
+ 173:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN Error_Handler_Debug */
+ 174:../../CM4/Core/Src/main.c ****   /* User can add his own implementation to report the HAL error return state */
+ 175:../../CM4/Core/Src/main.c ****   __disable_irq();
+ 178              		.loc 1 175 3 view .LVU30
+ 179              	.LBB5:
+ 180              	.LBI5:
+ 181              		.file 2 "../../Drivers/CMSIS/Include/cmsis_gcc.h"
    1:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**************************************************************************//**
    2:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * @file     cmsis_gcc.h
    3:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * @brief    CMSIS compiler GCC header file
@@ -298,9 +396,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
   21:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * See the License for the specific language governing permissions and
   22:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * limitations under the License.
   23:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
-ARM GAS  /tmp/ccccd3Yg.s 			page 6
-
-
   24:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
   25:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __CMSIS_GCC_H
   26:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __CMSIS_GCC_H
@@ -323,6 +418,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
   43:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __INLINE
   44:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __INLINE                               inline
   45:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ARM GAS  /tmp/cckX1E1H.s 			page 8
+
+
   46:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __STATIC_INLINE
   47:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __STATIC_INLINE                        static inline
   48:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
@@ -358,9 +456,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
   78:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT16_WRITE
   79:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
   80:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
-ARM GAS  /tmp/ccccd3Yg.s 			page 7
-
-
   81:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
   82:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __PACKED_STRUCT T_UINT16_WRITE { uint16_t v; };
   83:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
@@ -383,6 +478,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  100:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT32_WRITE(addr, val)    (void)((((struct T_UINT32_WRITE *)(void *)(addr))-
  101:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  102:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT32_READ
+ARM GAS  /tmp/cckX1E1H.s 			page 9
+
+
  103:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
  104:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
  105:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
@@ -418,9 +516,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  135:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   typedef struct {
  136:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t const* src;
  137:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t* dest;
-ARM GAS  /tmp/ccccd3Yg.s 			page 8
-
-
  138:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t  wlen;
  139:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   } __copy_table_t;
  140:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -443,6 +538,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  157:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   for (__zero_table_t const* pTable = &__zero_table_start__; pTable < &__zero_table_end__; ++pTable
  158:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     for(uint32_t i=0u; i<pTable->wlen; ++i) {
  159:../../Drivers/CMSIS/Include/cmsis_gcc.h ****       pTable->dest[i] = 0u;
+ARM GAS  /tmp/cckX1E1H.s 			page 10
+
+
  160:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     }
  161:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   }
  162:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -478,9 +576,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  192:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  193:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  194:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __TZ_STACK_SEAL_VALUE
-ARM GAS  /tmp/ccccd3Yg.s 			page 9
-
-
  195:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __TZ_STACK_SEAL_VALUE     0xFEF5EDA5FEF5EDA5ULL
  196:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  197:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -503,6 +598,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  214:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #if defined (__thumb__) && !defined (__thumb2__)
  215:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __CMSIS_GCC_OUT_REG(r) "=l" (r)
  216:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __CMSIS_GCC_RW_REG(r) "+l" (r)
+ARM GAS  /tmp/cckX1E1H.s 			page 11
+
+
  217:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __CMSIS_GCC_USE_REG(r) "l" (r)
  218:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #else
  219:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __CMSIS_GCC_OUT_REG(r) "=r" (r)
@@ -538,9 +636,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  249:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __SEV()                             __ASM volatile ("sev")
  250:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  251:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccccd3Yg.s 			page 10
-
-
  252:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  253:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Instruction Synchronization Barrier
  254:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Instruction Synchronization Barrier flushes the pipeline in the processor,
@@ -563,6 +658,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  271:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("dsb 0xF":::"memory");
  272:../../Drivers/CMSIS/Include/cmsis_gcc.h **** }
  273:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ARM GAS  /tmp/cckX1E1H.s 			page 12
+
+
  274:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  275:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  276:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Data Memory Barrier
@@ -598,9 +696,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  306:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Reverse byte order (16 bit)
  307:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Reverses the byte order within each halfword of a word. For example, 0x12345678 becomes 
  308:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    value  Value to reverse
-ARM GAS  /tmp/ccccd3Yg.s 			page 11
-
-
  309:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \return               Reversed value
  310:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  311:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint32_t __REV16(uint32_t value)
@@ -623,6 +718,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  328:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #if (__GNUC__ > 4) || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8)
  329:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   return (int16_t)__builtin_bswap16(value);
  330:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #else
+ARM GAS  /tmp/cckX1E1H.s 			page 13
+
+
  331:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   int16_t result;
  332:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  333:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM ("revsh %0, %1" : __CMSIS_GCC_OUT_REG (result) : __CMSIS_GCC_USE_REG (value) );
@@ -658,9 +756,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  363:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  364:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __BKPT(value)                       __ASM volatile ("bkpt "#value)
  365:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccccd3Yg.s 			page 12
-
-
  366:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  367:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  368:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Reverse bit order of value
@@ -683,6 +778,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  385:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   for (value >>= 1U; value != 0U; value >>= 1U)
  386:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   {
  387:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     result <<= 1U;
+ARM GAS  /tmp/cckX1E1H.s 			page 14
+
+
  388:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     result |= value & 1U;
  389:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     s--;
  390:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   }
@@ -718,9 +816,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  420:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  421:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  422:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #if ((defined (__ARM_ARCH_7M__      ) && (__ARM_ARCH_7M__      == 1)) || \
-ARM GAS  /tmp/ccccd3Yg.s 			page 13
-
-
  423:../../Drivers/CMSIS/Include/cmsis_gcc.h ****      (defined (__ARM_ARCH_7EM__     ) && (__ARM_ARCH_7EM__     == 1)) || \
  424:../../Drivers/CMSIS/Include/cmsis_gcc.h ****      (defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)) || \
  425:../../Drivers/CMSIS/Include/cmsis_gcc.h ****      (defined (__ARM_ARCH_8M_BASE__ ) && (__ARM_ARCH_8M_BASE__ == 1))    )
@@ -743,6 +838,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  442:../../Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("ldrexb %0, [%1]" : "=r" (result) : "r" (addr) : "memory" );
  443:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  444:../../Drivers/CMSIS/Include/cmsis_gcc.h ****    return ((uint8_t) result);    /* Add explicit type cast here */
+ARM GAS  /tmp/cckX1E1H.s 			page 15
+
+
  445:../../Drivers/CMSIS/Include/cmsis_gcc.h **** }
  446:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  447:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -778,9 +876,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  477:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
  478:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t result;
  479:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccccd3Yg.s 			page 14
-
-
  480:../../Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("ldrex %0, %1" : "=r" (result) : "Q" (*addr) );
  481:../../Drivers/CMSIS/Include/cmsis_gcc.h ****    return(result);
  482:../../Drivers/CMSIS/Include/cmsis_gcc.h **** }
@@ -803,6 +898,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  499:../../Drivers/CMSIS/Include/cmsis_gcc.h **** }
  500:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  501:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ARM GAS  /tmp/cckX1E1H.s 			page 16
+
+
  502:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  503:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   STR Exclusive (16 bit)
  504:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a exclusive STR instruction for 16 bit values.
@@ -838,9 +936,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  534:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  535:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  536:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
-ARM GAS  /tmp/ccccd3Yg.s 			page 15
-
-
  537:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Remove the exclusive lock
  538:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Removes the exclusive lock which is created by LDREX.
  539:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
@@ -863,6 +958,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  556:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Saturates a signed value.
  557:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  ARG1  Value to be saturated
  558:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  ARG2  Bit position to saturate to (1..32)
+ARM GAS  /tmp/cckX1E1H.s 			page 17
+
+
  559:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \return             Saturated value
  560:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  561:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __SSAT(ARG1, ARG2) \
@@ -898,9 +996,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  591:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \return               Rotated value
  592:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  593:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint32_t __RRX(uint32_t value)
-ARM GAS  /tmp/ccccd3Yg.s 			page 16
-
-
  594:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
  595:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   uint32_t result;
  596:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -923,6 +1018,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  613:../../Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("ldrbt %0, %1" : "=r" (result) : "Q" (*ptr) );
  614:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #else
  615:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     /* Prior to GCC 4.8, "Q" will be expanded to [rx, #0] which is not
+ARM GAS  /tmp/cckX1E1H.s 			page 18
+
+
  616:../../Drivers/CMSIS/Include/cmsis_gcc.h ****        accepted by assembler. So has to use following less efficient pattern.
  617:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     */
  618:../../Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("ldrbt %0, [%1]" : "=r" (result) : "r" (ptr) : "memory" );
@@ -958,9 +1056,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  648:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a Unprivileged LDRT instruction for 32 bit values.
  649:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to data
  650:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \return        value of type uint32_t at (*ptr)
-ARM GAS  /tmp/ccccd3Yg.s 			page 17
-
-
  651:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  652:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint32_t __LDRT(volatile uint32_t *ptr)
  653:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
@@ -983,6 +1078,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  670:../../Drivers/CMSIS/Include/cmsis_gcc.h **** }
  671:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  672:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ARM GAS  /tmp/cckX1E1H.s 			page 19
+
+
  673:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  674:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   STRT Unprivileged (16 bit)
  675:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a Unprivileged STRT instruction for 16 bit values.
@@ -1018,9 +1116,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  705:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \return             Saturated value
  706:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  707:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE int32_t __SSAT(int32_t val, uint32_t sat)
-ARM GAS  /tmp/ccccd3Yg.s 			page 18
-
-
  708:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
  709:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   if ((sat >= 1U) && (sat <= 32U))
  710:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   {
@@ -1043,6 +1138,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  727:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Saturates an unsigned value.
  728:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  value  Value to be saturated
  729:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    sat  Bit position to saturate to (0..31)
+ARM GAS  /tmp/cckX1E1H.s 			page 20
+
+
  730:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \return             Saturated value
  731:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  732:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint32_t __USAT(int32_t val, uint32_t sat)
@@ -1078,9 +1176,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  762:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint8_t __LDAB(volatile uint8_t *ptr)
  763:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
  764:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t result;
-ARM GAS  /tmp/ccccd3Yg.s 			page 19
-
-
  765:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  766:../../Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("ldab %0, %1" : "=r" (result) : "Q" (*ptr) : "memory" );
  767:../../Drivers/CMSIS/Include/cmsis_gcc.h ****    return ((uint8_t) result);
@@ -1103,6 +1198,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  784:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  785:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  786:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
+ARM GAS  /tmp/cckX1E1H.s 			page 21
+
+
  787:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Load-Acquire (32 bit)
  788:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a LDA instruction for 32 bit values.
  789:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to data
@@ -1138,9 +1236,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  819:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __STLH(uint16_t value, volatile uint16_t *ptr)
  820:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
  821:../../Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("stlh %1, %0" : "=Q" (*ptr) : "r" ((uint32_t)value) : "memory" );
-ARM GAS  /tmp/ccccd3Yg.s 			page 20
-
-
  822:../../Drivers/CMSIS/Include/cmsis_gcc.h **** }
  823:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  824:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -1163,6 +1258,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  841:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \return             value of type uint8_t at (*ptr)
  842:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  843:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint8_t __LDAEXB(volatile uint8_t *ptr)
+ARM GAS  /tmp/cckX1E1H.s 			page 22
+
+
  844:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
  845:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t result;
  846:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -1198,9 +1296,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  876:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  877:../../Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("ldaex %0, %1" : "=r" (result) : "Q" (*ptr) : "memory" );
  878:../../Drivers/CMSIS/Include/cmsis_gcc.h ****    return(result);
-ARM GAS  /tmp/ccccd3Yg.s 			page 21
-
-
  879:../../Drivers/CMSIS/Include/cmsis_gcc.h **** }
  880:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  881:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -1223,6 +1318,9 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  898:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  899:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  900:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Store-Release Exclusive (16 bit)
+ARM GAS  /tmp/cckX1E1H.s 			page 23
+
+
  901:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a STLH exclusive instruction for 16 bit values.
  902:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  value  Value to store
  903:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to location
@@ -1258,9 +1356,6 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  933:../../Drivers/CMSIS/Include/cmsis_gcc.h ****            (defined (__ARM_ARCH_8M_BASE__ ) && (__ARM_ARCH_8M_BASE__ == 1))    ) */
  934:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  935:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /*@}*/ /* end of group CMSIS_Core_InstructionInterface */
-ARM GAS  /tmp/ccccd3Yg.s 			page 22
-
-
  936:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  937:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
  938:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /* ###########################  Core Function Access  ########################### */
@@ -1283,59 +1378,71 @@ ARM GAS  /tmp/ccccd3Yg.s 			page 1
  955:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  956:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Disable IRQ Interrupts
  957:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Disables IRQ interrupts by setting special-purpose register PRIMASK.
+ARM GAS  /tmp/cckX1E1H.s 			page 24
+
+
  958:../../Drivers/CMSIS/Include/cmsis_gcc.h ****            Can only be executed in Privileged modes.
  959:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  960:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __disable_irq(void)
- 125              		.loc 2 960 27 view .LVU19
- 126              	.LBB6:
+ 182              		.loc 2 960 27 view .LVU31
+ 183              	.LBB6:
  961:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
  962:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("cpsid i" : : : "memory");
- 127              		.loc 2 962 3 view .LVU20
- 128              		.syntax unified
- 129              	@ 962 "../../Drivers/CMSIS/Include/cmsis_gcc.h" 1
- 130 0000 72B6     		cpsid i
- 131              	@ 0 "" 2
- 132              		.thumb
- 133              		.syntax unified
- 134              	.L10:
- 135              	.LBE6:
- 136              	.LBE5:
- 140:../../CM4/Core/Src/main.c ****   while (1)
- 137              		.loc 1 140 3 view .LVU21
- 141:../../CM4/Core/Src/main.c ****   {
- 142:../../CM4/Core/Src/main.c ****   }
- 138              		.loc 1 142 3 view .LVU22
- 140:../../CM4/Core/Src/main.c ****   while (1)
- 139              		.loc 1 140 9 view .LVU23
- 140 0002 FEE7     		b	.L10
- 141              		.cfi_endproc
- 142              	.LFE135:
- 144              		.text
- 145              	.Letext0:
- 146              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
- 147              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
- 148              		.file 5 "../../Drivers/CMSIS/Include/core_cm4.h"
- 149              		.file 6 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
- 150              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
- 151              		.file 8 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr_ex.h"
-ARM GAS  /tmp/ccccd3Yg.s 			page 23
-
-
- 152              		.file 9 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hsem.h"
- 153              		.file 10 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h"
-ARM GAS  /tmp/ccccd3Yg.s 			page 24
+ 184              		.loc 2 962 3 view .LVU32
+ 185              		.syntax unified
+ 186              	@ 962 "../../Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 187 0000 72B6     		cpsid i
+ 188              	@ 0 "" 2
+ 189              		.thumb
+ 190              		.syntax unified
+ 191              	.L16:
+ 192              	.LBE6:
+ 193              	.LBE5:
+ 176:../../CM4/Core/Src/main.c ****   while (1)
+ 194              		.loc 1 176 3 view .LVU33
+ 177:../../CM4/Core/Src/main.c ****   {
+ 178:../../CM4/Core/Src/main.c ****   }
+ 195              		.loc 1 178 3 view .LVU34
+ 176:../../CM4/Core/Src/main.c ****   while (1)
+ 196              		.loc 1 176 9 view .LVU35
+ 197 0002 FEE7     		b	.L16
+ 198              		.cfi_endproc
+ 199              	.LFE140:
+ 201              		.text
+ 202              	.Letext0:
+ 203              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 204              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 205              		.file 5 "../../Drivers/CMSIS/Include/core_cm4.h"
+ 206              		.file 6 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 207              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 208              		.file 8 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 209              		.file 9 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+ 210              		.file 10 "../../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h"
+ 211              		.file 11 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h"
+ 212              		.file 12 "../../CM4/Core/Inc/dma.h"
+ 213              		.file 13 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr_ex.h"
+ 214              		.file 14 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hsem.h"
+ARM GAS  /tmp/cckX1E1H.s 			page 25
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 main.c
-     /tmp/ccccd3Yg.s:21     .text.main:00000000 $t
-     /tmp/ccccd3Yg.s:27     .text.main:00000000 main
-     /tmp/ccccd3Yg.s:100    .text.main:00000064 $d
-     /tmp/ccccd3Yg.s:107    .text.Error_Handler:00000000 $t
-     /tmp/ccccd3Yg.s:113    .text.Error_Handler:00000000 Error_Handler
+     /tmp/cckX1E1H.s:21     .text.main:00000000 $t
+     /tmp/cckX1E1H.s:27     .text.main:00000000 main
+     /tmp/cckX1E1H.s:112    .text.main:00000074 $d
+     /tmp/cckX1E1H.s:119    .text.HAL_TIM_PeriodElapsedCallback:00000000 $t
+     /tmp/cckX1E1H.s:125    .text.HAL_TIM_PeriodElapsedCallback:00000000 HAL_TIM_PeriodElapsedCallback
+     /tmp/cckX1E1H.s:159    .text.HAL_TIM_PeriodElapsedCallback:00000014 $d
+     /tmp/cckX1E1H.s:164    .text.Error_Handler:00000000 $t
+     /tmp/cckX1E1H.s:170    .text.Error_Handler:00000000 Error_Handler
 
 UNDEFINED SYMBOLS
 HAL_HSEM_ActivateNotification
 HAL_PWREx_ClearPendingEvent
 HAL_PWREx_EnterSTOPMode
 HAL_Init
+MX_DMA_Init
+osKernelInitialize
+MX_FREERTOS_Init
+osKernelStart
+HAL_IncTick

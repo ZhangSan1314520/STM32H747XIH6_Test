@@ -1,0 +1,151 @@
+ARM GAS  /tmp/ccQejiTg.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"Task_Test.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/Task/Task_Test.cpp"
+  19              		.section	.text._Z9Task_TestPv,"ax",%progbits
+  20              		.align	1
+  21              		.global	_Z9Task_TestPv
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_Z9Task_TestPv:
+  27              	.LFB1128:
+   1:../../My_Top/Task/Task_Test.cpp **** 
+   2:../../My_Top/Task/Task_Test.cpp **** #include "FreeRTOS.h"
+   3:../../My_Top/Task/Task_Test.cpp **** #include "task.h"
+   4:../../My_Top/Task/Task_Test.cpp **** #include "MC_Serial.hpp"
+   5:../../My_Top/Task/Task_Test.cpp **** #include "My_Vofa.hpp"
+   6:../../My_Top/Task/Task_Test.cpp **** #include "uorb.hpp"
+   7:../../My_Top/Task/Task_Test.cpp **** #include "bsp.hpp"
+   8:../../My_Top/Task/Task_Test.cpp **** #include "my_tim.hpp"
+   9:../../My_Top/Task/Task_Test.cpp **** 
+  10:../../My_Top/Task/Task_Test.cpp **** // 放到 DMA1/DMA2 能访问的 AXI SRAM
+  11:../../My_Top/Task/Task_Test.cpp **** RAM_D1_BUF uint8_t buf[5] = {0xDD, 0x78, 0x80, 0x7F, 1};
+  12:../../My_Top/Task/Task_Test.cpp **** 
+  13:../../My_Top/Task/Task_Test.cpp **** 
+  14:../../My_Top/Task/Task_Test.cpp **** uint16_t laji_1 = 0;
+  15:../../My_Top/Task/Task_Test.cpp **** HAL_StatusTypeDef ret1, ret2;
+  16:../../My_Top/Task/Task_Test.cpp **** void Task_Test(void *argument)
+  17:../../My_Top/Task/Task_Test.cpp **** {
+  28              		.loc 1 17 1 view -0
+  29              		.cfi_startproc
+  30              		@ Volatile: function does not return.
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              	.LVL0:
+  34              		.loc 1 17 1 is_stmt 0 view .LVU1
+  35 0000 08B5     		push	{r3, lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 8
+  38              		.cfi_offset 3, -8
+  39              		.cfi_offset 14, -4
+  40              	.LVL1:
+  41              	.L2:
+ARM GAS  /tmp/ccQejiTg.s 			page 2
+
+
+  18:../../My_Top/Task/Task_Test.cpp ****     // printf("1-任务启动中\r\n");
+  19:../../My_Top/Task/Task_Test.cpp **** 
+  20:../../My_Top/Task/Task_Test.cpp ****     while (1)
+  42              		.loc 1 20 5 is_stmt 1 view .LVU2
+  21:../../My_Top/Task/Task_Test.cpp ****     {
+  22:../../My_Top/Task/Task_Test.cpp ****         laji_1++;
+  43              		.loc 1 22 9 view .LVU3
+  44              		.loc 1 22 15 is_stmt 0 view .LVU4
+  45 0002 044A     		ldr	r2, .L4
+  46 0004 1388     		ldrh	r3, [r2]
+  47 0006 0133     		adds	r3, r3, #1
+  48 0008 1380     		strh	r3, [r2]	@ movhi
+  23:../../My_Top/Task/Task_Test.cpp ****         // printf("time1:%ld time3:%ld \r\n", M1_TIM.time_off, M2_TIM.time_off);
+  24:../../My_Top/Task/Task_Test.cpp ****         vTaskDelay(pdMS_TO_TICKS(200));
+  49              		.loc 1 24 9 is_stmt 1 discriminator 1 view .LVU5
+  50              		.loc 1 24 19 is_stmt 0 discriminator 1 view .LVU6
+  51 000a C820     		movs	r0, #200
+  52 000c FFF7FEFF 		bl	vTaskDelay
+  53              	.LVL2:
+  20:../../My_Top/Task/Task_Test.cpp ****     {
+  54              		.loc 1 20 5 is_stmt 1 view .LVU7
+  55 0010 F7E7     		b	.L2
+  56              	.L5:
+  57 0012 00BF     		.align	2
+  58              	.L4:
+  59 0014 00000000 		.word	laji_1
+  60              		.cfi_endproc
+  61              	.LFE1128:
+  63              		.global	ret2
+  64              		.section	.bss.ret2,"aw",%nobits
+  67              	ret2:
+  68 0000 00       		.space	1
+  69              		.global	ret1
+  70              		.section	.bss.ret1,"aw",%nobits
+  73              	ret1:
+  74 0000 00       		.space	1
+  75              		.global	laji_1
+  76              		.section	.bss.laji_1,"aw",%nobits
+  77              		.align	1
+  80              	laji_1:
+  81 0000 0000     		.space	2
+  82              		.global	buf
+  83              		.section	.RAM_D1,"aw"
+  84              		.align	5
+  87              	buf:
+  88 0000 DD78807F 		.ascii	"\335x\200\177\001"
+  88      01
+  89              		.text
+  90              	.Letext0:
+  91              		.file 2 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
+  92              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+  93              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+  94              		.file 5 "../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+  95              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+  96              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+  97              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+  98              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ARM GAS  /tmp/ccQejiTg.s 			page 3
+
+
+  99              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cstdlib"
+ 100              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+d
+ 101              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 102              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 103              		.file 14 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/stdlib.h"
+ 104              		.file 15 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 105              		.file 16 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 106              		.file 17 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/stdlib.h"
+ 107              		.file 18 "../../Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ARM GAS  /tmp/ccQejiTg.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 Task_Test.cpp
+     /tmp/ccQejiTg.s:20     .text._Z9Task_TestPv:00000000 $t
+     /tmp/ccQejiTg.s:26     .text._Z9Task_TestPv:00000000 _Z9Task_TestPv
+     /tmp/ccQejiTg.s:59     .text._Z9Task_TestPv:00000014 $d
+     /tmp/ccQejiTg.s:80     .bss.laji_1:00000000 laji_1
+     /tmp/ccQejiTg.s:67     .bss.ret2:00000000 ret2
+     /tmp/ccQejiTg.s:68     .bss.ret2:00000000 $d
+     /tmp/ccQejiTg.s:73     .bss.ret1:00000000 ret1
+     /tmp/ccQejiTg.s:74     .bss.ret1:00000000 $d
+     /tmp/ccQejiTg.s:77     .bss.laji_1:00000000 $d
+     /tmp/ccQejiTg.s:87     .RAM_D1:00000000 buf
+     /tmp/ccQejiTg.s:84     .RAM_D1:00000000 $d
+
+UNDEFINED SYMBOLS
+vTaskDelay

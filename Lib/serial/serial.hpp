@@ -16,6 +16,7 @@
 #define SERIAL_NAME_SIZE 16
 #define SERIAL_MAX_COUNT 8
 #define SERIAL_PRINT_SIZE 200
+#define SERIAL_DMA_BUF_SIZE 1024  // DMA 收发缓冲区大小（需 >= rx/tx_buf_size）
 
 typedef struct __DataPack_t
 {
@@ -101,6 +102,8 @@ private:
     char _tx_task_name[SERIAL_NAME_SIZE + 3] = ""; // 发送任务名称
     Serial_Config _config;                         // 串口配置
     Serial_Info _info;                             // 串口信息
+
+    uint8_t _buf_idx;                              // 本实例使用的 DMA 缓冲区索引
 
     Serial_RX_Msg_Handler _rx_msg_handler = NULL;
     void *_rx_msg_handler_args = NULL;

@@ -13,6 +13,9 @@
 #define VOFA_NAME_LEN     25   // 参数名最大长度
 #define VOFA_RX_BUF_SIZE 128   // DMA 接收缓冲
 
+/* 放到 AXI SRAM (0x24000000)，DMA1/DMA2 才能访问；DTCM 读不到 */
+#define DMA_MEM __attribute__((section(".RAM_D1")))
+
 
 
 /* 队列项：一帧 VOFA 接收数据 */

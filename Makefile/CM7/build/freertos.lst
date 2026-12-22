@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cce9uOki.s 			page 1
+ARM GAS  /tmp/ccgzzSam.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -19,14 +19,14 @@ ARM GAS  /tmp/cce9uOki.s 			page 1
   16              	.Ltext0:
   17              		.cfi_sections	.debug_frame
   18              		.file 1 "../../CM7/Core/Src/freertos.c"
-  19              		.section	.text.StartDefaultTask,"ax",%progbits
+  19              		.section	.text.MX_FREERTOS_Init,"ax",%progbits
   20              		.align	1
-  21              		.global	StartDefaultTask
+  21              		.global	MX_FREERTOS_Init
   22              		.syntax unified
   23              		.thumb
   24              		.thumb_func
-  26              	StartDefaultTask:
-  27              	.LFB151:
+  26              	MX_FREERTOS_Init:
+  27              	.LFB150:
    1:../../CM7/Core/Src/freertos.c **** /* USER CODE BEGIN Header */
    2:../../CM7/Core/Src/freertos.c **** /**
    3:../../CM7/Core/Src/freertos.c ****   ******************************************************************************
@@ -58,7 +58,7 @@ ARM GAS  /tmp/cce9uOki.s 			page 1
   29:../../CM7/Core/Src/freertos.c **** 
   30:../../CM7/Core/Src/freertos.c **** /* USER CODE END Includes */
   31:../../CM7/Core/Src/freertos.c **** 
-ARM GAS  /tmp/cce9uOki.s 			page 2
+ARM GAS  /tmp/ccgzzSam.s 			page 2
 
 
   32:../../CM7/Core/Src/freertos.c **** /* Private typedef -----------------------------------------------------------*/
@@ -103,174 +103,159 @@ ARM GAS  /tmp/cce9uOki.s 			page 1
   71:../../CM7/Core/Src/freertos.c ****   * @retval None
   72:../../CM7/Core/Src/freertos.c ****   */
   73:../../CM7/Core/Src/freertos.c **** void MX_FREERTOS_Init(void) {
-  74:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN Init */
-  75:../../CM7/Core/Src/freertos.c **** 
-  76:../../CM7/Core/Src/freertos.c ****   /* USER CODE END Init */
-  77:../../CM7/Core/Src/freertos.c **** 
-  78:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_MUTEX */
-  79:../../CM7/Core/Src/freertos.c ****   /* add mutexes, ... */
-  80:../../CM7/Core/Src/freertos.c ****   /* USER CODE END RTOS_MUTEX */
-  81:../../CM7/Core/Src/freertos.c **** 
-  82:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_SEMAPHORES */
-  83:../../CM7/Core/Src/freertos.c ****   /* add semaphores, ... */
-  84:../../CM7/Core/Src/freertos.c ****   /* USER CODE END RTOS_SEMAPHORES */
-  85:../../CM7/Core/Src/freertos.c **** 
-  86:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_TIMERS */
-  87:../../CM7/Core/Src/freertos.c ****   /* start timers, add new ones, ... */
-  88:../../CM7/Core/Src/freertos.c ****   /* USER CODE END RTOS_TIMERS */
-ARM GAS  /tmp/cce9uOki.s 			page 3
-
-
-  89:../../CM7/Core/Src/freertos.c **** 
-  90:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_QUEUES */
-  91:../../CM7/Core/Src/freertos.c ****   /* add queues, ... */
-  92:../../CM7/Core/Src/freertos.c ****   /* USER CODE END RTOS_QUEUES */
-  93:../../CM7/Core/Src/freertos.c **** 
-  94:../../CM7/Core/Src/freertos.c ****   /* Create the thread(s) */
-  95:../../CM7/Core/Src/freertos.c ****   /* creation of defaultTask */
-  96:../../CM7/Core/Src/freertos.c ****   defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
-  97:../../CM7/Core/Src/freertos.c **** 
-  98:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_THREADS */
-  99:../../CM7/Core/Src/freertos.c ****   /* add threads, ... */
- 100:../../CM7/Core/Src/freertos.c ****   /* USER CODE END RTOS_THREADS */
- 101:../../CM7/Core/Src/freertos.c **** 
- 102:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_EVENTS */
- 103:../../CM7/Core/Src/freertos.c ****   /* add events, ... */
- 104:../../CM7/Core/Src/freertos.c ****   /* USER CODE END RTOS_EVENTS */
- 105:../../CM7/Core/Src/freertos.c **** 
- 106:../../CM7/Core/Src/freertos.c **** }
- 107:../../CM7/Core/Src/freertos.c **** 
- 108:../../CM7/Core/Src/freertos.c **** /* USER CODE BEGIN Header_StartDefaultTask */
- 109:../../CM7/Core/Src/freertos.c **** /**
- 110:../../CM7/Core/Src/freertos.c ****   * @brief  Function implementing the defaultTask thread.
- 111:../../CM7/Core/Src/freertos.c ****   * @param  argument: Not used
- 112:../../CM7/Core/Src/freertos.c ****   * @retval None
- 113:../../CM7/Core/Src/freertos.c ****   */
- 114:../../CM7/Core/Src/freertos.c **** /* USER CODE END Header_StartDefaultTask */
- 115:../../CM7/Core/Src/freertos.c **** void StartDefaultTask(void *argument)
- 116:../../CM7/Core/Src/freertos.c **** {
-  28              		.loc 1 116 1 view -0
+  28              		.loc 1 73 29 view -0
   29              		.cfi_startproc
-  30              		@ Volatile: function does not return.
-  31              		@ args = 0, pretend = 0, frame = 0
-  32              		@ frame_needed = 0, uses_anonymous_args = 0
-  33              	.LVL0:
-  34              		.loc 1 116 1 is_stmt 0 view .LVU1
-  35 0000 08B5     		push	{r3, lr}
-  36              	.LCFI0:
-  37              		.cfi_def_cfa_offset 8
-  38              		.cfi_offset 3, -8
-  39              		.cfi_offset 14, -4
-  40              	.LVL1:
-  41              	.L2:
- 117:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN StartDefaultTask */
- 118:../../CM7/Core/Src/freertos.c ****   /* Infinite loop */
- 119:../../CM7/Core/Src/freertos.c ****   for(;;)
-  42              		.loc 1 119 3 is_stmt 1 view .LVU2
- 120:../../CM7/Core/Src/freertos.c ****   {
- 121:../../CM7/Core/Src/freertos.c ****     osDelay(1);
-  43              		.loc 1 121 5 discriminator 1 view .LVU3
-  44 0002 0120     		movs	r0, #1
-  45 0004 FFF7FEFF 		bl	osDelay
-  46              	.LVL2:
- 119:../../CM7/Core/Src/freertos.c ****   {
-  47              		.loc 1 119 3 view .LVU4
-  48 0008 FBE7     		b	.L2
-  49              		.cfi_endproc
-  50              	.LFE151:
-ARM GAS  /tmp/cce9uOki.s 			page 4
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32 0000 08B5     		push	{r3, lr}
+  33              	.LCFI0:
+  34              		.cfi_def_cfa_offset 8
+  35              		.cfi_offset 3, -8
+  36              		.cfi_offset 14, -4
+  74:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN Init */
+  75:../../CM7/Core/Src/freertos.c ****   extern void MC_ScheduleStart(void);
+  37              		.loc 1 75 3 view .LVU1
+  76:../../CM7/Core/Src/freertos.c ****   MC_ScheduleStart();//开始任务
+  38              		.loc 1 76 3 view .LVU2
+  39 0002 FFF7FEFF 		bl	MC_ScheduleStart
+ARM GAS  /tmp/ccgzzSam.s 			page 3
 
 
-  52              		.section	.text.MX_FREERTOS_Init,"ax",%progbits
-  53              		.align	1
-  54              		.global	MX_FREERTOS_Init
-  55              		.syntax unified
-  56              		.thumb
-  57              		.thumb_func
-  59              	MX_FREERTOS_Init:
-  60              	.LFB150:
-  73:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN Init */
-  61              		.loc 1 73 29 view -0
-  62              		.cfi_startproc
-  63              		@ args = 0, pretend = 0, frame = 0
-  64              		@ frame_needed = 0, uses_anonymous_args = 0
-  65 0000 08B5     		push	{r3, lr}
-  66              	.LCFI1:
-  67              		.cfi_def_cfa_offset 8
-  68              		.cfi_offset 3, -8
-  69              		.cfi_offset 14, -4
-  96:../../CM7/Core/Src/freertos.c **** 
-  70              		.loc 1 96 3 view .LVU6
-  96:../../CM7/Core/Src/freertos.c **** 
-  71              		.loc 1 96 23 is_stmt 0 view .LVU7
-  72 0002 044A     		ldr	r2, .L6
-  73 0004 0021     		movs	r1, #0
-  74 0006 0448     		ldr	r0, .L6+4
-  75 0008 FFF7FEFF 		bl	osThreadNew
-  76              	.LVL3:
-  96:../../CM7/Core/Src/freertos.c **** 
-  77              		.loc 1 96 21 discriminator 1 view .LVU8
-  78 000c 034B     		ldr	r3, .L6+8
-  79 000e 1860     		str	r0, [r3]
- 106:../../CM7/Core/Src/freertos.c **** 
-  80              		.loc 1 106 1 view .LVU9
-  81 0010 08BD     		pop	{r3, pc}
-  82              	.L7:
-  83 0012 00BF     		.align	2
-  84              	.L6:
-  85 0014 00000000 		.word	defaultTask_attributes
-  86 0018 00000000 		.word	StartDefaultTask
-  87 001c 00000000 		.word	defaultTaskHandle
-  88              		.cfi_endproc
-  89              	.LFE150:
-  91              		.global	defaultTask_attributes
-  92              		.section	.rodata.str1.4,"aMS",%progbits,1
-  93              		.align	2
-  94              	.LC0:
-  95 0000 64656661 		.ascii	"defaultTask\000"
-  95      756C7454 
-  95      61736B00 
-  96              		.section	.rodata.defaultTask_attributes,"a"
+  40              	.LVL0:
+  77:../../CM7/Core/Src/freertos.c ****   return;
+  41              		.loc 1 77 3 view .LVU3
+  78:../../CM7/Core/Src/freertos.c ****   /* USER CODE END Init */
+  79:../../CM7/Core/Src/freertos.c **** 
+  80:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_MUTEX */
+  81:../../CM7/Core/Src/freertos.c ****   /* add mutexes, ... */
+  82:../../CM7/Core/Src/freertos.c ****   /* USER CODE END RTOS_MUTEX */
+  83:../../CM7/Core/Src/freertos.c **** 
+  84:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_SEMAPHORES */
+  85:../../CM7/Core/Src/freertos.c ****   /* add semaphores, ... */
+  86:../../CM7/Core/Src/freertos.c ****   /* USER CODE END RTOS_SEMAPHORES */
+  87:../../CM7/Core/Src/freertos.c **** 
+  88:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_TIMERS */
+  89:../../CM7/Core/Src/freertos.c ****   /* start timers, add new ones, ... */
+  90:../../CM7/Core/Src/freertos.c ****   /* USER CODE END RTOS_TIMERS */
+  91:../../CM7/Core/Src/freertos.c **** 
+  92:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_QUEUES */
+  93:../../CM7/Core/Src/freertos.c ****   /* add queues, ... */
+  94:../../CM7/Core/Src/freertos.c ****   /* USER CODE END RTOS_QUEUES */
+  95:../../CM7/Core/Src/freertos.c **** 
+  96:../../CM7/Core/Src/freertos.c ****   /* Create the thread(s) */
+  97:../../CM7/Core/Src/freertos.c ****   /* creation of defaultTask */
+  98:../../CM7/Core/Src/freertos.c ****   defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
+  99:../../CM7/Core/Src/freertos.c **** 
+ 100:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_THREADS */
+ 101:../../CM7/Core/Src/freertos.c ****   /* add threads, ... */
+ 102:../../CM7/Core/Src/freertos.c ****   /* USER CODE END RTOS_THREADS */
+ 103:../../CM7/Core/Src/freertos.c **** 
+ 104:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN RTOS_EVENTS */
+ 105:../../CM7/Core/Src/freertos.c ****   /* add events, ... */
+ 106:../../CM7/Core/Src/freertos.c ****   /* USER CODE END RTOS_EVENTS */
+ 107:../../CM7/Core/Src/freertos.c **** 
+ 108:../../CM7/Core/Src/freertos.c **** }
+  42              		.loc 1 108 1 is_stmt 0 view .LVU4
+  43 0006 08BD     		pop	{r3, pc}
+  44              		.cfi_endproc
+  45              	.LFE150:
+  47              		.section	.text.StartDefaultTask,"ax",%progbits
+  48              		.align	1
+  49              		.global	StartDefaultTask
+  50              		.syntax unified
+  51              		.thumb
+  52              		.thumb_func
+  54              	StartDefaultTask:
+  55              	.LFB151:
+ 109:../../CM7/Core/Src/freertos.c **** 
+ 110:../../CM7/Core/Src/freertos.c **** /* USER CODE BEGIN Header_StartDefaultTask */
+ 111:../../CM7/Core/Src/freertos.c **** /**
+ 112:../../CM7/Core/Src/freertos.c ****   * @brief  Function implementing the defaultTask thread.
+ 113:../../CM7/Core/Src/freertos.c ****   * @param  argument: Not used
+ 114:../../CM7/Core/Src/freertos.c ****   * @retval None
+ 115:../../CM7/Core/Src/freertos.c ****   */
+ 116:../../CM7/Core/Src/freertos.c **** /* USER CODE END Header_StartDefaultTask */
+ 117:../../CM7/Core/Src/freertos.c **** void StartDefaultTask(void *argument)
+ 118:../../CM7/Core/Src/freertos.c **** {
+  56              		.loc 1 118 1 is_stmt 1 view -0
+ARM GAS  /tmp/ccgzzSam.s 			page 4
+
+
+  57              		.cfi_startproc
+  58              		@ Volatile: function does not return.
+  59              		@ args = 0, pretend = 0, frame = 0
+  60              		@ frame_needed = 0, uses_anonymous_args = 0
+  61              	.LVL1:
+  62              		.loc 1 118 1 is_stmt 0 view .LVU6
+  63 0000 08B5     		push	{r3, lr}
+  64              	.LCFI1:
+  65              		.cfi_def_cfa_offset 8
+  66              		.cfi_offset 3, -8
+  67              		.cfi_offset 14, -4
+  68              	.LVL2:
+  69              	.L4:
+ 119:../../CM7/Core/Src/freertos.c ****   /* USER CODE BEGIN StartDefaultTask */
+ 120:../../CM7/Core/Src/freertos.c ****   /* Infinite loop */
+ 121:../../CM7/Core/Src/freertos.c ****   for(;;)
+  70              		.loc 1 121 3 is_stmt 1 view .LVU7
+ 122:../../CM7/Core/Src/freertos.c ****   {
+ 123:../../CM7/Core/Src/freertos.c ****     osDelay(1);
+  71              		.loc 1 123 5 discriminator 1 view .LVU8
+  72 0002 0120     		movs	r0, #1
+  73 0004 FFF7FEFF 		bl	osDelay
+  74              	.LVL3:
+ 121:../../CM7/Core/Src/freertos.c ****   {
+  75              		.loc 1 121 3 view .LVU9
+  76 0008 FBE7     		b	.L4
+  77              		.cfi_endproc
+  78              	.LFE151:
+  80              		.global	defaultTask_attributes
+  81              		.section	.rodata.str1.4,"aMS",%progbits,1
+  82              		.align	2
+  83              	.LC0:
+  84 0000 64656661 		.ascii	"defaultTask\000"
+  84      756C7454 
+  84      61736B00 
+  85              		.section	.rodata.defaultTask_attributes,"a"
+  86              		.align	2
+  89              	defaultTask_attributes:
+  90 0000 00000000 		.word	.LC0
+  91 0004 00000000 		.space	16
+  91      00000000 
+  91      00000000 
+  91      00000000 
+  92 0014 00020000 		.word	512
+  93 0018 18000000 		.word	24
+  94 001c 00000000 		.space	8
+  94      00000000 
+  95              		.global	defaultTaskHandle
+  96              		.section	.bss.defaultTaskHandle,"aw",%nobits
   97              		.align	2
- 100              	defaultTask_attributes:
- 101 0000 00000000 		.word	.LC0
- 102 0004 00000000 		.space	16
- 102      00000000 
- 102      00000000 
- 102      00000000 
-ARM GAS  /tmp/cce9uOki.s 			page 5
+ 100              	defaultTaskHandle:
+ 101 0000 00000000 		.space	4
+ 102              		.text
+ 103              	.Letext0:
+ 104              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 105              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 106              		.file 4 "../../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h"
+ARM GAS  /tmp/ccgzzSam.s 			page 5
 
 
- 103 0014 00020000 		.word	512
- 104 0018 18000000 		.word	24
- 105 001c 00000000 		.space	8
- 105      00000000 
- 106              		.global	defaultTaskHandle
- 107              		.section	.bss.defaultTaskHandle,"aw",%nobits
- 108              		.align	2
- 111              	defaultTaskHandle:
- 112 0000 00000000 		.space	4
- 113              		.text
- 114              	.Letext0:
- 115              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
- 116              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
- 117              		.file 4 "../../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h"
-ARM GAS  /tmp/cce9uOki.s 			page 6
+ARM GAS  /tmp/ccgzzSam.s 			page 6
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 freertos.c
-     /tmp/cce9uOki.s:20     .text.StartDefaultTask:00000000 $t
-     /tmp/cce9uOki.s:26     .text.StartDefaultTask:00000000 StartDefaultTask
-     /tmp/cce9uOki.s:53     .text.MX_FREERTOS_Init:00000000 $t
-     /tmp/cce9uOki.s:59     .text.MX_FREERTOS_Init:00000000 MX_FREERTOS_Init
-     /tmp/cce9uOki.s:85     .text.MX_FREERTOS_Init:00000014 $d
-     /tmp/cce9uOki.s:100    .rodata.defaultTask_attributes:00000000 defaultTask_attributes
-     /tmp/cce9uOki.s:111    .bss.defaultTaskHandle:00000000 defaultTaskHandle
-     /tmp/cce9uOki.s:93     .rodata.str1.4:00000000 $d
-     /tmp/cce9uOki.s:97     .rodata.defaultTask_attributes:00000000 $d
-     /tmp/cce9uOki.s:108    .bss.defaultTaskHandle:00000000 $d
+     /tmp/ccgzzSam.s:20     .text.MX_FREERTOS_Init:00000000 $t
+     /tmp/ccgzzSam.s:26     .text.MX_FREERTOS_Init:00000000 MX_FREERTOS_Init
+     /tmp/ccgzzSam.s:48     .text.StartDefaultTask:00000000 $t
+     /tmp/ccgzzSam.s:54     .text.StartDefaultTask:00000000 StartDefaultTask
+     /tmp/ccgzzSam.s:89     .rodata.defaultTask_attributes:00000000 defaultTask_attributes
+     /tmp/ccgzzSam.s:82     .rodata.str1.4:00000000 $d
+     /tmp/ccgzzSam.s:86     .rodata.defaultTask_attributes:00000000 $d
+     /tmp/ccgzzSam.s:100    .bss.defaultTaskHandle:00000000 defaultTaskHandle
+     /tmp/ccgzzSam.s:97     .bss.defaultTaskHandle:00000000 $d
 
 UNDEFINED SYMBOLS
+MC_ScheduleStart
 osDelay
-osThreadNew

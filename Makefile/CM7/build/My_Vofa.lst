@@ -1,0 +1,922 @@
+ARM GAS  /tmp/ccX93qUM.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"My_Vofa.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/MC/My_Vofa.cpp"
+  19              		.section	.text._ZN7VoFA_Rx7on_recvEPht,"axG",%progbits,_ZN7VoFA_Rx7on_recvEPht,comdat
+  20              		.align	1
+  21              		.weak	_ZN7VoFA_Rx7on_recvEPht
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_ZN7VoFA_Rx7on_recvEPht:
+  27              	.LVL0:
+  28              	.LFB1117:
+  29              		.file 2 "../../My_Top/MC/My_Vofa.hpp"
+   1:../../My_Top/MC/My_Vofa.hpp **** #pragma once
+   2:../../My_Top/MC/My_Vofa.hpp **** 
+   3:../../My_Top/MC/My_Vofa.hpp **** #include <stdint.h>
+   4:../../My_Top/MC/My_Vofa.hpp **** #include <stdarg.h>
+   5:../../My_Top/MC/My_Vofa.hpp **** #include <string.h>
+   6:../../My_Top/MC/My_Vofa.hpp **** #include <stdlib.h>     // atof
+   7:../../My_Top/MC/My_Vofa.hpp **** #include "FreeRTOS.h"
+   8:../../My_Top/MC/My_Vofa.hpp **** #include "task.h"
+   9:../../My_Top/MC/My_Vofa.hpp **** #include "queue.h" 
+  10:../../My_Top/MC/My_Vofa.hpp **** #include "bsp.hpp"
+  11:../../My_Top/MC/My_Vofa.hpp **** 
+  12:../../My_Top/MC/My_Vofa.hpp **** #define VOFA_PARAM_MAX    30   // 最大参数个数
+  13:../../My_Top/MC/My_Vofa.hpp **** #define VOFA_NAME_LEN     25   // 参数名最大长度
+  14:../../My_Top/MC/My_Vofa.hpp **** #define VOFA_RX_BUF_SIZE 128   // DMA 接收缓冲
+  15:../../My_Top/MC/My_Vofa.hpp **** 
+  16:../../My_Top/MC/My_Vofa.hpp **** /* 放到 AXI SRAM (0x24000000)，DMA1/DMA2 才能访问；DTCM 读不到 */
+  17:../../My_Top/MC/My_Vofa.hpp **** #define DMA_MEM __attribute__((section(".RAM_D1")))
+  18:../../My_Top/MC/My_Vofa.hpp **** 
+  19:../../My_Top/MC/My_Vofa.hpp **** 
+  20:../../My_Top/MC/My_Vofa.hpp **** 
+  21:../../My_Top/MC/My_Vofa.hpp **** /* 队列项：一帧 VOFA 接收数据 */
+  22:../../My_Top/MC/My_Vofa.hpp **** struct VofaRxFrame_t {
+  23:../../My_Top/MC/My_Vofa.hpp ****     uint16_t len;
+  24:../../My_Top/MC/My_Vofa.hpp ****     uint8_t  buf[VOFA_RX_BUF_SIZE];
+  25:../../My_Top/MC/My_Vofa.hpp **** };
+  26:../../My_Top/MC/My_Vofa.hpp **** 
+  27:../../My_Top/MC/My_Vofa.hpp **** extern QueueHandle_t vofaRxQueue;   // VOFA队列句柄
+  28:../../My_Top/MC/My_Vofa.hpp **** 
+  29:../../My_Top/MC/My_Vofa.hpp **** struct vofa_param_t {            // 单个参数
+ARM GAS  /tmp/ccX93qUM.s 			page 2
+
+
+  30:../../My_Top/MC/My_Vofa.hpp ****     char  name[VOFA_NAME_LEN];
+  31:../../My_Top/MC/My_Vofa.hpp ****     float value;
+  32:../../My_Top/MC/My_Vofa.hpp ****     bool  valid; //是否赋值
+  33:../../My_Top/MC/My_Vofa.hpp **** };
+  34:../../My_Top/MC/My_Vofa.hpp **** 
+  35:../../My_Top/MC/My_Vofa.hpp **** struct VoFA_Rx {
+  36:../../My_Top/MC/My_Vofa.hpp ****     uint8_t      rx_buf[VOFA_RX_BUF_SIZE]; // DMA 原始数据
+  37:../../My_Top/MC/My_Vofa.hpp ****     uint16_t     rx_len;                    // 本帧字节数
+  38:../../My_Top/MC/My_Vofa.hpp ****     volatile bool rx_ready;                 // 中断置1，Task清0
+  39:../../My_Top/MC/My_Vofa.hpp **** 
+  40:../../My_Top/MC/My_Vofa.hpp ****     vofa_param_t params[VOFA_PARAM_MAX];   // 参数表
+  41:../../My_Top/MC/My_Vofa.hpp ****     uint8_t      param_cnt;                // 已注册参数数
+  42:../../My_Top/MC/My_Vofa.hpp **** 
+  43:../../My_Top/MC/My_Vofa.hpp ****     /* 中断里调：拷贝数据到队列，替代 rx_ready 标志位 */
+  44:../../My_Top/MC/My_Vofa.hpp ****     void on_recv(uint8_t *buf, uint16_t len) {
+  30              		.loc 2 44 10 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 136
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		.loc 2 44 10 is_stmt 0 view .LVU1
+  35 0000 00B5     		push	{lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 4
+  38              		.cfi_offset 14, -4
+  39 0002 A3B0     		sub	sp, sp, #140
+  40              	.LCFI1:
+  41              		.cfi_def_cfa_offset 144
+  45:../../My_Top/MC/My_Vofa.hpp ****         VofaRxFrame_t frame;
+  42              		.loc 2 45 9 is_stmt 1 view .LVU2
+  46:../../My_Top/MC/My_Vofa.hpp ****         if (len > VOFA_RX_BUF_SIZE) len = VOFA_RX_BUF_SIZE;
+  43              		.loc 2 46 9 view .LVU3
+  44 0004 802A     		cmp	r2, #128
+  45 0006 00D9     		bls	.L2
+  46              		.loc 2 46 41 is_stmt 0 discriminator 1 view .LVU4
+  47 0008 8022     		movs	r2, #128
+  48              	.LVL1:
+  49              	.L2:
+  47:../../My_Top/MC/My_Vofa.hpp ****         frame.len = len;
+  50              		.loc 2 47 9 is_stmt 1 view .LVU5
+  51              		.loc 2 47 19 is_stmt 0 view .LVU6
+  52 000a ADF80420 		strh	r2, [sp, #4]	@ movhi
+  48:../../My_Top/MC/My_Vofa.hpp ****         memcpy(frame.buf, buf, len);
+  53              		.loc 2 48 9 is_stmt 1 view .LVU7
+  54              		.loc 2 48 15 is_stmt 0 view .LVU8
+  55 000e 0DF10600 		add	r0, sp, #6
+  56              	.LVL2:
+  57              		.loc 2 48 15 view .LVU9
+  58 0012 FFF7FEFF 		bl	memcpy
+  59              	.LVL3:
+  49:../../My_Top/MC/My_Vofa.hpp ****         
+  50:../../My_Top/MC/My_Vofa.hpp ****         BaseType_t xHigherPriorityTaskWoken = pdFALSE; //中断里向队列发消息的标准三板
+  60              		.loc 2 50 9 is_stmt 1 view .LVU10
+  61              		.loc 2 50 20 is_stmt 0 view .LVU11
+  62 0016 0023     		movs	r3, #0
+  63 0018 0093     		str	r3, [sp]
+  51:../../My_Top/MC/My_Vofa.hpp ****         xQueueSendFromISR(vofaRxQueue, &frame, &xHigherPriorityTaskWoken);
+  64              		.loc 2 51 9 is_stmt 1 view .LVU12
+ARM GAS  /tmp/ccX93qUM.s 			page 3
+
+
+  65 001a 6A46     		mov	r2, sp
+  66 001c 01A9     		add	r1, sp, #4
+  67 001e 0948     		ldr	r0, .L6
+  68 0020 0068     		ldr	r0, [r0]
+  69 0022 FFF7FEFF 		bl	xQueueGenericSendFromISR
+  70              	.LVL4:
+  52:../../My_Top/MC/My_Vofa.hpp ****         portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+  71              		.loc 2 52 9 view .LVU13
+  72              		.loc 2 52 9 view .LVU14
+  73 0026 009B     		ldr	r3, [sp]
+  74 0028 4BB1     		cbz	r3, .L1
+  75              		.loc 2 52 9 discriminator 1 view .LVU15
+  76 002a 4FF0E023 		mov	r3, #-536813568
+  77 002e 4FF08052 		mov	r2, #268435456
+  78 0032 C3F8042D 		str	r2, [r3, #3332]
+  79              		.loc 2 52 9 view .LVU16
+  80              		.loc 2 52 9 is_stmt 0 discriminator 1 view .LVU17
+  81              		.syntax unified
+  82              	@ 52 "../../My_Top/MC/My_Vofa.hpp" 1
+  83 0036 BFF34F8F 		dsb
+  84              	@ 0 "" 2
+  85              		.loc 2 52 9 is_stmt 1 view .LVU18
+  86              		.loc 2 52 9 is_stmt 0 discriminator 1 view .LVU19
+  87              	@ 52 "../../My_Top/MC/My_Vofa.hpp" 1
+  88 003a BFF36F8F 		isb
+  89              	@ 0 "" 2
+  90              		.loc 2 52 9 is_stmt 1 discriminator 3 view .LVU20
+  91              		.loc 2 52 9 discriminator 3 view .LVU21
+  92              		.thumb
+  93              		.syntax unified
+  94              	.L1:
+  53:../../My_Top/MC/My_Vofa.hpp ****     }
+  95              		.loc 2 53 5 is_stmt 0 view .LVU22
+  96 003e 23B0     		add	sp, sp, #140
+  97              	.LCFI2:
+  98              		.cfi_def_cfa_offset 4
+  99              		@ sp needed
+ 100 0040 5DF804FB 		ldr	pc, [sp], #4
+ 101              	.L7:
+ 102              		.align	2
+ 103              	.L6:
+ 104 0044 00000000 		.word	vofaRxQueue
+ 105              		.cfi_endproc
+ 106              	.LFE1117:
+ 108              		.section	.text._Z16My_Vofa_CallbackP20__UART_HandleTypeDeft,"ax",%progbits
+ 109              		.align	1
+ 110              		.global	_Z16My_Vofa_CallbackP20__UART_HandleTypeDeft
+ 111              		.syntax unified
+ 112              		.thumb
+ 113              		.thumb_func
+ 115              	_Z16My_Vofa_CallbackP20__UART_HandleTypeDeft:
+ 116              	.LVL5:
+ 117              	.LFB1124:
+   1:../../My_Top/MC/My_Vofa.cpp **** #include "My_Vofa.hpp"
+   2:../../My_Top/MC/My_Vofa.cpp **** 
+   3:../../My_Top/MC/My_Vofa.cpp **** 
+   4:../../My_Top/MC/My_Vofa.cpp **** // 1.发送部分
+ARM GAS  /tmp/ccX93qUM.s 			page 4
+
+
+   5:../../My_Top/MC/My_Vofa.cpp **** // 定义双缓冲区，防止连续发送时覆盖 
+   6:../../My_Top/MC/My_Vofa.cpp **** #define MAX_VOFA_FLOATS 30 // 临时缓冲区，最多发送 30 个浮点数 
+   7:../../My_Top/MC/My_Vofa.cpp **** #define VOFA_BUFFER_SIZE (MAX_VOFA_FLOATS * sizeof(float) + 4)  // 最多20个浮点数 + 4字节�
+   8:../../My_Top/MC/My_Vofa.cpp **** RAM_D1_BUF static uint8_t vofa_buf1[VOFA_BUFFER_SIZE];
+   9:../../My_Top/MC/My_Vofa.cpp **** RAM_D1_BUF static uint8_t vofa_buf2[VOFA_BUFFER_SIZE];
+  10:../../My_Top/MC/My_Vofa.cpp **** static uint8_t vofa_buf_sel = 0;  // 简单轮换选择
+  11:../../My_Top/MC/My_Vofa.cpp **** 
+  12:../../My_Top/MC/My_Vofa.cpp **** static const uint8_t tail[4] = {0x00, 0x00, 0x80, 0x7F};
+  13:../../My_Top/MC/My_Vofa.cpp **** 
+  14:../../My_Top/MC/My_Vofa.cpp **** void Vofa_SendFireWater(UART_HandleTypeDef *huart,float *data, uint16_t count, uint32_t timeout)//�
+  15:../../My_Top/MC/My_Vofa.cpp **** {
+  16:../../My_Top/MC/My_Vofa.cpp ****     if (count == 0 || count > MAX_VOFA_FLOATS) return;
+  17:../../My_Top/MC/My_Vofa.cpp ****     if (timeout == 0) {
+  18:../../My_Top/MC/My_Vofa.cpp ****         if (huart->gState != HAL_UART_STATE_READY) { // 正在发送中
+  19:../../My_Top/MC/My_Vofa.cpp ****             return;   // 直接返回，避免覆盖正在发送的数据
+  20:../../My_Top/MC/My_Vofa.cpp ****         }
+  21:../../My_Top/MC/My_Vofa.cpp ****     }
+  22:../../My_Top/MC/My_Vofa.cpp **** 
+  23:../../My_Top/MC/My_Vofa.cpp ****     uint16_t data_len = count * sizeof(float);
+  24:../../My_Top/MC/My_Vofa.cpp ****     uint16_t total_len = data_len + 4;
+  25:../../My_Top/MC/My_Vofa.cpp **** 
+  26:../../My_Top/MC/My_Vofa.cpp ****     // 选择当前可用的缓冲区（简单轮换，确保不覆盖正在DMA发送中的数据�
+  27:../../My_Top/MC/My_Vofa.cpp ****     uint8_t *buf = (vofa_buf_sel == 0) ? vofa_buf1 : vofa_buf2;
+  28:../../My_Top/MC/My_Vofa.cpp ****     vofa_buf_sel = !vofa_buf_sel;  // 下次用另一个
+  29:../../My_Top/MC/My_Vofa.cpp **** 
+  30:../../My_Top/MC/My_Vofa.cpp ****     // 拼接数据
+  31:../../My_Top/MC/My_Vofa.cpp ****     memcpy(buf, data, data_len);
+  32:../../My_Top/MC/My_Vofa.cpp ****     memcpy(buf + data_len, tail, 4);
+  33:../../My_Top/MC/My_Vofa.cpp ****  
+  34:../../My_Top/MC/My_Vofa.cpp ****     if (timeout == 0) HAL_UART_Transmit_DMA(huart, buf, total_len);//DMA 发送
+  35:../../My_Top/MC/My_Vofa.cpp ****     else HAL_UART_Transmit(huart, (uint8_t*)buf, total_len, timeout); //轮询发送
+  36:../../My_Top/MC/My_Vofa.cpp **** }
+  37:../../My_Top/MC/My_Vofa.cpp **** 
+  38:../../My_Top/MC/My_Vofa.cpp **** 
+  39:../../My_Top/MC/My_Vofa.cpp **** 
+  40:../../My_Top/MC/My_Vofa.cpp **** void Vofa_SendFireWater_VA(UART_HandleTypeDef *huart,uint16_t count, ...)//发送不定长浮点型
+  41:../../My_Top/MC/My_Vofa.cpp **** {
+  42:../../My_Top/MC/My_Vofa.cpp ****     float buffer[MAX_VOFA_FLOATS];
+  43:../../My_Top/MC/My_Vofa.cpp ****     
+  44:../../My_Top/MC/My_Vofa.cpp ****     if (count > MAX_VOFA_FLOATS) count = MAX_VOFA_FLOATS;  // 防溢出
+  45:../../My_Top/MC/My_Vofa.cpp ****     
+  46:../../My_Top/MC/My_Vofa.cpp ****     va_list args;
+  47:../../My_Top/MC/My_Vofa.cpp ****     va_start(args, count); //让 args 指向第一个可变参数
+  48:../../My_Top/MC/My_Vofa.cpp ****     for (uint16_t i = 0; i < count; i++) {//取出下一个参数
+  49:../../My_Top/MC/My_Vofa.cpp ****         buffer[i] = (float)va_arg(args, double);  // 变参 float 会被提升为 double
+  50:../../My_Top/MC/My_Vofa.cpp ****     }
+  51:../../My_Top/MC/My_Vofa.cpp ****     va_end(args);
+  52:../../My_Top/MC/My_Vofa.cpp ****     
+  53:../../My_Top/MC/My_Vofa.cpp ****     Vofa_SendFireWater(huart, buffer, count,0);//dma发送
+  54:../../My_Top/MC/My_Vofa.cpp **** }
+  55:../../My_Top/MC/My_Vofa.cpp **** 
+  56:../../My_Top/MC/My_Vofa.cpp **** 
+  57:../../My_Top/MC/My_Vofa.cpp **** 
+  58:../../My_Top/MC/My_Vofa.cpp **** //2.接受部分
+  59:../../My_Top/MC/My_Vofa.cpp **** VoFA_Rx vofa1 = {};
+  60:../../My_Top/MC/My_Vofa.cpp **** RAM_D1_BUF uint8_t DMA_RxBuff[VOFA_RX_BUF_SIZE]={};
+  61:../../My_Top/MC/My_Vofa.cpp **** 
+ARM GAS  /tmp/ccX93qUM.s 			page 5
+
+
+  62:../../My_Top/MC/My_Vofa.cpp **** void My_Vofa_Callback(UART_HandleTypeDef *huart, uint16_t Size)
+  63:../../My_Top/MC/My_Vofa.cpp **** {
+ 118              		.loc 1 63 1 is_stmt 1 view -0
+ 119              		.cfi_startproc
+ 120              		@ args = 0, pretend = 0, frame = 0
+ 121              		@ frame_needed = 0, uses_anonymous_args = 0
+ 122              		.loc 1 63 1 is_stmt 0 view .LVU24
+ 123 0000 38B5     		push	{r3, r4, r5, lr}
+ 124              	.LCFI3:
+ 125              		.cfi_def_cfa_offset 16
+ 126              		.cfi_offset 3, -16
+ 127              		.cfi_offset 4, -12
+ 128              		.cfi_offset 5, -8
+ 129              		.cfi_offset 14, -4
+ 130 0002 0446     		mov	r4, r0
+ 131 0004 0A46     		mov	r2, r1
+  64:../../My_Top/MC/My_Vofa.cpp ****     // 解析收到的数据
+  65:../../My_Top/MC/My_Vofa.cpp ****     vofa1.on_recv(DMA_RxBuff, Size);
+ 132              		.loc 1 65 5 is_stmt 1 view .LVU25
+ 133              		.loc 1 65 18 is_stmt 0 view .LVU26
+ 134 0006 244D     		ldr	r5, .L13
+ 135 0008 2946     		mov	r1, r5
+ 136              	.LVL6:
+ 137              		.loc 1 65 18 view .LVU27
+ 138 000a 2448     		ldr	r0, .L13+4
+ 139              	.LVL7:
+ 140              		.loc 1 65 18 view .LVU28
+ 141 000c FFF7FEFF 		bl	_ZN7VoFA_Rx7on_recvEPht
+ 142              	.LVL8:
+  66:../../My_Top/MC/My_Vofa.cpp ****     HAL_UARTEx_ReceiveToIdle_DMA(huart, DMA_RxBuff, sizeof(DMA_RxBuff));
+ 143              		.loc 1 66 5 is_stmt 1 view .LVU29
+ 144              		.loc 1 66 33 is_stmt 0 view .LVU30
+ 145 0010 8022     		movs	r2, #128
+ 146 0012 2946     		mov	r1, r5
+ 147 0014 2046     		mov	r0, r4
+ 148 0016 FFF7FEFF 		bl	HAL_UARTEx_ReceiveToIdle_DMA
+ 149              	.LVL9:
+  67:../../My_Top/MC/My_Vofa.cpp ****     __HAL_DMA_DISABLE_IT(huart->hdmarx, DMA_IT_HT);
+ 150              		.loc 1 67 5 is_stmt 1 view .LVU31
+ 151 001a D4F88030 		ldr	r3, [r4, #128]
+ 152 001e 1B68     		ldr	r3, [r3]
+ 153 0020 1F4A     		ldr	r2, .L13+8
+ 154 0022 9342     		cmp	r3, r2
+ 155 0024 32D0     		beq	.L9
+ 156              		.loc 1 67 5 is_stmt 0 discriminator 2 view .LVU32
+ 157 0026 1832     		adds	r2, r2, #24
+ 158 0028 9342     		cmp	r3, r2
+ 159 002a 2FD0     		beq	.L9
+ 160              		.loc 1 67 5 discriminator 4 view .LVU33
+ 161 002c 1832     		adds	r2, r2, #24
+ 162 002e 9342     		cmp	r3, r2
+ 163 0030 2CD0     		beq	.L9
+ 164              		.loc 1 67 5 discriminator 6 view .LVU34
+ 165 0032 1832     		adds	r2, r2, #24
+ 166 0034 9342     		cmp	r3, r2
+ 167 0036 29D0     		beq	.L9
+ 168              		.loc 1 67 5 discriminator 8 view .LVU35
+ARM GAS  /tmp/ccX93qUM.s 			page 6
+
+
+ 169 0038 1832     		adds	r2, r2, #24
+ 170 003a 9342     		cmp	r3, r2
+ 171 003c 26D0     		beq	.L9
+ 172              		.loc 1 67 5 discriminator 10 view .LVU36
+ 173 003e 1832     		adds	r2, r2, #24
+ 174 0040 9342     		cmp	r3, r2
+ 175 0042 23D0     		beq	.L9
+ 176              		.loc 1 67 5 discriminator 12 view .LVU37
+ 177 0044 1832     		adds	r2, r2, #24
+ 178 0046 9342     		cmp	r3, r2
+ 179 0048 20D0     		beq	.L9
+ 180              		.loc 1 67 5 discriminator 14 view .LVU38
+ 181 004a 1832     		adds	r2, r2, #24
+ 182 004c 9342     		cmp	r3, r2
+ 183 004e 1DD0     		beq	.L9
+ 184              		.loc 1 67 5 discriminator 16 view .LVU39
+ 185 0050 02F55672 		add	r2, r2, #856
+ 186 0054 9342     		cmp	r3, r2
+ 187 0056 19D0     		beq	.L9
+ 188              		.loc 1 67 5 discriminator 18 view .LVU40
+ 189 0058 1832     		adds	r2, r2, #24
+ 190 005a 9342     		cmp	r3, r2
+ 191 005c 16D0     		beq	.L9
+ 192              		.loc 1 67 5 discriminator 20 view .LVU41
+ 193 005e 1832     		adds	r2, r2, #24
+ 194 0060 9342     		cmp	r3, r2
+ 195 0062 13D0     		beq	.L9
+ 196              		.loc 1 67 5 discriminator 22 view .LVU42
+ 197 0064 1832     		adds	r2, r2, #24
+ 198 0066 9342     		cmp	r3, r2
+ 199 0068 10D0     		beq	.L9
+ 200              		.loc 1 67 5 discriminator 24 view .LVU43
+ 201 006a 1832     		adds	r2, r2, #24
+ 202 006c 9342     		cmp	r3, r2
+ 203 006e 0DD0     		beq	.L9
+ 204              		.loc 1 67 5 discriminator 26 view .LVU44
+ 205 0070 1832     		adds	r2, r2, #24
+ 206 0072 9342     		cmp	r3, r2
+ 207 0074 0AD0     		beq	.L9
+ 208              		.loc 1 67 5 discriminator 28 view .LVU45
+ 209 0076 1832     		adds	r2, r2, #24
+ 210 0078 9342     		cmp	r3, r2
+ 211 007a 07D0     		beq	.L9
+ 212              		.loc 1 67 5 discriminator 30 view .LVU46
+ 213 007c 1832     		adds	r2, r2, #24
+ 214 007e 9342     		cmp	r3, r2
+ 215 0080 04D0     		beq	.L9
+ 216              		.loc 1 67 5 discriminator 32 view .LVU47
+ 217 0082 1A68     		ldr	r2, [r3]
+ 218 0084 22F00402 		bic	r2, r2, #4
+ 219 0088 1A60     		str	r2, [r3]
+  68:../../My_Top/MC/My_Vofa.cpp **** }
+ 220              		.loc 1 68 1 view .LVU48
+ 221 008a 03E0     		b	.L8
+ 222              	.L9:
+  67:../../My_Top/MC/My_Vofa.cpp ****     __HAL_DMA_DISABLE_IT(huart->hdmarx, DMA_IT_HT);
+ 223              		.loc 1 67 5 discriminator 31 view .LVU49
+ARM GAS  /tmp/ccX93qUM.s 			page 7
+
+
+ 224 008c 1A68     		ldr	r2, [r3]
+ 225 008e 22F00802 		bic	r2, r2, #8
+ 226 0092 1A60     		str	r2, [r3]
+ 227              	.L8:
+ 228              		.loc 1 68 1 view .LVU50
+ 229 0094 38BD     		pop	{r3, r4, r5, pc}
+ 230              	.LVL10:
+ 231              	.L14:
+ 232              		.loc 1 68 1 view .LVU51
+ 233 0096 00BF     		.align	2
+ 234              	.L13:
+ 235 0098 00000000 		.word	DMA_RxBuff
+ 236 009c 00000000 		.word	vofa1
+ 237 00a0 10000240 		.word	1073872912
+ 238              		.cfi_endproc
+ 239              	.LFE1124:
+ 241              		.section	.text._Z18Vofa_SendFireWaterP20__UART_HandleTypeDefPftm,"ax",%progbits
+ 242              		.align	1
+ 243              		.global	_Z18Vofa_SendFireWaterP20__UART_HandleTypeDefPftm
+ 244              		.syntax unified
+ 245              		.thumb
+ 246              		.thumb_func
+ 248              	_Z18Vofa_SendFireWaterP20__UART_HandleTypeDefPftm:
+ 249              	.LVL11:
+ 250              	.LFB1122:
+  15:../../My_Top/MC/My_Vofa.cpp ****     if (count == 0 || count > MAX_VOFA_FLOATS) return;
+ 251              		.loc 1 15 1 is_stmt 1 view -0
+ 252              		.cfi_startproc
+ 253              		@ args = 0, pretend = 0, frame = 0
+ 254              		@ frame_needed = 0, uses_anonymous_args = 0
+  15:../../My_Top/MC/My_Vofa.cpp ****     if (count == 0 || count > MAX_VOFA_FLOATS) return;
+ 255              		.loc 1 15 1 is_stmt 0 view .LVU53
+ 256 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 257              	.LCFI4:
+ 258              		.cfi_def_cfa_offset 24
+ 259              		.cfi_offset 4, -24
+ 260              		.cfi_offset 5, -20
+ 261              		.cfi_offset 6, -16
+ 262              		.cfi_offset 7, -12
+ 263              		.cfi_offset 8, -8
+ 264              		.cfi_offset 14, -4
+ 265 0004 1D46     		mov	r5, r3
+  16:../../My_Top/MC/My_Vofa.cpp ****     if (timeout == 0) {
+ 266              		.loc 1 16 5 is_stmt 1 view .LVU54
+  16:../../My_Top/MC/My_Vofa.cpp ****     if (timeout == 0) {
+ 267              		.loc 1 16 20 is_stmt 0 view .LVU55
+ 268 0006 531E     		subs	r3, r2, #1
+ 269              	.LVL12:
+  16:../../My_Top/MC/My_Vofa.cpp ****     if (timeout == 0) {
+ 270              		.loc 1 16 20 view .LVU56
+ 271 0008 9BB2     		uxth	r3, r3
+  16:../../My_Top/MC/My_Vofa.cpp ****     if (timeout == 0) {
+ 272              		.loc 1 16 5 view .LVU57
+ 273 000a 1D2B     		cmp	r3, #29
+ 274 000c 21D8     		bhi	.L15
+ 275 000e 0646     		mov	r6, r0
+  17:../../My_Top/MC/My_Vofa.cpp ****         if (huart->gState != HAL_UART_STATE_READY) { // 正在发送中
+ARM GAS  /tmp/ccX93qUM.s 			page 8
+
+
+ 276              		.loc 1 17 5 is_stmt 1 view .LVU58
+ 277 0010 1DB9     		cbnz	r5, .L17
+  18:../../My_Top/MC/My_Vofa.cpp ****             return;   // 直接返回，避免覆盖正在发送的数据
+ 278              		.loc 1 18 9 view .LVU59
+  18:../../My_Top/MC/My_Vofa.cpp ****             return;   // 直接返回，避免覆盖正在发送的数据
+ 279              		.loc 1 18 20 is_stmt 0 view .LVU60
+ 280 0012 D0F88830 		ldr	r3, [r0, #136]
+  18:../../My_Top/MC/My_Vofa.cpp ****             return;   // 直接返回，避免覆盖正在发送的数据
+ 281              		.loc 1 18 9 view .LVU61
+ 282 0016 202B     		cmp	r3, #32
+ 283 0018 1BD1     		bne	.L15
+ 284              	.L17:
+  23:../../My_Top/MC/My_Vofa.cpp ****     uint16_t total_len = data_len + 4;
+ 285              		.loc 1 23 5 is_stmt 1 view .LVU62
+  23:../../My_Top/MC/My_Vofa.cpp ****     uint16_t total_len = data_len + 4;
+ 286              		.loc 1 23 14 is_stmt 0 view .LVU63
+ 287 001a 9200     		lsls	r2, r2, #2
+ 288              	.LVL13:
+  23:../../My_Top/MC/My_Vofa.cpp ****     uint16_t total_len = data_len + 4;
+ 289              		.loc 1 23 14 view .LVU64
+ 290 001c 94B2     		uxth	r4, r2
+ 291              	.LVL14:
+  24:../../My_Top/MC/My_Vofa.cpp **** 
+ 292              		.loc 1 24 5 is_stmt 1 view .LVU65
+  24:../../My_Top/MC/My_Vofa.cpp **** 
+ 293              		.loc 1 24 14 is_stmt 0 view .LVU66
+ 294 001e 271D     		adds	r7, r4, #4
+ 295 0020 BFB2     		uxth	r7, r7
+ 296              	.LVL15:
+  27:../../My_Top/MC/My_Vofa.cpp ****     vofa_buf_sel = !vofa_buf_sel;  // 下次用另一个
+ 297              		.loc 1 27 5 is_stmt 1 view .LVU67
+  27:../../My_Top/MC/My_Vofa.cpp ****     vofa_buf_sel = !vofa_buf_sel;  // 下次用另一个
+ 298              		.loc 1 27 34 is_stmt 0 view .LVU68
+ 299 0022 124B     		ldr	r3, .L22
+ 300 0024 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+  27:../../My_Top/MC/My_Vofa.cpp ****     vofa_buf_sel = !vofa_buf_sel;  // 下次用另一个
+ 301              		.loc 1 27 14 view .LVU69
+ 302 0026 B3B9     		cbnz	r3, .L20
+  27:../../My_Top/MC/My_Vofa.cpp ****     vofa_buf_sel = !vofa_buf_sel;  // 下次用另一个
+ 303              		.loc 1 27 14 discriminator 1 view .LVU70
+ 304 0028 DFF84880 		ldr	r8, .L22+8
+ 305              	.L18:
+ 306              	.LVL16:
+  28:../../My_Top/MC/My_Vofa.cpp **** 
+ 307              		.loc 1 28 5 is_stmt 1 view .LVU71
+  28:../../My_Top/MC/My_Vofa.cpp **** 
+ 308              		.loc 1 28 20 is_stmt 0 view .LVU72
+ 309 002c B3FA83F3 		clz	r3, r3
+ 310 0030 5B09     		lsrs	r3, r3, #5
+  28:../../My_Top/MC/My_Vofa.cpp **** 
+ 311              		.loc 1 28 18 view .LVU73
+ 312 0032 0E4A     		ldr	r2, .L22
+ 313 0034 1370     		strb	r3, [r2]
+  31:../../My_Top/MC/My_Vofa.cpp ****     memcpy(buf + data_len, tail, 4);
+ 314              		.loc 1 31 5 is_stmt 1 view .LVU74
+  31:../../My_Top/MC/My_Vofa.cpp ****     memcpy(buf + data_len, tail, 4);
+ 315              		.loc 1 31 11 is_stmt 0 view .LVU75
+ARM GAS  /tmp/ccX93qUM.s 			page 9
+
+
+ 316 0036 2246     		mov	r2, r4
+ 317 0038 4046     		mov	r0, r8
+ 318              	.LVL17:
+  31:../../My_Top/MC/My_Vofa.cpp ****     memcpy(buf + data_len, tail, 4);
+ 319              		.loc 1 31 11 view .LVU76
+ 320 003a FFF7FEFF 		bl	memcpy
+ 321              	.LVL18:
+  32:../../My_Top/MC/My_Vofa.cpp ****  
+ 322              		.loc 1 32 5 is_stmt 1 view .LVU77
+  32:../../My_Top/MC/My_Vofa.cpp ****  
+ 323              		.loc 1 32 11 is_stmt 0 view .LVU78
+ 324 003e 0C4B     		ldr	r3, .L22+4
+ 325 0040 1868     		ldr	r0, [r3]
+ 326 0042 48F80400 		str	r0, [r8, r4]	@ unaligned
+  34:../../My_Top/MC/My_Vofa.cpp ****     else HAL_UART_Transmit(huart, (uint8_t*)buf, total_len, timeout); //轮询发送
+ 327              		.loc 1 34 5 is_stmt 1 view .LVU79
+ 328 0046 4DB9     		cbnz	r5, .L19
+  34:../../My_Top/MC/My_Vofa.cpp ****     else HAL_UART_Transmit(huart, (uint8_t*)buf, total_len, timeout); //轮询发送
+ 329              		.loc 1 34 23 discriminator 1 view .LVU80
+  34:../../My_Top/MC/My_Vofa.cpp ****     else HAL_UART_Transmit(huart, (uint8_t*)buf, total_len, timeout); //轮询发送
+ 330              		.loc 1 34 44 is_stmt 0 discriminator 1 view .LVU81
+ 331 0048 3A46     		mov	r2, r7
+ 332 004a 4146     		mov	r1, r8
+ 333 004c 3046     		mov	r0, r6
+ 334 004e FFF7FEFF 		bl	HAL_UART_Transmit_DMA
+ 335              	.LVL19:
+ 336              	.L15:
+  36:../../My_Top/MC/My_Vofa.cpp **** 
+ 337              		.loc 1 36 1 view .LVU82
+ 338 0052 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 339              	.LVL20:
+ 340              	.L20:
+  27:../../My_Top/MC/My_Vofa.cpp ****     vofa_buf_sel = !vofa_buf_sel;  // 下次用另一个
+ 341              		.loc 1 27 14 discriminator 2 view .LVU83
+ 342 0056 DFF82080 		ldr	r8, .L22+12
+ 343 005a E7E7     		b	.L18
+ 344              	.LVL21:
+ 345              	.L19:
+  35:../../My_Top/MC/My_Vofa.cpp **** }
+ 346              		.loc 1 35 10 is_stmt 1 view .LVU84
+  35:../../My_Top/MC/My_Vofa.cpp **** }
+ 347              		.loc 1 35 27 is_stmt 0 view .LVU85
+ 348 005c 2B46     		mov	r3, r5
+ 349 005e 3A46     		mov	r2, r7
+ 350 0060 4146     		mov	r1, r8
+ 351 0062 3046     		mov	r0, r6
+ 352 0064 FFF7FEFF 		bl	HAL_UART_Transmit
+ 353              	.LVL22:
+ 354 0068 F3E7     		b	.L15
+ 355              	.L23:
+ 356 006a 00BF     		.align	2
+ 357              	.L22:
+ 358 006c 00000000 		.word	_ZL12vofa_buf_sel
+ 359 0070 00000000 		.word	.LANCHOR0
+ 360 0074 00010000 		.word	_ZL9vofa_buf1
+ 361 0078 80000000 		.word	_ZL9vofa_buf2
+ 362              		.cfi_endproc
+ARM GAS  /tmp/ccX93qUM.s 			page 10
+
+
+ 363              	.LFE1122:
+ 365              		.section	.text._Z21Vofa_SendFireWater_VAP20__UART_HandleTypeDeftz,"ax",%progbits
+ 366              		.align	1
+ 367              		.global	_Z21Vofa_SendFireWater_VAP20__UART_HandleTypeDeftz
+ 368              		.syntax unified
+ 369              		.thumb
+ 370              		.thumb_func
+ 372              	_Z21Vofa_SendFireWater_VAP20__UART_HandleTypeDeftz:
+ 373              	.LVL23:
+ 374              	.LFB1123:
+  41:../../My_Top/MC/My_Vofa.cpp ****     float buffer[MAX_VOFA_FLOATS];
+ 375              		.loc 1 41 1 is_stmt 1 view -0
+ 376              		.cfi_startproc
+ 377              		@ args = 4, pretend = 12, frame = 128
+ 378              		@ frame_needed = 0, uses_anonymous_args = 1
+  41:../../My_Top/MC/My_Vofa.cpp ****     float buffer[MAX_VOFA_FLOATS];
+ 379              		.loc 1 41 1 is_stmt 0 view .LVU87
+ 380 0000 0EB4     		push	{r1, r2, r3}
+ 381              	.LCFI5:
+ 382              		.cfi_def_cfa_offset 12
+ 383              		.cfi_offset 1, -12
+ 384              		.cfi_offset 2, -8
+ 385              		.cfi_offset 3, -4
+ 386 0002 10B5     		push	{r4, lr}
+ 387              	.LCFI6:
+ 388              		.cfi_def_cfa_offset 20
+ 389              		.cfi_offset 4, -20
+ 390              		.cfi_offset 14, -16
+ 391 0004 A1B0     		sub	sp, sp, #132
+ 392              	.LCFI7:
+ 393              		.cfi_def_cfa_offset 152
+ 394 0006 BDF88C20 		ldrh	r2, [sp, #140]
+  42:../../My_Top/MC/My_Vofa.cpp ****     
+ 395              		.loc 1 42 5 is_stmt 1 view .LVU88
+  44:../../My_Top/MC/My_Vofa.cpp ****     
+ 396              		.loc 1 44 5 view .LVU89
+ 397 000a 1E2A     		cmp	r2, #30
+ 398 000c 00D9     		bls	.L25
+  44:../../My_Top/MC/My_Vofa.cpp ****     
+ 399              		.loc 1 44 40 is_stmt 0 discriminator 1 view .LVU90
+ 400 000e 1E22     		movs	r2, #30
+ 401              	.L25:
+ 402              	.LVL24:
+  46:../../My_Top/MC/My_Vofa.cpp ****     va_start(args, count); //让 args 指向第一个可变参数
+ 403              		.loc 1 46 5 is_stmt 1 view .LVU91
+  47:../../My_Top/MC/My_Vofa.cpp ****     for (uint16_t i = 0; i < count; i++) {//取出下一个参数
+ 404              		.loc 1 47 5 view .LVU92
+ 405 0010 24AB     		add	r3, sp, #144
+ 406 0012 0193     		str	r3, [sp, #4]
+  48:../../My_Top/MC/My_Vofa.cpp ****         buffer[i] = (float)va_arg(args, double);  // 变参 float 会被提升为 double
+ 407              		.loc 1 48 5 view .LVU93
+ 408              	.LVL25:
+ 409              	.LBB2:
+  48:../../My_Top/MC/My_Vofa.cpp ****         buffer[i] = (float)va_arg(args, double);  // 变参 float 会被提升为 double
+ 410              		.loc 1 48 19 is_stmt 0 view .LVU94
+ 411 0014 0021     		movs	r1, #0
+  48:../../My_Top/MC/My_Vofa.cpp ****         buffer[i] = (float)va_arg(args, double);  // 变参 float 会被提升为 double
+ARM GAS  /tmp/ccX93qUM.s 			page 11
+
+
+ 412              		.loc 1 48 5 view .LVU95
+ 413 0016 11E0     		b	.L26
+ 414              	.LVL26:
+ 415              	.L27:
+  49:../../My_Top/MC/My_Vofa.cpp ****     }
+ 416              		.loc 1 49 9 is_stmt 1 view .LVU96
+  49:../../My_Top/MC/My_Vofa.cpp ****     }
+ 417              		.loc 1 49 28 is_stmt 0 view .LVU97
+ 418 0018 019B     		ldr	r3, [sp, #4]
+ 419 001a 0733     		adds	r3, r3, #7
+ 420 001c 23F00703 		bic	r3, r3, #7
+ 421 0020 03F10804 		add	r4, r3, #8
+ 422 0024 0194     		str	r4, [sp, #4]
+ 423 0026 93ED007B 		vldr.64	d7, [r3]
+  49:../../My_Top/MC/My_Vofa.cpp ****     }
+ 424              		.loc 1 49 21 discriminator 1 view .LVU98
+ 425 002a B7EEC77B 		vcvt.f32.f64	s14, d7
+  49:../../My_Top/MC/My_Vofa.cpp ****     }
+ 426              		.loc 1 49 19 discriminator 1 view .LVU99
+ 427 002e 20AB     		add	r3, sp, #128
+ 428 0030 03EB8103 		add	r3, r3, r1, lsl #2
+ 429 0034 03ED1E7A 		vstr.32	s14, [r3, #-120]
+  48:../../My_Top/MC/My_Vofa.cpp ****         buffer[i] = (float)va_arg(args, double);  // 变参 float 会被提升为 double
+ 430              		.loc 1 48 5 is_stmt 1 discriminator 3 view .LVU100
+ 431 0038 0131     		adds	r1, r1, #1
+ 432              	.LVL27:
+  48:../../My_Top/MC/My_Vofa.cpp ****         buffer[i] = (float)va_arg(args, double);  // 变参 float 会被提升为 double
+ 433              		.loc 1 48 5 is_stmt 0 discriminator 3 view .LVU101
+ 434 003a 89B2     		uxth	r1, r1
+ 435              	.LVL28:
+ 436              	.L26:
+  48:../../My_Top/MC/My_Vofa.cpp ****         buffer[i] = (float)va_arg(args, double);  // 变参 float 会被提升为 double
+ 437              		.loc 1 48 28 is_stmt 1 discriminator 1 view .LVU102
+ 438 003c 8A42     		cmp	r2, r1
+ 439 003e EBD8     		bhi	.L27
+ 440              	.LBE2:
+  51:../../My_Top/MC/My_Vofa.cpp ****     
+ 441              		.loc 1 51 5 view .LVU103
+  53:../../My_Top/MC/My_Vofa.cpp **** }
+ 442              		.loc 1 53 5 view .LVU104
+  53:../../My_Top/MC/My_Vofa.cpp **** }
+ 443              		.loc 1 53 23 is_stmt 0 view .LVU105
+ 444 0040 0023     		movs	r3, #0
+ 445 0042 02A9     		add	r1, sp, #8
+ 446              	.LVL29:
+  53:../../My_Top/MC/My_Vofa.cpp **** }
+ 447              		.loc 1 53 23 view .LVU106
+ 448 0044 FFF7FEFF 		bl	_Z18Vofa_SendFireWaterP20__UART_HandleTypeDefPftm
+ 449              	.LVL30:
+  54:../../My_Top/MC/My_Vofa.cpp **** 
+ 450              		.loc 1 54 1 view .LVU107
+ 451 0048 21B0     		add	sp, sp, #132
+ 452              	.LCFI8:
+ 453              		.cfi_def_cfa_offset 20
+ 454              		@ sp needed
+ 455 004a BDE81040 		pop	{r4, lr}
+ 456              	.LCFI9:
+ARM GAS  /tmp/ccX93qUM.s 			page 12
+
+
+ 457              		.cfi_restore 14
+ 458              		.cfi_restore 4
+ 459              		.cfi_def_cfa_offset 12
+ 460 004e 03B0     		add	sp, sp, #12
+ 461              	.LCFI10:
+ 462              		.cfi_restore 3
+ 463              		.cfi_restore 2
+ 464              		.cfi_restore 1
+ 465              		.cfi_def_cfa_offset 0
+ 466 0050 7047     		bx	lr
+ 467              		.cfi_endproc
+ 468              	.LFE1123:
+ 470              		.section	.text._Z9Vofa_InitP20__UART_HandleTypeDef,"ax",%progbits
+ 471              		.align	1
+ 472              		.global	_Z9Vofa_InitP20__UART_HandleTypeDef
+ 473              		.syntax unified
+ 474              		.thumb
+ 475              		.thumb_func
+ 477              	_Z9Vofa_InitP20__UART_HandleTypeDef:
+ 478              	.LVL31:
+ 479              	.LFB1125:
+  69:../../My_Top/MC/My_Vofa.cpp **** 
+  70:../../My_Top/MC/My_Vofa.cpp **** void Vofa_Init(UART_HandleTypeDef *huart)
+  71:../../My_Top/MC/My_Vofa.cpp **** {
+ 480              		.loc 1 71 1 is_stmt 1 view -0
+ 481              		.cfi_startproc
+ 482              		@ args = 0, pretend = 0, frame = 0
+ 483              		@ frame_needed = 0, uses_anonymous_args = 0
+ 484              		.loc 1 71 1 is_stmt 0 view .LVU109
+ 485 0000 10B5     		push	{r4, lr}
+ 486              	.LCFI11:
+ 487              		.cfi_def_cfa_offset 8
+ 488              		.cfi_offset 4, -8
+ 489              		.cfi_offset 14, -4
+ 490 0002 0446     		mov	r4, r0
+  72:../../My_Top/MC/My_Vofa.cpp ****     huart->RxEventCallback = My_Vofa_Callback; //绑定Vofa串口3回调函数
+ 491              		.loc 1 72 5 is_stmt 1 view .LVU110
+ 492              		.loc 1 72 28 is_stmt 0 view .LVU111
+ 493 0004 234B     		ldr	r3, .L35
+ 494 0006 C0F8C030 		str	r3, [r0, #192]
+  73:../../My_Top/MC/My_Vofa.cpp ****     HAL_UART_AbortReceive(huart);  // 清除残留状态和错误指针 防止第一次接受到错
+ 495              		.loc 1 73 5 is_stmt 1 view .LVU112
+ 496              		.loc 1 73 26 is_stmt 0 view .LVU113
+ 497 000a FFF7FEFF 		bl	HAL_UART_AbortReceive
+ 498              	.LVL32:
+  74:../../My_Top/MC/My_Vofa.cpp ****     HAL_UARTEx_ReceiveToIdle_DMA(huart, DMA_RxBuff, sizeof(DMA_RxBuff));
+ 499              		.loc 1 74 5 is_stmt 1 view .LVU114
+ 500              		.loc 1 74 33 is_stmt 0 view .LVU115
+ 501 000e 8022     		movs	r2, #128
+ 502 0010 2149     		ldr	r1, .L35+4
+ 503 0012 2046     		mov	r0, r4
+ 504 0014 FFF7FEFF 		bl	HAL_UARTEx_ReceiveToIdle_DMA
+ 505              	.LVL33:
+  75:../../My_Top/MC/My_Vofa.cpp ****     __HAL_DMA_DISABLE_IT(huart->hdmarx, DMA_IT_HT); // 禁止半传输中断
+ 506              		.loc 1 75 5 is_stmt 1 view .LVU116
+ 507 0018 D4F88030 		ldr	r3, [r4, #128]
+ 508 001c 1B68     		ldr	r3, [r3]
+ARM GAS  /tmp/ccX93qUM.s 			page 13
+
+
+ 509 001e 1F4A     		ldr	r2, .L35+8
+ 510 0020 9342     		cmp	r3, r2
+ 511 0022 32D0     		beq	.L31
+ 512              		.loc 1 75 5 is_stmt 0 discriminator 2 view .LVU117
+ 513 0024 1832     		adds	r2, r2, #24
+ 514 0026 9342     		cmp	r3, r2
+ 515 0028 2FD0     		beq	.L31
+ 516              		.loc 1 75 5 discriminator 4 view .LVU118
+ 517 002a 1832     		adds	r2, r2, #24
+ 518 002c 9342     		cmp	r3, r2
+ 519 002e 2CD0     		beq	.L31
+ 520              		.loc 1 75 5 discriminator 6 view .LVU119
+ 521 0030 1832     		adds	r2, r2, #24
+ 522 0032 9342     		cmp	r3, r2
+ 523 0034 29D0     		beq	.L31
+ 524              		.loc 1 75 5 discriminator 8 view .LVU120
+ 525 0036 1832     		adds	r2, r2, #24
+ 526 0038 9342     		cmp	r3, r2
+ 527 003a 26D0     		beq	.L31
+ 528              		.loc 1 75 5 discriminator 10 view .LVU121
+ 529 003c 1832     		adds	r2, r2, #24
+ 530 003e 9342     		cmp	r3, r2
+ 531 0040 23D0     		beq	.L31
+ 532              		.loc 1 75 5 discriminator 12 view .LVU122
+ 533 0042 1832     		adds	r2, r2, #24
+ 534 0044 9342     		cmp	r3, r2
+ 535 0046 20D0     		beq	.L31
+ 536              		.loc 1 75 5 discriminator 14 view .LVU123
+ 537 0048 1832     		adds	r2, r2, #24
+ 538 004a 9342     		cmp	r3, r2
+ 539 004c 1DD0     		beq	.L31
+ 540              		.loc 1 75 5 discriminator 16 view .LVU124
+ 541 004e 02F55672 		add	r2, r2, #856
+ 542 0052 9342     		cmp	r3, r2
+ 543 0054 19D0     		beq	.L31
+ 544              		.loc 1 75 5 discriminator 18 view .LVU125
+ 545 0056 1832     		adds	r2, r2, #24
+ 546 0058 9342     		cmp	r3, r2
+ 547 005a 16D0     		beq	.L31
+ 548              		.loc 1 75 5 discriminator 20 view .LVU126
+ 549 005c 1832     		adds	r2, r2, #24
+ 550 005e 9342     		cmp	r3, r2
+ 551 0060 13D0     		beq	.L31
+ 552              		.loc 1 75 5 discriminator 22 view .LVU127
+ 553 0062 1832     		adds	r2, r2, #24
+ 554 0064 9342     		cmp	r3, r2
+ 555 0066 10D0     		beq	.L31
+ 556              		.loc 1 75 5 discriminator 24 view .LVU128
+ 557 0068 1832     		adds	r2, r2, #24
+ 558 006a 9342     		cmp	r3, r2
+ 559 006c 0DD0     		beq	.L31
+ 560              		.loc 1 75 5 discriminator 26 view .LVU129
+ 561 006e 1832     		adds	r2, r2, #24
+ 562 0070 9342     		cmp	r3, r2
+ 563 0072 0AD0     		beq	.L31
+ 564              		.loc 1 75 5 discriminator 28 view .LVU130
+ 565 0074 1832     		adds	r2, r2, #24
+ARM GAS  /tmp/ccX93qUM.s 			page 14
+
+
+ 566 0076 9342     		cmp	r3, r2
+ 567 0078 07D0     		beq	.L31
+ 568              		.loc 1 75 5 discriminator 30 view .LVU131
+ 569 007a 1832     		adds	r2, r2, #24
+ 570 007c 9342     		cmp	r3, r2
+ 571 007e 04D0     		beq	.L31
+ 572              		.loc 1 75 5 discriminator 32 view .LVU132
+ 573 0080 1A68     		ldr	r2, [r3]
+ 574 0082 22F00402 		bic	r2, r2, #4
+ 575 0086 1A60     		str	r2, [r3]
+  76:../../My_Top/MC/My_Vofa.cpp **** }
+ 576              		.loc 1 76 1 view .LVU133
+ 577 0088 03E0     		b	.L30
+ 578              	.L31:
+  75:../../My_Top/MC/My_Vofa.cpp ****     __HAL_DMA_DISABLE_IT(huart->hdmarx, DMA_IT_HT); // 禁止半传输中断
+ 579              		.loc 1 75 5 discriminator 31 view .LVU134
+ 580 008a 1A68     		ldr	r2, [r3]
+ 581 008c 22F00802 		bic	r2, r2, #8
+ 582 0090 1A60     		str	r2, [r3]
+ 583              	.L30:
+ 584              		.loc 1 76 1 view .LVU135
+ 585 0092 10BD     		pop	{r4, pc}
+ 586              	.LVL34:
+ 587              	.L36:
+ 588              		.loc 1 76 1 view .LVU136
+ 589              		.align	2
+ 590              	.L35:
+ 591 0094 00000000 		.word	_Z16My_Vofa_CallbackP20__UART_HandleTypeDeft
+ 592 0098 00000000 		.word	DMA_RxBuff
+ 593 009c 10000240 		.word	1073872912
+ 594              		.cfi_endproc
+ 595              	.LFE1125:
+ 597              		.global	DMA_RxBuff
+ 598              		.section	.RAM_D1,"aw"
+ 599              		.align	5
+ 602              	DMA_RxBuff:
+ 603 0000 00000000 		.space	128
+ 603      00000000 
+ 603      00000000 
+ 603      00000000 
+ 603      00000000 
+ 604              		.global	vofa1
+ 605              		.section	.bss.vofa1,"aw",%nobits
+ 606              		.align	2
+ 609              	vofa1:
+ 610 0000 00000000 		.space	1216
+ 610      00000000 
+ 610      00000000 
+ 610      00000000 
+ 610      00000000 
+ 611              		.section	.bss._ZL12vofa_buf_sel,"aw",%nobits
+ 614              	_ZL12vofa_buf_sel:
+ 615 0000 00       		.space	1
+ 616              		.section	.RAM_D1
+ 617              		.align	5
+ 620              	_ZL9vofa_buf2:
+ 621 0080 00000000 		.space	124
+ARM GAS  /tmp/ccX93qUM.s 			page 15
+
+
+ 621      00000000 
+ 621      00000000 
+ 621      00000000 
+ 621      00000000 
+ 622 00fc 00000000 		.align	5
+ 625              	_ZL9vofa_buf1:
+ 626 0100 00000000 		.space	124
+ 626      00000000 
+ 626      00000000 
+ 626      00000000 
+ 626      00000000 
+ 627              		.section	.rodata
+ 628              		.align	2
+ 629              		.set	.LANCHOR0,. + 0
+ 630              	.LC0:
+ 631 0000 0000807F 		.ascii	"\000\000\200\177"
+ 632              		.text
+ 633              	.Letext0:
+ 634              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 635              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 636              		.file 5 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stdarg.h"
+ 637              		.file 6 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
+ 638              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cstdlib"
+ 639              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 640              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 641              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 642              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 643              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+d
+ 644              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 645              		.file 14 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/stdlib.h"
+ 646              		.file 15 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/stdlib.h"
+ 647              		.file 16 "../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+ 648              		.file 17 "../../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h"
+ 649              		.file 18 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 650              		.file 19 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 651              		.file 20 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 652              		.file 21 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 653              		.file 22 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 654              		.file 23 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
+ 655              		.file 24 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h"
+ 656              		.file 25 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/string.h"
+ 657              		.file 26 "<built-in>"
+ARM GAS  /tmp/ccX93qUM.s 			page 16
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 My_Vofa.cpp
+     /tmp/ccX93qUM.s:20     .text._ZN7VoFA_Rx7on_recvEPht:00000000 $t
+     /tmp/ccX93qUM.s:26     .text._ZN7VoFA_Rx7on_recvEPht:00000000 _ZN7VoFA_Rx7on_recvEPht
+     /tmp/ccX93qUM.s:104    .text._ZN7VoFA_Rx7on_recvEPht:00000044 $d
+     /tmp/ccX93qUM.s:109    .text._Z16My_Vofa_CallbackP20__UART_HandleTypeDeft:00000000 $t
+     /tmp/ccX93qUM.s:115    .text._Z16My_Vofa_CallbackP20__UART_HandleTypeDeft:00000000 _Z16My_Vofa_CallbackP20__UART_HandleTypeDeft
+     /tmp/ccX93qUM.s:235    .text._Z16My_Vofa_CallbackP20__UART_HandleTypeDeft:00000098 $d
+     /tmp/ccX93qUM.s:602    .RAM_D1:00000000 DMA_RxBuff
+     /tmp/ccX93qUM.s:609    .bss.vofa1:00000000 vofa1
+     /tmp/ccX93qUM.s:242    .text._Z18Vofa_SendFireWaterP20__UART_HandleTypeDefPftm:00000000 $t
+     /tmp/ccX93qUM.s:248    .text._Z18Vofa_SendFireWaterP20__UART_HandleTypeDefPftm:00000000 _Z18Vofa_SendFireWaterP20__UART_HandleTypeDefPftm
+     /tmp/ccX93qUM.s:358    .text._Z18Vofa_SendFireWaterP20__UART_HandleTypeDefPftm:0000006c $d
+     /tmp/ccX93qUM.s:614    .bss._ZL12vofa_buf_sel:00000000 _ZL12vofa_buf_sel
+     /tmp/ccX93qUM.s:625    .RAM_D1:00000100 _ZL9vofa_buf1
+     /tmp/ccX93qUM.s:620    .RAM_D1:00000080 _ZL9vofa_buf2
+     /tmp/ccX93qUM.s:366    .text._Z21Vofa_SendFireWater_VAP20__UART_HandleTypeDeftz:00000000 $t
+     /tmp/ccX93qUM.s:372    .text._Z21Vofa_SendFireWater_VAP20__UART_HandleTypeDeftz:00000000 _Z21Vofa_SendFireWater_VAP20__UART_HandleTypeDeftz
+     /tmp/ccX93qUM.s:471    .text._Z9Vofa_InitP20__UART_HandleTypeDef:00000000 $t
+     /tmp/ccX93qUM.s:477    .text._Z9Vofa_InitP20__UART_HandleTypeDef:00000000 _Z9Vofa_InitP20__UART_HandleTypeDef
+     /tmp/ccX93qUM.s:591    .text._Z9Vofa_InitP20__UART_HandleTypeDef:00000094 $d
+     /tmp/ccX93qUM.s:599    .RAM_D1:00000000 $d
+     /tmp/ccX93qUM.s:606    .bss.vofa1:00000000 $d
+     /tmp/ccX93qUM.s:615    .bss._ZL12vofa_buf_sel:00000000 $d
+     /tmp/ccX93qUM.s:628    .rodata:00000000 $d
+
+UNDEFINED SYMBOLS
+memcpy
+xQueueGenericSendFromISR
+vofaRxQueue
+HAL_UARTEx_ReceiveToIdle_DMA
+HAL_UART_Transmit_DMA
+HAL_UART_Transmit
+HAL_UART_AbortReceive

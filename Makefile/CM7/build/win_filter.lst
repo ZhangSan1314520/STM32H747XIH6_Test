@@ -1,0 +1,244 @@
+ARM GAS  /tmp/ccAQFXft.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"win_filter.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../Lib/compute/filter/win_filter.cpp"
+  19              		.section	.text._ZN12WindowFilter4initEh,"ax",%progbits
+  20              		.align	1
+  21              		.global	_ZN12WindowFilter4initEh
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_ZN12WindowFilter4initEh:
+  27              	.LVL0:
+  28              	.LFB982:
+   1:../../Lib/compute/filter/win_filter.cpp **** #include "ex_math.hpp"
+   2:../../Lib/compute/filter/win_filter.cpp **** 
+   3:../../Lib/compute/filter/win_filter.cpp **** #include "FreeRTOS.h"
+   4:../../Lib/compute/filter/win_filter.cpp **** 
+   5:../../Lib/compute/filter/win_filter.cpp **** bool WindowFilter::init(uint8_t win_size)
+   6:../../Lib/compute/filter/win_filter.cpp **** {
+  29              		.loc 1 6 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+   7:../../Lib/compute/filter/win_filter.cpp ****     if (win_size == 0)
+  33              		.loc 1 7 5 view .LVU1
+  34 0000 09B9     		cbnz	r1, .L9
+   8:../../Lib/compute/filter/win_filter.cpp ****         return false;
+  35              		.loc 1 8 16 is_stmt 0 view .LVU2
+  36 0002 0020     		movs	r0, #0
+  37              	.LVL1:
+   9:../../Lib/compute/filter/win_filter.cpp **** 
+  10:../../Lib/compute/filter/win_filter.cpp ****     sum = 0.f;
+  11:../../Lib/compute/filter/win_filter.cpp ****     this->win_size = win_size;
+  12:../../Lib/compute/filter/win_filter.cpp ****     index = 0;
+  13:../../Lib/compute/filter/win_filter.cpp ****     count = 0;
+  14:../../Lib/compute/filter/win_filter.cpp **** 
+  15:../../Lib/compute/filter/win_filter.cpp ****     pData = (float *)pvPortMalloc(sizeof(float) * win_size);
+  16:../../Lib/compute/filter/win_filter.cpp ****     if (pData == NULL)
+  17:../../Lib/compute/filter/win_filter.cpp ****         return false;
+  18:../../Lib/compute/filter/win_filter.cpp **** 
+  19:../../Lib/compute/filter/win_filter.cpp ****     return true;
+  20:../../Lib/compute/filter/win_filter.cpp **** }
+  38              		.loc 1 20 1 view .LVU3
+ARM GAS  /tmp/ccAQFXft.s 			page 2
+
+
+  39 0004 7047     		bx	lr
+  40              	.LVL2:
+  41              	.L9:
+   6:../../Lib/compute/filter/win_filter.cpp ****     if (win_size == 0)
+  42              		.loc 1 6 1 view .LVU4
+  43 0006 10B5     		push	{r4, lr}
+  44              	.LCFI0:
+  45              		.cfi_def_cfa_offset 8
+  46              		.cfi_offset 4, -8
+  47              		.cfi_offset 14, -4
+  48 0008 0446     		mov	r4, r0
+  10:../../Lib/compute/filter/win_filter.cpp ****     this->win_size = win_size;
+  49              		.loc 1 10 5 is_stmt 1 view .LVU5
+  10:../../Lib/compute/filter/win_filter.cpp ****     this->win_size = win_size;
+  50              		.loc 1 10 9 is_stmt 0 view .LVU6
+  51 000a 0023     		movs	r3, #0
+  52 000c C360     		str	r3, [r0, #12]	@ float
+  11:../../Lib/compute/filter/win_filter.cpp ****     index = 0;
+  53              		.loc 1 11 5 is_stmt 1 view .LVU7
+  11:../../Lib/compute/filter/win_filter.cpp ****     index = 0;
+  54              		.loc 1 11 20 is_stmt 0 view .LVU8
+  55 000e 0170     		strb	r1, [r0]
+  12:../../Lib/compute/filter/win_filter.cpp ****     count = 0;
+  56              		.loc 1 12 5 is_stmt 1 view .LVU9
+  12:../../Lib/compute/filter/win_filter.cpp ****     count = 0;
+  57              		.loc 1 12 11 is_stmt 0 view .LVU10
+  58 0010 0023     		movs	r3, #0
+  59 0012 0372     		strb	r3, [r0, #8]
+  13:../../Lib/compute/filter/win_filter.cpp **** 
+  60              		.loc 1 13 5 is_stmt 1 view .LVU11
+  13:../../Lib/compute/filter/win_filter.cpp **** 
+  61              		.loc 1 13 11 is_stmt 0 view .LVU12
+  62 0014 4372     		strb	r3, [r0, #9]
+  15:../../Lib/compute/filter/win_filter.cpp ****     if (pData == NULL)
+  63              		.loc 1 15 5 is_stmt 1 view .LVU13
+  15:../../Lib/compute/filter/win_filter.cpp ****     if (pData == NULL)
+  64              		.loc 1 15 34 is_stmt 0 view .LVU14
+  65 0016 8800     		lsls	r0, r1, #2
+  66              	.LVL3:
+  15:../../Lib/compute/filter/win_filter.cpp ****     if (pData == NULL)
+  67              		.loc 1 15 34 view .LVU15
+  68 0018 FFF7FEFF 		bl	pvPortMalloc
+  69              	.LVL4:
+  15:../../Lib/compute/filter/win_filter.cpp ****     if (pData == NULL)
+  70              		.loc 1 15 11 discriminator 1 view .LVU16
+  71 001c 6060     		str	r0, [r4, #4]
+  16:../../Lib/compute/filter/win_filter.cpp ****         return false;
+  72              		.loc 1 16 5 is_stmt 1 view .LVU17
+  73 001e 08B1     		cbz	r0, .L4
+  19:../../Lib/compute/filter/win_filter.cpp **** }
+  74              		.loc 1 19 12 is_stmt 0 view .LVU18
+  75 0020 0120     		movs	r0, #1
+  76              	.L2:
+  77              		.loc 1 20 1 view .LVU19
+  78 0022 10BD     		pop	{r4, pc}
+  79              	.LVL5:
+  80              	.L4:
+ARM GAS  /tmp/ccAQFXft.s 			page 3
+
+
+  17:../../Lib/compute/filter/win_filter.cpp **** 
+  81              		.loc 1 17 16 view .LVU20
+  82 0024 0020     		movs	r0, #0
+  83 0026 FCE7     		b	.L2
+  84              		.cfi_endproc
+  85              	.LFE982:
+  87              		.section	.text._ZN12WindowFilter6filterEf,"ax",%progbits
+  88              		.align	1
+  89              		.global	_ZN12WindowFilter6filterEf
+  90              		.syntax unified
+  91              		.thumb
+  92              		.thumb_func
+  94              	_ZN12WindowFilter6filterEf:
+  95              	.LVL6:
+  96              	.LFB983:
+  21:../../Lib/compute/filter/win_filter.cpp **** 
+  22:../../Lib/compute/filter/win_filter.cpp **** float WindowFilter::filter(float value)
+  23:../../Lib/compute/filter/win_filter.cpp **** {
+  97              		.loc 1 23 1 is_stmt 1 view -0
+  98              		.cfi_startproc
+  99              		@ args = 0, pretend = 0, frame = 0
+ 100              		@ frame_needed = 0, uses_anonymous_args = 0
+ 101              		@ link register save eliminated.
+  24:../../Lib/compute/filter/win_filter.cpp ****     count = count < win_size ? count + 1 : win_size;
+ 102              		.loc 1 24 5 view .LVU22
+ 103              		.loc 1 24 13 is_stmt 0 view .LVU23
+ 104 0000 427A     		ldrb	r2, [r0, #9]	@ zero_extendqisi2
+ 105              		.loc 1 24 21 view .LVU24
+ 106 0002 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 107              		.loc 1 24 11 view .LVU25
+ 108 0004 9A42     		cmp	r2, r3
+ 109 0006 01D2     		bcs	.L11
+ 110              		.loc 1 24 11 discriminator 1 view .LVU26
+ 111 0008 0132     		adds	r2, r2, #1
+ 112 000a D3B2     		uxtb	r3, r2
+ 113              	.L11:
+ 114              		.loc 1 24 11 discriminator 4 view .LVU27
+ 115 000c 4372     		strb	r3, [r0, #9]
+  25:../../Lib/compute/filter/win_filter.cpp ****     sum = sum - pData[index] + value;
+ 116              		.loc 1 25 5 is_stmt 1 view .LVU28
+ 117              		.loc 1 25 11 is_stmt 0 view .LVU29
+ 118 000e D0ED037A 		vldr.32	s15, [r0, #12]
+ 119              		.loc 1 25 17 view .LVU30
+ 120 0012 4268     		ldr	r2, [r0, #4]
+ 121              		.loc 1 25 23 view .LVU31
+ 122 0014 017A     		ldrb	r1, [r0, #8]	@ zero_extendqisi2
+ 123              		.loc 1 25 28 view .LVU32
+ 124 0016 02EB8102 		add	r2, r2, r1, lsl #2
+ 125 001a 92ED007A 		vldr.32	s14, [r2]
+ 126              		.loc 1 25 15 view .LVU33
+ 127 001e 77EEC77A 		vsub.f32	s15, s15, s14
+ 128              		.loc 1 25 30 view .LVU34
+ 129 0022 77EE807A 		vadd.f32	s15, s15, s0
+ 130              		.loc 1 25 9 view .LVU35
+ 131 0026 C0ED037A 		vstr.32	s15, [r0, #12]
+  26:../../Lib/compute/filter/win_filter.cpp ****     avg = sum / count;
+ 132              		.loc 1 26 5 is_stmt 1 view .LVU36
+ARM GAS  /tmp/ccAQFXft.s 			page 4
+
+
+ 133              		.loc 1 26 15 is_stmt 0 view .LVU37
+ 134 002a 07EE103A 		vmov	s14, r3	@ int
+ 135 002e B8EEC77A 		vcvt.f32.s32	s14, s14
+ 136 0032 C7EE876A 		vdiv.f32	s13, s15, s14
+ 137              		.loc 1 26 9 view .LVU38
+ 138 0036 C0ED046A 		vstr.32	s13, [r0, #16]
+  27:../../Lib/compute/filter/win_filter.cpp ****     pData[index] = value;
+ 139              		.loc 1 27 5 is_stmt 1 view .LVU39
+ 140              		.loc 1 27 18 is_stmt 0 view .LVU40
+ 141 003a 82ED000A 		vstr.32	s0, [r2]
+  28:../../Lib/compute/filter/win_filter.cpp ****     index = (index + 1) % win_size;
+ 142              		.loc 1 28 5 is_stmt 1 view .LVU41
+ 143              		.loc 1 28 14 is_stmt 0 view .LVU42
+ 144 003e 037A     		ldrb	r3, [r0, #8]	@ zero_extendqisi2
+ 145              		.loc 1 28 20 view .LVU43
+ 146 0040 0133     		adds	r3, r3, #1
+ 147              		.loc 1 28 27 view .LVU44
+ 148 0042 0278     		ldrb	r2, [r0]	@ zero_extendqisi2
+ 149              		.loc 1 28 25 view .LVU45
+ 150 0044 93FBF2F1 		sdiv	r1, r3, r2
+ 151 0048 02FB1133 		mls	r3, r2, r1, r3
+ 152              		.loc 1 28 11 view .LVU46
+ 153 004c 0372     		strb	r3, [r0, #8]
+  29:../../Lib/compute/filter/win_filter.cpp **** 
+  30:../../Lib/compute/filter/win_filter.cpp ****     return avg;
+ 154              		.loc 1 30 5 is_stmt 1 view .LVU47
+  31:../../Lib/compute/filter/win_filter.cpp **** }
+ 155              		.loc 1 31 1 is_stmt 0 view .LVU48
+ 156 004e 90ED040A 		vldr.32	s0, [r0, #16]
+ 157              	.LVL7:
+ 158              		.loc 1 31 1 view .LVU49
+ 159 0052 7047     		bx	lr
+ 160              		.cfi_endproc
+ 161              	.LFE983:
+ 163              		.text
+ 164              	.Letext0:
+ 165              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 166              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 167              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 168              		.file 5 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 169              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 170              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 171              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+dp
+ 172              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 173              		.file 10 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
+ 174              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 175              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 176              		.file 13 "../../Lib/compute/ex_math.hpp"
+ 177              		.file 14 "../../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h"
+ARM GAS  /tmp/ccAQFXft.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 win_filter.cpp
+     /tmp/ccAQFXft.s:20     .text._ZN12WindowFilter4initEh:00000000 $t
+     /tmp/ccAQFXft.s:26     .text._ZN12WindowFilter4initEh:00000000 _ZN12WindowFilter4initEh
+     /tmp/ccAQFXft.s:88     .text._ZN12WindowFilter6filterEf:00000000 $t
+     /tmp/ccAQFXft.s:94     .text._ZN12WindowFilter6filterEf:00000000 _ZN12WindowFilter6filterEf
+
+UNDEFINED SYMBOLS
+pvPortMalloc

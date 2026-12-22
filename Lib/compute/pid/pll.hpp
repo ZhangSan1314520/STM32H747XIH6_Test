@@ -4,6 +4,8 @@
 #include "bsp.hpp"
 
 
+#define FOC_VELOCITY_UP_FREQ_HZ (4000) //FOC速度更新频率
+
 #define Motor_RPM (2880) //电机最大转速 实测电机最高1.21圈/s =73rpm
 
 #define Motor_PolesNub (21) //极对数

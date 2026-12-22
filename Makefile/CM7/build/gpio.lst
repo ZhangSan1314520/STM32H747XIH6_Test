@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccd2qpAh.s 			page 1
+ARM GAS  /tmp/cclSs0kR.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccd2qpAh.s 			page 1
   29:../../CM7/Core/Src/gpio.c **** /* Configure GPIO                                                             */
   30:../../CM7/Core/Src/gpio.c **** /*----------------------------------------------------------------------------*/
   31:../../CM7/Core/Src/gpio.c **** /* USER CODE BEGIN 1 */
-ARM GAS  /tmp/ccd2qpAh.s 			page 2
+ARM GAS  /tmp/cclSs0kR.s 			page 2
 
 
   32:../../CM7/Core/Src/gpio.c **** 
@@ -70,12 +70,12 @@ ARM GAS  /tmp/ccd2qpAh.s 			page 1
   38:../../CM7/Core/Src/gpio.c **** {
   28              		.loc 1 38 1 view -0
   29              		.cfi_startproc
-  30              		@ args = 0, pretend = 0, frame = 8
+  30              		@ args = 0, pretend = 0, frame = 16
   31              		@ frame_needed = 0, uses_anonymous_args = 0
   32              		@ link register save eliminated.
-  33 0000 82B0     		sub	sp, sp, #8
+  33 0000 84B0     		sub	sp, sp, #16
   34              	.LCFI0:
-  35              		.cfi_def_cfa_offset 8
+  35              		.cfi_def_cfa_offset 16
   39:../../CM7/Core/Src/gpio.c **** 
   40:../../CM7/Core/Src/gpio.c ****   /* GPIO Ports Clock Enable */
   41:../../CM7/Core/Src/gpio.c ****   __HAL_RCC_GPIOB_CLK_ENABLE();
@@ -83,7 +83,7 @@ ARM GAS  /tmp/ccd2qpAh.s 			page 1
   37              	.LBB2:
   38              		.loc 1 41 3 view .LVU2
   39              		.loc 1 41 3 view .LVU3
-  40 0002 0D4B     		ldr	r3, .L3
+  40 0002 194B     		ldr	r3, .L3
   41 0004 D3F8E020 		ldr	r2, [r3, #224]
   42 0008 42F00202 		orr	r2, r2, #2
   43 000c C3F8E020 		str	r2, [r3, #224]
@@ -95,51 +95,83 @@ ARM GAS  /tmp/ccd2qpAh.s 			page 1
   49 001a 009A     		ldr	r2, [sp]
   50              	.LBE2:
   51              		.loc 1 41 3 view .LVU6
-  42:../../CM7/Core/Src/gpio.c ****   __HAL_RCC_GPIOA_CLK_ENABLE();
+  42:../../CM7/Core/Src/gpio.c ****   __HAL_RCC_GPIOG_CLK_ENABLE();
   52              		.loc 1 42 3 view .LVU7
   53              	.LBB3:
   54              		.loc 1 42 3 view .LVU8
   55              		.loc 1 42 3 view .LVU9
   56 001c D3F8E020 		ldr	r2, [r3, #224]
-  57 0020 42F00102 		orr	r2, r2, #1
+  57 0020 42F04002 		orr	r2, r2, #64
   58 0024 C3F8E020 		str	r2, [r3, #224]
   59              		.loc 1 42 3 view .LVU10
-  60 0028 D3F8E030 		ldr	r3, [r3, #224]
-  61 002c 03F00103 		and	r3, r3, #1
-  62 0030 0193     		str	r3, [sp, #4]
+  60 0028 D3F8E020 		ldr	r2, [r3, #224]
+  61 002c 02F04002 		and	r2, r2, #64
+  62 0030 0192     		str	r2, [sp, #4]
   63              		.loc 1 42 3 view .LVU11
-  64 0032 019B     		ldr	r3, [sp, #4]
+  64 0032 019A     		ldr	r2, [sp, #4]
   65              	.LBE3:
   66              		.loc 1 42 3 view .LVU12
-  43:../../CM7/Core/Src/gpio.c **** 
-  44:../../CM7/Core/Src/gpio.c **** }
-  67              		.loc 1 44 1 is_stmt 0 view .LVU13
-  68 0034 02B0     		add	sp, sp, #8
-  69              	.LCFI1:
-  70              		.cfi_def_cfa_offset 0
-  71              		@ sp needed
-ARM GAS  /tmp/ccd2qpAh.s 			page 3
+  43:../../CM7/Core/Src/gpio.c ****   __HAL_RCC_GPIOH_CLK_ENABLE();
+  67              		.loc 1 43 3 view .LVU13
+  68              	.LBB4:
+  69              		.loc 1 43 3 view .LVU14
+  70              		.loc 1 43 3 view .LVU15
+  71 0034 D3F8E020 		ldr	r2, [r3, #224]
+  72 0038 42F08002 		orr	r2, r2, #128
+ARM GAS  /tmp/cclSs0kR.s 			page 3
 
 
-  72 0036 7047     		bx	lr
-  73              	.L4:
-  74              		.align	2
-  75              	.L3:
-  76 0038 00440258 		.word	1476543488
-  77              		.cfi_endproc
-  78              	.LFE146:
-  80              		.text
-  81              	.Letext0:
-  82              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
-  83              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
-  84              		.file 4 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
-ARM GAS  /tmp/ccd2qpAh.s 			page 4
+  73 003c C3F8E020 		str	r2, [r3, #224]
+  74              		.loc 1 43 3 view .LVU16
+  75 0040 D3F8E020 		ldr	r2, [r3, #224]
+  76 0044 02F08002 		and	r2, r2, #128
+  77 0048 0292     		str	r2, [sp, #8]
+  78              		.loc 1 43 3 view .LVU17
+  79 004a 029A     		ldr	r2, [sp, #8]
+  80              	.LBE4:
+  81              		.loc 1 43 3 view .LVU18
+  44:../../CM7/Core/Src/gpio.c ****   __HAL_RCC_GPIOA_CLK_ENABLE();
+  82              		.loc 1 44 3 view .LVU19
+  83              	.LBB5:
+  84              		.loc 1 44 3 view .LVU20
+  85              		.loc 1 44 3 view .LVU21
+  86 004c D3F8E020 		ldr	r2, [r3, #224]
+  87 0050 42F00102 		orr	r2, r2, #1
+  88 0054 C3F8E020 		str	r2, [r3, #224]
+  89              		.loc 1 44 3 view .LVU22
+  90 0058 D3F8E030 		ldr	r3, [r3, #224]
+  91 005c 03F00103 		and	r3, r3, #1
+  92 0060 0393     		str	r3, [sp, #12]
+  93              		.loc 1 44 3 view .LVU23
+  94 0062 039B     		ldr	r3, [sp, #12]
+  95              	.LBE5:
+  96              		.loc 1 44 3 view .LVU24
+  45:../../CM7/Core/Src/gpio.c **** 
+  46:../../CM7/Core/Src/gpio.c **** }
+  97              		.loc 1 46 1 is_stmt 0 view .LVU25
+  98 0064 04B0     		add	sp, sp, #16
+  99              	.LCFI1:
+ 100              		.cfi_def_cfa_offset 0
+ 101              		@ sp needed
+ 102 0066 7047     		bx	lr
+ 103              	.L4:
+ 104              		.align	2
+ 105              	.L3:
+ 106 0068 00440258 		.word	1476543488
+ 107              		.cfi_endproc
+ 108              	.LFE146:
+ 110              		.text
+ 111              	.Letext0:
+ 112              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 113              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 114              		.file 4 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ARM GAS  /tmp/cclSs0kR.s 			page 4
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 gpio.c
-     /tmp/ccd2qpAh.s:20     .text.MX_GPIO_Init:00000000 $t
-     /tmp/ccd2qpAh.s:26     .text.MX_GPIO_Init:00000000 MX_GPIO_Init
-     /tmp/ccd2qpAh.s:76     .text.MX_GPIO_Init:00000038 $d
+     /tmp/cclSs0kR.s:20     .text.MX_GPIO_Init:00000000 $t
+     /tmp/cclSs0kR.s:26     .text.MX_GPIO_Init:00000000 MX_GPIO_Init
+     /tmp/cclSs0kR.s:106    .text.MX_GPIO_Init:00000068 $d
 
 NO UNDEFINED SYMBOLS

@@ -1,0 +1,590 @@
+ARM GAS  /tmp/ccYVoJ78.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"my_dronecan.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/Drone_CAN/my_dronecan.cpp"
+  19              		.section	.text._Z19DroneCan_Send_ServoPfh,"ax",%progbits
+  20              		.align	1
+  21              		.global	_Z19DroneCan_Send_ServoPfh
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_Z19DroneCan_Send_ServoPfh:
+  27              	.LVL0:
+  28              	.LFB1126:
+   1:../../My_Top/Drone_CAN/my_dronecan.cpp **** #include "my_dronecan.hpp"
+   2:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+   3:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+   4:../../My_Top/Drone_CAN/my_dronecan.cpp **** void DroneCan_Send_Servo(float* positions, uint8_t cmd_cnt) { //主动发送一个舵机位置命�
+  29              		.loc 1 4 61 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 232
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		.loc 1 4 61 is_stmt 0 view .LVU1
+  34 0000 70B5     		push	{r4, r5, r6, lr}
+  35              	.LCFI0:
+  36              		.cfi_def_cfa_offset 16
+  37              		.cfi_offset 4, -16
+  38              		.cfi_offset 5, -12
+  39              		.cfi_offset 6, -8
+  40              		.cfi_offset 14, -4
+  41 0002 BAB0     		sub	sp, sp, #232
+  42              	.LCFI1:
+  43              		.cfi_def_cfa_offset 248
+   5:../../My_Top/Drone_CAN/my_dronecan.cpp ****     static uint8_t transfer_id = 0;  //0~31 循环递增 的计数器，每发一帧新消息，这
+  44              		.loc 1 5 5 is_stmt 1 view .LVU2
+   6:../../My_Top/Drone_CAN/my_dronecan.cpp ****     
+   7:../../My_Top/Drone_CAN/my_dronecan.cpp ****     // 1. 填充要发送的消息结构体
+   8:../../My_Top/Drone_CAN/my_dronecan.cpp ****     struct uavcan_equipment_actuator_ArrayCommand msg;
+  45              		.loc 1 8 5 view .LVU3
+   9:../../My_Top/Drone_CAN/my_dronecan.cpp ****     msg.commands.len = cmd_cnt; //发送的指令数量
+  46              		.loc 1 9 5 view .LVU4
+  47              		.loc 1 9 22 is_stmt 0 view .LVU5
+  48 0004 8DF86C10 		strb	r1, [sp, #108]
+  10:../../My_Top/Drone_CAN/my_dronecan.cpp ****     for (uint8_t i = 0; i < cmd_cnt; i++)
+ARM GAS  /tmp/ccYVoJ78.s 			page 2
+
+
+  49              		.loc 1 10 5 is_stmt 1 view .LVU6
+  50              	.LVL1:
+  51              	.LBB7:
+  52              		.loc 1 10 18 is_stmt 0 view .LVU7
+  53 0008 0023     		movs	r3, #0
+  54              		.loc 1 10 5 view .LVU8
+  55 000a 10E0     		b	.L2
+  56              	.LVL2:
+  57              	.L3:
+  11:../../My_Top/Drone_CAN/my_dronecan.cpp ****     {
+  12:../../My_Top/Drone_CAN/my_dronecan.cpp ****         msg.commands.data[i].actuator_id = i; //目标舵机的编号（0~255）
+  58              		.loc 1 12 9 is_stmt 1 view .LVU9
+  59              		.loc 1 12 42 is_stmt 0 view .LVU10
+  60 000c 3AAA     		add	r2, sp, #232
+  61 000e 02EBC302 		add	r2, r2, r3, lsl #3
+  62 0012 02F8783C 		strb	r3, [r2, #-120]
+  13:../../My_Top/Drone_CAN/my_dronecan.cpp ****         msg.commands.data[i].command_type = UAVCAN_EQUIPMENT_ACTUATOR_COMMAND_COMMAND_TYPE_POSITION
+  63              		.loc 1 13 9 is_stmt 1 view .LVU11
+  64              		.loc 1 13 43 is_stmt 0 view .LVU12
+  65 0016 4FF0010C 		mov	ip, #1
+  66 001a 02F877CC 		strb	ip, [r2, #-119]
+  14:../../My_Top/Drone_CAN/my_dronecan.cpp ****         msg.commands.data[i].command_value = positions[i]; //目标位置（单位：度）
+  67              		.loc 1 14 9 is_stmt 1 view .LVU13
+  68              		.loc 1 14 57 is_stmt 0 view .LVU14
+  69 001e 00EB830C 		add	ip, r0, r3, lsl #2
+  70 0022 DCF800C0 		ldr	ip, [ip]	@ float
+  71              		.loc 1 14 44 view .LVU15
+  72 0026 42F874CC 		str	ip, [r2, #-116]	@ float
+  10:../../My_Top/Drone_CAN/my_dronecan.cpp ****     {
+  73              		.loc 1 10 5 is_stmt 1 discriminator 3 view .LVU16
+  74 002a 0133     		adds	r3, r3, #1
+  75              	.LVL3:
+  10:../../My_Top/Drone_CAN/my_dronecan.cpp ****     {
+  76              		.loc 1 10 5 is_stmt 0 discriminator 3 view .LVU17
+  77 002c DBB2     		uxtb	r3, r3
+  78              	.LVL4:
+  79              	.L2:
+  10:../../My_Top/Drone_CAN/my_dronecan.cpp ****     {
+  80              		.loc 1 10 27 is_stmt 1 discriminator 1 view .LVU18
+  81 002e 8B42     		cmp	r3, r1
+  82 0030 ECD3     		bcc	.L3
+  83              	.LBE7:
+  15:../../My_Top/Drone_CAN/my_dronecan.cpp ****     }
+  16:../../My_Top/Drone_CAN/my_dronecan.cpp ****     
+  17:../../My_Top/Drone_CAN/my_dronecan.cpp ****     // 2. 把结构体序列化为 CAN 总线可传输的字节流
+  18:../../My_Top/Drone_CAN/my_dronecan.cpp ****     uint8_t buffer[UAVCAN_EQUIPMENT_ACTUATOR_ARRAYCOMMAND_MAX_SIZE]; // 61字节的缓冲区，足�
+  84              		.loc 1 18 5 view .LVU19
+  19:../../My_Top/Drone_CAN/my_dronecan.cpp ****     uint32_t len = uavcan_equipment_actuator_ArrayCommand_encode(&msg, buffer);//返回实际编码
+  85              		.loc 1 19 5 view .LVU20
+  86              	.LVL5:
+  87              	.LBB8:
+  88              	.LBI8:
+  89              		.file 2 "../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h"
+   1:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #pragma once
+   2:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #include <stdbool.h>
+   3:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #include <stdint.h>
+   4:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #include <canard.h>
+ARM GAS  /tmp/ccYVoJ78.s 			page 3
+
+
+   5:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #include <uavcan.equipment.actuator.Command.h>
+   6:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** 
+   7:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** 
+   8:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #define UAVCAN_EQUIPMENT_ACTUATOR_ARRAYCOMMAND_MAX_SIZE 61
+   9:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #define UAVCAN_EQUIPMENT_ACTUATOR_ARRAYCOMMAND_SIGNATURE (0xD8A7486238EC3AF3ULL)
+  10:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #define UAVCAN_EQUIPMENT_ACTUATOR_ARRAYCOMMAND_ID 1010
+  11:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** 
+  12:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #if defined(__cplusplus) && defined(DRONECAN_CXX_WRAPPERS)
+  13:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** class uavcan_equipment_actuator_ArrayCommand_cxx_iface;
+  14:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #endif
+  15:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** 
+  16:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** struct uavcan_equipment_actuator_ArrayCommand {
+  17:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #if defined(__cplusplus) && defined(DRONECAN_CXX_WRAPPERS)
+  18:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h ****     using cxx_iface = uavcan_equipment_actuator_ArrayCommand_cxx_iface;
+  19:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #endif
+  20:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h ****     struct { uint8_t len; struct uavcan_equipment_actuator_Command data[15]; }commands;
+  21:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** };
+  22:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** 
+  23:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #ifdef __cplusplus
+  24:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** extern "C"
+  25:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** {
+  26:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #endif
+  27:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** 
+  28:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** uint32_t _uavcan_equipment_actuator_ArrayCommand_encode(struct uavcan_equipment_actuator_ArrayComma
+  29:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #if CANARD_ENABLE_TAO_OPTION
+  30:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h ****     , bool tao
+  31:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #endif
+  32:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** );
+  33:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** bool _uavcan_equipment_actuator_ArrayCommand_decode(const CanardRxTransfer* transfer, struct uavcan
+  34:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** 
+  35:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** static inline uint32_t uavcan_equipment_actuator_ArrayCommand_encode(struct uavcan_equipment_actuat
+  90              		.loc 2 35 24 view .LVU21
+  91              	.LBB9:
+  36:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #if CANARD_ENABLE_TAO_OPTION
+  37:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h ****     , bool tao
+  38:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** #endif
+  39:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** ) {
+  40:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h **** 
+  41:../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.ArrayCommand.h ****     return _uavcan_equipment_actuator_ArrayCommand_encode(msg, buffer
+  92              		.loc 2 41 5 view .LVU22
+  93              		.loc 2 41 58 is_stmt 0 view .LVU23
+  94 0032 0BAE     		add	r6, sp, #44
+  95              	.LVL6:
+  96              		.loc 2 41 58 view .LVU24
+  97 0034 3146     		mov	r1, r6
+  98              	.LVL7:
+  99              		.loc 2 41 58 view .LVU25
+ 100 0036 1BA8     		add	r0, sp, #108
+ 101              	.LVL8:
+ 102              		.loc 2 41 58 view .LVU26
+ 103 0038 FFF7FEFF 		bl	_uavcan_equipment_actuator_ArrayCommand_encode
+ 104              	.LVL9:
+ 105              		.loc 2 41 58 view .LVU27
+ 106 003c 0446     		mov	r4, r0
+ 107              	.LVL10:
+ 108              		.loc 2 41 58 view .LVU28
+ 109              	.LBE9:
+ARM GAS  /tmp/ccYVoJ78.s 			page 4
+
+
+ 110              	.LBE8:
+  20:../../My_Top/Drone_CAN/my_dronecan.cpp ****     
+  21:../../My_Top/Drone_CAN/my_dronecan.cpp ****     // 3. 通过 libcanard 广播
+  22:../../My_Top/Drone_CAN/my_dronecan.cpp ****     CanardTxTransfer transfer = {
+ 111              		.loc 1 22 5 is_stmt 1 view .LVU29
+ 112              		.loc 1 22 22 is_stmt 0 view .LVU30
+ 113 003e 2822     		movs	r2, #40
+ 114 0040 0021     		movs	r1, #0
+ 115 0042 6846     		mov	r0, sp
+ 116              	.LVL11:
+ 117              		.loc 1 22 22 view .LVU31
+ 118 0044 FFF7FEFF 		bl	memset
+ 119              	.LVL12:
+ 120 0048 0223     		movs	r3, #2
+ 121 004a 8DF80030 		strb	r3, [sp]
+ 122 004e 10A3     		adr	r3, .L7+8
+ 123 0050 D3E90023 		ldrd	r2, [r3]
+ 124 0054 CDE90223 		strd	r2, [sp, #8]
+ 125 0058 40F2F233 		movw	r3, #1010
+ 126 005c ADF81030 		strh	r3, [sp, #16]	@ movhi
+ 127 0060 094B     		ldr	r3, .L7
+ 128 0062 0593     		str	r3, [sp, #20]
+ 129 0064 1023     		movs	r3, #16
+ 130 0066 8DF81830 		strb	r3, [sp, #24]
+  23:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .transfer_type = CanardTransferTypeBroadcast,// 广播消息 表示这条消息是广播消
+  24:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .data_type_signature = UAVCAN_EQUIPMENT_ACTUATOR_ARRAYCOMMAND_SIGNATURE,   // 数据类型�
+  25:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .data_type_id = UAVCAN_EQUIPMENT_ACTUATOR_ARRAYCOMMAND_ID,  // 1010
+  26:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .inout_transfer_id = &transfer_id, //传输递增的id 0-31 循环
+  27:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .priority = CANARD_TRANSFER_PRIORITY_MEDIUM, //优先级 0-31，0 最高
+  28:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .payload = buffer, //编码后的消息数据
+  29:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .payload_len = (uint16_t)len, //编码后的数据长度
+  30:../../My_Top/Drone_CAN/my_dronecan.cpp ****     };
+ 131              		.loc 1 30 5 view .LVU32
+ 132 006a 0796     		str	r6, [sp, #28]
+ 133 006c ADF82040 		strh	r4, [sp, #32]	@ movhi
+  31:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  32:../../My_Top/Drone_CAN/my_dronecan.cpp ****     if (canardBroadcastObj(&canard, &transfer) < 0) //把数据打包成 Canard 协议格式 → �
+ 134              		.loc 1 32 5 is_stmt 1 view .LVU33
+ 135              		.loc 1 32 27 is_stmt 0 view .LVU34
+ 136 0070 6946     		mov	r1, sp
+ 137 0072 0648     		ldr	r0, .L7+4
+ 138 0074 FFF7FEFF 		bl	canardBroadcastObj
+ 139              	.LVL13:
+ 140              		.loc 1 32 5 discriminator 1 view .LVU35
+ 141 0078 0028     		cmp	r0, #0
+ 142 007a 01DB     		blt	.L1
+  33:../../My_Top/Drone_CAN/my_dronecan.cpp ****     {
+  34:../../My_Top/Drone_CAN/my_dronecan.cpp ****         return; // 失败，没进队列
+  35:../../My_Top/Drone_CAN/my_dronecan.cpp ****     }
+  36:../../My_Top/Drone_CAN/my_dronecan.cpp ****     // My_Canard_Process();  //处理实际的收发
+  37:../../My_Top/Drone_CAN/my_dronecan.cpp ****     My_DroneCanard_Process();//处理实际的收发(内部回环)
+ 143              		.loc 1 37 5 is_stmt 1 view .LVU36
+ 144              		.loc 1 37 27 is_stmt 0 view .LVU37
+ 145 007c FFF7FEFF 		bl	_Z22My_DroneCanard_Processv
+ 146              	.LVL14:
+ 147              	.L1:
+  38:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+ARM GAS  /tmp/ccYVoJ78.s 			page 5
+
+
+  39:../../My_Top/Drone_CAN/my_dronecan.cpp **** }
+ 148              		.loc 1 39 1 view .LVU38
+ 149 0080 3AB0     		add	sp, sp, #232
+ 150              	.LCFI2:
+ 151              		.cfi_def_cfa_offset 16
+ 152              		@ sp needed
+ 153 0082 70BD     		pop	{r4, r5, r6, pc}
+ 154              	.LVL15:
+ 155              	.L8:
+ 156              		.loc 1 39 1 view .LVU39
+ 157 0084 AFF30080 		.align	3
+ 158              	.L7:
+ 159 0088 00000000 		.word	_ZZ19DroneCan_Send_ServoPfhE11transfer_id
+ 160 008c 00000000 		.word	canard
+ 161 0090 F33AEC38 		.word	955005683
+ 162 0094 6248A7D8 		.word	-660125598
+ 163              		.cfi_endproc
+ 164              	.LFE1126:
+ 166              		.section	.text._Z23DroneCan_Send_Heartbeatv,"ax",%progbits
+ 167              		.align	1
+ 168              		.global	_Z23DroneCan_Send_Heartbeatv
+ 169              		.syntax unified
+ 170              		.thumb
+ 171              		.thumb_func
+ 173              	_Z23DroneCan_Send_Heartbeatv:
+ 174              	.LFB1127:
+  40:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  41:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  42:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  43:../../My_Top/Drone_CAN/my_dronecan.cpp **** // void DroneCan_Send_EscCmd(const int16_t* values, uint8_t cmd_cnt) // 发送电调命令（ID=103
+  44:../../My_Top/Drone_CAN/my_dronecan.cpp **** // {
+  45:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     static uint8_t transfer_id = 0;
+  46:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  47:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     // ① 填 DSDL 结构体
+  48:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     struct uavcan_equipment_esc_RawCommand msg;
+  49:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     msg.cmd.len = cmd_cnt;
+  50:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     for (uint8_t i = 0; i < cmd_cnt; i++)
+  51:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     {
+  52:../../My_Top/Drone_CAN/my_dronecan.cpp **** //         msg.cmd.data[i] = values[i];  // [-8192, 8191]
+  53:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     }
+  54:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  55:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     // ② 序列化
+  56:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     uint8_t buffer[UAVCAN_EQUIPMENT_ESC_RAWCOMMAND_MAX_SIZE];  // 36 字节
+  57:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     uint32_t len = uavcan_equipment_esc_RawCommand_encode(&msg, buffer);//编码
+  58:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  59:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     // ③ 广播
+  60:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     CanardTxTransfer transfer = {
+  61:../../My_Top/Drone_CAN/my_dronecan.cpp **** //         .transfer_type       = CanardTransferTypeBroadcast, // 广播消息
+  62:../../My_Top/Drone_CAN/my_dronecan.cpp **** //         .data_type_signature = UAVCAN_EQUIPMENT_ESC_RAWCOMMAND_SIGNATURE,  // 数据类型签名
+  63:../../My_Top/Drone_CAN/my_dronecan.cpp **** //         .data_type_id        = UAVCAN_EQUIPMENT_ESC_RAWCOMMAND_ID,         // 1030
+  64:../../My_Top/Drone_CAN/my_dronecan.cpp **** //         .inout_transfer_id   = &transfer_id, //传输递增的id 0-31 循环
+  65:../../My_Top/Drone_CAN/my_dronecan.cpp **** //         .priority            = CANARD_TRANSFER_PRIORITY_MEDIUM, //优先级 0-31，0 最高
+  66:../../My_Top/Drone_CAN/my_dronecan.cpp **** //         .payload             = buffer, //编码后的消息数据
+  67:../../My_Top/Drone_CAN/my_dronecan.cpp **** //         .payload_len         = (uint16_t)len, //编码后的数据长度
+  68:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     };
+  69:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  70:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     if (canardBroadcastObj(&canard, &transfer) < 0) return;
+ARM GAS  /tmp/ccYVoJ78.s 			page 6
+
+
+  71:../../My_Top/Drone_CAN/my_dronecan.cpp **** //     My_Canard_Process();
+  72:../../My_Top/Drone_CAN/my_dronecan.cpp **** // }
+  73:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  74:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  75:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  76:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  77:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  78:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  79:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  80:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  81:../../My_Top/Drone_CAN/my_dronecan.cpp **** void DroneCan_Send_Heartbeat(void) // 发送心跳包（ID=341）
+  82:../../My_Top/Drone_CAN/my_dronecan.cpp **** {
+ 175              		.loc 1 82 1 is_stmt 1 view -0
+ 176              		.cfi_startproc
+ 177              		@ args = 0, pretend = 0, frame = 64
+ 178              		@ frame_needed = 0, uses_anonymous_args = 0
+ 179 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 180              	.LCFI3:
+ 181              		.cfi_def_cfa_offset 20
+ 182              		.cfi_offset 4, -20
+ 183              		.cfi_offset 5, -16
+ 184              		.cfi_offset 6, -12
+ 185              		.cfi_offset 7, -8
+ 186              		.cfi_offset 14, -4
+ 187 0002 91B0     		sub	sp, sp, #68
+ 188              	.LCFI4:
+ 189              		.cfi_def_cfa_offset 88
+  83:../../My_Top/Drone_CAN/my_dronecan.cpp ****     static uint8_t transfer_id = 0;
+ 190              		.loc 1 83 5 view .LVU41
+  84:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  85:../../My_Top/Drone_CAN/my_dronecan.cpp ****     struct uavcan_protocol_NodeStatus msg;
+ 191              		.loc 1 85 5 view .LVU42
+  86:../../My_Top/Drone_CAN/my_dronecan.cpp ****     msg.uptime_sec                 = HAL_System::get_tick_ms() / 1000;  // 运行秒数
+ 192              		.loc 1 86 5 view .LVU43
+ 193              		.loc 1 86 61 is_stmt 0 view .LVU44
+ 194 0004 FFF7FEFF 		bl	_ZN10HAL_System11get_tick_msEv
+ 195              	.LVL16:
+ 196              		.loc 1 86 64 discriminator 1 view .LVU45
+ 197 0008 1F4B     		ldr	r3, .L13+8
+ 198 000a A3FB0030 		umull	r3, r0, r3, r0
+ 199 000e 8009     		lsrs	r0, r0, #6
+ 200              		.loc 1 86 36 discriminator 1 view .LVU46
+ 201 0010 0D90     		str	r0, [sp, #52]
+  87:../../My_Top/Drone_CAN/my_dronecan.cpp ****     msg.uptime_sec = 78;
+ 202              		.loc 1 87 5 is_stmt 1 view .LVU47
+ 203              		.loc 1 87 20 is_stmt 0 view .LVU48
+ 204 0012 4E23     		movs	r3, #78
+ 205 0014 0D93     		str	r3, [sp, #52]
+  88:../../My_Top/Drone_CAN/my_dronecan.cpp ****     msg.health                     = 0;   // OK
+ 206              		.loc 1 88 5 is_stmt 1 view .LVU49
+ 207              		.loc 1 88 36 is_stmt 0 view .LVU50
+ 208 0016 0024     		movs	r4, #0
+ 209 0018 8DF83840 		strb	r4, [sp, #56]
+  89:../../My_Top/Drone_CAN/my_dronecan.cpp ****     msg.mode                       = 0;   // 运行中 
+ 210              		.loc 1 89 5 is_stmt 1 view .LVU51
+ 211              		.loc 1 89 36 is_stmt 0 view .LVU52
+ 212 001c 8DF83940 		strb	r4, [sp, #57]
+ARM GAS  /tmp/ccYVoJ78.s 			page 7
+
+
+  90:../../My_Top/Drone_CAN/my_dronecan.cpp ****     msg.sub_mode                   = 0;
+ 213              		.loc 1 90 5 is_stmt 1 view .LVU53
+ 214              		.loc 1 90 36 is_stmt 0 view .LVU54
+ 215 0020 8DF83A40 		strb	r4, [sp, #58]
+  91:../../My_Top/Drone_CAN/my_dronecan.cpp ****     msg.vendor_specific_status_code = 0;
+ 216              		.loc 1 91 5 is_stmt 1 view .LVU55
+ 217              		.loc 1 91 37 is_stmt 0 view .LVU56
+ 218 0024 ADF83C40 		strh	r4, [sp, #60]	@ movhi
+  92:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  93:../../My_Top/Drone_CAN/my_dronecan.cpp ****     uint8_t buffer[UAVCAN_PROTOCOL_NODESTATUS_MAX_SIZE];  // 7 字节
+ 219              		.loc 1 93 5 is_stmt 1 view .LVU57
+  94:../../My_Top/Drone_CAN/my_dronecan.cpp ****     uint32_t len = uavcan_protocol_NodeStatus_encode(&msg, buffer); //编码
+ 220              		.loc 1 94 5 view .LVU58
+ 221              	.LVL17:
+ 222              	.LBB10:
+ 223              	.LBI10:
+ 224              		.file 3 "../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h"
+   1:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #pragma once
+   2:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #include <stdbool.h>
+   3:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #include <stdint.h>
+   4:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #include <canard.h>
+   5:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** 
+   6:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** 
+   7:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_MAX_SIZE 7
+   8:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_SIGNATURE (0xF0868D0C1A7C6F1ULL)
+   9:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_ID 341
+  10:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** 
+  11:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_MAX_BROADCASTING_PERIOD_MS 1000
+  12:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_MIN_BROADCASTING_PERIOD_MS 2
+  13:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_OFFLINE_TIMEOUT_MS 3000
+  14:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_HEALTH_OK 0
+  15:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_HEALTH_WARNING 1
+  16:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_HEALTH_ERROR 2
+  17:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_HEALTH_CRITICAL 3
+  18:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_MODE_OPERATIONAL 0
+  19:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_MODE_INITIALIZATION 1
+  20:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_MODE_MAINTENANCE 2
+  21:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_MODE_SOFTWARE_UPDATE 3
+  22:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #define UAVCAN_PROTOCOL_NODESTATUS_MODE_OFFLINE 7
+  23:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** 
+  24:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #if defined(__cplusplus) && defined(DRONECAN_CXX_WRAPPERS)
+  25:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** class uavcan_protocol_NodeStatus_cxx_iface;
+  26:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #endif
+  27:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** 
+  28:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** struct uavcan_protocol_NodeStatus {
+  29:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #if defined(__cplusplus) && defined(DRONECAN_CXX_WRAPPERS)
+  30:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h ****     using cxx_iface = uavcan_protocol_NodeStatus_cxx_iface;
+  31:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #endif
+  32:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** 
+  33:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h ****     uint32_t  uptime_sec;              // 节点累计运行时间（秒）
+  34:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h ****     uint8_t   health;                  // 健康状态
+  35:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h ****     uint8_t   mode;                    // 运行模式
+  36:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h ****     uint8_t   sub_mode;               // 子模式
+  37:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h ****     uint16_t  vendor_specific_status_code;  // 厂商自定义状态码
+  38:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** 
+  39:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** };
+  40:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** 
+ARM GAS  /tmp/ccYVoJ78.s 			page 8
+
+
+  41:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** 
+  42:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** 
+  43:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #ifdef __cplusplus
+  44:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** extern "C"
+  45:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** {
+  46:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #endif
+  47:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** 
+  48:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** uint32_t _uavcan_protocol_NodeStatus_encode(struct uavcan_protocol_NodeStatus* msg, uint8_t* buffer
+  49:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #if CANARD_ENABLE_TAO_OPTION
+  50:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h ****     , bool tao
+  51:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #endif
+  52:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** );
+  53:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** bool _uavcan_protocol_NodeStatus_decode(const CanardRxTransfer* transfer, struct uavcan_protocol_No
+  54:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** 
+  55:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** static inline uint32_t uavcan_protocol_NodeStatus_encode(struct uavcan_protocol_NodeStatus* msg, ui
+ 225              		.loc 3 55 24 view .LVU59
+ 226              	.LBB11:
+  56:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #if CANARD_ENABLE_TAO_OPTION
+  57:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h ****     , bool tao
+  58:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** #endif
+  59:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** ) {
+  60:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h **** 
+  61:../../My_Top/Drone_CAN/Check_code/uavcan.protocol.NodeStatus.h ****     return _uavcan_protocol_NodeStatus_encode(msg, buffer
+ 227              		.loc 3 61 5 view .LVU60
+ 228              		.loc 3 61 46 is_stmt 0 view .LVU61
+ 229 0028 0BAF     		add	r7, sp, #44
+ 230              	.LVL18:
+ 231              		.loc 3 61 46 view .LVU62
+ 232 002a 3946     		mov	r1, r7
+ 233 002c 0DA8     		add	r0, sp, #52
+ 234              	.LVL19:
+ 235              		.loc 3 61 46 view .LVU63
+ 236 002e FFF7FEFF 		bl	_uavcan_protocol_NodeStatus_encode
+ 237              	.LVL20:
+ 238              		.loc 3 61 46 view .LVU64
+ 239 0032 0546     		mov	r5, r0
+ 240              	.LVL21:
+ 241              		.loc 3 61 46 view .LVU65
+ 242              	.LBE11:
+ 243              	.LBE10:
+  95:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+  96:../../My_Top/Drone_CAN/my_dronecan.cpp ****     CanardTxTransfer transfer = {
+ 244              		.loc 1 96 5 is_stmt 1 view .LVU66
+ 245              		.loc 1 96 22 is_stmt 0 view .LVU67
+ 246 0034 2822     		movs	r2, #40
+ 247 0036 2146     		mov	r1, r4
+ 248 0038 6846     		mov	r0, sp
+ 249              	.LVL22:
+ 250              		.loc 1 96 22 view .LVU68
+ 251 003a FFF7FEFF 		bl	memset
+ 252              	.LVL23:
+ 253 003e 0223     		movs	r3, #2
+ 254 0040 8DF80030 		strb	r3, [sp]
+ 255 0044 0EA3     		adr	r3, .L13
+ 256 0046 D3E90023 		ldrd	r2, [r3]
+ 257 004a CDE90223 		strd	r2, [sp, #8]
+ 258 004e 40F25513 		movw	r3, #341
+ARM GAS  /tmp/ccYVoJ78.s 			page 9
+
+
+ 259 0052 ADF81030 		strh	r3, [sp, #16]	@ movhi
+ 260 0056 0D4B     		ldr	r3, .L13+12
+ 261 0058 0593     		str	r3, [sp, #20]
+ 262 005a 1023     		movs	r3, #16
+ 263 005c 8DF81830 		strb	r3, [sp, #24]
+  97:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .transfer_type       = CanardTransferTypeBroadcast,
+  98:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .data_type_signature = UAVCAN_PROTOCOL_NODESTATUS_SIGNATURE,
+  99:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .data_type_id        = UAVCAN_PROTOCOL_NODESTATUS_ID,  // 341
+ 100:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .inout_transfer_id   = &transfer_id,
+ 101:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .priority            = CANARD_TRANSFER_PRIORITY_MEDIUM,
+ 102:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .payload             = buffer,
+ 103:../../My_Top/Drone_CAN/my_dronecan.cpp ****         .payload_len         = (uint16_t)len,
+ 104:../../My_Top/Drone_CAN/my_dronecan.cpp ****     };
+ 264              		.loc 1 104 5 view .LVU69
+ 265 0060 0797     		str	r7, [sp, #28]
+ 266 0062 ADF82050 		strh	r5, [sp, #32]	@ movhi
+ 105:../../My_Top/Drone_CAN/my_dronecan.cpp **** 
+ 106:../../My_Top/Drone_CAN/my_dronecan.cpp ****     if (canardBroadcastObj(&canard, &transfer) < 0) return;
+ 267              		.loc 1 106 5 is_stmt 1 view .LVU70
+ 268              		.loc 1 106 27 is_stmt 0 view .LVU71
+ 269 0066 6946     		mov	r1, sp
+ 270 0068 0948     		ldr	r0, .L13+16
+ 271 006a FFF7FEFF 		bl	canardBroadcastObj
+ 272              	.LVL24:
+ 273              		.loc 1 106 5 discriminator 1 view .LVU72
+ 274 006e A042     		cmp	r0, r4
+ 275 0070 01DB     		blt	.L9
+ 107:../../My_Top/Drone_CAN/my_dronecan.cpp ****     // My_Canard_Process();//处理实际的收发
+ 108:../../My_Top/Drone_CAN/my_dronecan.cpp ****     My_DroneCanard_Process();//处理实际的收发(内部回环)
+ 276              		.loc 1 108 5 is_stmt 1 view .LVU73
+ 277              		.loc 1 108 27 is_stmt 0 view .LVU74
+ 278 0072 FFF7FEFF 		bl	_Z22My_DroneCanard_Processv
+ 279              	.LVL25:
+ 280              	.L9:
+ 109:../../My_Top/Drone_CAN/my_dronecan.cpp **** }
+ 281              		.loc 1 109 1 view .LVU75
+ 282 0076 11B0     		add	sp, sp, #68
+ 283              	.LCFI5:
+ 284              		.cfi_def_cfa_offset 20
+ 285              		@ sp needed
+ 286 0078 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 287              	.LVL26:
+ 288              	.L14:
+ 289              		.loc 1 109 1 view .LVU76
+ 290 007a 00BFAFF3 		.align	3
+ 290      0080
+ 291              	.L13:
+ 292 0080 F1C6A7C1 		.word	-1045969167
+ 293 0084 D068080F 		.word	252209360
+ 294 0088 D34D6210 		.word	274877907
+ 295 008c 00000000 		.word	_ZZ23DroneCan_Send_HeartbeatvE11transfer_id
+ 296 0090 00000000 		.word	canard
+ 297              		.cfi_endproc
+ 298              	.LFE1127:
+ 300              		.section	.bss._ZZ23DroneCan_Send_HeartbeatvE11transfer_id,"aw",%nobits
+ 303              	_ZZ23DroneCan_Send_HeartbeatvE11transfer_id:
+ 304 0000 00       		.space	1
+ARM GAS  /tmp/ccYVoJ78.s 			page 10
+
+
+ 305              		.section	.bss._ZZ19DroneCan_Send_ServoPfhE11transfer_id,"aw",%nobits
+ 308              	_ZZ19DroneCan_Send_ServoPfhE11transfer_id:
+ 309 0000 00       		.space	1
+ 310              		.text
+ 311              	.Letext0:
+ 312              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 313              		.file 5 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 314              		.file 6 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 315              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 316              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 317              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 318              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 319              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+d
+ 320              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 321              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 322              		.file 14 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 323              		.file 15 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 324              		.file 16 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 325              		.file 17 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+ 326              		.file 18 "../../My_Top/Drone_CAN/canard.h"
+ 327              		.file 19 "../../My_Top/System/HAL_System.hpp"
+ 328              		.file 20 "../../My_Top/Drone_CAN/Check_code/uavcan.equipment.actuator.Command.h"
+ 329              		.file 21 "../../My_Top/Drone_CAN/my_uav_can.hpp"
+ARM GAS  /tmp/ccYVoJ78.s 			page 11
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 my_dronecan.cpp
+     /tmp/ccYVoJ78.s:20     .text._Z19DroneCan_Send_ServoPfh:00000000 $t
+     /tmp/ccYVoJ78.s:26     .text._Z19DroneCan_Send_ServoPfh:00000000 _Z19DroneCan_Send_ServoPfh
+     /tmp/ccYVoJ78.s:159    .text._Z19DroneCan_Send_ServoPfh:00000088 $d
+     /tmp/ccYVoJ78.s:308    .bss._ZZ19DroneCan_Send_ServoPfhE11transfer_id:00000000 _ZZ19DroneCan_Send_ServoPfhE11transfer_id
+     /tmp/ccYVoJ78.s:167    .text._Z23DroneCan_Send_Heartbeatv:00000000 $t
+     /tmp/ccYVoJ78.s:173    .text._Z23DroneCan_Send_Heartbeatv:00000000 _Z23DroneCan_Send_Heartbeatv
+     /tmp/ccYVoJ78.s:292    .text._Z23DroneCan_Send_Heartbeatv:00000080 $d
+     /tmp/ccYVoJ78.s:303    .bss._ZZ23DroneCan_Send_HeartbeatvE11transfer_id:00000000 _ZZ23DroneCan_Send_HeartbeatvE11transfer_id
+     /tmp/ccYVoJ78.s:304    .bss._ZZ23DroneCan_Send_HeartbeatvE11transfer_id:00000000 $d
+     /tmp/ccYVoJ78.s:309    .bss._ZZ19DroneCan_Send_ServoPfhE11transfer_id:00000000 $d
+
+UNDEFINED SYMBOLS
+_uavcan_equipment_actuator_ArrayCommand_encode
+memset
+canardBroadcastObj
+_Z22My_DroneCanard_Processv
+canard
+_ZN10HAL_System11get_tick_msEv
+_uavcan_protocol_NodeStatus_encode

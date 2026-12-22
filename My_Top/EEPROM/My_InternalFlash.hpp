@@ -1,6 +1,5 @@
 #pragma once
 
-#include "stm32g4xx_hal.h"
 #include "string.h"
 
 // ── STM32G474 内部 Flash 参数 ──

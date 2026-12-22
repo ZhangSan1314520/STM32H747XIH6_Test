@@ -1,0 +1,335 @@
+ARM GAS  /tmp/ccwc5zJZ.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"Task_CLI.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/Task/Task_CLI.cpp"
+  19              		.section	.text._Z41__static_initialization_and_destruction_0v,"ax",%progbits
+  20              		.align	1
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	_Z41__static_initialization_and_destruction_0v:
+  26              	.LFB1277:
+   1:../../My_Top/Task/Task_CLI.cpp **** #include "My_CLI.hpp"
+   2:../../My_Top/Task/Task_CLI.cpp **** 
+   3:../../My_Top/Task/Task_CLI.cpp **** CLI_Module cli_console;  // 全局CLI实例
+   4:../../My_Top/Task/Task_CLI.cpp **** 
+   5:../../My_Top/Task/Task_CLI.cpp **** void Task_CLI(void *argument)
+   6:../../My_Top/Task/Task_CLI.cpp **** {
+   7:../../My_Top/Task/Task_CLI.cpp ****     cli_console.init("FOC_ZGJ");                       // CLI终端名称
+   8:../../My_Top/Task/Task_CLI.cpp ****     cli_console.bind_write_data(&sr_console);       // 绑定串口1
+   9:../../My_Top/Task/Task_CLI.cpp **** 
+  10:../../My_Top/Task/Task_CLI.cpp ****     // 注册命令
+  11:../../My_Top/Task/Task_CLI.cpp ****     CLI_Module::add_command_to_all("reset", "reset", true, NULL, reset);//驱动板重启
+  12:../../My_Top/Task/Task_CLI.cpp **** 
+  13:../../My_Top/Task/Task_CLI.cpp ****     CLI_Module::start_all();  // 启动所有CLI
+  14:../../My_Top/Task/Task_CLI.cpp ****     printf("CLI栈剩余:%d\r\n", uxTaskGetStackHighWaterMark(NULL));
+  15:../../My_Top/Task/Task_CLI.cpp ****     vTaskDelete(NULL);
+  16:../../My_Top/Task/Task_CLI.cpp **** }
+  27              		.loc 1 16 1 view -0
+  28              		.cfi_startproc
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31              		@ link register save eliminated.
+  32              	.LVL0:
+  33              	.LBB5:
+  34              	.LBI5:
+  35              		.file 2 "../../My_Top/Modules/CLI_Module.hpp"
+   1:../../My_Top/Modules/CLI_Module.hpp **** #pragma once
+   2:../../My_Top/Modules/CLI_Module.hpp **** 
+   3:../../My_Top/Modules/CLI_Module.hpp **** #include <stdint.h>
+   4:../../My_Top/Modules/CLI_Module.hpp **** 
+   5:../../My_Top/Modules/CLI_Module.hpp **** #include "cmsis_os2.h"
+   6:../../My_Top/Modules/CLI_Module.hpp **** #include "FreeRTOS.h"
+   7:../../My_Top/Modules/CLI_Module.hpp **** #include "task.h"
+ARM GAS  /tmp/ccwc5zJZ.s 			page 2
+
+
+   8:../../My_Top/Modules/CLI_Module.hpp **** #include "semphr.h"
+   9:../../My_Top/Modules/CLI_Module.hpp **** 
+  10:../../My_Top/Modules/CLI_Module.hpp **** #include "serial.hpp"
+  11:../../My_Top/Modules/CLI_Module.hpp **** #include "embedded_cli.h"
+  12:../../My_Top/Modules/CLI_Module.hpp **** 
+  13:../../My_Top/Modules/CLI_Module.hpp **** #ifndef CLI_MODULE_INSTANCE_MAX_NUM
+  14:../../My_Top/Modules/CLI_Module.hpp **** #define CLI_MODULE_INSTANCE_MAX_NUM 5
+  15:../../My_Top/Modules/CLI_Module.hpp **** #endif
+  16:../../My_Top/Modules/CLI_Module.hpp **** 
+  17:../../My_Top/Modules/CLI_Module.hpp **** #ifndef CLI_MODULE_PRINT_BUFFER_MAX_SIZE
+  18:../../My_Top/Modules/CLI_Module.hpp **** #define CLI_MODULE_PRINT_BUFFER_MAX_SIZE 200
+  19:../../My_Top/Modules/CLI_Module.hpp **** #endif
+  20:../../My_Top/Modules/CLI_Module.hpp **** 
+  21:../../My_Top/Modules/CLI_Module.hpp **** #define CLI_MODULE_MAX_ARGS_NUM 10
+  22:../../My_Top/Modules/CLI_Module.hpp **** 
+  23:../../My_Top/Modules/CLI_Module.hpp **** enum class CLI_Status : uint8_t
+  24:../../My_Top/Modules/CLI_Module.hpp **** {
+  25:../../My_Top/Modules/CLI_Module.hpp ****     ArgsError,
+  26:../../My_Top/Modules/CLI_Module.hpp ****     Success,
+  27:../../My_Top/Modules/CLI_Module.hpp ****     Fail
+  28:../../My_Top/Modules/CLI_Module.hpp **** };
+  29:../../My_Top/Modules/CLI_Module.hpp **** 
+  30:../../My_Top/Modules/CLI_Module.hpp **** class CLI_Module;
+  31:../../My_Top/Modules/CLI_Module.hpp **** 
+  32:../../My_Top/Modules/CLI_Module.hpp **** typedef CLI_Status (*cli_subcmd_func_t)(CLI_Module *mcli, const char **args, int argc);
+  33:../../My_Top/Modules/CLI_Module.hpp **** 
+  34:../../My_Top/Modules/CLI_Module.hpp **** typedef struct
+  35:../../My_Top/Modules/CLI_Module.hpp **** {
+  36:../../My_Top/Modules/CLI_Module.hpp ****     const char *name;
+  37:../../My_Top/Modules/CLI_Module.hpp ****     cli_subcmd_func_t func;
+  38:../../My_Top/Modules/CLI_Module.hpp **** } cli_subcmd_cfg_t;
+  39:../../My_Top/Modules/CLI_Module.hpp **** 
+  40:../../My_Top/Modules/CLI_Module.hpp **** class CLI_Module
+  36              		.loc 2 40 7 view .LVU1
+  37              	.LBB6:
+  38 0000 034B     		ldr	r3, .L2
+  39 0002 0022     		movs	r2, #0
+  40 0004 1A70     		strb	r2, [r3]
+  41 0006 5A60     		str	r2, [r3, #4]
+  42 0008 9A60     		str	r2, [r3, #8]
+  43 000a DA62     		str	r2, [r3, #44]
+  44 000c 1A63     		str	r2, [r3, #48]
+  45              	.LVL1:
+  46              		.loc 2 40 7 is_stmt 0 view .LVU2
+  47              	.LBE6:
+  48              	.LBE5:
+  49              		.loc 1 16 1 view .LVU3
+  50 000e 7047     		bx	lr
+  51              	.L3:
+  52              		.align	2
+  53              	.L2:
+  54 0010 00000000 		.word	cli_console
+  55              		.cfi_endproc
+  56              	.LFE1277:
+  58              		.section	.rodata._Z8Task_CLIPv.str1.4,"aMS",%progbits,1
+  59              		.align	2
+  60              	.LC0:
+ARM GAS  /tmp/ccwc5zJZ.s 			page 3
+
+
+  61 0000 464F435F 		.ascii	"FOC_ZGJ\000"
+  61      5A474A00 
+  62              		.align	2
+  63              	.LC1:
+  64 0008 72657365 		.ascii	"reset\000"
+  64      7400
+  65 000e 0000     		.align	2
+  66              	.LC2:
+  67 0010 434C49E6 		.ascii	"CLI\346\240\210\345\211\251\344\275\231:%d\015\012\000"
+  67      A088E589 
+  67      A9E4BD99 
+  67      3A25640D 
+  67      0A00
+  68              		.section	.text._Z8Task_CLIPv,"ax",%progbits
+  69              		.align	1
+  70              		.global	_Z8Task_CLIPv
+  71              		.syntax unified
+  72              		.thumb
+  73              		.thumb_func
+  75              	_Z8Task_CLIPv:
+  76              	.LVL2:
+  77              	.LFB1126:
+   6:../../My_Top/Task/Task_CLI.cpp ****     cli_console.init("FOC_ZGJ");                       // CLI终端名称
+  78              		.loc 1 6 1 is_stmt 1 view -0
+  79              		.cfi_startproc
+  80              		@ args = 0, pretend = 0, frame = 0
+  81              		@ frame_needed = 0, uses_anonymous_args = 0
+   6:../../My_Top/Task/Task_CLI.cpp ****     cli_console.init("FOC_ZGJ");                       // CLI终端名称
+  82              		.loc 1 6 1 is_stmt 0 view .LVU5
+  83 0000 10B5     		push	{r4, lr}
+  84              	.LCFI0:
+  85              		.cfi_def_cfa_offset 8
+  86              		.cfi_offset 4, -8
+  87              		.cfi_offset 14, -4
+  88 0002 82B0     		sub	sp, sp, #8
+  89              	.LCFI1:
+  90              		.cfi_def_cfa_offset 16
+   7:../../My_Top/Task/Task_CLI.cpp ****     cli_console.bind_write_data(&sr_console);       // 绑定串口1
+  91              		.loc 1 7 5 is_stmt 1 view .LVU6
+   7:../../My_Top/Task/Task_CLI.cpp ****     cli_console.bind_write_data(&sr_console);       // 绑定串口1
+  92              		.loc 1 7 21 is_stmt 0 view .LVU7
+  93 0004 0F4C     		ldr	r4, .L6
+  94 0006 0A22     		movs	r2, #10
+  95 0008 0F49     		ldr	r1, .L6+4
+  96 000a 2046     		mov	r0, r4
+  97              	.LVL3:
+   7:../../My_Top/Task/Task_CLI.cpp ****     cli_console.bind_write_data(&sr_console);       // 绑定串口1
+  98              		.loc 1 7 21 view .LVU8
+  99 000c FFF7FEFF 		bl	_ZN10CLI_Module4initEPKct
+ 100              	.LVL4:
+   8:../../My_Top/Task/Task_CLI.cpp **** 
+ 101              		.loc 1 8 5 is_stmt 1 view .LVU9
+   8:../../My_Top/Task/Task_CLI.cpp **** 
+ 102              		.loc 1 8 32 is_stmt 0 view .LVU10
+ 103 0010 0E49     		ldr	r1, .L6+8
+ 104 0012 2046     		mov	r0, r4
+ 105 0014 FFF7FEFF 		bl	_ZN10CLI_Module15bind_write_dataEP6Serial
+ARM GAS  /tmp/ccwc5zJZ.s 			page 4
+
+
+ 106              	.LVL5:
+  11:../../My_Top/Task/Task_CLI.cpp **** 
+ 107              		.loc 1 11 5 is_stmt 1 view .LVU11
+  11:../../My_Top/Task/Task_CLI.cpp **** 
+ 108              		.loc 1 11 35 is_stmt 0 view .LVU12
+ 109 0018 0D48     		ldr	r0, .L6+12
+ 110 001a 0E4B     		ldr	r3, .L6+16
+ 111 001c 0093     		str	r3, [sp]
+ 112 001e 0023     		movs	r3, #0
+ 113 0020 0122     		movs	r2, #1
+ 114 0022 0146     		mov	r1, r0
+ 115 0024 FFF7FEFF 		bl	_ZN10CLI_Module18add_command_to_allEPKcS1_bPvPFvP11EmbeddedCliPcS2_E
+ 116              	.LVL6:
+  13:../../My_Top/Task/Task_CLI.cpp ****     printf("CLI栈剩余:%d\r\n", uxTaskGetStackHighWaterMark(NULL));
+ 117              		.loc 1 13 5 is_stmt 1 view .LVU13
+  13:../../My_Top/Task/Task_CLI.cpp ****     printf("CLI栈剩余:%d\r\n", uxTaskGetStackHighWaterMark(NULL));
+ 118              		.loc 1 13 26 is_stmt 0 view .LVU14
+ 119 0028 FFF7FEFF 		bl	_ZN10CLI_Module9start_allEv
+ 120              	.LVL7:
+  14:../../My_Top/Task/Task_CLI.cpp ****     vTaskDelete(NULL);
+ 121              		.loc 1 14 5 is_stmt 1 view .LVU15
+  14:../../My_Top/Task/Task_CLI.cpp ****     vTaskDelete(NULL);
+ 122              		.loc 1 14 11 is_stmt 0 view .LVU16
+ 123 002c 0020     		movs	r0, #0
+ 124 002e FFF7FEFF 		bl	uxTaskGetStackHighWaterMark
+ 125              	.LVL8:
+ 126 0032 0146     		mov	r1, r0
+  14:../../My_Top/Task/Task_CLI.cpp ****     vTaskDelete(NULL);
+ 127              		.loc 1 14 11 discriminator 1 view .LVU17
+ 128 0034 0848     		ldr	r0, .L6+20
+ 129 0036 FFF7FEFF 		bl	printf_
+ 130              	.LVL9:
+  15:../../My_Top/Task/Task_CLI.cpp **** }
+ 131              		.loc 1 15 5 is_stmt 1 view .LVU18
+  15:../../My_Top/Task/Task_CLI.cpp **** }
+ 132              		.loc 1 15 16 is_stmt 0 view .LVU19
+ 133 003a 0020     		movs	r0, #0
+ 134 003c FFF7FEFF 		bl	vTaskDelete
+ 135              	.LVL10:
+ 136              		.loc 1 16 1 view .LVU20
+ 137 0040 02B0     		add	sp, sp, #8
+ 138              	.LCFI2:
+ 139              		.cfi_def_cfa_offset 8
+ 140              		@ sp needed
+ 141 0042 10BD     		pop	{r4, pc}
+ 142              	.L7:
+ 143              		.align	2
+ 144              	.L6:
+ 145 0044 00000000 		.word	cli_console
+ 146 0048 00000000 		.word	.LC0
+ 147 004c 00000000 		.word	sr_console
+ 148 0050 08000000 		.word	.LC1
+ 149 0054 00000000 		.word	_Z5resetP11EmbeddedCliPcPv
+ 150 0058 10000000 		.word	.LC2
+ 151              		.cfi_endproc
+ 152              	.LFE1126:
+ 154              		.section	.text._GLOBAL__sub_I_cli_console,"ax",%progbits
+ARM GAS  /tmp/ccwc5zJZ.s 			page 5
+
+
+ 155              		.align	1
+ 156              		.syntax unified
+ 157              		.thumb
+ 158              		.thumb_func
+ 160              	_GLOBAL__sub_I_cli_console:
+ 161              	.LFB1278:
+ 162              		.loc 1 16 1 is_stmt 1 view -0
+ 163              		.cfi_startproc
+ 164              		@ args = 0, pretend = 0, frame = 0
+ 165              		@ frame_needed = 0, uses_anonymous_args = 0
+ 166 0000 08B5     		push	{r3, lr}
+ 167              	.LCFI3:
+ 168              		.cfi_def_cfa_offset 8
+ 169              		.cfi_offset 3, -8
+ 170              		.cfi_offset 14, -4
+ 171              		.loc 1 16 1 is_stmt 0 view .LVU22
+ 172 0002 FFF7FEFF 		bl	_Z41__static_initialization_and_destruction_0v
+ 173              	.LVL11:
+ 174 0006 08BD     		pop	{r3, pc}
+ 175              		.cfi_endproc
+ 176              	.LFE1278:
+ 178              		.section	.init_array,"aw",%init_array
+ 179              		.align	2
+ 180 0000 00000000 		.word	_GLOBAL__sub_I_cli_console(target1)
+ 181              		.global	cli_console
+ 182              		.section	.bss.cli_console,"aw",%nobits
+ 183              		.align	2
+ 186              	cli_console:
+ 187 0000 00000000 		.space	56
+ 187      00000000 
+ 187      00000000 
+ 187      00000000 
+ 187      00000000 
+ 188              		.text
+ 189              	.Letext0:
+ 190              		.file 3 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
+ 191              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 192              		.file 5 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 193              		.file 6 "../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+ 194              		.file 7 "../../Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ 195              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cstdlib"
+ 196              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 197              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 198              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 199              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 200              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+d
+ 201              		.file 14 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 202              		.file 15 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/stdlib.h"
+ 203              		.file 16 "../../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h"
+ 204              		.file 17 "../../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h"
+ 205              		.file 18 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 206              		.file 19 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 207              		.file 20 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 208              		.file 21 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 209              		.file 22 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 210              		.file 23 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
+ 211              		.file 24 "../../Lib/serial/serial.hpp"
+ARM GAS  /tmp/ccwc5zJZ.s 			page 6
+
+
+ 212              		.file 25 "../../Lib/embedded-cli/embedded_cli.h"
+ 213              		.file 26 "../../My_Top/MC/MC_Serial.hpp"
+ 214              		.file 27 "../../Lib/serial/printf.h"
+ 215              		.file 28 "../../My_Top/System/My_CLI.hpp"
+ARM GAS  /tmp/ccwc5zJZ.s 			page 7
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 Task_CLI.cpp
+     /tmp/ccwc5zJZ.s:20     .text._Z41__static_initialization_and_destruction_0v:00000000 $t
+     /tmp/ccwc5zJZ.s:25     .text._Z41__static_initialization_and_destruction_0v:00000000 _Z41__static_initialization_and_destruction_0v
+     /tmp/ccwc5zJZ.s:54     .text._Z41__static_initialization_and_destruction_0v:00000010 $d
+     /tmp/ccwc5zJZ.s:186    .bss.cli_console:00000000 cli_console
+     /tmp/ccwc5zJZ.s:59     .rodata._Z8Task_CLIPv.str1.4:00000000 $d
+     /tmp/ccwc5zJZ.s:69     .text._Z8Task_CLIPv:00000000 $t
+     /tmp/ccwc5zJZ.s:75     .text._Z8Task_CLIPv:00000000 _Z8Task_CLIPv
+     /tmp/ccwc5zJZ.s:145    .text._Z8Task_CLIPv:00000044 $d
+     /tmp/ccwc5zJZ.s:155    .text._GLOBAL__sub_I_cli_console:00000000 $t
+     /tmp/ccwc5zJZ.s:160    .text._GLOBAL__sub_I_cli_console:00000000 _GLOBAL__sub_I_cli_console
+     /tmp/ccwc5zJZ.s:179    .init_array:00000000 $d
+     /tmp/ccwc5zJZ.s:183    .bss.cli_console:00000000 $d
+
+UNDEFINED SYMBOLS
+_ZN10CLI_Module4initEPKct
+_ZN10CLI_Module15bind_write_dataEP6Serial
+_ZN10CLI_Module18add_command_to_allEPKcS1_bPvPFvP11EmbeddedCliPcS2_E
+_ZN10CLI_Module9start_allEv
+uxTaskGetStackHighWaterMark
+printf_
+vTaskDelete
+sr_console
+_Z5resetP11EmbeddedCliPcPv

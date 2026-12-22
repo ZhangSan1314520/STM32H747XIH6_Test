@@ -21,6 +21,10 @@
 #include "xlink_define.h"
 // #include "xlink_util.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // ── 协议常量 ──
 #define XLINK_MSG_HEAD 0xFC                                  // 帧头标识
 #define XLINK_MSG_LEN_MAX (sizeof(xlink_msg_t))              // 一帧最大字节数
@@ -312,6 +316,10 @@ static inline xlink_write_func_t xlink_get_write_func(uint8_t chan)
     }
     return _xl_chan_write_func[chan];
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 
 

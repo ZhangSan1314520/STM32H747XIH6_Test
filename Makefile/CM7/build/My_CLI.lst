@@ -1,0 +1,166 @@
+ARM GAS  /tmp/ccRL3F6w.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"My_CLI.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/System/My_CLI.cpp"
+  19              		.section	.rodata._Z5resetP11EmbeddedCliPcPv.str1.4,"aMS",%progbits,1
+  20              		.align	2
+  21              	.LC0:
+  22 0000 E9A9B1E5 		.ascii	"\351\251\261\345\212\250\346\235\277\351\207\215\345"
+  22      8AA8E69D 
+  22      BFE9878D 
+  22      E5
+  23 000d 90AF0D0A 		.ascii	"\220\257\015\012\000"
+  23      00
+  24              		.section	.text._Z5resetP11EmbeddedCliPcPv,"ax",%progbits
+  25              		.align	1
+  26              		.global	_Z5resetP11EmbeddedCliPcPv
+  27              		.syntax unified
+  28              		.thumb
+  29              		.thumb_func
+  31              	_Z5resetP11EmbeddedCliPcPv:
+  32              	.LVL0:
+  33              	.LFB1123:
+   1:../../My_Top/System/My_CLI.cpp **** #include "My_CLI.hpp"
+   2:../../My_Top/System/My_CLI.cpp **** 
+   3:../../My_Top/System/My_CLI.cpp **** void reset(EmbeddedCli *cli, char *args, void *context) //驱动板重启
+   4:../../My_Top/System/My_CLI.cpp **** {
+  34              		.loc 1 4 1 view -0
+  35              		.cfi_startproc
+  36              		@ args = 0, pretend = 0, frame = 40
+  37              		@ frame_needed = 0, uses_anonymous_args = 0
+  38              		.loc 1 4 1 is_stmt 0 view .LVU1
+  39 0000 10B5     		push	{r4, lr}
+  40              	.LCFI0:
+  41              		.cfi_def_cfa_offset 8
+  42              		.cfi_offset 4, -8
+  43              		.cfi_offset 14, -4
+  44 0002 8AB0     		sub	sp, sp, #40
+  45              	.LCFI1:
+  46              		.cfi_def_cfa_offset 48
+  47 0004 0C46     		mov	r4, r1
+   5:../../My_Top/System/My_CLI.cpp ****     // 获取CLI实例
+   6:../../My_Top/System/My_CLI.cpp ****     CLI_Module *mc = CLI_Module::get_cli_module(cli);
+  48              		.loc 1 6 5 is_stmt 1 view .LVU2
+ARM GAS  /tmp/ccRL3F6w.s 			page 2
+
+
+  49              		.loc 1 6 48 is_stmt 0 view .LVU3
+  50 0006 FFF7FEFF 		bl	_ZN10CLI_Module14get_cli_moduleEP11EmbeddedCli
+  51              	.LVL1:
+   7:../../My_Top/System/My_CLI.cpp ****     if (mc == NULL) return;
+  52              		.loc 1 7 5 is_stmt 1 view .LVU4
+  53 000a 58B1     		cbz	r0, .L1
+   8:../../My_Top/System/My_CLI.cpp **** 
+   9:../../My_Top/System/My_CLI.cpp ****     // 解析参数
+  10:../../My_Top/System/My_CLI.cpp ****     const char *arg_list[CLI_MODULE_MAX_ARGS_NUM]; //数据存放区 超限只保存前CLI_MODULE_M
+  54              		.loc 1 10 5 view .LVU5
+  11:../../My_Top/System/My_CLI.cpp ****     int argc = CLI_Module::init_arg_list(arg_list, args);
+  55              		.loc 1 11 5 view .LVU6
+  56              		.loc 1 11 41 is_stmt 0 view .LVU7
+  57 000c 2146     		mov	r1, r4
+  58 000e 6846     		mov	r0, sp
+  59              	.LVL2:
+  60              		.loc 1 11 41 view .LVU8
+  61 0010 FFF7FEFF 		bl	_ZN10CLI_Module13init_arg_listEPPKcS1_
+  62              	.LVL3:
+  12:../../My_Top/System/My_CLI.cpp ****     (void)argc;
+  63              		.loc 1 12 5 is_stmt 1 view .LVU9
+  13:../../My_Top/System/My_CLI.cpp ****     printf("驱动板重启\r\n");
+  64              		.loc 1 13 5 view .LVU10
+  65              		.loc 1 13 11 is_stmt 0 view .LVU11
+  66 0014 0448     		ldr	r0, .L5
+  67 0016 FFF7FEFF 		bl	printf_
+  68              	.LVL4:
+  14:../../My_Top/System/My_CLI.cpp ****     vTaskDelay(pdMS_TO_TICKS(100));
+  69              		.loc 1 14 5 is_stmt 1 view .LVU12
+  70              		.loc 1 14 15 is_stmt 0 view .LVU13
+  71 001a 6420     		movs	r0, #100
+  72 001c FFF7FEFF 		bl	vTaskDelay
+  73              	.LVL5:
+  15:../../My_Top/System/My_CLI.cpp ****     HAL_NVIC_SystemReset();//复位芯片
+  74              		.loc 1 15 5 is_stmt 1 view .LVU14
+  75              		.loc 1 15 25 is_stmt 0 view .LVU15
+  76 0020 FFF7FEFF 		bl	HAL_NVIC_SystemReset
+  77              	.LVL6:
+  78              	.L1:
+  16:../../My_Top/System/My_CLI.cpp ****     
+  17:../../My_Top/System/My_CLI.cpp **** 
+  18:../../My_Top/System/My_CLI.cpp **** }
+  79              		.loc 1 18 1 view .LVU16
+  80 0024 0AB0     		add	sp, sp, #40
+  81              	.LCFI2:
+  82              		.cfi_def_cfa_offset 8
+  83              		@ sp needed
+  84 0026 10BD     		pop	{r4, pc}
+  85              	.LVL7:
+  86              	.L6:
+  87              		.loc 1 18 1 view .LVU17
+  88              		.align	2
+  89              	.L5:
+  90 0028 00000000 		.word	.LC0
+  91              		.cfi_endproc
+  92              	.LFE1123:
+  94              		.text
+ARM GAS  /tmp/ccRL3F6w.s 			page 3
+
+
+  95              	.Letext0:
+  96              		.file 2 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
+  97              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+  98              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+  99              		.file 5 "../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+ 100              		.file 6 "../../Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ 101              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cstdlib"
+ 102              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 103              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 104              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 105              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 106              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+d
+ 107              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 108              		.file 14 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/stdlib.h"
+ 109              		.file 15 "../../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h"
+ 110              		.file 16 "../../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h"
+ 111              		.file 17 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 112              		.file 18 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 113              		.file 19 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 114              		.file 20 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 115              		.file 21 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 116              		.file 22 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
+ 117              		.file 23 "../../Lib/serial/serial.hpp"
+ 118              		.file 24 "../../Lib/embedded-cli/embedded_cli.h"
+ 119              		.file 25 "../../My_Top/Modules/CLI_Module.hpp"
+ 120              		.file 26 "../../Lib/serial/printf.h"
+ 121              		.file 27 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h"
+ARM GAS  /tmp/ccRL3F6w.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 My_CLI.cpp
+     /tmp/ccRL3F6w.s:20     .rodata._Z5resetP11EmbeddedCliPcPv.str1.4:00000000 $d
+     /tmp/ccRL3F6w.s:25     .text._Z5resetP11EmbeddedCliPcPv:00000000 $t
+     /tmp/ccRL3F6w.s:31     .text._Z5resetP11EmbeddedCliPcPv:00000000 _Z5resetP11EmbeddedCliPcPv
+     /tmp/ccRL3F6w.s:90     .text._Z5resetP11EmbeddedCliPcPv:00000028 $d
+
+UNDEFINED SYMBOLS
+_ZN10CLI_Module14get_cli_moduleEP11EmbeddedCli
+_ZN10CLI_Module13init_arg_listEPPKcS1_
+printf_
+vTaskDelay
+HAL_NVIC_SystemReset

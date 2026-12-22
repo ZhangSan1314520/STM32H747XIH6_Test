@@ -1,0 +1,857 @@
+ARM GAS  /tmp/ccj4w4g3.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"MC_Serial.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../My_Top/MC/MC_Serial.cpp"
+  19              		.section	.text._ZL18handle_console_msgP12__DataPack_tP6SerialPv,"ax",%progbits
+  20              		.align	1
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	_ZL18handle_console_msgP12__DataPack_tP6SerialPv:
+  26              	.LVL0:
+  27              	.LFB1127:
+   1:../../My_Top/MC/MC_Serial.cpp **** // #include "MotorController.hpp"
+   2:../../My_Top/MC/MC_Serial.cpp **** #include "MC_Serial.hpp"
+   3:../../My_Top/MC/MC_Serial.cpp **** 
+   4:../../My_Top/MC/MC_Serial.cpp **** RAM_D1_BUF static uint8_t print_buf[SERIAL_PRINT_SIZE];
+   5:../../My_Top/MC/MC_Serial.cpp **** 
+   6:../../My_Top/MC/MC_Serial.cpp **** Serial sr_logger;
+   7:../../My_Top/MC/MC_Serial.cpp **** Serial sr_console;
+   8:../../My_Top/MC/MC_Serial.cpp **** 
+   9:../../My_Top/MC/MC_Serial.cpp **** static void handle_console_msg(DataPack_t *pack, Serial *serial, void *args);
+  10:../../My_Top/MC/MC_Serial.cpp **** 
+  11:../../My_Top/MC/MC_Serial.cpp **** 
+  12:../../My_Top/MC/MC_Serial.cpp **** void MC_Serial::init(void)
+  13:../../My_Top/MC/MC_Serial.cpp **** {
+  14:../../My_Top/MC/MC_Serial.cpp **** 
+  15:../../My_Top/MC/MC_Serial.cpp ****     /* 控制台打印串口初始化 */
+  16:../../My_Top/MC/MC_Serial.cpp ****     sr_console.init_with_default("console", CLI_huart);
+  17:../../My_Top/MC/MC_Serial.cpp ****     sr_console.register_rx_msg_handler(handle_console_msg, NULL);
+  18:../../My_Top/MC/MC_Serial.cpp **** }
+  19:../../My_Top/MC/MC_Serial.cpp **** 
+  20:../../My_Top/MC/MC_Serial.cpp **** extern "C" int printf_(const char *format, ...) // 替代标准printf，将格式化输出重定向
+  21:../../My_Top/MC/MC_Serial.cpp **** {
+  22:../../My_Top/MC/MC_Serial.cpp ****     va_list args;
+  23:../../My_Top/MC/MC_Serial.cpp ****     va_start(args, format);
+  24:../../My_Top/MC/MC_Serial.cpp ****     int len = vsnprintf((char *)print_buf, SERIAL_PRINT_SIZE, format, args);
+  25:../../My_Top/MC/MC_Serial.cpp ****     va_end(args);
+  26:../../My_Top/MC/MC_Serial.cpp **** 
+  27:../../My_Top/MC/MC_Serial.cpp ****     bool status;
+  28:../../My_Top/MC/MC_Serial.cpp ****     for (uint8_t i = 0; i < 100; i++)
+  29:../../My_Top/MC/MC_Serial.cpp ****     {
+  30:../../My_Top/MC/MC_Serial.cpp ****         status = sr_console.send_data(print_buf, len);
+  31:../../My_Top/MC/MC_Serial.cpp ****         if (status)
+ARM GAS  /tmp/ccj4w4g3.s 			page 2
+
+
+  32:../../My_Top/MC/MC_Serial.cpp ****             break;
+  33:../../My_Top/MC/MC_Serial.cpp ****         vTaskDelay(pdMS_TO_TICKS(1));
+  34:../../My_Top/MC/MC_Serial.cpp ****     }
+  35:../../My_Top/MC/MC_Serial.cpp ****     if (!status)
+  36:../../My_Top/MC/MC_Serial.cpp ****         len = -1;
+  37:../../My_Top/MC/MC_Serial.cpp **** 
+  38:../../My_Top/MC/MC_Serial.cpp ****     return len;
+  39:../../My_Top/MC/MC_Serial.cpp **** }
+  40:../../My_Top/MC/MC_Serial.cpp **** 
+  41:../../My_Top/MC/MC_Serial.cpp **** extern "C" int println(const char *format, ...) // 替代标准printf，将格式化输出重定向
+  42:../../My_Top/MC/MC_Serial.cpp **** {
+  43:../../My_Top/MC/MC_Serial.cpp ****     va_list args;
+  44:../../My_Top/MC/MC_Serial.cpp ****     va_start(args, format);
+  45:../../My_Top/MC/MC_Serial.cpp ****     int len = vsnprintf((char *)print_buf, SERIAL_PRINT_SIZE, format, args);
+  46:../../My_Top/MC/MC_Serial.cpp ****     va_end(args);
+  47:../../My_Top/MC/MC_Serial.cpp **** 
+  48:../../My_Top/MC/MC_Serial.cpp ****     bool status;
+  49:../../My_Top/MC/MC_Serial.cpp ****     for (uint8_t i = 0; i < 100; i++)
+  50:../../My_Top/MC/MC_Serial.cpp ****     {
+  51:../../My_Top/MC/MC_Serial.cpp ****         status = sr_console.send_data(print_buf, len);
+  52:../../My_Top/MC/MC_Serial.cpp ****         if (status)
+  53:../../My_Top/MC/MC_Serial.cpp ****             break;
+  54:../../My_Top/MC/MC_Serial.cpp ****         vTaskDelay(pdMS_TO_TICKS(1));
+  55:../../My_Top/MC/MC_Serial.cpp ****     }
+  56:../../My_Top/MC/MC_Serial.cpp ****     status &= sr_console.send_data((uint8_t *)"\r\n", 2);
+  57:../../My_Top/MC/MC_Serial.cpp ****     len += 2;
+  58:../../My_Top/MC/MC_Serial.cpp ****     if (!status)
+  59:../../My_Top/MC/MC_Serial.cpp ****         len = -1;
+  60:../../My_Top/MC/MC_Serial.cpp **** 
+  61:../../My_Top/MC/MC_Serial.cpp ****     return len;
+  62:../../My_Top/MC/MC_Serial.cpp **** }
+  63:../../My_Top/MC/MC_Serial.cpp **** 
+  64:../../My_Top/MC/MC_Serial.cpp **** static void handle_console_msg(DataPack_t *pack, Serial *serial, void *args) // 用于实现交互�
+  65:../../My_Top/MC/MC_Serial.cpp **** {
+  28              		.loc 1 65 1 view -0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		.loc 1 65 1 is_stmt 0 view .LVU1
+  33 0000 10B5     		push	{r4, lr}
+  34              	.LCFI0:
+  35              		.cfi_def_cfa_offset 8
+  36              		.cfi_offset 4, -8
+  37              		.cfi_offset 14, -4
+  38 0002 0446     		mov	r4, r0
+  66:../../My_Top/MC/MC_Serial.cpp ****     CLI_Module *mcli = CLI_Module::get_cli_module(&sr_console);
+  39              		.loc 1 66 5 is_stmt 1 view .LVU2
+  40              		.loc 1 66 50 is_stmt 0 view .LVU3
+  41 0004 0448     		ldr	r0, .L4
+  42              	.LVL1:
+  43              		.loc 1 66 50 view .LVU4
+  44 0006 FFF7FEFF 		bl	_ZN10CLI_Module14get_cli_moduleEP6Serial
+  45              	.LVL2:
+  67:../../My_Top/MC/MC_Serial.cpp **** 
+  68:../../My_Top/MC/MC_Serial.cpp ****     if (mcli == NULL)
+  46              		.loc 1 68 5 is_stmt 1 view .LVU5
+  47 000a 18B1     		cbz	r0, .L1
+ARM GAS  /tmp/ccj4w4g3.s 			page 3
+
+
+  69:../../My_Top/MC/MC_Serial.cpp ****         return;
+  70:../../My_Top/MC/MC_Serial.cpp **** 
+  71:../../My_Top/MC/MC_Serial.cpp ****     mcli->receive_data(pack->pData, pack->size);
+  48              		.loc 1 71 5 view .LVU6
+  49              		.loc 1 71 23 is_stmt 0 view .LVU7
+  50 000c A288     		ldrh	r2, [r4, #4]
+  51 000e 2168     		ldr	r1, [r4]
+  52 0010 FFF7FEFF 		bl	_ZN10CLI_Module12receive_dataEPht
+  53              	.LVL3:
+  54              	.L1:
+  72:../../My_Top/MC/MC_Serial.cpp **** }
+  55              		.loc 1 72 1 view .LVU8
+  56 0014 10BD     		pop	{r4, pc}
+  57              	.LVL4:
+  58              	.L5:
+  59              		.loc 1 72 1 view .LVU9
+  60 0016 00BF     		.align	2
+  61              	.L4:
+  62 0018 00000000 		.word	sr_console
+  63              		.cfi_endproc
+  64              	.LFE1127:
+  66              		.section	.text._ZN6SerialC2Ev,"axG",%progbits,_ZN6SerialC5Ev,comdat
+  67              		.align	1
+  68              		.weak	_ZN6SerialC2Ev
+  69              		.syntax unified
+  70              		.thumb
+  71              		.thumb_func
+  73              	_ZN6SerialC2Ev:
+  74              	.LVL5:
+  75              	.LFB1122:
+  76              		.file 2 "../../Lib/serial/serial.hpp"
+   1:../../Lib/serial/serial.hpp **** #pragma once
+   2:../../Lib/serial/serial.hpp **** 
+   3:../../Lib/serial/serial.hpp **** #include <stdint.h>
+   4:../../Lib/serial/serial.hpp **** #include <stdarg.h>
+   5:../../Lib/serial/serial.hpp **** 
+   6:../../Lib/serial/serial.hpp **** #include "usart.h"
+   7:../../Lib/serial/serial.hpp **** #if (USE_HAL_UART_REGISTER_CALLBACKS != 1)
+   8:../../Lib/serial/serial.hpp **** #error "请在STM32CubeMX中开启UART的回调函数功能"
+   9:../../Lib/serial/serial.hpp **** #endif
+  10:../../Lib/serial/serial.hpp **** 
+  11:../../Lib/serial/serial.hpp **** #include "cmsis_os2.h"
+  12:../../Lib/serial/serial.hpp **** #include "FreeRTOS.h"
+  13:../../Lib/serial/serial.hpp **** #include "queue.h"
+  14:../../Lib/serial/serial.hpp **** #include "semphr.h"
+  15:../../Lib/serial/serial.hpp **** 
+  16:../../Lib/serial/serial.hpp **** #define SERIAL_NAME_SIZE 16
+  17:../../Lib/serial/serial.hpp **** #define SERIAL_MAX_COUNT 8
+  18:../../Lib/serial/serial.hpp **** #define SERIAL_PRINT_SIZE 200
+  19:../../Lib/serial/serial.hpp **** #define SERIAL_DMA_BUF_SIZE 1024  // DMA 收发缓冲区大小（需 >= rx/tx_buf_size）
+  20:../../Lib/serial/serial.hpp **** 
+  21:../../Lib/serial/serial.hpp **** typedef struct __DataPack_t
+  22:../../Lib/serial/serial.hpp **** {
+  23:../../Lib/serial/serial.hpp ****     uint8_t *pData; // 数据包首地址
+  24:../../Lib/serial/serial.hpp ****     uint16_t size;  // 数据包大小
+  25:../../Lib/serial/serial.hpp ****     uint32_t tick;  // 时间戳
+  26:../../Lib/serial/serial.hpp **** } DataPack_t;
+ARM GAS  /tmp/ccj4w4g3.s 			page 4
+
+
+  27:../../Lib/serial/serial.hpp **** 
+  28:../../Lib/serial/serial.hpp **** typedef struct __BufferHandle_t
+  29:../../Lib/serial/serial.hpp **** {
+  30:../../Lib/serial/serial.hpp ****     uint8_t *pBuffer; // 数据缓冲区首地址
+  31:../../Lib/serial/serial.hpp ****     uint16_t size;    // 数据缓冲区最大长度
+  32:../../Lib/serial/serial.hpp ****     uint8_t status;   // 数据缓冲区状态
+  33:../../Lib/serial/serial.hpp ****     uint8_t *pData;   // 已有数据首指针
+  34:../../Lib/serial/serial.hpp ****     uint16_t index;   // 已有数据尾指针索引
+  35:../../Lib/serial/serial.hpp **** } BufferHandle_t;
+  36:../../Lib/serial/serial.hpp **** 
+  37:../../Lib/serial/serial.hpp **** enum class Serial_Mode : uint8_t
+  38:../../Lib/serial/serial.hpp **** {
+  39:../../Lib/serial/serial.hpp ****     None,
+  40:../../Lib/serial/serial.hpp ****     IT,
+  41:../../Lib/serial/serial.hpp ****     DMA
+  42:../../Lib/serial/serial.hpp **** };
+  43:../../Lib/serial/serial.hpp **** 
+  44:../../Lib/serial/serial.hpp **** enum class Serial_Error : uint8_t
+  45:../../Lib/serial/serial.hpp **** {
+  46:../../Lib/serial/serial.hpp ****     None,
+  47:../../Lib/serial/serial.hpp ****     Init_Error,
+  48:../../Lib/serial/serial.hpp ****     Start_Error,
+  49:../../Lib/serial/serial.hpp ****     RX_Error,
+  50:../../Lib/serial/serial.hpp ****     TX_Error
+  51:../../Lib/serial/serial.hpp **** };
+  52:../../Lib/serial/serial.hpp **** 
+  53:../../Lib/serial/serial.hpp **** 
+  54:../../Lib/serial/serial.hpp **** typedef struct
+  55:../../Lib/serial/serial.hpp **** {
+  56:../../Lib/serial/serial.hpp ****     Serial_Mode rx_mode;   // 接收模式（IT、DMA）
+  57:../../Lib/serial/serial.hpp ****     Serial_Mode tx_mode;   // 发送模式（IT、DMA）
+  58:../../Lib/serial/serial.hpp ****     uint16_t rx_buf_size;  // 接收缓冲区大小
+  59:../../Lib/serial/serial.hpp ****     uint16_t tx_buf_size;  // 发送缓冲区大小
+  60:../../Lib/serial/serial.hpp ****     uint16_t rx_pack_size; // 接收数据包大小
+  61:../../Lib/serial/serial.hpp ****     uint16_t tx_pack_size; // 发送数据包大小
+  62:../../Lib/serial/serial.hpp ****     uint16_t rx_queue_len; // 接收队列长度
+  63:../../Lib/serial/serial.hpp ****     uint16_t tx_queue_len; // 发送队列长度
+  64:../../Lib/serial/serial.hpp **** } Serial_Config;
+  65:../../Lib/serial/serial.hpp **** 
+  66:../../Lib/serial/serial.hpp **** typedef struct
+  67:../../Lib/serial/serial.hpp **** {
+  68:../../Lib/serial/serial.hpp ****     uint16_t error_cnt;          // 串口错误计数
+  69:../../Lib/serial/serial.hpp ****     uint32_t rx_total_size;      // 总接收字节数
+  70:../../Lib/serial/serial.hpp ****     uint32_t tx_total_size;      // 总发送字节数
+  71:../../Lib/serial/serial.hpp ****     uint16_t rx_to_process_size; // 待处理接收字节数
+  72:../../Lib/serial/serial.hpp ****     uint16_t tx_to_process_size; // 待处理发送字节数
+  73:../../Lib/serial/serial.hpp **** } Serial_Info;
+  74:../../Lib/serial/serial.hpp **** 
+  75:../../Lib/serial/serial.hpp **** class Serial;
+  76:../../Lib/serial/serial.hpp **** 
+  77:../../Lib/serial/serial.hpp **** typedef struct
+  78:../../Lib/serial/serial.hpp **** {
+  79:../../Lib/serial/serial.hpp ****     UART_HandleTypeDef *uart;
+  80:../../Lib/serial/serial.hpp ****     Serial *serial;
+  81:../../Lib/serial/serial.hpp **** } Serial_Map;
+  82:../../Lib/serial/serial.hpp **** 
+  83:../../Lib/serial/serial.hpp **** typedef void (*Serial_RX_Msg_Handler)(DataPack_t *pack, Serial *serial, void *args);
+ARM GAS  /tmp/ccj4w4g3.s 			page 5
+
+
+  84:../../Lib/serial/serial.hpp **** 
+  85:../../Lib/serial/serial.hpp **** class Serial
+  77              		.loc 2 85 7 is_stmt 1 view -0
+  78              		.cfi_startproc
+  79              		@ args = 0, pretend = 0, frame = 0
+  80              		@ frame_needed = 0, uses_anonymous_args = 0
+  81              		@ link register save eliminated.
+  82              	.LBB2:
+  83              		.loc 2 85 7 is_stmt 0 view .LVU11
+  84 0000 0023     		movs	r3, #0
+  85 0002 0360     		str	r3, [r0]
+  86 0004 4360     		str	r3, [r0, #4]
+  87 0006 8360     		str	r3, [r0, #8]
+  88 0008 C360     		str	r3, [r0, #12]
+  89 000a 0374     		strb	r3, [r0, #16]
+  90 000c 4374     		strb	r3, [r0, #17]
+  91 000e 8374     		strb	r3, [r0, #18]
+  92 0010 0365     		str	r3, [r0, #80]
+  93 0012 4365     		str	r3, [r0, #84]
+  94 0014 8365     		str	r3, [r0, #88]
+  95 0016 C365     		str	r3, [r0, #92]
+  96 0018 C0F85F30 		str	r3, [r0, #95]	@ unaligned
+  97 001c C0F86330 		str	r3, [r0, #99]	@ unaligned
+  98 0020 C0F86730 		str	r3, [r0, #103]	@ unaligned
+  99 0024 C0F86B30 		str	r3, [r0, #107]	@ unaligned
+ 100 0028 C0F86F30 		str	r3, [r0, #111]	@ unaligned
+ 101 002c C0F87230 		str	r3, [r0, #114]	@ unaligned
+ 102 0030 C0F89830 		str	r3, [r0, #152]
+ 103 0034 C0F89C30 		str	r3, [r0, #156]
+ 104              	.LBE2:
+ 105 0038 7047     		bx	lr
+ 106              		.cfi_endproc
+ 107              	.LFE1122:
+ 109              		.weak	_ZN6SerialC1Ev
+ 110              		.thumb_set _ZN6SerialC1Ev,_ZN6SerialC2Ev
+ 111              		.section	.text._Z41__static_initialization_and_destruction_0v,"ax",%progbits
+ 112              		.align	1
+ 113              		.syntax unified
+ 114              		.thumb
+ 115              		.thumb_func
+ 117              	_Z41__static_initialization_and_destruction_0v:
+ 118              	.LFB1278:
+ 119              		.loc 1 72 1 is_stmt 1 view -0
+ 120              		.cfi_startproc
+ 121              		@ args = 0, pretend = 0, frame = 0
+ 122              		@ frame_needed = 0, uses_anonymous_args = 0
+ 123 0000 08B5     		push	{r3, lr}
+ 124              	.LCFI1:
+ 125              		.cfi_def_cfa_offset 8
+ 126              		.cfi_offset 3, -8
+ 127              		.cfi_offset 14, -4
+   6:../../My_Top/MC/MC_Serial.cpp **** Serial sr_console;
+ 128              		.loc 1 6 8 is_stmt 0 view .LVU13
+ 129 0002 0348     		ldr	r0, .L9
+ 130 0004 FFF7FEFF 		bl	_ZN6SerialC1Ev
+ 131              	.LVL6:
+   7:../../My_Top/MC/MC_Serial.cpp **** 
+ARM GAS  /tmp/ccj4w4g3.s 			page 6
+
+
+ 132              		.loc 1 7 8 view .LVU14
+ 133 0008 0248     		ldr	r0, .L9+4
+ 134 000a FFF7FEFF 		bl	_ZN6SerialC1Ev
+ 135              	.LVL7:
+ 136              		.loc 1 72 1 view .LVU15
+ 137 000e 08BD     		pop	{r3, pc}
+ 138              	.L10:
+ 139              		.align	2
+ 140              	.L9:
+ 141 0010 00000000 		.word	sr_logger
+ 142 0014 00000000 		.word	sr_console
+ 143              		.cfi_endproc
+ 144              	.LFE1278:
+ 146              		.section	.rodata._ZN9MC_Serial4initEv.str1.4,"aMS",%progbits,1
+ 147              		.align	2
+ 148              	.LC0:
+ 149 0000 636F6E73 		.ascii	"console\000"
+ 149      6F6C6500 
+ 150              		.section	.text._ZN9MC_Serial4initEv,"ax",%progbits
+ 151              		.align	1
+ 152              		.global	_ZN9MC_Serial4initEv
+ 153              		.syntax unified
+ 154              		.thumb
+ 155              		.thumb_func
+ 157              	_ZN9MC_Serial4initEv:
+ 158              	.LFB1124:
+  13:../../My_Top/MC/MC_Serial.cpp **** 
+ 159              		.loc 1 13 1 is_stmt 1 view -0
+ 160              		.cfi_startproc
+ 161              		@ args = 0, pretend = 0, frame = 0
+ 162              		@ frame_needed = 0, uses_anonymous_args = 0
+ 163 0000 10B5     		push	{r4, lr}
+ 164              	.LCFI2:
+ 165              		.cfi_def_cfa_offset 8
+ 166              		.cfi_offset 4, -8
+ 167              		.cfi_offset 14, -4
+  16:../../My_Top/MC/MC_Serial.cpp ****     sr_console.register_rx_msg_handler(handle_console_msg, NULL);
+ 168              		.loc 1 16 5 view .LVU17
+  16:../../My_Top/MC/MC_Serial.cpp ****     sr_console.register_rx_msg_handler(handle_console_msg, NULL);
+ 169              		.loc 1 16 33 is_stmt 0 view .LVU18
+ 170 0002 064C     		ldr	r4, .L13
+ 171 0004 064A     		ldr	r2, .L13+4
+ 172 0006 0749     		ldr	r1, .L13+8
+ 173 0008 2046     		mov	r0, r4
+ 174 000a FFF7FEFF 		bl	_ZN6Serial17init_with_defaultEPKcP20__UART_HandleTypeDef
+ 175              	.LVL8:
+  17:../../My_Top/MC/MC_Serial.cpp **** }
+ 176              		.loc 1 17 5 is_stmt 1 view .LVU19
+  17:../../My_Top/MC/MC_Serial.cpp **** }
+ 177              		.loc 1 17 39 is_stmt 0 view .LVU20
+ 178 000e 0022     		movs	r2, #0
+ 179 0010 0549     		ldr	r1, .L13+12
+ 180 0012 2046     		mov	r0, r4
+ 181 0014 FFF7FEFF 		bl	_ZN6Serial23register_rx_msg_handlerEPFvP12__DataPack_tPS_PvES3_
+ 182              	.LVL9:
+  18:../../My_Top/MC/MC_Serial.cpp **** 
+ 183              		.loc 1 18 1 view .LVU21
+ARM GAS  /tmp/ccj4w4g3.s 			page 7
+
+
+ 184 0018 10BD     		pop	{r4, pc}
+ 185              	.L14:
+ 186 001a 00BF     		.align	2
+ 187              	.L13:
+ 188 001c 00000000 		.word	sr_console
+ 189 0020 00000000 		.word	huart1
+ 190 0024 00000000 		.word	.LC0
+ 191 0028 00000000 		.word	_ZL18handle_console_msgP12__DataPack_tP6SerialPv
+ 192              		.cfi_endproc
+ 193              	.LFE1124:
+ 195              		.section	.text.printf_,"ax",%progbits
+ 196              		.align	1
+ 197              		.global	printf_
+ 198              		.syntax unified
+ 199              		.thumb
+ 200              		.thumb_func
+ 202              	printf_:
+ 203              	.LVL10:
+ 204              	.LFB1125:
+  21:../../My_Top/MC/MC_Serial.cpp ****     va_list args;
+ 205              		.loc 1 21 1 is_stmt 1 view -0
+ 206              		.cfi_startproc
+ 207              		@ args = 4, pretend = 16, frame = 8
+ 208              		@ frame_needed = 0, uses_anonymous_args = 1
+  21:../../My_Top/MC/MC_Serial.cpp ****     va_list args;
+ 209              		.loc 1 21 1 is_stmt 0 view .LVU23
+ 210 0000 0FB4     		push	{r0, r1, r2, r3}
+ 211              	.LCFI3:
+ 212              		.cfi_def_cfa_offset 16
+ 213              		.cfi_offset 0, -16
+ 214              		.cfi_offset 1, -12
+ 215              		.cfi_offset 2, -8
+ 216              		.cfi_offset 3, -4
+ 217 0002 70B5     		push	{r4, r5, r6, lr}
+ 218              	.LCFI4:
+ 219              		.cfi_def_cfa_offset 32
+ 220              		.cfi_offset 4, -32
+ 221              		.cfi_offset 5, -28
+ 222              		.cfi_offset 6, -24
+ 223              		.cfi_offset 14, -20
+ 224 0004 82B0     		sub	sp, sp, #8
+ 225              	.LCFI5:
+ 226              		.cfi_def_cfa_offset 40
+ 227 0006 06AB     		add	r3, sp, #24
+ 228 0008 53F8042B 		ldr	r2, [r3], #4
+ 229 000c 0026     		movs	r6, #0
+  22:../../My_Top/MC/MC_Serial.cpp ****     va_start(args, format);
+ 230              		.loc 1 22 5 is_stmt 1 view .LVU24
+  23:../../My_Top/MC/MC_Serial.cpp ****     int len = vsnprintf((char *)print_buf, SERIAL_PRINT_SIZE, format, args);
+ 231              		.loc 1 23 5 view .LVU25
+ 232 000e 0193     		str	r3, [sp, #4]
+  24:../../My_Top/MC/MC_Serial.cpp ****     va_end(args);
+ 233              		.loc 1 24 5 view .LVU26
+  24:../../My_Top/MC/MC_Serial.cpp ****     va_end(args);
+ 234              		.loc 1 24 24 is_stmt 0 view .LVU27
+ 235 0010 C821     		movs	r1, #200
+ 236 0012 0F48     		ldr	r0, .L23
+ARM GAS  /tmp/ccj4w4g3.s 			page 8
+
+
+ 237 0014 FFF7FEFF 		bl	vsnprintf_
+ 238              	.LVL11:
+ 239 0018 0546     		mov	r5, r0
+ 240              	.LVL12:
+  25:../../My_Top/MC/MC_Serial.cpp **** 
+ 241              		.loc 1 25 5 is_stmt 1 view .LVU28
+  27:../../My_Top/MC/MC_Serial.cpp ****     for (uint8_t i = 0; i < 100; i++)
+ 242              		.loc 1 27 5 view .LVU29
+  28:../../My_Top/MC/MC_Serial.cpp ****     {
+ 243              		.loc 1 28 5 view .LVU30
+ 244              	.LBB3:
+  28:../../My_Top/MC/MC_Serial.cpp ****     {
+ 245              		.loc 1 28 18 is_stmt 0 view .LVU31
+ 246 001a 3446     		mov	r4, r6
+ 247              	.LVL13:
+ 248              	.L16:
+  28:../../My_Top/MC/MC_Serial.cpp ****     {
+ 249              		.loc 1 28 27 is_stmt 1 discriminator 1 view .LVU32
+ 250 001c 632C     		cmp	r4, #99
+ 251 001e 0DD8     		bhi	.L17
+  30:../../My_Top/MC/MC_Serial.cpp ****         if (status)
+ 252              		.loc 1 30 9 view .LVU33
+  30:../../My_Top/MC/MC_Serial.cpp ****         if (status)
+ 253              		.loc 1 30 38 is_stmt 0 view .LVU34
+ 254 0020 0023     		movs	r3, #0
+ 255 0022 AAB2     		uxth	r2, r5
+ 256 0024 0A49     		ldr	r1, .L23
+ 257 0026 0B48     		ldr	r0, .L23+4
+ 258 0028 FFF7FEFF 		bl	_ZN6Serial9send_dataEPhtm
+ 259              	.LVL14:
+  31:../../My_Top/MC/MC_Serial.cpp ****             break;
+ 260              		.loc 1 31 9 is_stmt 1 view .LVU35
+ 261 002c 0646     		mov	r6, r0
+ 262 002e 28B9     		cbnz	r0, .L17
+  33:../../My_Top/MC/MC_Serial.cpp ****     }
+ 263              		.loc 1 33 9 view .LVU36
+  33:../../My_Top/MC/MC_Serial.cpp ****     }
+ 264              		.loc 1 33 19 is_stmt 0 view .LVU37
+ 265 0030 0120     		movs	r0, #1
+ 266              	.LVL15:
+  33:../../My_Top/MC/MC_Serial.cpp ****     }
+ 267              		.loc 1 33 19 view .LVU38
+ 268 0032 FFF7FEFF 		bl	vTaskDelay
+ 269              	.LVL16:
+  28:../../My_Top/MC/MC_Serial.cpp ****     {
+ 270              		.loc 1 28 5 is_stmt 1 discriminator 2 view .LVU39
+ 271 0036 0134     		adds	r4, r4, #1
+ 272              	.LVL17:
+  28:../../My_Top/MC/MC_Serial.cpp ****     {
+ 273              		.loc 1 28 5 is_stmt 0 discriminator 2 view .LVU40
+ 274 0038 E4B2     		uxtb	r4, r4
+ 275              	.LVL18:
+  28:../../My_Top/MC/MC_Serial.cpp ****     {
+ 276              		.loc 1 28 5 discriminator 2 view .LVU41
+ 277 003a EFE7     		b	.L16
+ 278              	.LVL19:
+ 279              	.L17:
+ARM GAS  /tmp/ccj4w4g3.s 			page 9
+
+
+  28:../../My_Top/MC/MC_Serial.cpp ****     {
+ 280              		.loc 1 28 5 discriminator 2 view .LVU42
+ 281              	.LBE3:
+  35:../../My_Top/MC/MC_Serial.cpp ****         len = -1;
+ 282              		.loc 1 35 5 is_stmt 1 view .LVU43
+ 283 003c 2EB1     		cbz	r6, .L22
+ 284              	.LVL20:
+ 285              	.L15:
+  39:../../My_Top/MC/MC_Serial.cpp **** 
+ 286              		.loc 1 39 1 is_stmt 0 view .LVU44
+ 287 003e 2846     		mov	r0, r5
+ 288 0040 02B0     		add	sp, sp, #8
+ 289              	.LCFI6:
+ 290              		.cfi_remember_state
+ 291              		.cfi_def_cfa_offset 32
+ 292              		@ sp needed
+ 293 0042 BDE87040 		pop	{r4, r5, r6, lr}
+ 294              	.LCFI7:
+ 295              		.cfi_restore 14
+ 296              		.cfi_restore 6
+ 297              		.cfi_restore 5
+ 298              		.cfi_restore 4
+ 299              		.cfi_def_cfa_offset 16
+ 300              	.LVL21:
+  39:../../My_Top/MC/MC_Serial.cpp **** 
+ 301              		.loc 1 39 1 view .LVU45
+ 302 0046 04B0     		add	sp, sp, #16
+ 303              	.LCFI8:
+ 304              		.cfi_restore 3
+ 305              		.cfi_restore 2
+ 306              		.cfi_restore 1
+ 307              		.cfi_restore 0
+ 308              		.cfi_def_cfa_offset 0
+ 309 0048 7047     		bx	lr
+ 310              	.LVL22:
+ 311              	.L22:
+ 312              	.LCFI9:
+ 313              		.cfi_restore_state
+  36:../../My_Top/MC/MC_Serial.cpp **** 
+ 314              		.loc 1 36 13 view .LVU46
+ 315 004a 4FF0FF35 		mov	r5, #-1
+ 316              	.LVL23:
+  38:../../My_Top/MC/MC_Serial.cpp **** }
+ 317              		.loc 1 38 5 is_stmt 1 view .LVU47
+  38:../../My_Top/MC/MC_Serial.cpp **** }
+ 318              		.loc 1 38 12 is_stmt 0 view .LVU48
+ 319 004e F6E7     		b	.L15
+ 320              	.L24:
+ 321              		.align	2
+ 322              	.L23:
+ 323 0050 00000000 		.word	_ZL9print_buf
+ 324 0054 00000000 		.word	sr_console
+ 325              		.cfi_endproc
+ 326              	.LFE1125:
+ 328              		.section	.rodata.println.str1.4,"aMS",%progbits,1
+ 329              		.align	2
+ 330              	.LC1:
+ARM GAS  /tmp/ccj4w4g3.s 			page 10
+
+
+ 331 0000 0D0A00   		.ascii	"\015\012\000"
+ 332              		.section	.text.println,"ax",%progbits
+ 333              		.align	1
+ 334              		.global	println
+ 335              		.syntax unified
+ 336              		.thumb
+ 337              		.thumb_func
+ 339              	println:
+ 340              	.LVL24:
+ 341              	.LFB1126:
+  42:../../My_Top/MC/MC_Serial.cpp ****     va_list args;
+ 342              		.loc 1 42 1 is_stmt 1 view -0
+ 343              		.cfi_startproc
+ 344              		@ args = 4, pretend = 16, frame = 8
+ 345              		@ frame_needed = 0, uses_anonymous_args = 1
+  42:../../My_Top/MC/MC_Serial.cpp ****     va_list args;
+ 346              		.loc 1 42 1 is_stmt 0 view .LVU50
+ 347 0000 0FB4     		push	{r0, r1, r2, r3}
+ 348              	.LCFI10:
+ 349              		.cfi_def_cfa_offset 16
+ 350              		.cfi_offset 0, -16
+ 351              		.cfi_offset 1, -12
+ 352              		.cfi_offset 2, -8
+ 353              		.cfi_offset 3, -4
+ 354 0002 70B5     		push	{r4, r5, r6, lr}
+ 355              	.LCFI11:
+ 356              		.cfi_def_cfa_offset 32
+ 357              		.cfi_offset 4, -32
+ 358              		.cfi_offset 5, -28
+ 359              		.cfi_offset 6, -24
+ 360              		.cfi_offset 14, -20
+ 361 0004 82B0     		sub	sp, sp, #8
+ 362              	.LCFI12:
+ 363              		.cfi_def_cfa_offset 40
+ 364 0006 06AB     		add	r3, sp, #24
+ 365 0008 53F8042B 		ldr	r2, [r3], #4
+ 366 000c 0026     		movs	r6, #0
+  43:../../My_Top/MC/MC_Serial.cpp ****     va_start(args, format);
+ 367              		.loc 1 43 5 is_stmt 1 view .LVU51
+  44:../../My_Top/MC/MC_Serial.cpp ****     int len = vsnprintf((char *)print_buf, SERIAL_PRINT_SIZE, format, args);
+ 368              		.loc 1 44 5 view .LVU52
+ 369 000e 0193     		str	r3, [sp, #4]
+  45:../../My_Top/MC/MC_Serial.cpp ****     va_end(args);
+ 370              		.loc 1 45 5 view .LVU53
+  45:../../My_Top/MC/MC_Serial.cpp ****     va_end(args);
+ 371              		.loc 1 45 24 is_stmt 0 view .LVU54
+ 372 0010 C821     		movs	r1, #200
+ 373 0012 1348     		ldr	r0, .L32
+ 374 0014 FFF7FEFF 		bl	vsnprintf_
+ 375              	.LVL25:
+ 376 0018 0546     		mov	r5, r0
+ 377              	.LVL26:
+  46:../../My_Top/MC/MC_Serial.cpp **** 
+ 378              		.loc 1 46 5 is_stmt 1 view .LVU55
+  48:../../My_Top/MC/MC_Serial.cpp ****     for (uint8_t i = 0; i < 100; i++)
+ 379              		.loc 1 48 5 view .LVU56
+  49:../../My_Top/MC/MC_Serial.cpp ****     {
+ARM GAS  /tmp/ccj4w4g3.s 			page 11
+
+
+ 380              		.loc 1 49 5 view .LVU57
+ 381              	.LBB4:
+  49:../../My_Top/MC/MC_Serial.cpp ****     {
+ 382              		.loc 1 49 18 is_stmt 0 view .LVU58
+ 383 001a 3446     		mov	r4, r6
+ 384              	.LVL27:
+ 385              	.L26:
+  49:../../My_Top/MC/MC_Serial.cpp ****     {
+ 386              		.loc 1 49 27 is_stmt 1 discriminator 1 view .LVU59
+ 387 001c 632C     		cmp	r4, #99
+ 388 001e 0DD8     		bhi	.L27
+  51:../../My_Top/MC/MC_Serial.cpp ****         if (status)
+ 389              		.loc 1 51 9 view .LVU60
+  51:../../My_Top/MC/MC_Serial.cpp ****         if (status)
+ 390              		.loc 1 51 38 is_stmt 0 view .LVU61
+ 391 0020 0023     		movs	r3, #0
+ 392 0022 AAB2     		uxth	r2, r5
+ 393 0024 0E49     		ldr	r1, .L32
+ 394 0026 0F48     		ldr	r0, .L32+4
+ 395 0028 FFF7FEFF 		bl	_ZN6Serial9send_dataEPhtm
+ 396              	.LVL28:
+  52:../../My_Top/MC/MC_Serial.cpp ****             break;
+ 397              		.loc 1 52 9 is_stmt 1 view .LVU62
+ 398 002c 0646     		mov	r6, r0
+ 399 002e 28B9     		cbnz	r0, .L27
+  54:../../My_Top/MC/MC_Serial.cpp ****     }
+ 400              		.loc 1 54 9 view .LVU63
+  54:../../My_Top/MC/MC_Serial.cpp ****     }
+ 401              		.loc 1 54 19 is_stmt 0 view .LVU64
+ 402 0030 0120     		movs	r0, #1
+ 403              	.LVL29:
+  54:../../My_Top/MC/MC_Serial.cpp ****     }
+ 404              		.loc 1 54 19 view .LVU65
+ 405 0032 FFF7FEFF 		bl	vTaskDelay
+ 406              	.LVL30:
+  49:../../My_Top/MC/MC_Serial.cpp ****     {
+ 407              		.loc 1 49 5 is_stmt 1 discriminator 2 view .LVU66
+ 408 0036 0134     		adds	r4, r4, #1
+ 409              	.LVL31:
+  49:../../My_Top/MC/MC_Serial.cpp ****     {
+ 410              		.loc 1 49 5 is_stmt 0 discriminator 2 view .LVU67
+ 411 0038 E4B2     		uxtb	r4, r4
+ 412              	.LVL32:
+  49:../../My_Top/MC/MC_Serial.cpp ****     {
+ 413              		.loc 1 49 5 discriminator 2 view .LVU68
+ 414 003a EFE7     		b	.L26
+ 415              	.LVL33:
+ 416              	.L27:
+  49:../../My_Top/MC/MC_Serial.cpp ****     {
+ 417              		.loc 1 49 5 discriminator 2 view .LVU69
+ 418              	.LBE4:
+  56:../../My_Top/MC/MC_Serial.cpp ****     len += 2;
+ 419              		.loc 1 56 5 is_stmt 1 view .LVU70
+  56:../../My_Top/MC/MC_Serial.cpp ****     len += 2;
+ 420              		.loc 1 56 35 is_stmt 0 view .LVU71
+ 421 003c 0023     		movs	r3, #0
+ 422 003e 0222     		movs	r2, #2
+ARM GAS  /tmp/ccj4w4g3.s 			page 12
+
+
+ 423 0040 0949     		ldr	r1, .L32+8
+ 424 0042 0848     		ldr	r0, .L32+4
+ 425 0044 FFF7FEFF 		bl	_ZN6Serial9send_dataEPhtm
+ 426              	.LVL34:
+ 427 0048 0346     		mov	r3, r0
+ 428              	.LVL35:
+  57:../../My_Top/MC/MC_Serial.cpp ****     if (!status)
+ 429              		.loc 1 57 5 is_stmt 1 view .LVU72
+  57:../../My_Top/MC/MC_Serial.cpp ****     if (!status)
+ 430              		.loc 1 57 9 is_stmt 0 view .LVU73
+ 431 004a A81C     		adds	r0, r5, #2
+ 432              	.LVL36:
+  58:../../My_Top/MC/MC_Serial.cpp ****         len = -1;
+ 433              		.loc 1 58 5 is_stmt 1 view .LVU74
+ 434 004c 2EB1     		cbz	r6, .L30
+ 435 004e 23B1     		cbz	r3, .L30
+ 436              	.LVL37:
+ 437              	.L25:
+  62:../../My_Top/MC/MC_Serial.cpp **** 
+ 438              		.loc 1 62 1 is_stmt 0 view .LVU75
+ 439 0050 02B0     		add	sp, sp, #8
+ 440              	.LCFI13:
+ 441              		.cfi_remember_state
+ 442              		.cfi_def_cfa_offset 32
+ 443              		@ sp needed
+ 444 0052 BDE87040 		pop	{r4, r5, r6, lr}
+ 445              	.LCFI14:
+ 446              		.cfi_restore 14
+ 447              		.cfi_restore 6
+ 448              		.cfi_restore 5
+ 449              		.cfi_restore 4
+ 450              		.cfi_def_cfa_offset 16
+ 451              	.LVL38:
+  62:../../My_Top/MC/MC_Serial.cpp **** 
+ 452              		.loc 1 62 1 view .LVU76
+ 453 0056 04B0     		add	sp, sp, #16
+ 454              	.LCFI15:
+ 455              		.cfi_restore 3
+ 456              		.cfi_restore 2
+ 457              		.cfi_restore 1
+ 458              		.cfi_restore 0
+ 459              		.cfi_def_cfa_offset 0
+ 460 0058 7047     		bx	lr
+ 461              	.LVL39:
+ 462              	.L30:
+ 463              	.LCFI16:
+ 464              		.cfi_restore_state
+  59:../../My_Top/MC/MC_Serial.cpp **** 
+ 465              		.loc 1 59 13 view .LVU77
+ 466 005a 4FF0FF30 		mov	r0, #-1
+ 467              	.LVL40:
+  61:../../My_Top/MC/MC_Serial.cpp **** }
+ 468              		.loc 1 61 5 is_stmt 1 view .LVU78
+  61:../../My_Top/MC/MC_Serial.cpp **** }
+ 469              		.loc 1 61 12 is_stmt 0 view .LVU79
+ 470 005e F7E7     		b	.L25
+ 471              	.L33:
+ARM GAS  /tmp/ccj4w4g3.s 			page 13
+
+
+ 472              		.align	2
+ 473              	.L32:
+ 474 0060 00000000 		.word	_ZL9print_buf
+ 475 0064 00000000 		.word	sr_console
+ 476 0068 00000000 		.word	.LC1
+ 477              		.cfi_endproc
+ 478              	.LFE1126:
+ 480              		.section	.text._GLOBAL__sub_I_sr_logger,"ax",%progbits
+ 481              		.align	1
+ 482              		.syntax unified
+ 483              		.thumb
+ 484              		.thumb_func
+ 486              	_GLOBAL__sub_I_sr_logger:
+ 487              	.LFB1279:
+ 488              		.loc 1 72 1 is_stmt 1 view -0
+ 489              		.cfi_startproc
+ 490              		@ args = 0, pretend = 0, frame = 0
+ 491              		@ frame_needed = 0, uses_anonymous_args = 0
+ 492 0000 08B5     		push	{r3, lr}
+ 493              	.LCFI17:
+ 494              		.cfi_def_cfa_offset 8
+ 495              		.cfi_offset 3, -8
+ 496              		.cfi_offset 14, -4
+ 497              		.loc 1 72 1 is_stmt 0 view .LVU81
+ 498 0002 FFF7FEFF 		bl	_Z41__static_initialization_and_destruction_0v
+ 499              	.LVL41:
+ 500 0006 08BD     		pop	{r3, pc}
+ 501              		.cfi_endproc
+ 502              	.LFE1279:
+ 504              		.section	.init_array,"aw",%init_array
+ 505              		.align	2
+ 506 0000 00000000 		.word	_GLOBAL__sub_I_sr_logger(target1)
+ 507              		.global	sr_console
+ 508              		.section	.bss.sr_console,"aw",%nobits
+ 509              		.align	2
+ 512              	sr_console:
+ 513 0000 00000000 		.space	160
+ 513      00000000 
+ 513      00000000 
+ 513      00000000 
+ 513      00000000 
+ 514              		.global	sr_logger
+ 515              		.section	.bss.sr_logger,"aw",%nobits
+ 516              		.align	2
+ 519              	sr_logger:
+ 520 0000 00000000 		.space	160
+ 520      00000000 
+ 520      00000000 
+ 520      00000000 
+ 520      00000000 
+ 521              		.section	.RAM_D1,"aw"
+ 522              		.align	5
+ 525              	_ZL9print_buf:
+ 526 0000 00000000 		.space	200
+ 526      00000000 
+ 526      00000000 
+ 526      00000000 
+ARM GAS  /tmp/ccj4w4g3.s 			page 14
+
+
+ 526      00000000 
+ 527              		.text
+ 528              	.Letext0:
+ 529              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 530              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 531              		.file 5 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stdarg.h"
+ 532              		.file 6 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 533              		.file 7 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
+ 534              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 535              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 536              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 537              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 538              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+d
+ 539              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 540              		.file 14 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 541              		.file 15 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 542              		.file 16 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 543              		.file 17 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 544              		.file 18 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
+ 545              		.file 19 "../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+ 546              		.file 20 "../../Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ 547              		.file 21 "../../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h"
+ 548              		.file 22 "../../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h"
+ 549              		.file 23 "../../Lib/embedded-cli/embedded_cli.h"
+ 550              		.file 24 "../../My_Top/Modules/CLI_Module.hpp"
+ 551              		.file 25 "../../CM7/Core/Inc/usart.h"
+ 552              		.file 26 "../../My_Top/MC/MC_Serial.hpp"
+ 553              		.file 27 "../../Lib/serial/printf.h"
+ 554              		.file 28 "<built-in>"
+ARM GAS  /tmp/ccj4w4g3.s 			page 15
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 MC_Serial.cpp
+     /tmp/ccj4w4g3.s:20     .text._ZL18handle_console_msgP12__DataPack_tP6SerialPv:00000000 $t
+     /tmp/ccj4w4g3.s:25     .text._ZL18handle_console_msgP12__DataPack_tP6SerialPv:00000000 _ZL18handle_console_msgP12__DataPack_tP6SerialPv
+     /tmp/ccj4w4g3.s:62     .text._ZL18handle_console_msgP12__DataPack_tP6SerialPv:00000018 $d
+     /tmp/ccj4w4g3.s:512    .bss.sr_console:00000000 sr_console
+     /tmp/ccj4w4g3.s:67     .text._ZN6SerialC2Ev:00000000 $t
+     /tmp/ccj4w4g3.s:73     .text._ZN6SerialC2Ev:00000000 _ZN6SerialC2Ev
+     /tmp/ccj4w4g3.s:73     .text._ZN6SerialC2Ev:00000000 _ZN6SerialC1Ev
+     /tmp/ccj4w4g3.s:112    .text._Z41__static_initialization_and_destruction_0v:00000000 $t
+     /tmp/ccj4w4g3.s:117    .text._Z41__static_initialization_and_destruction_0v:00000000 _Z41__static_initialization_and_destruction_0v
+     /tmp/ccj4w4g3.s:141    .text._Z41__static_initialization_and_destruction_0v:00000010 $d
+     /tmp/ccj4w4g3.s:519    .bss.sr_logger:00000000 sr_logger
+     /tmp/ccj4w4g3.s:147    .rodata._ZN9MC_Serial4initEv.str1.4:00000000 $d
+     /tmp/ccj4w4g3.s:151    .text._ZN9MC_Serial4initEv:00000000 $t
+     /tmp/ccj4w4g3.s:157    .text._ZN9MC_Serial4initEv:00000000 _ZN9MC_Serial4initEv
+     /tmp/ccj4w4g3.s:188    .text._ZN9MC_Serial4initEv:0000001c $d
+     /tmp/ccj4w4g3.s:196    .text.printf_:00000000 $t
+     /tmp/ccj4w4g3.s:202    .text.printf_:00000000 printf_
+     /tmp/ccj4w4g3.s:323    .text.printf_:00000050 $d
+     /tmp/ccj4w4g3.s:525    .RAM_D1:00000000 _ZL9print_buf
+     /tmp/ccj4w4g3.s:329    .rodata.println.str1.4:00000000 $d
+     /tmp/ccj4w4g3.s:333    .text.println:00000000 $t
+     /tmp/ccj4w4g3.s:339    .text.println:00000000 println
+     /tmp/ccj4w4g3.s:474    .text.println:00000060 $d
+     /tmp/ccj4w4g3.s:481    .text._GLOBAL__sub_I_sr_logger:00000000 $t
+     /tmp/ccj4w4g3.s:486    .text._GLOBAL__sub_I_sr_logger:00000000 _GLOBAL__sub_I_sr_logger
+     /tmp/ccj4w4g3.s:505    .init_array:00000000 $d
+     /tmp/ccj4w4g3.s:509    .bss.sr_console:00000000 $d
+     /tmp/ccj4w4g3.s:516    .bss.sr_logger:00000000 $d
+     /tmp/ccj4w4g3.s:522    .RAM_D1:00000000 $d
+                           .group:00000000 _ZN6SerialC5Ev
+
+UNDEFINED SYMBOLS
+_ZN10CLI_Module14get_cli_moduleEP6Serial
+_ZN10CLI_Module12receive_dataEPht
+_ZN6Serial17init_with_defaultEPKcP20__UART_HandleTypeDef
+_ZN6Serial23register_rx_msg_handlerEPFvP12__DataPack_tPS_PvES3_
+huart1
+vsnprintf_
+_ZN6Serial9send_dataEPhtm
+vTaskDelay

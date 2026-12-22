@@ -20,6 +20,11 @@ Serial *Serial::sr_list[SERIAL_MAX_COUNT] = {
 };
 uint8_t Serial::sr_count = 0;  // 已注册的串口数量计数器
 
+// DMA 可访问的收发缓冲区池（AXI SRAM，DMA1/DMA2 才能读写；DTCM 访问不到）
+// 每个 Serial 实例独享一对，按 sr_count 索引分配
+static uint8_t s_rx_buf_pool[SERIAL_MAX_COUNT][SERIAL_DMA_BUF_SIZE] __attribute__((section(".RAM_D1"), used, aligned(32)));
+static uint8_t s_tx_buf_pool[SERIAL_MAX_COUNT][SERIAL_DMA_BUF_SIZE] __attribute__((section(".RAM_D1"), used, aligned(32)));
+
 // ============================================================
 // get_serial - 通过 UART 句柄查找对应的 Serial 实例
 // 参数：uart - 指向 UART_HandleTypeDef 的指针
@@ -188,29 +193,33 @@ bool Serial::generate_default_config(Serial_Config *config)
 // ============================================================
 // _init_buf - 初始化收发缓冲区
 // 返回：true 成功，false 失败（内存分配失败）
-// 说明：使用 FreeRTOS 的 pvPortMalloc 分配内存（从堆中分配）
+// 说明：从 RAM_D1 缓冲池分配（DMA 可访问），不使用堆分配
 // ============================================================
 bool Serial::_init_buf(void)
 {
-    // -------------------- 接收缓冲区 --------------------
-    // 为接收缓冲区分配内存，大小由配置决定
-    _rx_buf.pBuffer = (uint8_t *)pvPortMalloc(_config.rx_buf_size);
-    _rx_buf.pData = _rx_buf.pBuffer;  // 数据指针初始指向缓冲区开头
-    _rx_buf.size = _config.rx_buf_size;  // 保存缓冲区大小
-    _rx_buf.status = 0;                // 状态清零
-    _rx_buf.index = 0;                  // 读写索引清零
+    // -------------------- 大小检查 --------------------
+    if (_config.rx_buf_size > SERIAL_DMA_BUF_SIZE || _config.tx_buf_size > SERIAL_DMA_BUF_SIZE)
+        return false;
 
-    // -------------------- 发送缓冲区 --------------------
-    _tx_buf.pBuffer = (uint8_t *)pvPortMalloc(_config.tx_buf_size);
+    // -------------------- 分配 DMA 缓冲（从 RAM_D1 缓冲池取） --------------------
+    // sr_count 在 init() 中已经 ++，所以当前实例索引是 sr_count - 1
+    _buf_idx = (sr_count > 0) ? (sr_count - 1) : 0;
+    if (_buf_idx >= SERIAL_MAX_COUNT)
+        return false;
+
+    // -------------------- 接收缓冲区（DMA 可访问的 RAM_D1） --------------------
+    _rx_buf.pBuffer = s_rx_buf_pool[_buf_idx];
+    _rx_buf.pData = _rx_buf.pBuffer;
+    _rx_buf.size = _config.rx_buf_size;
+    _rx_buf.status = 0;
+    _rx_buf.index = 0;
+
+    // -------------------- 发送缓冲区（DMA 可访问的 RAM_D1） --------------------
+    _tx_buf.pBuffer = s_tx_buf_pool[_buf_idx];
     _tx_buf.pData = _tx_buf.pBuffer;
     _tx_buf.size = _config.tx_buf_size;
     _tx_buf.status = 0;
     _tx_buf.index = 0;
-
-    // -------------------- 内存分配检查 --------------------
-    // 如果任一分配失败，返回 false
-    if (_rx_buf.pBuffer == NULL || _tx_buf.pBuffer == NULL)
-        return false;
 
     return true;
 }

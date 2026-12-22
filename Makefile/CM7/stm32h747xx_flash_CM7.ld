@@ -40,6 +40,7 @@ MEMORY
 {
 FLASH (rx)      : ORIGIN = 0x08000000, LENGTH = 1024K
 RAM (xrw)      : ORIGIN = 0x20000000, LENGTH = 128K
+RAM_D1 (xrw)    : ORIGIN = 0x24000000, LENGTH = 512K
 ITCMRAM (xrw)      : ORIGIN = 0x00000000, LENGTH = 64K
 }
 /* Highest address of the user mode stack */
@@ -207,6 +208,15 @@ SECTIONS
   PROVIDE( __bss_start = __tbss_start );
   PROVIDE( __bss_size = __bss_end - __bss_start );
 
+
+  /* DMA 可访问的 AXI SRAM (D1 域)，运行时变量放这里 DMA 才能读 */
+  .RAM_D1 (NOLOAD) :
+  {
+    . = ALIGN(4);
+    *(.RAM_D1)
+    *(.RAM_D1*)
+    . = ALIGN(4);
+  } >RAM_D1
 
   /* User_heap_stack section, used to check that there is enough RAM left */
   ._user_heap_stack (NOLOAD) :
