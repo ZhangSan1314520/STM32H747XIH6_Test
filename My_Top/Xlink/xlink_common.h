@@ -19,7 +19,6 @@
 #include <string.h>
 
 #include "xlink_define.h"
-// #include "xlink_util.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -72,7 +71,6 @@ static inline uint8_t *_xlink_get_chan_buffer(uint8_t chan)
     }
     return _xl_rx_buffer[chan];
 }
-
 
 
 // ── 获取指定通道的状态结构体指针 ──
@@ -306,7 +304,6 @@ static inline bool xlink_register_write_func(uint8_t chan, xlink_write_func_t wr
 }
 
 
-
 // 获取指定通道已注册的发送函数
 static inline xlink_write_func_t xlink_get_write_func(uint8_t chan)
 {
@@ -320,10 +317,3 @@ static inline xlink_write_func_t xlink_get_write_func(uint8_t chan)
 #ifdef __cplusplus
 }
 #endif
-
-
-
-
-
-
-

@@ -18,8 +18,8 @@ void Task_DroneCAN(void *argument)
     vTaskDelay(pdMS_TO_TICKS(50));
     while (1)
     {
-        DroneCan_Send_Servo(duoji, duoji_len); //
-        DroneCan_Send_Heartbeat(); // 发送心跳包
+        // DroneCan_Send_Servo(duoji, duoji_len); //发送舵机位置命令
+        // DroneCan_Send_Heartbeat(); // 发送心跳包
         if (drone_servo.updated)
         {
             printf("舵机指令");
@@ -33,15 +33,15 @@ void Task_DroneCAN(void *argument)
 
         if (drone_heartbeat.updated)
         {
-            printf("%d %d  %d  %d  %d\r\n",
+            printf("心跳包: %ds %d  %d  %d  %d\r\n",
                 drone_heartbeat.uptime_sec   ,   // 飞控运行了多久
-                drone_heartbeat.health    ,   
-                drone_heartbeat.mode    ,
-                drone_heartbeat.vendor_status,
+                drone_heartbeat.health    ,   // 飞控健康状态
+                drone_heartbeat.mode    , // 飞控模式
+                drone_heartbeat.vendor_status, // 飞控厂商状态
                 drone_heartbeat.updated);
             drone_heartbeat.updated = false;
         }
-        vTaskDelay(pdMS_TO_TICKS(10));
+        vTaskDelay(pdMS_TO_TICKS(200));
     }
 }
 

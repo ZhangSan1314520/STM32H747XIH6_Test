@@ -38,7 +38,8 @@ extern "C" void MC_TaskStart(void)
     xTaskCreate(Task_CLI, "Task_CLI", 256, NULL, osPriorityNormal, &CLIHandle); //CLI任务
     xTaskCreate(Task_VofaTx,"VofaTx",  512, NULL, osPriorityLow4, &VofaTxHandle); //Vofa发送任务
     xTaskCreate(Task_Test, "Test", 256, NULL, osPriorityLow, &TestHandle); //测试任务 
-    xTaskCreate(Task_DroneCAN, "DroneCAN", 512, NULL, osPriorityLow, NULL); //DroneCAN任务
+    xTaskCreate(Task_DroneCAN, "DroneCAN", 256, NULL, osPriorityLow, NULL); //DroneCAN任务
+    xTaskCreate(Task_Xlink, "Xlink", 256, NULL, osPriorityLow, NULL); //Xlink任务
 }
 
 extern "C" void MC_ScheduleStart(void)

@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccZOEcHE.s 			page 1
+ARM GAS  /tmp/ccqkM83w.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccZOEcHE.s 			page 1
   29:../../CM7/Core/Src/dma.c **** /* Configure DMA                                                              */
   30:../../CM7/Core/Src/dma.c **** /*----------------------------------------------------------------------------*/
   31:../../CM7/Core/Src/dma.c **** 
-ARM GAS  /tmp/ccZOEcHE.s 			page 2
+ARM GAS  /tmp/ccqkM83w.s 			page 2
 
 
   32:../../CM7/Core/Src/dma.c **** /* USER CODE BEGIN 1 */
@@ -88,7 +88,7 @@ ARM GAS  /tmp/ccZOEcHE.s 			page 1
   40              	.LBB2:
   41              		.loc 1 43 3 view .LVU2
   42              		.loc 1 43 3 view .LVU3
-  43 0004 174B     		ldr	r3, .L3
+  43 0004 1F4B     		ldr	r3, .L3
   44 0006 D3F8D820 		ldr	r2, [r3, #216]
   45 000a 42F00102 		orr	r2, r2, #1
   46 000e C3F8D820 		str	r2, [r3, #216]
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccZOEcHE.s 			page 1
   49:../../CM7/Core/Src/dma.c ****   /* DMA1_Stream1_IRQn interrupt configuration */
   50:../../CM7/Core/Src/dma.c ****   HAL_NVIC_SetPriority(DMA1_Stream1_IRQn, 5, 0);
   65              		.loc 1 50 3 view .LVU9
-ARM GAS  /tmp/ccZOEcHE.s 			page 3
+ARM GAS  /tmp/ccqkM83w.s 			page 3
 
 
   66 002e 0022     		movs	r2, #0
@@ -157,34 +157,63 @@ ARM GAS  /tmp/ccZOEcHE.s 			page 1
   92 0058 0E20     		movs	r0, #14
   93 005a FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
   94              	.LVL7:
-  58:../../CM7/Core/Src/dma.c **** 
-  59:../../CM7/Core/Src/dma.c **** }
-  95              		.loc 1 59 1 is_stmt 0 view .LVU15
-  96 005e 03B0     		add	sp, sp, #12
-  97              	.LCFI2:
-  98              		.cfi_def_cfa_offset 4
-  99              		@ sp needed
- 100 0060 5DF804FB 		ldr	pc, [sp], #4
- 101              	.L4:
- 102              		.align	2
- 103              	.L3:
- 104 0064 00440258 		.word	1476543488
- 105              		.cfi_endproc
- 106              	.LFE146:
- 108              		.text
- 109              	.Letext0:
- 110              		.file 2 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
- 111              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
- 112              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
- 113              		.file 5 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h"
-ARM GAS  /tmp/ccZOEcHE.s 			page 4
+  58:../../CM7/Core/Src/dma.c ****   /* DMA1_Stream4_IRQn interrupt configuration */
+  59:../../CM7/Core/Src/dma.c ****   HAL_NVIC_SetPriority(DMA1_Stream4_IRQn, 5, 0);
+  95              		.loc 1 59 3 view .LVU15
+  96 005e 0022     		movs	r2, #0
+  97 0060 0521     		movs	r1, #5
+  98 0062 0F20     		movs	r0, #15
+  99 0064 FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 100              	.LVL8:
+  60:../../CM7/Core/Src/dma.c ****   HAL_NVIC_EnableIRQ(DMA1_Stream4_IRQn);
+ 101              		.loc 1 60 3 view .LVU16
+ 102 0068 0F20     		movs	r0, #15
+ 103 006a FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 104              	.LVL9:
+  61:../../CM7/Core/Src/dma.c ****   /* DMA1_Stream5_IRQn interrupt configuration */
+  62:../../CM7/Core/Src/dma.c ****   HAL_NVIC_SetPriority(DMA1_Stream5_IRQn, 5, 0);
+ 105              		.loc 1 62 3 view .LVU17
+ 106 006e 0022     		movs	r2, #0
+ 107 0070 0521     		movs	r1, #5
+ 108 0072 1020     		movs	r0, #16
+ 109 0074 FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 110              	.LVL10:
+ARM GAS  /tmp/ccqkM83w.s 			page 4
+
+
+  63:../../CM7/Core/Src/dma.c ****   HAL_NVIC_EnableIRQ(DMA1_Stream5_IRQn);
+ 111              		.loc 1 63 3 view .LVU18
+ 112 0078 1020     		movs	r0, #16
+ 113 007a FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 114              	.LVL11:
+  64:../../CM7/Core/Src/dma.c **** 
+  65:../../CM7/Core/Src/dma.c **** }
+ 115              		.loc 1 65 1 is_stmt 0 view .LVU19
+ 116 007e 03B0     		add	sp, sp, #12
+ 117              	.LCFI2:
+ 118              		.cfi_def_cfa_offset 4
+ 119              		@ sp needed
+ 120 0080 5DF804FB 		ldr	pc, [sp], #4
+ 121              	.L4:
+ 122              		.align	2
+ 123              	.L3:
+ 124 0084 00440258 		.word	1476543488
+ 125              		.cfi_endproc
+ 126              	.LFE146:
+ 128              		.text
+ 129              	.Letext0:
+ 130              		.file 2 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 131              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 132              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 133              		.file 5 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h"
+ARM GAS  /tmp/ccqkM83w.s 			page 5
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 dma.c
-     /tmp/ccZOEcHE.s:20     .text.MX_DMA_Init:00000000 $t
-     /tmp/ccZOEcHE.s:26     .text.MX_DMA_Init:00000000 MX_DMA_Init
-     /tmp/ccZOEcHE.s:104    .text.MX_DMA_Init:00000064 $d
+     /tmp/ccqkM83w.s:20     .text.MX_DMA_Init:00000000 $t
+     /tmp/ccqkM83w.s:26     .text.MX_DMA_Init:00000000 MX_DMA_Init
+     /tmp/ccqkM83w.s:124    .text.MX_DMA_Init:00000084 $d
 
 UNDEFINED SYMBOLS
 HAL_NVIC_SetPriority

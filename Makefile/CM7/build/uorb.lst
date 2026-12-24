@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccFbUKlI.s 			page 1
+ARM GAS  /tmp/cc1JhTYT.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
   29:../../Lib/uorb/uorb.cpp ****  * ============================================================
   30:../../Lib/uorb/uorb.cpp ****  */
   31:../../Lib/uorb/uorb.cpp **** 
-ARM GAS  /tmp/ccFbUKlI.s 			page 2
+ARM GAS  /tmp/cc1JhTYT.s 			page 2
 
 
   32:../../Lib/uorb/uorb.cpp **** #include "uorb.hpp"
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
   49              	.L3:
   50              		.loc 1 64 5 is_stmt 1 discriminator 2 view .LVU5
   51 0008 0134     		adds	r4, r4, #1
-ARM GAS  /tmp/ccFbUKlI.s 			page 3
+ARM GAS  /tmp/cc1JhTYT.s 			page 3
 
 
   52              	.LVL3:
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
   69:../../Lib/uorb/uorb.cpp ****         if (!topics[i].valid) {                      // 找到空闲槽
  100              		.loc 1 69 5 is_stmt 1 discriminator 2 view .LVU20
  101 004c 0133     		adds	r3, r3, #1
-ARM GAS  /tmp/ccFbUKlI.s 			page 4
+ARM GAS  /tmp/cc1JhTYT.s 			page 4
 
 
  102              	.LVL6:
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  146 007a 0020     		movs	r0, #0
  147              	.LVL12:
  148              	.L1:
-ARM GAS  /tmp/ccFbUKlI.s 			page 5
+ARM GAS  /tmp/cc1JhTYT.s 			page 5
 
 
   80:../../Lib/uorb/uorb.cpp **** }
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  197              	.L17:
  198 001c 00000000 		.word	_ZL6topics
  199 0020 00000000 		.word	_ZL11global_lock
-ARM GAS  /tmp/ccFbUKlI.s 			page 6
+ARM GAS  /tmp/cc1JhTYT.s 			page 6
 
 
  200              		.cfi_endproc
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  240 0014 FFF7FEFF 		bl	_ZL14find_or_createPKc
  241              	.LVL20:
   97:../../Lib/uorb/uorb.cpp ****     if (!t || t->data) {                             // 表满 或 已被别人 advertise
-ARM GAS  /tmp/ccFbUKlI.s 			page 7
+ARM GAS  /tmp/cc1JhTYT.s 			page 7
 
 
  242              		.loc 1 97 5 is_stmt 1 view .LVU55
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  287              	.LVL28:
  288              	.L20:
   98:../../Lib/uorb/uorb.cpp ****         return -1;
-ARM GAS  /tmp/ccFbUKlI.s 			page 8
+ARM GAS  /tmp/cc1JhTYT.s 			page 8
 
 
  289              		.loc 1 98 9 is_stmt 1 view .LVU71
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  326              		.loc 1 122 5 view .LVU76
  327 0000 0928     		cmp	r0, #9
  328 0002 20D8     		bhi	.L29
-ARM GAS  /tmp/ccFbUKlI.s 			page 9
+ARM GAS  /tmp/cc1JhTYT.s 			page 9
 
 
  121:../../Lib/uorb/uorb.cpp ****     if (handle < 0 || handle >= UORB_MAX_TOPICS) return;  // 无效句柄, 静默丢弃
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  369              		.loc 1 127 11 is_stmt 0 view .LVU88
  370 0028 6269     		ldr	r2, [r4, #20]
  371 002a 2946     		mov	r1, r5
-ARM GAS  /tmp/ccFbUKlI.s 			page 10
+ARM GAS  /tmp/cc1JhTYT.s 			page 10
 
 
  372 002c 2069     		ldr	r0, [r4, #16]
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  138:../../Lib/uorb/uorb.cpp ****  *   3. 在当前 Topic 的 subscribers[] 中占一个槽位
  139:../../Lib/uorb/uorb.cpp ****  *   4. 记录当前 generation 作为 last_seen_gen (避免立即收到旧数据)
  140:../../Lib/uorb/uorb.cpp ****  *   5. 返回编码后的 handle
-ARM GAS  /tmp/ccFbUKlI.s 			page 11
+ARM GAS  /tmp/cc1JhTYT.s 			page 11
 
 
  141:../../Lib/uorb/uorb.cpp ****  *
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  454              	.LVL48:
  455              		.loc 1 156 39 discriminator 1 view .LVU105
  456 0026 0435     		adds	r5, r5, #4
-ARM GAS  /tmp/ccFbUKlI.s 			page 12
+ARM GAS  /tmp/cc1JhTYT.s 			page 12
 
 
  457 0028 44F83500 		str	r0, [r4, r5, lsl #3]
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  153:../../Lib/uorb/uorb.cpp ****         return -1;
  502              		.loc 1 153 9 is_stmt 0 view .LVU119
  503 0068 0068     		ldr	r0, [r0]
-ARM GAS  /tmp/ccFbUKlI.s 			page 13
+ARM GAS  /tmp/cc1JhTYT.s 			page 13
 
 
  504 006a FFF7FEFF 		bl	xQueueGenericSend
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  167:../../Lib/uorb/uorb.cpp **** static inline int handle_slot(uorb_handle_t h)  { return (h >> 16) & 0xFFFF; }
  540              		.loc 1 167 62 is_stmt 0 view .LVU126
  541 0000 83B2     		uxth	r3, r0
-ARM GAS  /tmp/ccFbUKlI.s 			page 14
+ARM GAS  /tmp/cc1JhTYT.s 			page 14
 
 
  542              	.LVL56:
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  587 0026 4068     		ldr	r0, [r0, #4]
  588              		.loc 1 184 50 view .LVU143
  589 0028 1A44     		add	r2, r2, r3
-ARM GAS  /tmp/ccFbUKlI.s 			page 15
+ARM GAS  /tmp/cc1JhTYT.s 			page 15
 
 
  590              	.LVL64:
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  199:../../Lib/uorb/uorb.cpp ****  */
  200:../../Lib/uorb/uorb.cpp **** bool uorb_copy(uorb_handle_t handle, void *buf) {
  629              		.loc 1 200 49 is_stmt 1 view -0
-ARM GAS  /tmp/ccFbUKlI.s 			page 16
+ARM GAS  /tmp/cc1JhTYT.s 			page 16
 
 
  630              		.cfi_startproc
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  671              	.LVL73:
  672              	.L50:
  206:../../Lib/uorb/uorb.cpp ****         vTaskDelay(1);                                   // 出让 CPU, 不自旋
-ARM GAS  /tmp/ccFbUKlI.s 			page 17
+ARM GAS  /tmp/cc1JhTYT.s 			page 17
 
 
  673              		.loc 1 206 9 view .LVU162
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  717 004c 1A46     		mov	r2, r3
  718 004e 1946     		mov	r1, r3
  719 0050 F869     		ldr	r0, [r7, #28]
-ARM GAS  /tmp/ccFbUKlI.s 			page 18
+ARM GAS  /tmp/cc1JhTYT.s 			page 18
 
 
  720 0052 FFF7FEFF 		bl	xQueueGenericSend
@@ -1071,36 +1071,36 @@ ARM GAS  /tmp/ccFbUKlI.s 			page 1
  764              		.file 9 "../../Lib/uorb/uorb.hpp"
  765              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/string.h"
  766              		.file 11 "../../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h"
-ARM GAS  /tmp/ccFbUKlI.s 			page 19
+ARM GAS  /tmp/cc1JhTYT.s 			page 19
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 uorb.cpp
-     /tmp/ccFbUKlI.s:20     .text._ZL14find_or_createPKc:00000000 $t
-     /tmp/ccFbUKlI.s:25     .text._ZL14find_or_createPKc:00000000 _ZL14find_or_createPKc
-     /tmp/ccFbUKlI.s:156    .text._ZL14find_or_createPKc:00000080 $d
-     /tmp/ccFbUKlI.s:753    .bss._ZL6topics:00000000 _ZL6topics
-     /tmp/ccFbUKlI.s:161    .text.uorb_init:00000000 $t
-     /tmp/ccFbUKlI.s:167    .text.uorb_init:00000000 uorb_init
-     /tmp/ccFbUKlI.s:198    .text.uorb_init:0000001c $d
-     /tmp/ccFbUKlI.s:747    .bss._ZL11global_lock:00000000 _ZL11global_lock
-     /tmp/ccFbUKlI.s:204    .text.uorb_advertise:00000000 $t
-     /tmp/ccFbUKlI.s:210    .text.uorb_advertise:00000000 uorb_advertise
-     /tmp/ccFbUKlI.s:306    .text.uorb_advertise:0000005c $d
-     /tmp/ccFbUKlI.s:313    .text.uorb_publish:00000000 $t
-     /tmp/ccFbUKlI.s:319    .text.uorb_publish:00000000 uorb_publish
-     /tmp/ccFbUKlI.s:402    .text.uorb_publish:00000048 $d
-     /tmp/ccFbUKlI.s:407    .text.uorb_subscribe:00000000 $t
-     /tmp/ccFbUKlI.s:413    .text.uorb_subscribe:00000000 uorb_subscribe
-     /tmp/ccFbUKlI.s:513    .text.uorb_subscribe:00000074 $d
-     /tmp/ccFbUKlI.s:520    .text.uorb_check:00000000 $t
-     /tmp/ccFbUKlI.s:526    .text.uorb_check:00000000 uorb_check
-     /tmp/ccFbUKlI.s:615    .text.uorb_check:00000040 $d
-     /tmp/ccFbUKlI.s:620    .text.uorb_copy:00000000 $t
-     /tmp/ccFbUKlI.s:626    .text.uorb_copy:00000000 uorb_copy
-     /tmp/ccFbUKlI.s:739    .text.uorb_copy:00000068 $d
-     /tmp/ccFbUKlI.s:744    .bss._ZL11global_lock:00000000 $d
-     /tmp/ccFbUKlI.s:750    .bss._ZL6topics:00000000 $d
+     /tmp/cc1JhTYT.s:20     .text._ZL14find_or_createPKc:00000000 $t
+     /tmp/cc1JhTYT.s:25     .text._ZL14find_or_createPKc:00000000 _ZL14find_or_createPKc
+     /tmp/cc1JhTYT.s:156    .text._ZL14find_or_createPKc:00000080 $d
+     /tmp/cc1JhTYT.s:753    .bss._ZL6topics:00000000 _ZL6topics
+     /tmp/cc1JhTYT.s:161    .text.uorb_init:00000000 $t
+     /tmp/cc1JhTYT.s:167    .text.uorb_init:00000000 uorb_init
+     /tmp/cc1JhTYT.s:198    .text.uorb_init:0000001c $d
+     /tmp/cc1JhTYT.s:747    .bss._ZL11global_lock:00000000 _ZL11global_lock
+     /tmp/cc1JhTYT.s:204    .text.uorb_advertise:00000000 $t
+     /tmp/cc1JhTYT.s:210    .text.uorb_advertise:00000000 uorb_advertise
+     /tmp/cc1JhTYT.s:306    .text.uorb_advertise:0000005c $d
+     /tmp/cc1JhTYT.s:313    .text.uorb_publish:00000000 $t
+     /tmp/cc1JhTYT.s:319    .text.uorb_publish:00000000 uorb_publish
+     /tmp/cc1JhTYT.s:402    .text.uorb_publish:00000048 $d
+     /tmp/cc1JhTYT.s:407    .text.uorb_subscribe:00000000 $t
+     /tmp/cc1JhTYT.s:413    .text.uorb_subscribe:00000000 uorb_subscribe
+     /tmp/cc1JhTYT.s:513    .text.uorb_subscribe:00000074 $d
+     /tmp/cc1JhTYT.s:520    .text.uorb_check:00000000 $t
+     /tmp/cc1JhTYT.s:526    .text.uorb_check:00000000 uorb_check
+     /tmp/cc1JhTYT.s:615    .text.uorb_check:00000040 $d
+     /tmp/cc1JhTYT.s:620    .text.uorb_copy:00000000 $t
+     /tmp/cc1JhTYT.s:626    .text.uorb_copy:00000000 uorb_copy
+     /tmp/cc1JhTYT.s:739    .text.uorb_copy:00000068 $d
+     /tmp/cc1JhTYT.s:744    .bss._ZL11global_lock:00000000 $d
+     /tmp/cc1JhTYT.s:750    .bss._ZL6topics:00000000 $d
 
 UNDEFINED SYMBOLS
 strcmp

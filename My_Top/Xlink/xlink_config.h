@@ -29,5 +29,3 @@
 #ifndef XLINK_SELF_COMPONENT_ID
 #error "Please define XLINK_SELF_COMPONENT_ID in xlink_config.h"
 #endif
-
-

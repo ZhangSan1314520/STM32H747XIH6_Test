@@ -267,7 +267,7 @@ static bool should_accept(const CanardInstance* ins,
                           CanardTransferType transfer_type,
                           uint8_t source_node_id)
 {
-    printf("[SA] id=%d type=%d src=%d\r\n", data_type_id, transfer_type, source_node_id);
+    // printf("[SA] id=%d type=%d src=%d\r\n", data_type_id, transfer_type, source_node_id);
 
     //只收广播消息
     if (transfer_type != CanardTransferTypeBroadcast)

@@ -6,6 +6,7 @@
 #include "uorb.hpp"
 #include "bsp.hpp"
 #include "my_tim.hpp"
+#include "my_spi.hpp"
 
 // 放到 DMA1/DMA2 能访问的 AXI SRAM
 RAM_D1_BUF uint8_t buf[5] = {0xDD, 0x78, 0x80, 0x7F, 1};
@@ -20,11 +21,10 @@ void Task_Test(void *argument)
     while (1)
     {
         laji_1++;
-        // printf("time1:%ld time3:%ld \r\n", M1_TIM.time_off, M2_TIM.time_off);
+
         vTaskDelay(pdMS_TO_TICKS(200));
     }
 }
-
 
 
 

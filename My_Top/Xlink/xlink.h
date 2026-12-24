@@ -18,7 +18,7 @@
  *   xlink_config.h    → 系统/组件 ID 配置
  *   xlink_common.h    → 核心解析、CRC、缓冲区管理（头文件实现）
  *   xlink_common.c    → 全局变量定义
- *   xlink_protocol.h  → 消息定义 + 编解码 + 发送
+ *   xlink_rocket.h    → 火箭传感器消息定义 + 编解码 + 发送
  */
 
-#include "xlink_protocol.h"
+#include "xlink_rocket.h"

@@ -20,6 +20,3 @@ xlink_status_t _xl_chan_status[XLINK_CHANNEL_MAX] = {
 
 // 每通道发送函数指针（初始为 NULL，需通过 xlink_register_write_func 注册）
 xlink_write_func_t _xl_chan_write_func[XLINK_CHANNEL_MAX] = {};
-
-
-

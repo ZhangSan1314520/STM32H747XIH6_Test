@@ -84,7 +84,7 @@ void DroneCan_Send_Heartbeat(void) // 发送心跳包（ID=341）
 
     struct uavcan_protocol_NodeStatus msg;
     msg.uptime_sec                 = HAL_System::get_tick_ms() / 1000;  // 运行秒数
-    msg.uptime_sec = 78;
+    // msg.uptime_sec = 78;
     msg.health                     = 0;   // OK
     msg.mode                       = 0;   // 运行中 
     msg.sub_mode                   = 0;

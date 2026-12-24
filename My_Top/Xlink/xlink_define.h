@@ -51,7 +51,7 @@ typedef enum
 } xlink_parse_state_t;
 
 
-// ── 帧校验结果 ──      
+// ── 帧校验结果 ──
 typedef enum
 {
     XLINK_FRAMING_INCOMPLETE = 0,   // 帧未收完（解析中）
@@ -93,15 +93,9 @@ typedef __PACKED_STRUCT
     uint8_t source_component_id;      // 源组件 ID（哪个模块发的）
     uint8_t target_system_id;         // 目标系统 ID（发给谁）
     uint8_t target_component_id;      // 目标组件 ID（发给哪个模块）
-    uint8_t msg_id;                   // 消息 ID（消息类型，见 xlink_protocol.h）
+    uint8_t msg_id;                   // 消息 ID（消息类型，见 xlink_rocket.h）
     uint8_t data_len;                 // 数据长度（data[] 有效字节数）
     uint8_t data[XLINK_DATA_LEN_MAX]; // 数据载荷（实际用 data_len 个字节）
     uint8_t crc;                      // CRC 校验值（对 head 之后所有字节异或）
 }
 xlink_msg_t;
-
-
-
-
-
-

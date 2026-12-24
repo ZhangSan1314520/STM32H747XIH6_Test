@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccb7iuxU.s 			page 1
+ARM GAS  /tmp/ccvzT2gd.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -19,22 +19,14 @@ ARM GAS  /tmp/ccb7iuxU.s 			page 1
   16              	.Ltext0:
   17              		.cfi_sections	.debug_frame
   18              		.file 1 "../../My_Top/Drone_CAN/my_uav_can.cpp"
-  19              		.section	.rodata._ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh.str1.4,"aMS",%progbi
-  20              		.align	2
-  21              	.LC0:
-  22 0000 5B53415D 		.ascii	"[SA] id=%d type=%d src=%d\015\012\000"
-  22      2069643D 
-  22      25642074 
-  22      7970653D 
-  22      25642073 
-  23              		.section	.text._ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh,"ax",%progbits
-  24              		.align	1
-  25              		.syntax unified
-  26              		.thumb
-  27              		.thumb_func
-  29              	_ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh:
-  30              	.LVL0:
-  31              	.LFB1141:
+  19              		.section	.text._ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh,"ax",%progbits
+  20              		.align	1
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	_ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh:
+  26              	.LVL0:
+  27              	.LFB1141:
    1:../../My_Top/Drone_CAN/my_uav_can.cpp **** #include "my_uav_can.hpp"
    2:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
    3:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
@@ -58,9 +50,6 @@ ARM GAS  /tmp/ccb7iuxU.s 			page 1
   21:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
   22:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // === 构建 FDCAN 发送头 ===
   23:../../My_Top/Drone_CAN/my_uav_can.cpp ****     FDCAN_TxHeaderTypeDef tx = {0};
-ARM GAS  /tmp/ccb7iuxU.s 			page 2
-
-
   24:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
   25:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // 判断 最高位 bit31是否为1 表示扩展帧
   26:../../My_Top/Drone_CAN/my_uav_can.cpp ****     if (frame->id & CANARD_CAN_FRAME_EFF) 
@@ -69,6 +58,9 @@ ARM GAS  /tmp/ccb7iuxU.s 			page 1
   29:../../My_Top/Drone_CAN/my_uav_can.cpp ****         tx.Identifier = frame->id & CANARD_CAN_EXT_ID_MASK;  // 只保留低29位其余置0
   30:../../My_Top/Drone_CAN/my_uav_can.cpp ****         tx.IdType     = FDCAN_EXTENDED_ID; // 通过扩展帧去发
   31:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
+ARM GAS  /tmp/ccvzT2gd.s 			page 2
+
+
   32:../../My_Top/Drone_CAN/my_uav_can.cpp ****     else
   33:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
   34:../../My_Top/Drone_CAN/my_uav_can.cpp ****         tx.Identifier = frame->id & CANARD_CAN_STD_ID_MASK;  // 只保留低11位其余置0
@@ -118,9 +110,6 @@ ARM GAS  /tmp/ccb7iuxU.s 			page 1
   78:../../My_Top/Drone_CAN/my_uav_can.cpp ****     FDCAN_RxHeaderTypeDef rx;
   79:../../My_Top/Drone_CAN/my_uav_can.cpp ****     uint8_t data[8];
   80:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
-ARM GAS  /tmp/ccb7iuxU.s 			page 3
-
-
   81:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // 从对应 FIFO 取出消息
   82:../../My_Top/Drone_CAN/my_uav_can.cpp ****     if (HAL_FDCAN_GetRxMessage(FD_CAN1, fifo, &rx, data) != HAL_OK)
   83:../../My_Top/Drone_CAN/my_uav_can.cpp ****         return 0;
@@ -129,6 +118,9 @@ ARM GAS  /tmp/ccb7iuxU.s 			page 1
   86:../../My_Top/Drone_CAN/my_uav_can.cpp ****     if (rx.IdType == FDCAN_EXTENDED_ID) //读数据类型是扩展帧还是标准帧
   87:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
   88:../../My_Top/Drone_CAN/my_uav_can.cpp ****         // 扩展帧: 取出来的ID保留低29位后手动将bit31置1
+ARM GAS  /tmp/ccvzT2gd.s 			page 3
+
+
   89:../../My_Top/Drone_CAN/my_uav_can.cpp ****         out_frame->id = (rx.Identifier & CANARD_CAN_EXT_ID_MASK) | CANARD_CAN_FRAME_EFF;
   90:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }else
   91:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
@@ -178,9 +170,6 @@ ARM GAS  /tmp/ccb7iuxU.s 			page 1
  135:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  136:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  137:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
-ARM GAS  /tmp/ccb7iuxU.s 			page 4
-
-
  138:../../My_Top/Drone_CAN/my_uav_can.cpp **** //  二. Canard 协议栈的初始化与处理
  139:../../My_Top/Drone_CAN/my_uav_can.cpp **** static void on_transfer_received(CanardInstance* ins, CanardRxTransfer* transfer);
  140:../../My_Top/Drone_CAN/my_uav_can.cpp **** static bool should_accept(const CanardInstance* ins,
@@ -189,6 +178,9 @@ ARM GAS  /tmp/ccb7iuxU.s 			page 1
  143:../../My_Top/Drone_CAN/my_uav_can.cpp ****                           CanardTransferType transfer_type,
  144:../../My_Top/Drone_CAN/my_uav_can.cpp ****                           uint8_t source_node_id);
  145:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
+ARM GAS  /tmp/ccvzT2gd.s 			page 4
+
+
  146:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  147:../../My_Top/Drone_CAN/my_uav_can.cpp **** void My_Canard_Init(void) //初始化Canard协议栈
  148:../../My_Top/Drone_CAN/my_uav_can.cpp **** {
@@ -238,9 +230,6 @@ ARM GAS  /tmp/ccb7iuxU.s 			page 1
  192:../../My_Top/Drone_CAN/my_uav_can.cpp ****         canardHandleRxFrame(&canard, &rx_frame, HAL_System::get_tick_us());
  193:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
  194:../../My_Top/Drone_CAN/my_uav_can.cpp **** }
-ARM GAS  /tmp/ccb7iuxU.s 			page 5
-
-
  195:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  196:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  197:../../My_Top/Drone_CAN/my_uav_can.cpp **** // ============================================================
@@ -249,6 +238,9 @@ ARM GAS  /tmp/ccb7iuxU.s 			page 1
  200:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  201:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  202:../../My_Top/Drone_CAN/my_uav_can.cpp **** void My_DroneCanard_Process(void) //内部环回模式只能用这个
+ARM GAS  /tmp/ccvzT2gd.s 			page 5
+
+
  203:../../My_Top/Drone_CAN/my_uav_can.cpp **** {
  204:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // 发一帧 → 立刻收一帧，防止多帧传输时 RX FIFO（仅3槽）溢出丢帧
  205:../../My_Top/Drone_CAN/my_uav_can.cpp ****     const CanardCANFrame* tx_frame;
@@ -298,9 +290,6 @@ ARM GAS  /tmp/ccb7iuxU.s 			page 1
  249:../../My_Top/Drone_CAN/my_uav_can.cpp **** // 接收完成回调（Canard 收到一条完整传输时自动调用）
  250:../../My_Top/Drone_CAN/my_uav_can.cpp **** // 在这里处理业务逻辑
  251:../../My_Top/Drone_CAN/my_uav_can.cpp **** // ============================================================
-ARM GAS  /tmp/ccb7iuxU.s 			page 6
-
-
  252:../../My_Top/Drone_CAN/my_uav_can.cpp **** #include "MC_Serial.hpp"
  253:../../My_Top/Drone_CAN/my_uav_can.cpp **** static void on_transfer_received(CanardInstance* ins, CanardRxTransfer* transfer)
  254:../../My_Top/Drone_CAN/my_uav_can.cpp **** {
@@ -309,6 +298,9 @@ ARM GAS  /tmp/ccb7iuxU.s 			page 1
  257:../../My_Top/Drone_CAN/my_uav_can.cpp **** }
  258:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  259:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
+ARM GAS  /tmp/ccvzT2gd.s 			page 6
+
+
  260:../../My_Top/Drone_CAN/my_uav_can.cpp **** // ============================================================
  261:../../My_Top/Drone_CAN/my_uav_can.cpp **** // 消息过滤回调（决定接收哪些消息类型）
  262:../../My_Top/Drone_CAN/my_uav_can.cpp **** // 返回 true=接收, false=丢弃
@@ -319,48 +311,19 @@ ARM GAS  /tmp/ccb7iuxU.s 			page 1
  267:../../My_Top/Drone_CAN/my_uav_can.cpp ****                           CanardTransferType transfer_type,
  268:../../My_Top/Drone_CAN/my_uav_can.cpp ****                           uint8_t source_node_id)
  269:../../My_Top/Drone_CAN/my_uav_can.cpp **** {
-  32              		.loc 1 269 1 view -0
-  33              		.cfi_startproc
-  34              		@ args = 4, pretend = 0, frame = 0
-  35              		@ frame_needed = 0, uses_anonymous_args = 0
-  36              		.loc 1 269 1 is_stmt 0 view .LVU1
-  37 0000 70B5     		push	{r4, r5, r6, lr}
-  38              	.LCFI0:
-  39              		.cfi_def_cfa_offset 16
-  40              		.cfi_offset 4, -16
-  41              		.cfi_offset 5, -12
-  42              		.cfi_offset 6, -8
-  43              		.cfi_offset 14, -4
-  44 0002 0E46     		mov	r6, r1
-  45 0004 1446     		mov	r4, r2
-  46 0006 1D46     		mov	r5, r3
- 270:../../My_Top/Drone_CAN/my_uav_can.cpp ****     printf("[SA] id=%d type=%d src=%d\r\n", data_type_id, transfer_type, source_node_id);
-  47              		.loc 1 270 5 is_stmt 1 view .LVU2
-  48              		.loc 1 270 11 is_stmt 0 view .LVU3
-  49 0008 9DF81030 		ldrb	r3, [sp, #16]	@ zero_extendqisi2
-  50              	.LVL1:
-  51              		.loc 1 270 11 view .LVU4
-  52 000c 2A46     		mov	r2, r5
-  53              	.LVL2:
-  54              		.loc 1 270 11 view .LVU5
-  55 000e 2146     		mov	r1, r4
-  56              	.LVL3:
-  57              		.loc 1 270 11 view .LVU6
-  58 0010 1B48     		ldr	r0, .L8+24
-  59              	.LVL4:
-  60              		.loc 1 270 11 view .LVU7
-  61 0012 FFF7FEFF 		bl	printf_
-  62              	.LVL5:
+  28              		.loc 1 269 1 view -0
+  29              		.cfi_startproc
+  30              		@ args = 4, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		@ link register save eliminated.
+ 270:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // printf("[SA] id=%d type=%d src=%d\r\n", data_type_id, transfer_type, source_node_id);
  271:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  272:../../My_Top/Drone_CAN/my_uav_can.cpp ****     //只收广播消息
  273:../../My_Top/Drone_CAN/my_uav_can.cpp ****     if (transfer_type != CanardTransferTypeBroadcast)
-  63              		.loc 1 273 5 is_stmt 1 view .LVU8
-  64 0016 022D     		cmp	r5, #2
-  65 0018 22D1     		bne	.L6
+  33              		.loc 1 273 5 view .LVU1
+  34 0000 022B     		cmp	r3, #2
+  35 0002 22D1     		bne	.L6
  274:../../My_Top/Drone_CAN/my_uav_can.cpp ****         return false;
-ARM GAS  /tmp/ccb7iuxU.s 			page 7
-
-
  275:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  276:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // *out_data_type_signature = 0; //不验证格式，啥都收
  277:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // return true;  // 暂时全部接收
@@ -369,1332 +332,1349 @@ ARM GAS  /tmp/ccb7iuxU.s 			page 1
  280:../../My_Top/Drone_CAN/my_uav_can.cpp ****     //     return false; // 不收本节点发来的消息
  281:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  282:../../My_Top/Drone_CAN/my_uav_can.cpp ****     switch (data_type_id)
-  66              		.loc 1 282 5 view .LVU9
-  67 001a 40F2F233 		movw	r3, #1010
-  68 001e 9C42     		cmp	r4, r3
-  69 0020 09D0     		beq	.L3
-  70 0022 41F26F43 		movw	r3, #5231
-  71 0026 9C42     		cmp	r4, r3
-  72 0028 0CD0     		beq	.L4
-  73 002a 40F25513 		movw	r3, #341
-  74 002e 9C42     		cmp	r4, r3
-  75 0030 0FD0     		beq	.L5
-  76 0032 0020     		movs	r0, #0
-  77 0034 15E0     		b	.L2
-  78              	.L3:
+  36              		.loc 1 282 5 view .LVU2
+  37 0004 40F2F233 		movw	r3, #1010
+  38              	.LVL1:
+  39              		.loc 1 282 5 is_stmt 0 view .LVU3
+  40 0008 9A42     		cmp	r2, r3
+  41 000a 09D0     		beq	.L3
+  42 000c 41F26F43 		movw	r3, #5231
+  43 0010 9A42     		cmp	r2, r3
+  44 0012 0CD0     		beq	.L4
+  45 0014 40F25513 		movw	r3, #341
+  46 0018 9A42     		cmp	r2, r3
+  47 001a 0FD0     		beq	.L5
+  48 001c 0020     		movs	r0, #0
+  49              	.LVL2:
+  50              		.loc 1 282 5 view .LVU4
+  51 001e 7047     		bx	lr
+  52              	.LVL3:
+  53              	.L3:
  283:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
  284:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // 舵机目标位置 (1010)
  285:../../My_Top/Drone_CAN/my_uav_can.cpp ****     case UAVCAN_EQUIPMENT_ACTUATOR_ARRAYCOMMAND_ID:
-  79              		.loc 1 285 5 view .LVU10
+  54              		.loc 1 285 5 is_stmt 1 view .LVU5
  286:../../My_Top/Drone_CAN/my_uav_can.cpp ****         *out_data_type_signature = UAVCAN_EQUIPMENT_ACTUATOR_ARRAYCOMMAND_SIGNATURE;
-  80              		.loc 1 286 9 view .LVU11
-  81              		.loc 1 286 34 is_stmt 0 view .LVU12
-  82 0036 0CA3     		adr	r3, .L8
-  83 0038 D3E90023 		ldrd	r2, [r3]
-  84 003c C6E90023 		strd	r2, [r6]
+  55              		.loc 1 286 9 view .LVU6
+  56              		.loc 1 286 34 is_stmt 0 view .LVU7
+  57 0020 0BA3     		adr	r3, .L7
+ARM GAS  /tmp/ccvzT2gd.s 			page 7
+
+
+  58 0022 D3E90023 		ldrd	r2, [r3]
+  59              	.LVL4:
+  60              		.loc 1 286 34 view .LVU8
+  61 0026 C1E90023 		strd	r2, [r1]
  287:../../My_Top/Drone_CAN/my_uav_can.cpp ****         return true;//true表示接收这条消息 flase表示丢弃这条消息
-  85              		.loc 1 287 9 is_stmt 1 view .LVU13
-  86              		.loc 1 287 16 is_stmt 0 view .LVU14
-  87 0040 0120     		movs	r0, #1
-  88 0042 0EE0     		b	.L2
-  89              	.L4:
+  62              		.loc 1 287 9 is_stmt 1 view .LVU9
+  63              		.loc 1 287 16 is_stmt 0 view .LVU10
+  64 002a 0120     		movs	r0, #1
+  65              	.LVL5:
+  66              		.loc 1 287 16 view .LVU11
+  67 002c 7047     		bx	lr
+  68              	.LVL6:
+  69              	.L4:
  288:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  289:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // 电调状态 (1034)
  290:../../My_Top/Drone_CAN/my_uav_can.cpp ****     case 5231:
-  90              		.loc 1 290 5 is_stmt 1 view .LVU15
+  70              		.loc 1 290 5 is_stmt 1 view .LVU12
  291:../../My_Top/Drone_CAN/my_uav_can.cpp ****         *out_data_type_signature = 0x12358925; //模拟的假签名
-  91              		.loc 1 291 9 view .LVU16
-  92              		.loc 1 291 34 is_stmt 0 view .LVU17
-  93 0044 0AA3     		adr	r3, .L8+8
-  94 0046 D3E90023 		ldrd	r2, [r3]
-  95 004a C6E90023 		strd	r2, [r6]
+  71              		.loc 1 291 9 view .LVU13
+  72              		.loc 1 291 34 is_stmt 0 view .LVU14
+  73 002e 0AA3     		adr	r3, .L7+8
+  74 0030 D3E90023 		ldrd	r2, [r3]
+  75              	.LVL7:
+  76              		.loc 1 291 34 view .LVU15
+  77 0034 C1E90023 		strd	r2, [r1]
  292:../../My_Top/Drone_CAN/my_uav_can.cpp ****         return true;
-  96              		.loc 1 292 9 is_stmt 1 view .LVU18
-  97              		.loc 1 292 16 is_stmt 0 view .LVU19
-  98 004e 0120     		movs	r0, #1
-  99 0050 07E0     		b	.L2
- 100              	.L5:
+  78              		.loc 1 292 9 is_stmt 1 view .LVU16
+  79              		.loc 1 292 16 is_stmt 0 view .LVU17
+  80 0038 0120     		movs	r0, #1
+  81              	.LVL8:
+  82              		.loc 1 292 16 view .LVU18
+  83 003a 7047     		bx	lr
+  84              	.LVL9:
+  85              	.L5:
  293:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  294:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // 节点状态/心跳 (341)
  295:../../My_Top/Drone_CAN/my_uav_can.cpp ****     case UAVCAN_PROTOCOL_NODESTATUS_ID:
- 101              		.loc 1 295 5 is_stmt 1 view .LVU20
-ARM GAS  /tmp/ccb7iuxU.s 			page 8
-
-
+  86              		.loc 1 295 5 is_stmt 1 view .LVU19
  296:../../My_Top/Drone_CAN/my_uav_can.cpp ****         *out_data_type_signature = UAVCAN_PROTOCOL_NODESTATUS_SIGNATURE;
- 102              		.loc 1 296 9 view .LVU21
- 103              		.loc 1 296 34 is_stmt 0 view .LVU22
- 104 0052 09A3     		adr	r3, .L8+16
- 105 0054 D3E90023 		ldrd	r2, [r3]
- 106 0058 C6E90023 		strd	r2, [r6]
+  87              		.loc 1 296 9 view .LVU20
+  88              		.loc 1 296 34 is_stmt 0 view .LVU21
+  89 003c 08A3     		adr	r3, .L7+16
+  90 003e D3E90023 		ldrd	r2, [r3]
+  91              	.LVL10:
+  92              		.loc 1 296 34 view .LVU22
+  93 0042 C1E90023 		strd	r2, [r1]
  297:../../My_Top/Drone_CAN/my_uav_can.cpp ****         return true;
- 107              		.loc 1 297 9 is_stmt 1 view .LVU23
- 108              		.loc 1 297 16 is_stmt 0 view .LVU24
- 109 005c 0120     		movs	r0, #1
- 110 005e 00E0     		b	.L2
- 111              	.L6:
+  94              		.loc 1 297 9 is_stmt 1 view .LVU23
+  95              		.loc 1 297 16 is_stmt 0 view .LVU24
+  96 0046 0120     		movs	r0, #1
+  97              	.LVL11:
+  98              		.loc 1 297 16 view .LVU25
+  99 0048 7047     		bx	lr
+ 100              	.LVL12:
+ 101              	.L6:
  274:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 112              		.loc 1 274 16 view .LVU25
- 113 0060 0020     		movs	r0, #0
- 114              	.L2:
+ 102              		.loc 1 274 16 view .LVU26
+ARM GAS  /tmp/ccvzT2gd.s 			page 8
+
+
+ 103 004a 0020     		movs	r0, #0
+ 104              	.LVL13:
  298:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  299:../../My_Top/Drone_CAN/my_uav_can.cpp ****     default:
  300:../../My_Top/Drone_CAN/my_uav_can.cpp ****         return false;  // true表示接收这条消息 flase表示丢弃这条消息
  301:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
  302:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  303:../../My_Top/Drone_CAN/my_uav_can.cpp **** }
- 115              		.loc 1 303 1 view .LVU26
- 116 0062 70BD     		pop	{r4, r5, r6, pc}
- 117              	.LVL6:
- 118              	.L9:
- 119              		.loc 1 303 1 view .LVU27
- 120 0064 AFF30080 		.align	3
- 121              	.L8:
- 122 0068 F33AEC38 		.word	955005683
- 123 006c 6248A7D8 		.word	-660125598
- 124 0070 25893512 		.word	305498405
- 125 0074 00000000 		.word	0
- 126 0078 F1C6A7C1 		.word	-1045969167
- 127 007c D068080F 		.word	252209360
- 128 0080 00000000 		.word	.LC0
- 129              		.cfi_endproc
- 130              	.LFE1141:
- 132              		.section	.text._ZL20on_transfer_receivedP14CanardInstanceP16CanardRxTransfer,"ax",%progbits
- 133              		.align	1
- 134              		.syntax unified
- 135              		.thumb
- 136              		.thumb_func
- 138              	_ZL20on_transfer_receivedP14CanardInstanceP16CanardRxTransfer:
- 139              	.LVL7:
- 140              	.LFB1140:
+ 105              		.loc 1 303 1 view .LVU27
+ 106 004c 7047     		bx	lr
+ 107              	.L8:
+ 108 004e 00BF     		.align	3
+ 109              	.L7:
+ 110 0050 F33AEC38 		.word	955005683
+ 111 0054 6248A7D8 		.word	-660125598
+ 112 0058 25893512 		.word	305498405
+ 113 005c 00000000 		.word	0
+ 114 0060 F1C6A7C1 		.word	-1045969167
+ 115 0064 D068080F 		.word	252209360
+ 116              		.cfi_endproc
+ 117              	.LFE1141:
+ 119              		.section	.text._ZL20on_transfer_receivedP14CanardInstanceP16CanardRxTransfer,"ax",%progbits
+ 120              		.align	1
+ 121              		.syntax unified
+ 122              		.thumb
+ 123              		.thumb_func
+ 125              	_ZL20on_transfer_receivedP14CanardInstanceP16CanardRxTransfer:
+ 126              	.LVL14:
+ 127              	.LFB1140:
  254:../../My_Top/Drone_CAN/my_uav_can.cpp ****     DroneCan_Parse(transfer);//解析DroneCAN消息
- 141              		.loc 1 254 1 is_stmt 1 view -0
- 142              		.cfi_startproc
- 143              		@ args = 0, pretend = 0, frame = 0
- 144              		@ frame_needed = 0, uses_anonymous_args = 0
+ 128              		.loc 1 254 1 is_stmt 1 view -0
+ 129              		.cfi_startproc
+ 130              		@ args = 0, pretend = 0, frame = 0
+ 131              		@ frame_needed = 0, uses_anonymous_args = 0
  254:../../My_Top/Drone_CAN/my_uav_can.cpp ****     DroneCan_Parse(transfer);//解析DroneCAN消息
- 145              		.loc 1 254 1 is_stmt 0 view .LVU29
- 146 0000 38B5     		push	{r3, r4, r5, lr}
- 147              	.LCFI1:
- 148              		.cfi_def_cfa_offset 16
- 149              		.cfi_offset 3, -16
-ARM GAS  /tmp/ccb7iuxU.s 			page 9
-
-
- 150              		.cfi_offset 4, -12
- 151              		.cfi_offset 5, -8
- 152              		.cfi_offset 14, -4
- 153 0002 0546     		mov	r5, r0
- 154 0004 0C46     		mov	r4, r1
+ 132              		.loc 1 254 1 is_stmt 0 view .LVU29
+ 133 0000 38B5     		push	{r3, r4, r5, lr}
+ 134              	.LCFI0:
+ 135              		.cfi_def_cfa_offset 16
+ 136              		.cfi_offset 3, -16
+ 137              		.cfi_offset 4, -12
+ 138              		.cfi_offset 5, -8
+ 139              		.cfi_offset 14, -4
+ 140 0002 0546     		mov	r5, r0
+ 141 0004 0C46     		mov	r4, r1
  255:../../My_Top/Drone_CAN/my_uav_can.cpp ****     canardReleaseRxTransferPayload(ins, transfer); // 释放协议栈内存 防止内存泄漏
- 155              		.loc 1 255 5 is_stmt 1 view .LVU30
+ 142              		.loc 1 255 5 is_stmt 1 view .LVU30
  255:../../My_Top/Drone_CAN/my_uav_can.cpp ****     canardReleaseRxTransferPayload(ins, transfer); // 释放协议栈内存 防止内存泄漏
- 156              		.loc 1 255 19 is_stmt 0 view .LVU31
- 157 0006 0846     		mov	r0, r1
- 158              	.LVL8:
+ 143              		.loc 1 255 19 is_stmt 0 view .LVU31
+ 144 0006 0846     		mov	r0, r1
+ 145              	.LVL15:
  255:../../My_Top/Drone_CAN/my_uav_can.cpp ****     canardReleaseRxTransferPayload(ins, transfer); // 释放协议栈内存 防止内存泄漏
- 159              		.loc 1 255 19 view .LVU32
- 160 0008 FFF7FEFF 		bl	_Z14DroneCan_ParseP16CanardRxTransfer
- 161              	.LVL9:
+ 146              		.loc 1 255 19 view .LVU32
+ 147 0008 FFF7FEFF 		bl	_Z14DroneCan_ParseP16CanardRxTransfer
+ 148              	.LVL16:
  256:../../My_Top/Drone_CAN/my_uav_can.cpp **** }
- 162              		.loc 1 256 5 is_stmt 1 view .LVU33
+ 149              		.loc 1 256 5 is_stmt 1 view .LVU33
+ARM GAS  /tmp/ccvzT2gd.s 			page 9
+
+
  256:../../My_Top/Drone_CAN/my_uav_can.cpp **** }
- 163              		.loc 1 256 35 is_stmt 0 view .LVU34
- 164 000c 2146     		mov	r1, r4
- 165 000e 2846     		mov	r0, r5
- 166 0010 FFF7FEFF 		bl	canardReleaseRxTransferPayload
- 167              	.LVL10:
+ 150              		.loc 1 256 35 is_stmt 0 view .LVU34
+ 151 000c 2146     		mov	r1, r4
+ 152 000e 2846     		mov	r0, r5
+ 153 0010 FFF7FEFF 		bl	canardReleaseRxTransferPayload
+ 154              	.LVL17:
  257:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 168              		.loc 1 257 1 view .LVU35
- 169 0014 38BD     		pop	{r3, r4, r5, pc}
+ 155              		.loc 1 257 1 view .LVU35
+ 156 0014 38BD     		pop	{r3, r4, r5, pc}
  257:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 170              		.loc 1 257 1 view .LVU36
- 171              		.cfi_endproc
- 172              	.LFE1140:
- 174              		.section	.text._Z20dronecan_if_transmitPK14CanardCANFrame,"ax",%progbits
- 175              		.align	1
- 176              		.global	_Z20dronecan_if_transmitPK14CanardCANFrame
- 177              		.syntax unified
- 178              		.thumb
- 179              		.thumb_func
- 181              	_Z20dronecan_if_transmitPK14CanardCANFrame:
- 182              	.LVL11:
- 183              	.LFB1126:
+ 157              		.loc 1 257 1 view .LVU36
+ 158              		.cfi_endproc
+ 159              	.LFE1140:
+ 161              		.section	.text._Z20dronecan_if_transmitPK14CanardCANFrame,"ax",%progbits
+ 162              		.align	1
+ 163              		.global	_Z20dronecan_if_transmitPK14CanardCANFrame
+ 164              		.syntax unified
+ 165              		.thumb
+ 166              		.thumb_func
+ 168              	_Z20dronecan_if_transmitPK14CanardCANFrame:
+ 169              	.LVL18:
+ 170              	.LFB1126:
   18:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // Classic CAN 最多 8 字节
- 184              		.loc 1 18 1 is_stmt 1 view -0
- 185              		.cfi_startproc
- 186              		@ args = 0, pretend = 0, frame = 40
- 187              		@ frame_needed = 0, uses_anonymous_args = 0
+ 171              		.loc 1 18 1 is_stmt 1 view -0
+ 172              		.cfi_startproc
+ 173              		@ args = 0, pretend = 0, frame = 40
+ 174              		@ frame_needed = 0, uses_anonymous_args = 0
   20:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 188              		.loc 1 20 5 view .LVU38
+ 175              		.loc 1 20 5 view .LVU38
   20:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 189              		.loc 1 20 16 is_stmt 0 view .LVU39
- 190 0000 037B     		ldrb	r3, [r0, #12]	@ zero_extendqisi2
+ 176              		.loc 1 20 16 is_stmt 0 view .LVU39
+ 177 0000 037B     		ldrb	r3, [r0, #12]	@ zero_extendqisi2
   20:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 191              		.loc 1 20 5 view .LVU40
- 192 0002 082B     		cmp	r3, #8
- 193 0004 2AD8     		bhi	.L18
+ 178              		.loc 1 20 5 view .LVU40
+ 179 0002 082B     		cmp	r3, #8
+ 180 0004 2AD8     		bhi	.L17
   18:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // Classic CAN 最多 8 字节
- 194              		.loc 1 18 1 view .LVU41
- 195 0006 30B5     		push	{r4, r5, lr}
- 196              	.LCFI2:
-ARM GAS  /tmp/ccb7iuxU.s 			page 10
+ 181              		.loc 1 18 1 view .LVU41
+ 182 0006 30B5     		push	{r4, r5, lr}
+ 183              	.LCFI1:
+ 184              		.cfi_def_cfa_offset 12
+ 185              		.cfi_offset 4, -12
+ 186              		.cfi_offset 5, -8
+ 187              		.cfi_offset 14, -4
+ 188 0008 8BB0     		sub	sp, sp, #44
+ 189              	.LCFI2:
+ 190              		.cfi_def_cfa_offset 56
+ 191 000a 0546     		mov	r5, r0
+  23:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
+ 192              		.loc 1 23 5 is_stmt 1 view .LVU42
+  23:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
+ 193              		.loc 1 23 27 is_stmt 0 view .LVU43
+ 194 000c 2422     		movs	r2, #36
+ 195 000e 0021     		movs	r1, #0
+ 196 0010 01A8     		add	r0, sp, #4
+ 197              	.LVL19:
+  23:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
+ARM GAS  /tmp/ccvzT2gd.s 			page 10
 
 
- 197              		.cfi_def_cfa_offset 12
- 198              		.cfi_offset 4, -12
- 199              		.cfi_offset 5, -8
- 200              		.cfi_offset 14, -4
- 201 0008 8BB0     		sub	sp, sp, #44
- 202              	.LCFI3:
- 203              		.cfi_def_cfa_offset 56
- 204 000a 0546     		mov	r5, r0
-  23:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 205              		.loc 1 23 5 is_stmt 1 view .LVU42
-  23:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 206              		.loc 1 23 27 is_stmt 0 view .LVU43
- 207 000c 2422     		movs	r2, #36
- 208 000e 0021     		movs	r1, #0
- 209 0010 01A8     		add	r0, sp, #4
- 210              	.LVL12:
-  23:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 211              		.loc 1 23 27 view .LVU44
- 212 0012 FFF7FEFF 		bl	memset
- 213              	.LVL13:
+ 198              		.loc 1 23 27 view .LVU44
+ 199 0012 FFF7FEFF 		bl	memset
+ 200              	.LVL20:
   26:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 214              		.loc 1 26 5 is_stmt 1 view .LVU45
+ 201              		.loc 1 26 5 is_stmt 1 view .LVU45
   26:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 215              		.loc 1 26 16 is_stmt 0 view .LVU46
- 216 0016 2B68     		ldr	r3, [r5]
+ 202              		.loc 1 26 16 is_stmt 0 view .LVU46
+ 203 0016 2B68     		ldr	r3, [r5]
   26:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 217              		.loc 1 26 5 view .LVU47
- 218 0018 002B     		cmp	r3, #0
- 219 001a 06DB     		blt	.L24
+ 204              		.loc 1 26 5 view .LVU47
+ 205 0018 002B     		cmp	r3, #0
+ 206 001a 06DB     		blt	.L23
   34:../../My_Top/Drone_CAN/my_uav_can.cpp ****         tx.IdType     = FDCAN_STANDARD_ID; // 通过标准帧去发
- 220              		.loc 1 34 9 is_stmt 1 view .LVU48
+ 207              		.loc 1 34 9 is_stmt 1 view .LVU48
   34:../../My_Top/Drone_CAN/my_uav_can.cpp ****         tx.IdType     = FDCAN_STANDARD_ID; // 通过标准帧去发
- 221              		.loc 1 34 35 is_stmt 0 view .LVU49
- 222 001c C3F30A03 		ubfx	r3, r3, #0, #11
+ 208              		.loc 1 34 35 is_stmt 0 view .LVU49
+ 209 001c C3F30A03 		ubfx	r3, r3, #0, #11
   34:../../My_Top/Drone_CAN/my_uav_can.cpp ****         tx.IdType     = FDCAN_STANDARD_ID; // 通过标准帧去发
- 223              		.loc 1 34 23 view .LVU50
- 224 0020 0193     		str	r3, [sp, #4]
+ 210              		.loc 1 34 23 view .LVU50
+ 211 0020 0193     		str	r3, [sp, #4]
   35:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 225              		.loc 1 35 9 is_stmt 1 view .LVU51
- 226              	.L15:
+ 212              		.loc 1 35 9 is_stmt 1 view .LVU51
+ 213              	.L14:
   38:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.DataLength           = frame->data_len;       // Classic: 0~8 字节
- 227              		.loc 1 38 5 view .LVU52
+ 214              		.loc 1 38 5 view .LVU52
   39:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.ErrorStateIndicator  = FDCAN_ESI_ACTIVE; // 错误状态指示
- 228              		.loc 1 39 5 view .LVU53
+ 215              		.loc 1 39 5 view .LVU53
   39:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.ErrorStateIndicator  = FDCAN_ESI_ACTIVE; // 错误状态指示
- 229              		.loc 1 39 38 is_stmt 0 view .LVU54
- 230 0022 2B7B     		ldrb	r3, [r5, #12]	@ zero_extendqisi2
+ 216              		.loc 1 39 38 is_stmt 0 view .LVU54
+ 217 0022 2B7B     		ldrb	r3, [r5, #12]	@ zero_extendqisi2
   39:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.ErrorStateIndicator  = FDCAN_ESI_ACTIVE; // 错误状态指示
- 231              		.loc 1 39 29 view .LVU55
- 232 0024 0493     		str	r3, [sp, #16]
+ 218              		.loc 1 39 29 view .LVU55
+ 219 0024 0493     		str	r3, [sp, #16]
   40:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.BitRateSwitch        = FDCAN_BRS_OFF; // 关闭位速率切换（Classic CAN）
- 233              		.loc 1 40 5 is_stmt 1 view .LVU56
+ 220              		.loc 1 40 5 is_stmt 1 view .LVU56
   41:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.FDFormat             = FDCAN_CLASSIC_CAN; // 通过 Classic CAN 发送
- 234              		.loc 1 41 5 view .LVU57
+ 221              		.loc 1 41 5 view .LVU57
   42:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.TxEventFifoControl   = FDCAN_NO_TX_EVENTS; // // 发完要不要记录
- 235              		.loc 1 42 5 view .LVU58
+ 222              		.loc 1 42 5 view .LVU58
   43:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.MessageMarker        = 0; // 消息标记
-ARM GAS  /tmp/ccb7iuxU.s 			page 11
-
-
- 236              		.loc 1 43 5 view .LVU59
+ 223              		.loc 1 43 5 view .LVU59
   44:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 237              		.loc 1 44 5 view .LVU60
+ 224              		.loc 1 44 5 view .LVU60
   47:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 238              		.loc 1 47 5 view .LVU61
- 239              	.LVL14:
- 240              	.LBB2:
+ 225              		.loc 1 47 5 view .LVU61
+ 226              	.LVL21:
+ 227              	.LBB2:
   47:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 241              		.loc 1 47 14 is_stmt 0 view .LVU62
- 242 0026 0024     		movs	r4, #0
+ 228              		.loc 1 47 14 is_stmt 0 view .LVU62
+ 229 0026 0024     		movs	r4, #0
   47:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 243              		.loc 1 47 5 view .LVU63
- 244 0028 0AE0     		b	.L16
- 245              	.LVL15:
- 246              	.L24:
+ 230              		.loc 1 47 5 view .LVU63
+ 231 0028 0AE0     		b	.L15
+ 232              	.LVL22:
+ 233              	.L23:
   47:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 247              		.loc 1 47 5 view .LVU64
- 248              	.LBE2:
-  29:../../My_Top/Drone_CAN/my_uav_can.cpp ****         tx.IdType     = FDCAN_EXTENDED_ID; // 通过扩展帧去发
- 249              		.loc 1 29 9 is_stmt 1 view .LVU65
-  29:../../My_Top/Drone_CAN/my_uav_can.cpp ****         tx.IdType     = FDCAN_EXTENDED_ID; // 通过扩展帧去发
- 250              		.loc 1 29 35 is_stmt 0 view .LVU66
- 251 002a 23F06043 		bic	r3, r3, #-536870912
-  29:../../My_Top/Drone_CAN/my_uav_can.cpp ****         tx.IdType     = FDCAN_EXTENDED_ID; // 通过扩展帧去发
- 252              		.loc 1 29 23 view .LVU67
- 253 002e 0193     		str	r3, [sp, #4]
-  30:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 254              		.loc 1 30 9 is_stmt 1 view .LVU68
-  30:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 255              		.loc 1 30 23 is_stmt 0 view .LVU69
- 256 0030 4FF08043 		mov	r3, #1073741824
- 257 0034 0293     		str	r3, [sp, #8]
- 258 0036 F4E7     		b	.L15
- 259              	.LVL16:
- 260              	.L26:
- 261              	.LBB3:
-  51:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 262              		.loc 1 51 9 is_stmt 1 view .LVU70
-  51:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 263              		.loc 1 51 19 is_stmt 0 view .LVU71
- 264 0038 0120     		movs	r0, #1
- 265 003a FFF7FEFF 		bl	vTaskDelay
- 266              	.LVL17:
-  47:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 267              		.loc 1 47 5 is_stmt 1 discriminator 2 view .LVU72
- 268 003e 0134     		adds	r4, r4, #1
- 269              	.LVL18:
- 270              	.L16:
-  47:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 271              		.loc 1 47 23 discriminator 1 view .LVU73
- 272 0040 092C     		cmp	r4, #9
- 273 0042 08DC     		bgt	.L25
-  49:../../My_Top/Drone_CAN/my_uav_can.cpp ****             return 1;
- 274              		.loc 1 49 9 view .LVU74
-  49:../../My_Top/Drone_CAN/my_uav_can.cpp ****             return 1;
- 275              		.loc 1 49 42 is_stmt 0 view .LVU75
- 276 0044 2A1D     		adds	r2, r5, #4
-ARM GAS  /tmp/ccb7iuxU.s 			page 12
+ 234              		.loc 1 47 5 view .LVU64
+ARM GAS  /tmp/ccvzT2gd.s 			page 11
 
 
- 277 0046 01A9     		add	r1, sp, #4
- 278 0048 0548     		ldr	r0, .L27
- 279 004a FFF7FEFF 		bl	HAL_FDCAN_AddMessageToTxFifoQ
- 280              	.LVL19:
+ 235              	.LBE2:
+  29:../../My_Top/Drone_CAN/my_uav_can.cpp ****         tx.IdType     = FDCAN_EXTENDED_ID; // 通过扩展帧去发
+ 236              		.loc 1 29 9 is_stmt 1 view .LVU65
+  29:../../My_Top/Drone_CAN/my_uav_can.cpp ****         tx.IdType     = FDCAN_EXTENDED_ID; // 通过扩展帧去发
+ 237              		.loc 1 29 35 is_stmt 0 view .LVU66
+ 238 002a 23F06043 		bic	r3, r3, #-536870912
+  29:../../My_Top/Drone_CAN/my_uav_can.cpp ****         tx.IdType     = FDCAN_EXTENDED_ID; // 通过扩展帧去发
+ 239              		.loc 1 29 23 view .LVU67
+ 240 002e 0193     		str	r3, [sp, #4]
+  30:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
+ 241              		.loc 1 30 9 is_stmt 1 view .LVU68
+  30:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
+ 242              		.loc 1 30 23 is_stmt 0 view .LVU69
+ 243 0030 4FF08043 		mov	r3, #1073741824
+ 244 0034 0293     		str	r3, [sp, #8]
+ 245 0036 F4E7     		b	.L14
+ 246              	.LVL23:
+ 247              	.L25:
+ 248              	.LBB3:
+  51:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
+ 249              		.loc 1 51 9 is_stmt 1 view .LVU70
+  51:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
+ 250              		.loc 1 51 19 is_stmt 0 view .LVU71
+ 251 0038 0120     		movs	r0, #1
+ 252 003a FFF7FEFF 		bl	vTaskDelay
+ 253              	.LVL24:
+  47:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
+ 254              		.loc 1 47 5 is_stmt 1 discriminator 2 view .LVU72
+ 255 003e 0134     		adds	r4, r4, #1
+ 256              	.LVL25:
+ 257              	.L15:
+  47:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
+ 258              		.loc 1 47 23 discriminator 1 view .LVU73
+ 259 0040 092C     		cmp	r4, #9
+ 260 0042 08DC     		bgt	.L24
   49:../../My_Top/Drone_CAN/my_uav_can.cpp ****             return 1;
- 281              		.loc 1 49 9 discriminator 1 view .LVU76
- 282 004e 0028     		cmp	r0, #0
- 283 0050 F2D1     		bne	.L26
+ 261              		.loc 1 49 9 view .LVU74
+  49:../../My_Top/Drone_CAN/my_uav_can.cpp ****             return 1;
+ 262              		.loc 1 49 42 is_stmt 0 view .LVU75
+ 263 0044 2A1D     		adds	r2, r5, #4
+ 264 0046 01A9     		add	r1, sp, #4
+ 265 0048 0548     		ldr	r0, .L26
+ 266 004a FFF7FEFF 		bl	HAL_FDCAN_AddMessageToTxFifoQ
+ 267              	.LVL26:
+  49:../../My_Top/Drone_CAN/my_uav_can.cpp ****             return 1;
+ 268              		.loc 1 49 9 discriminator 1 view .LVU76
+ 269 004e 0028     		cmp	r0, #0
+ 270 0050 F2D1     		bne	.L25
   50:../../My_Top/Drone_CAN/my_uav_can.cpp ****         vTaskDelay(pdMS_TO_TICKS(1));
- 284              		.loc 1 50 20 view .LVU77
- 285 0052 0120     		movs	r0, #1
- 286 0054 00E0     		b	.L13
- 287              	.L25:
+ 271              		.loc 1 50 20 view .LVU77
+ 272 0052 0120     		movs	r0, #1
+ 273 0054 00E0     		b	.L12
+ 274              	.L24:
   50:../../My_Top/Drone_CAN/my_uav_can.cpp ****         vTaskDelay(pdMS_TO_TICKS(1));
- 288              		.loc 1 50 20 view .LVU78
- 289              	.LBE3:
+ 275              		.loc 1 50 20 view .LVU78
+ 276              	.LBE3:
   53:../../My_Top/Drone_CAN/my_uav_can.cpp **** }
- 290              		.loc 1 53 12 view .LVU79
- 291 0056 0020     		movs	r0, #0
- 292              	.L13:
+ARM GAS  /tmp/ccvzT2gd.s 			page 12
+
+
+ 277              		.loc 1 53 12 view .LVU79
+ 278 0056 0020     		movs	r0, #0
+ 279              	.L12:
   54:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 293              		.loc 1 54 1 view .LVU80
- 294 0058 0BB0     		add	sp, sp, #44
- 295              	.LCFI4:
- 296              		.cfi_def_cfa_offset 12
- 297              		@ sp needed
- 298 005a 30BD     		pop	{r4, r5, pc}
- 299              	.LVL20:
- 300              	.L18:
- 301              	.LCFI5:
- 302              		.cfi_def_cfa_offset 0
- 303              		.cfi_restore 4
- 304              		.cfi_restore 5
- 305              		.cfi_restore 14
+ 280              		.loc 1 54 1 view .LVU80
+ 281 0058 0BB0     		add	sp, sp, #44
+ 282              	.LCFI3:
+ 283              		.cfi_def_cfa_offset 12
+ 284              		@ sp needed
+ 285 005a 30BD     		pop	{r4, r5, pc}
+ 286              	.LVL27:
+ 287              	.L17:
+ 288              	.LCFI4:
+ 289              		.cfi_def_cfa_offset 0
+ 290              		.cfi_restore 4
+ 291              		.cfi_restore 5
+ 292              		.cfi_restore 14
   20:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 306              		.loc 1 20 37 discriminator 1 view .LVU81
- 307 005c 0020     		movs	r0, #0
- 308              	.LVL21:
+ 293              		.loc 1 20 37 discriminator 1 view .LVU81
+ 294 005c 0020     		movs	r0, #0
+ 295              	.LVL28:
   54:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 309              		.loc 1 54 1 view .LVU82
- 310 005e 7047     		bx	lr
- 311              	.L28:
- 312              		.align	2
- 313              	.L27:
- 314 0060 00000000 		.word	hfdcan1
- 315              		.cfi_endproc
- 316              	.LFE1126:
- 318              		.section	.text._Z19dronecan_if_receiveP14CanardCANFrame,"ax",%progbits
- 319              		.align	1
- 320              		.global	_Z19dronecan_if_receiveP14CanardCANFrame
- 321              		.syntax unified
- 322              		.thumb
- 323              		.thumb_func
- 325              	_Z19dronecan_if_receiveP14CanardCANFrame:
- 326              	.LVL22:
- 327              	.LFB1127:
+ 296              		.loc 1 54 1 view .LVU82
+ 297 005e 7047     		bx	lr
+ 298              	.L27:
+ 299              		.align	2
+ 300              	.L26:
+ 301 0060 00000000 		.word	hfdcan1
+ 302              		.cfi_endproc
+ 303              	.LFE1126:
+ 305              		.section	.text._Z19dronecan_if_receiveP14CanardCANFrame,"ax",%progbits
+ 306              		.align	1
+ 307              		.global	_Z19dronecan_if_receiveP14CanardCANFrame
+ 308              		.syntax unified
+ 309              		.thumb
+ 310              		.thumb_func
+ 312              	_Z19dronecan_if_receiveP14CanardCANFrame:
+ 313              	.LVL29:
+ 314              	.LFB1127:
   62:../../My_Top/Drone_CAN/my_uav_can.cpp ****     uint32_t fifo;
-ARM GAS  /tmp/ccb7iuxU.s 			page 13
-
-
- 328              		.loc 1 62 1 is_stmt 1 view -0
- 329              		.cfi_startproc
- 330              		@ args = 0, pretend = 0, frame = 48
- 331              		@ frame_needed = 0, uses_anonymous_args = 0
+ 315              		.loc 1 62 1 is_stmt 1 view -0
+ 316              		.cfi_startproc
+ 317              		@ args = 0, pretend = 0, frame = 48
+ 318              		@ frame_needed = 0, uses_anonymous_args = 0
   62:../../My_Top/Drone_CAN/my_uav_can.cpp ****     uint32_t fifo;
- 332              		.loc 1 62 1 is_stmt 0 view .LVU84
- 333 0000 10B5     		push	{r4, lr}
- 334              	.LCFI6:
- 335              		.cfi_def_cfa_offset 8
- 336              		.cfi_offset 4, -8
- 337              		.cfi_offset 14, -4
- 338 0002 8CB0     		sub	sp, sp, #48
- 339              	.LCFI7:
- 340              		.cfi_def_cfa_offset 56
- 341 0004 0446     		mov	r4, r0
+ 319              		.loc 1 62 1 is_stmt 0 view .LVU84
+ 320 0000 10B5     		push	{r4, lr}
+ 321              	.LCFI5:
+ 322              		.cfi_def_cfa_offset 8
+ 323              		.cfi_offset 4, -8
+ 324              		.cfi_offset 14, -4
+ 325 0002 8CB0     		sub	sp, sp, #48
+ 326              	.LCFI6:
+ 327              		.cfi_def_cfa_offset 56
+ 328 0004 0446     		mov	r4, r0
   63:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 342              		.loc 1 63 5 is_stmt 1 view .LVU85
+ 329              		.loc 1 63 5 is_stmt 1 view .LVU85
+ARM GAS  /tmp/ccvzT2gd.s 			page 13
+
+
   66:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 343              		.loc 1 66 5 view .LVU86
+ 330              		.loc 1 66 5 view .LVU86
   66:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 344              		.loc 1 66 37 is_stmt 0 view .LVU87
- 345 0006 4121     		movs	r1, #65
- 346 0008 1748     		ldr	r0, .L39
- 347              	.LVL23:
+ 331              		.loc 1 66 37 is_stmt 0 view .LVU87
+ 332 0006 4121     		movs	r1, #65
+ 333 0008 1748     		ldr	r0, .L38
+ 334              	.LVL30:
   66:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 348              		.loc 1 66 37 view .LVU88
- 349 000a FFF7FEFF 		bl	HAL_FDCAN_GetRxFifoFillLevel
- 350              	.LVL24:
+ 335              		.loc 1 66 37 view .LVU88
+ 336 000a FFF7FEFF 		bl	HAL_FDCAN_GetRxFifoFillLevel
+ 337              	.LVL31:
   66:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 351              		.loc 1 66 5 discriminator 1 view .LVU89
- 352 000e 30B9     		cbnz	r0, .L34
+ 338              		.loc 1 66 5 discriminator 1 view .LVU89
+ 339 000e 30B9     		cbnz	r0, .L33
   69:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 353              		.loc 1 69 11 is_stmt 1 view .LVU90
+ 340              		.loc 1 69 11 is_stmt 1 view .LVU90
   69:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 354              		.loc 1 69 43 is_stmt 0 view .LVU91
- 355 0010 4021     		movs	r1, #64
- 356 0012 1548     		ldr	r0, .L39
- 357 0014 FFF7FEFF 		bl	HAL_FDCAN_GetRxFifoFillLevel
- 358              	.LVL25:
+ 341              		.loc 1 69 43 is_stmt 0 view .LVU91
+ 342 0010 4021     		movs	r1, #64
+ 343 0012 1548     		ldr	r0, .L38
+ 344 0014 FFF7FEFF 		bl	HAL_FDCAN_GetRxFifoFillLevel
+ 345              	.LVL32:
   69:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 359              		.loc 1 69 11 discriminator 1 view .LVU92
- 360 0018 08B3     		cbz	r0, .L35
+ 346              		.loc 1 69 11 discriminator 1 view .LVU92
+ 347 0018 08B3     		cbz	r0, .L34
   71:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 361              		.loc 1 71 14 view .LVU93
- 362 001a 4021     		movs	r1, #64
- 363 001c 00E0     		b	.L30
- 364              	.L34:
+ 348              		.loc 1 71 14 view .LVU93
+ 349 001a 4021     		movs	r1, #64
+ 350 001c 00E0     		b	.L29
+ 351              	.L33:
   68:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }else if (HAL_FDCAN_GetRxFifoFillLevel(FD_CAN1, FDCAN_RX_FIFO0) > 0)
- 365              		.loc 1 68 14 view .LVU94
- 366 001e 4121     		movs	r1, #65
- 367              	.L30:
- 368              	.LVL26:
+ 352              		.loc 1 68 14 view .LVU94
+ 353 001e 4121     		movs	r1, #65
+ 354              	.L29:
+ 355              	.LVL33:
   78:../../My_Top/Drone_CAN/my_uav_can.cpp ****     uint8_t data[8];
- 369              		.loc 1 78 5 is_stmt 1 view .LVU95
+ 356              		.loc 1 78 5 is_stmt 1 view .LVU95
   79:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 370              		.loc 1 79 5 view .LVU96
+ 357              		.loc 1 79 5 view .LVU96
   82:../../My_Top/Drone_CAN/my_uav_can.cpp ****         return 0;
-ARM GAS  /tmp/ccb7iuxU.s 			page 14
+ 358              		.loc 1 82 5 view .LVU97
+  82:../../My_Top/Drone_CAN/my_uav_can.cpp ****         return 0;
+ 359              		.loc 1 82 31 is_stmt 0 view .LVU98
+ 360 0020 6B46     		mov	r3, sp
+ 361 0022 02AA     		add	r2, sp, #8
+ 362 0024 1048     		ldr	r0, .L38
+ 363 0026 FFF7FEFF 		bl	HAL_FDCAN_GetRxMessage
+ 364              	.LVL34:
+  82:../../My_Top/Drone_CAN/my_uav_can.cpp ****         return 0;
+ 365              		.loc 1 82 5 discriminator 1 view .LVU99
+ 366 002a D0B9     		cbnz	r0, .L35
+  86:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
+ 367              		.loc 1 86 5 is_stmt 1 view .LVU100
+  86:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
+ 368              		.loc 1 86 12 is_stmt 0 view .LVU101
+ 369 002c 039B     		ldr	r3, [sp, #12]
+  86:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
+ARM GAS  /tmp/ccvzT2gd.s 			page 14
 
 
- 371              		.loc 1 82 5 view .LVU97
-  82:../../My_Top/Drone_CAN/my_uav_can.cpp ****         return 0;
- 372              		.loc 1 82 31 is_stmt 0 view .LVU98
- 373 0020 6B46     		mov	r3, sp
- 374 0022 02AA     		add	r2, sp, #8
- 375 0024 1048     		ldr	r0, .L39
- 376 0026 FFF7FEFF 		bl	HAL_FDCAN_GetRxMessage
- 377              	.LVL27:
-  82:../../My_Top/Drone_CAN/my_uav_can.cpp ****         return 0;
- 378              		.loc 1 82 5 discriminator 1 view .LVU99
- 379 002a D0B9     		cbnz	r0, .L36
-  86:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 380              		.loc 1 86 5 is_stmt 1 view .LVU100
-  86:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 381              		.loc 1 86 12 is_stmt 0 view .LVU101
- 382 002c 039B     		ldr	r3, [sp, #12]
-  86:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 383              		.loc 1 86 5 view .LVU102
- 384 002e B3F1804F 		cmp	r3, #1073741824
- 385 0032 0DD0     		beq	.L38
+ 370              		.loc 1 86 5 view .LVU102
+ 371 002e B3F1804F 		cmp	r3, #1073741824
+ 372 0032 0DD0     		beq	.L37
   93:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 386              		.loc 1 93 9 is_stmt 1 view .LVU103
+ 373              		.loc 1 93 9 is_stmt 1 view .LVU103
   93:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 387              		.loc 1 93 28 is_stmt 0 view .LVU104
- 388 0034 029B     		ldr	r3, [sp, #8]
+ 374              		.loc 1 93 28 is_stmt 0 view .LVU104
+ 375 0034 029B     		ldr	r3, [sp, #8]
   93:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 389              		.loc 1 93 39 view .LVU105
- 390 0036 C3F30A03 		ubfx	r3, r3, #0, #11
+ 376              		.loc 1 93 39 view .LVU105
+ 377 0036 C3F30A03 		ubfx	r3, r3, #0, #11
   93:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 391              		.loc 1 93 23 view .LVU106
- 392 003a 2360     		str	r3, [r4]
- 393              	.L33:
+ 378              		.loc 1 93 23 view .LVU106
+ 379 003a 2360     		str	r3, [r4]
+ 380              	.L32:
   96:../../My_Top/Drone_CAN/my_uav_can.cpp ****     memcpy(out_frame->data, data, out_frame->data_len);//data 不在FDCAN_RxHeaderTypeDef里面 需
- 394              		.loc 1 96 5 is_stmt 1 view .LVU107
+ 381              		.loc 1 96 5 is_stmt 1 view .LVU107
   96:../../My_Top/Drone_CAN/my_uav_can.cpp ****     memcpy(out_frame->data, data, out_frame->data_len);//data 不在FDCAN_RxHeaderTypeDef里面 需
- 395              		.loc 1 96 30 is_stmt 0 view .LVU108
- 396 003c 059A     		ldr	r2, [sp, #20]
+ 382              		.loc 1 96 30 is_stmt 0 view .LVU108
+ 383 003c 059A     		ldr	r2, [sp, #20]
   96:../../My_Top/Drone_CAN/my_uav_can.cpp ****     memcpy(out_frame->data, data, out_frame->data_len);//data 不在FDCAN_RxHeaderTypeDef里面 需
- 397              		.loc 1 96 25 view .LVU109
- 398 003e 2273     		strb	r2, [r4, #12]
+ 384              		.loc 1 96 25 view .LVU109
+ 385 003e 2273     		strb	r2, [r4, #12]
   97:../../My_Top/Drone_CAN/my_uav_can.cpp ****     return 1;   // 成功收到一帧
- 399              		.loc 1 97 5 is_stmt 1 view .LVU110
+ 386              		.loc 1 97 5 is_stmt 1 view .LVU110
   97:../../My_Top/Drone_CAN/my_uav_can.cpp ****     return 1;   // 成功收到一帧
- 400              		.loc 1 97 11 is_stmt 0 view .LVU111
- 401 0040 D2B2     		uxtb	r2, r2
- 402 0042 6946     		mov	r1, sp
- 403 0044 201D     		adds	r0, r4, #4
- 404 0046 FFF7FEFF 		bl	memcpy
- 405              	.LVL28:
+ 387              		.loc 1 97 11 is_stmt 0 view .LVU111
+ 388 0040 D2B2     		uxtb	r2, r2
+ 389 0042 6946     		mov	r1, sp
+ 390 0044 201D     		adds	r0, r4, #4
+ 391 0046 FFF7FEFF 		bl	memcpy
+ 392              	.LVL35:
   98:../../My_Top/Drone_CAN/my_uav_can.cpp **** }
- 406              		.loc 1 98 5 is_stmt 1 view .LVU112
+ 393              		.loc 1 98 5 is_stmt 1 view .LVU112
   98:../../My_Top/Drone_CAN/my_uav_can.cpp **** }
- 407              		.loc 1 98 12 is_stmt 0 view .LVU113
- 408 004a 0120     		movs	r0, #1
- 409              	.LVL29:
- 410              	.L31:
+ 394              		.loc 1 98 12 is_stmt 0 view .LVU113
+ 395 004a 0120     		movs	r0, #1
+ 396              	.LVL36:
+ 397              	.L30:
   99:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
-ARM GAS  /tmp/ccb7iuxU.s 			page 15
+ 398              		.loc 1 99 1 view .LVU114
+ 399 004c 0CB0     		add	sp, sp, #48
+ 400              	.LCFI7:
+ 401              		.cfi_remember_state
+ 402              		.cfi_def_cfa_offset 8
+ 403              		@ sp needed
+ 404 004e 10BD     		pop	{r4, pc}
+ 405              	.LVL37:
+ 406              	.L37:
+ 407              	.LCFI8:
+ 408              		.cfi_restore_state
+  89:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }else
+ 409              		.loc 1 89 9 is_stmt 1 view .LVU115
+  89:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }else
+ 410              		.loc 1 89 29 is_stmt 0 view .LVU116
+ 411 0050 029B     		ldr	r3, [sp, #8]
+  89:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }else
+ARM GAS  /tmp/ccvzT2gd.s 			page 15
 
 
- 411              		.loc 1 99 1 view .LVU114
- 412 004c 0CB0     		add	sp, sp, #48
- 413              	.LCFI8:
- 414              		.cfi_remember_state
- 415              		.cfi_def_cfa_offset 8
- 416              		@ sp needed
- 417 004e 10BD     		pop	{r4, pc}
- 418              	.LVL30:
- 419              	.L38:
- 420              	.LCFI9:
- 421              		.cfi_restore_state
+ 412              		.loc 1 89 40 view .LVU117
+ 413 0052 23F06043 		bic	r3, r3, #-536870912
   89:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }else
- 422              		.loc 1 89 9 is_stmt 1 view .LVU115
+ 414              		.loc 1 89 66 view .LVU118
+ 415 0056 43F00043 		orr	r3, r3, #-2147483648
   89:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }else
- 423              		.loc 1 89 29 is_stmt 0 view .LVU116
- 424 0050 029B     		ldr	r3, [sp, #8]
-  89:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }else
- 425              		.loc 1 89 40 view .LVU117
- 426 0052 23F06043 		bic	r3, r3, #-536870912
-  89:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }else
- 427              		.loc 1 89 66 view .LVU118
- 428 0056 43F00043 		orr	r3, r3, #-2147483648
-  89:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }else
- 429              		.loc 1 89 23 view .LVU119
- 430 005a 2360     		str	r3, [r4]
- 431 005c EEE7     		b	.L33
- 432              	.LVL31:
- 433              	.L35:
+ 416              		.loc 1 89 23 view .LVU119
+ 417 005a 2360     		str	r3, [r4]
+ 418 005c EEE7     		b	.L32
+ 419              	.LVL38:
+ 420              	.L34:
   75:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 434              		.loc 1 75 16 view .LVU120
- 435 005e 0020     		movs	r0, #0
- 436 0060 F4E7     		b	.L31
- 437              	.LVL32:
- 438              	.L36:
+ 421              		.loc 1 75 16 view .LVU120
+ 422 005e 0020     		movs	r0, #0
+ 423 0060 F4E7     		b	.L30
+ 424              	.LVL39:
+ 425              	.L35:
   83:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 439              		.loc 1 83 16 view .LVU121
- 440 0062 0020     		movs	r0, #0
- 441 0064 F2E7     		b	.L31
- 442              	.L40:
- 443 0066 00BF     		.align	2
- 444              	.L39:
- 445 0068 00000000 		.word	hfdcan1
- 446              		.cfi_endproc
- 447              	.LFE1127:
- 449              		.section	.text._Z11test_uavcanv,"ax",%progbits
- 450              		.align	1
- 451              		.global	_Z11test_uavcanv
- 452              		.syntax unified
- 453              		.thumb
- 454              		.thumb_func
- 456              	_Z11test_uavcanv:
- 457              	.LFB1128:
+ 426              		.loc 1 83 16 view .LVU121
+ 427 0062 0020     		movs	r0, #0
+ 428 0064 F2E7     		b	.L30
+ 429              	.L39:
+ 430 0066 00BF     		.align	2
+ 431              	.L38:
+ 432 0068 00000000 		.word	hfdcan1
+ 433              		.cfi_endproc
+ 434              	.LFE1127:
+ 436              		.section	.text._Z11test_uavcanv,"ax",%progbits
+ 437              		.align	1
+ 438              		.global	_Z11test_uavcanv
+ 439              		.syntax unified
+ 440              		.thumb
+ 441              		.thumb_func
+ 443              	_Z11test_uavcanv:
+ 444              	.LFB1128:
  102:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // ===== ① 构造并发送测试帧 =====
- 458              		.loc 1 102 1 is_stmt 1 view -0
- 459              		.cfi_startproc
- 460              		@ args = 0, pretend = 0, frame = 32
- 461              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/ccb7iuxU.s 			page 16
-
-
- 462 0000 10B5     		push	{r4, lr}
- 463              	.LCFI10:
- 464              		.cfi_def_cfa_offset 8
- 465              		.cfi_offset 4, -8
- 466              		.cfi_offset 14, -4
- 467 0002 88B0     		sub	sp, sp, #32
- 468              	.LCFI11:
- 469              		.cfi_def_cfa_offset 40
+ 445              		.loc 1 102 1 is_stmt 1 view -0
+ 446              		.cfi_startproc
+ 447              		@ args = 0, pretend = 0, frame = 32
+ 448              		@ frame_needed = 0, uses_anonymous_args = 0
+ 449 0000 10B5     		push	{r4, lr}
+ 450              	.LCFI9:
+ 451              		.cfi_def_cfa_offset 8
+ 452              		.cfi_offset 4, -8
+ 453              		.cfi_offset 14, -4
+ 454 0002 88B0     		sub	sp, sp, #32
+ 455              	.LCFI10:
+ 456              		.cfi_def_cfa_offset 40
  104:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.id       = 0x321 | CANARD_CAN_FRAME_EFF;  // 扩展帧，ID=0x321
- 470              		.loc 1 104 5 view .LVU123
+ 457              		.loc 1 104 5 view .LVU123
  104:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.id       = 0x321 | CANARD_CAN_FRAME_EFF;  // 扩展帧，ID=0x321
- 471              		.loc 1 104 20 is_stmt 0 view .LVU124
- 472 0004 04A8     		add	r0, sp, #16
- 473 0006 0024     		movs	r4, #0
- 474 0008 0494     		str	r4, [sp, #16]
- 475 000a 4460     		str	r4, [r0, #4]
- 476 000c 8460     		str	r4, [r0, #8]
- 477 000e C460     		str	r4, [r0, #12]
- 105:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data_len = 6;
- 478              		.loc 1 105 5 is_stmt 1 view .LVU125
- 105:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data_len = 6;
- 479              		.loc 1 105 17 is_stmt 0 view .LVU126
- 480 0010 124B     		ldr	r3, .L45
- 481 0012 0493     		str	r3, [sp, #16]
- 106:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[0]  = 0x11;
- 482              		.loc 1 106 5 is_stmt 1 view .LVU127
- 106:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[0]  = 0x11;
- 483              		.loc 1 106 17 is_stmt 0 view .LVU128
- 484 0014 0623     		movs	r3, #6
- 485 0016 8DF81C30 		strb	r3, [sp, #28]
- 107:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[1]  = 0x22;
- 486              		.loc 1 107 5 is_stmt 1 view .LVU129
- 107:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[1]  = 0x22;
- 487              		.loc 1 107 17 is_stmt 0 view .LVU130
- 488 001a 1123     		movs	r3, #17
- 489 001c 8DF81430 		strb	r3, [sp, #20]
- 108:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[2]  = 0x33;
- 490              		.loc 1 108 5 is_stmt 1 view .LVU131
- 108:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[2]  = 0x33;
- 491              		.loc 1 108 17 is_stmt 0 view .LVU132
- 492 0020 2223     		movs	r3, #34
- 493 0022 8DF81530 		strb	r3, [sp, #21]
- 109:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[3]  = 0x44;
- 494              		.loc 1 109 5 is_stmt 1 view .LVU133
- 109:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[3]  = 0x44;
- 495              		.loc 1 109 17 is_stmt 0 view .LVU134
- 496 0026 3323     		movs	r3, #51
- 497 0028 8DF81630 		strb	r3, [sp, #22]
- 110:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[4]  = 0x55;
- 498              		.loc 1 110 5 is_stmt 1 view .LVU135
- 110:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[4]  = 0x55;
- 499              		.loc 1 110 17 is_stmt 0 view .LVU136
- 500 002c 4423     		movs	r3, #68
- 501 002e 8DF81730 		strb	r3, [sp, #23]
- 111:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[5]  = 0x66;
- 502              		.loc 1 111 5 is_stmt 1 view .LVU137
- 111:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[5]  = 0x66;
-ARM GAS  /tmp/ccb7iuxU.s 			page 17
+ 458              		.loc 1 104 20 is_stmt 0 view .LVU124
+ 459 0004 04A8     		add	r0, sp, #16
+ 460 0006 0024     		movs	r4, #0
+ 461 0008 0494     		str	r4, [sp, #16]
+ 462 000a 4460     		str	r4, [r0, #4]
+ 463 000c 8460     		str	r4, [r0, #8]
+ARM GAS  /tmp/ccvzT2gd.s 			page 16
 
 
- 503              		.loc 1 111 17 is_stmt 0 view .LVU138
- 504 0032 5523     		movs	r3, #85
- 505 0034 8DF81830 		strb	r3, [sp, #24]
+ 464 000e C460     		str	r4, [r0, #12]
+ 105:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data_len = 6;
+ 465              		.loc 1 105 5 is_stmt 1 view .LVU125
+ 105:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data_len = 6;
+ 466              		.loc 1 105 17 is_stmt 0 view .LVU126
+ 467 0010 124B     		ldr	r3, .L44
+ 468 0012 0493     		str	r3, [sp, #16]
+ 106:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[0]  = 0x11;
+ 469              		.loc 1 106 5 is_stmt 1 view .LVU127
+ 106:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[0]  = 0x11;
+ 470              		.loc 1 106 17 is_stmt 0 view .LVU128
+ 471 0014 0623     		movs	r3, #6
+ 472 0016 8DF81C30 		strb	r3, [sp, #28]
+ 107:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[1]  = 0x22;
+ 473              		.loc 1 107 5 is_stmt 1 view .LVU129
+ 107:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[1]  = 0x22;
+ 474              		.loc 1 107 17 is_stmt 0 view .LVU130
+ 475 001a 1123     		movs	r3, #17
+ 476 001c 8DF81430 		strb	r3, [sp, #20]
+ 108:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[2]  = 0x33;
+ 477              		.loc 1 108 5 is_stmt 1 view .LVU131
+ 108:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[2]  = 0x33;
+ 478              		.loc 1 108 17 is_stmt 0 view .LVU132
+ 479 0020 2223     		movs	r3, #34
+ 480 0022 8DF81530 		strb	r3, [sp, #21]
+ 109:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[3]  = 0x44;
+ 481              		.loc 1 109 5 is_stmt 1 view .LVU133
+ 109:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[3]  = 0x44;
+ 482              		.loc 1 109 17 is_stmt 0 view .LVU134
+ 483 0026 3323     		movs	r3, #51
+ 484 0028 8DF81630 		strb	r3, [sp, #22]
+ 110:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[4]  = 0x55;
+ 485              		.loc 1 110 5 is_stmt 1 view .LVU135
+ 110:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[4]  = 0x55;
+ 486              		.loc 1 110 17 is_stmt 0 view .LVU136
+ 487 002c 4423     		movs	r3, #68
+ 488 002e 8DF81730 		strb	r3, [sp, #23]
+ 111:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[5]  = 0x66;
+ 489              		.loc 1 111 5 is_stmt 1 view .LVU137
+ 111:../../My_Top/Drone_CAN/my_uav_can.cpp ****     tx.data[5]  = 0x66;
+ 490              		.loc 1 111 17 is_stmt 0 view .LVU138
+ 491 0032 5523     		movs	r3, #85
+ 492 0034 8DF81830 		strb	r3, [sp, #24]
  112:../../My_Top/Drone_CAN/my_uav_can.cpp ****     dronecan_if_transmit(&tx);// 发送测试帧
- 506              		.loc 1 112 5 is_stmt 1 view .LVU139
+ 493              		.loc 1 112 5 is_stmt 1 view .LVU139
  112:../../My_Top/Drone_CAN/my_uav_can.cpp ****     dronecan_if_transmit(&tx);// 发送测试帧
- 507              		.loc 1 112 17 is_stmt 0 view .LVU140
- 508 0038 6623     		movs	r3, #102
- 509 003a 8DF81930 		strb	r3, [sp, #25]
+ 494              		.loc 1 112 17 is_stmt 0 view .LVU140
+ 495 0038 6623     		movs	r3, #102
+ 496 003a 8DF81930 		strb	r3, [sp, #25]
  113:../../My_Top/Drone_CAN/my_uav_can.cpp ****     vTaskDelay(pdMS_TO_TICKS(5));
- 510              		.loc 1 113 5 is_stmt 1 view .LVU141
+ 497              		.loc 1 113 5 is_stmt 1 view .LVU141
  113:../../My_Top/Drone_CAN/my_uav_can.cpp ****     vTaskDelay(pdMS_TO_TICKS(5));
- 511              		.loc 1 113 25 is_stmt 0 view .LVU142
- 512 003e FFF7FEFF 		bl	_Z20dronecan_if_transmitPK14CanardCANFrame
- 513              	.LVL33:
+ 498              		.loc 1 113 25 is_stmt 0 view .LVU142
+ 499 003e FFF7FEFF 		bl	_Z20dronecan_if_transmitPK14CanardCANFrame
+ 500              	.LVL40:
  114:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 514              		.loc 1 114 5 is_stmt 1 view .LVU143
+ 501              		.loc 1 114 5 is_stmt 1 view .LVU143
+ARM GAS  /tmp/ccvzT2gd.s 			page 17
+
+
  114:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 515              		.loc 1 114 15 is_stmt 0 view .LVU144
- 516 0042 0520     		movs	r0, #5
- 517 0044 FFF7FEFF 		bl	vTaskDelay
- 518              	.LVL34:
+ 502              		.loc 1 114 15 is_stmt 0 view .LVU144
+ 503 0042 0520     		movs	r0, #5
+ 504 0044 FFF7FEFF 		bl	vTaskDelay
+ 505              	.LVL41:
  117:../../My_Top/Drone_CAN/my_uav_can.cpp ****     if (dronecan_if_receive(&rx) == 0)
- 519              		.loc 1 117 5 is_stmt 1 view .LVU145
+ 506              		.loc 1 117 5 is_stmt 1 view .LVU145
  117:../../My_Top/Drone_CAN/my_uav_can.cpp ****     if (dronecan_if_receive(&rx) == 0)
- 520              		.loc 1 117 20 is_stmt 0 view .LVU146
- 521 0048 6846     		mov	r0, sp
- 522 004a 0094     		str	r4, [sp]
- 523 004c 0194     		str	r4, [sp, #4]
- 524 004e 0294     		str	r4, [sp, #8]
- 525 0050 0394     		str	r4, [sp, #12]
+ 507              		.loc 1 117 20 is_stmt 0 view .LVU146
+ 508 0048 6846     		mov	r0, sp
+ 509 004a 0094     		str	r4, [sp]
+ 510 004c 0194     		str	r4, [sp, #4]
+ 511 004e 0294     		str	r4, [sp, #8]
+ 512 0050 0394     		str	r4, [sp, #12]
  118:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 526              		.loc 1 118 5 is_stmt 1 view .LVU147
+ 513              		.loc 1 118 5 is_stmt 1 view .LVU147
  118:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 527              		.loc 1 118 28 is_stmt 0 view .LVU148
- 528 0052 FFF7FEFF 		bl	_Z19dronecan_if_receiveP14CanardCANFrame
- 529              	.LVL35:
+ 514              		.loc 1 118 28 is_stmt 0 view .LVU148
+ 515 0052 FFF7FEFF 		bl	_Z19dronecan_if_receiveP14CanardCANFrame
+ 516              	.LVL42:
  123:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 530              		.loc 1 123 1 view .LVU149
- 531 0056 08B0     		add	sp, sp, #32
- 532              	.LCFI12:
- 533              		.cfi_def_cfa_offset 8
- 534              		@ sp needed
- 535 0058 10BD     		pop	{r4, pc}
- 536              	.L46:
- 537 005a 00BF     		.align	2
- 538              	.L45:
- 539 005c 21030080 		.word	-2147482847
- 540              		.cfi_endproc
- 541              	.LFE1128:
- 543              		.section	.text._Z14My_Canard_Initv,"ax",%progbits
- 544              		.align	1
- 545              		.global	_Z14My_Canard_Initv
- 546              		.syntax unified
- 547              		.thumb
- 548              		.thumb_func
- 550              	_Z14My_Canard_Initv:
-ARM GAS  /tmp/ccb7iuxU.s 			page 18
-
-
- 551              	.LFB1129:
+ 517              		.loc 1 123 1 view .LVU149
+ 518 0056 08B0     		add	sp, sp, #32
+ 519              	.LCFI11:
+ 520              		.cfi_def_cfa_offset 8
+ 521              		@ sp needed
+ 522 0058 10BD     		pop	{r4, pc}
+ 523              	.L45:
+ 524 005a 00BF     		.align	2
+ 525              	.L44:
+ 526 005c 21030080 		.word	-2147482847
+ 527              		.cfi_endproc
+ 528              	.LFE1128:
+ 530              		.section	.text._Z14My_Canard_Initv,"ax",%progbits
+ 531              		.align	1
+ 532              		.global	_Z14My_Canard_Initv
+ 533              		.syntax unified
+ 534              		.thumb
+ 535              		.thumb_func
+ 537              	_Z14My_Canard_Initv:
+ 538              	.LFB1129:
  148:../../My_Top/Drone_CAN/my_uav_can.cpp ****     My_Can_Init();   // 初始化 FDCAN 硬件（过滤器+启动）
- 552              		.loc 1 148 1 is_stmt 1 view -0
- 553              		.cfi_startproc
- 554              		@ args = 0, pretend = 0, frame = 0
- 555              		@ frame_needed = 0, uses_anonymous_args = 0
- 556 0000 10B5     		push	{r4, lr}
- 557              	.LCFI13:
- 558              		.cfi_def_cfa_offset 8
- 559              		.cfi_offset 4, -8
- 560              		.cfi_offset 14, -4
- 561 0002 82B0     		sub	sp, sp, #8
- 562              	.LCFI14:
- 563              		.cfi_def_cfa_offset 16
+ 539              		.loc 1 148 1 is_stmt 1 view -0
+ 540              		.cfi_startproc
+ 541              		@ args = 0, pretend = 0, frame = 0
+ 542              		@ frame_needed = 0, uses_anonymous_args = 0
+ 543 0000 10B5     		push	{r4, lr}
+ 544              	.LCFI12:
+ 545              		.cfi_def_cfa_offset 8
+ 546              		.cfi_offset 4, -8
+ 547              		.cfi_offset 14, -4
+ 548 0002 82B0     		sub	sp, sp, #8
+ 549              	.LCFI13:
+ 550              		.cfi_def_cfa_offset 16
  149:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 564              		.loc 1 149 5 view .LVU151
+ 551              		.loc 1 149 5 view .LVU151
  149:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 565              		.loc 1 149 16 is_stmt 0 view .LVU152
- 566 0004 FFF7FEFF 		bl	_Z11My_Can_Initv
- 567              	.LVL36:
+ARM GAS  /tmp/ccvzT2gd.s 			page 18
+
+
+ 552              		.loc 1 149 16 is_stmt 0 view .LVU152
+ 553 0004 FFF7FEFF 		bl	_Z11My_Can_Initv
+ 554              	.LVL43:
  152:../../My_Top/Drone_CAN/my_uav_can.cpp ****                canard_mem_pool,           // 内存池
- 568              		.loc 1 152 5 is_stmt 1 view .LVU153
+ 555              		.loc 1 152 5 is_stmt 1 view .LVU153
  152:../../My_Top/Drone_CAN/my_uav_can.cpp ****                canard_mem_pool,           // 内存池
- 569              		.loc 1 152 15 is_stmt 0 view .LVU154
- 570 0008 084C     		ldr	r4, .L49
- 571 000a 0023     		movs	r3, #0
- 572 000c 0193     		str	r3, [sp, #4]
- 573 000e 084B     		ldr	r3, .L49+4
- 574 0010 0093     		str	r3, [sp]
- 575 0012 084B     		ldr	r3, .L49+8
- 576 0014 4FF48052 		mov	r2, #4096
- 577 0018 0749     		ldr	r1, .L49+12
- 578 001a 2046     		mov	r0, r4
- 579 001c FFF7FEFF 		bl	canardInit
- 580              	.LVL37:
+ 556              		.loc 1 152 15 is_stmt 0 view .LVU154
+ 557 0008 084C     		ldr	r4, .L48
+ 558 000a 0023     		movs	r3, #0
+ 559 000c 0193     		str	r3, [sp, #4]
+ 560 000e 084B     		ldr	r3, .L48+4
+ 561 0010 0093     		str	r3, [sp]
+ 562 0012 084B     		ldr	r3, .L48+8
+ 563 0014 4FF48052 		mov	r2, #4096
+ 564 0018 0749     		ldr	r1, .L48+12
+ 565 001a 2046     		mov	r0, r4
+ 566 001c FFF7FEFF 		bl	canardInit
+ 567              	.LVL44:
  160:../../My_Top/Drone_CAN/my_uav_can.cpp **** }
- 581              		.loc 1 160 5 is_stmt 1 view .LVU155
+ 568              		.loc 1 160 5 is_stmt 1 view .LVU155
  160:../../My_Top/Drone_CAN/my_uav_can.cpp **** }
- 582              		.loc 1 160 25 is_stmt 0 view .LVU156
- 583 0020 5B21     		movs	r1, #91
- 584 0022 2046     		mov	r0, r4
- 585 0024 FFF7FEFF 		bl	canardSetLocalNodeID
- 586              	.LVL38:
+ 569              		.loc 1 160 25 is_stmt 0 view .LVU156
+ 570 0020 5B21     		movs	r1, #91
+ 571 0022 2046     		mov	r0, r4
+ 572 0024 FFF7FEFF 		bl	canardSetLocalNodeID
+ 573              	.LVL45:
  161:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 587              		.loc 1 161 1 view .LVU157
- 588 0028 02B0     		add	sp, sp, #8
- 589              	.LCFI15:
- 590              		.cfi_def_cfa_offset 8
- 591              		@ sp needed
- 592 002a 10BD     		pop	{r4, pc}
- 593              	.L50:
- 594              		.align	2
- 595              	.L49:
- 596 002c 00000000 		.word	canard
- 597 0030 00000000 		.word	_ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh
- 598 0034 00000000 		.word	_ZL20on_transfer_receivedP14CanardInstanceP16CanardRxTransfer
- 599 0038 00000000 		.word	_ZL15canard_mem_pool
-ARM GAS  /tmp/ccb7iuxU.s 			page 19
-
-
- 600              		.cfi_endproc
- 601              	.LFE1129:
- 603              		.section	.text._Z20My_Canard_Process_Txv,"ax",%progbits
- 604              		.align	1
- 605              		.global	_Z20My_Canard_Process_Txv
- 606              		.syntax unified
- 607              		.thumb
- 608              		.thumb_func
- 610              	_Z20My_Canard_Process_Txv:
- 611              	.LFB1130:
+ 574              		.loc 1 161 1 view .LVU157
+ 575 0028 02B0     		add	sp, sp, #8
+ 576              	.LCFI14:
+ 577              		.cfi_def_cfa_offset 8
+ 578              		@ sp needed
+ 579 002a 10BD     		pop	{r4, pc}
+ 580              	.L49:
+ 581              		.align	2
+ 582              	.L48:
+ 583 002c 00000000 		.word	canard
+ 584 0030 00000000 		.word	_ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh
+ 585 0034 00000000 		.word	_ZL20on_transfer_receivedP14CanardInstanceP16CanardRxTransfer
+ 586 0038 00000000 		.word	_ZL15canard_mem_pool
+ 587              		.cfi_endproc
+ 588              	.LFE1129:
+ 590              		.section	.text._Z20My_Canard_Process_Txv,"ax",%progbits
+ 591              		.align	1
+ 592              		.global	_Z20My_Canard_Process_Txv
+ 593              		.syntax unified
+ 594              		.thumb
+ 595              		.thumb_func
+ 597              	_Z20My_Canard_Process_Txv:
+ 598              	.LFB1130:
  167:../../My_Top/Drone_CAN/my_uav_can.cpp ****     const CanardCANFrame* tx_frame;
- 612              		.loc 1 167 1 is_stmt 1 view -0
- 613              		.cfi_startproc
- 614              		@ args = 0, pretend = 0, frame = 0
- 615              		@ frame_needed = 0, uses_anonymous_args = 0
- 616 0000 08B5     		push	{r3, lr}
- 617              	.LCFI16:
- 618              		.cfi_def_cfa_offset 8
- 619              		.cfi_offset 3, -8
- 620              		.cfi_offset 14, -4
+ 599              		.loc 1 167 1 is_stmt 1 view -0
+ 600              		.cfi_startproc
+ 601              		@ args = 0, pretend = 0, frame = 0
+ 602              		@ frame_needed = 0, uses_anonymous_args = 0
+ 603 0000 08B5     		push	{r3, lr}
+ 604              	.LCFI15:
+ARM GAS  /tmp/ccvzT2gd.s 			page 19
+
+
+ 605              		.cfi_def_cfa_offset 8
+ 606              		.cfi_offset 3, -8
+ 607              		.cfi_offset 14, -4
  168:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 621              		.loc 1 168 5 view .LVU159
+ 608              		.loc 1 168 5 view .LVU159
  171:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 622              		.loc 1 171 5 view .LVU160
- 623 0002 02E0     		b	.L52
- 624              	.LVL39:
- 625              	.L56:
+ 609              		.loc 1 171 5 view .LVU160
+ 610 0002 02E0     		b	.L51
+ 611              	.LVL46:
+ 612              	.L55:
  174:../../My_Top/Drone_CAN/my_uav_can.cpp ****         else
- 626              		.loc 1 174 13 view .LVU161
+ 613              		.loc 1 174 13 view .LVU161
  174:../../My_Top/Drone_CAN/my_uav_can.cpp ****         else
- 627              		.loc 1 174 29 is_stmt 0 view .LVU162
- 628 0004 0648     		ldr	r0, .L57
- 629 0006 FFF7FEFF 		bl	canardPopTxQueue
- 630              	.LVL40:
- 631              	.L52:
+ 614              		.loc 1 174 29 is_stmt 0 view .LVU162
+ 615 0004 0648     		ldr	r0, .L56
+ 616 0006 FFF7FEFF 		bl	canardPopTxQueue
+ 617              	.LVL47:
+ 618              	.L51:
  171:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 632              		.loc 1 171 52 is_stmt 1 view .LVU163
+ 619              		.loc 1 171 52 is_stmt 1 view .LVU163
  171:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 633              		.loc 1 171 41 is_stmt 0 view .LVU164
- 634 000a 0548     		ldr	r0, .L57
- 635 000c FFF7FEFF 		bl	canardPeekTxQueue
- 636              	.LVL41:
+ 620              		.loc 1 171 41 is_stmt 0 view .LVU164
+ 621 000a 0548     		ldr	r0, .L56
+ 622 000c FFF7FEFF 		bl	canardPeekTxQueue
+ 623              	.LVL48:
  171:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 637              		.loc 1 171 52 discriminator 1 view .LVU165
- 638 0010 0346     		mov	r3, r0
- 639 0012 20B1     		cbz	r0, .L51
+ 624              		.loc 1 171 52 discriminator 1 view .LVU165
+ 625 0010 0346     		mov	r3, r0
+ 626 0012 20B1     		cbz	r0, .L50
  173:../../My_Top/Drone_CAN/my_uav_can.cpp ****             canardPopTxQueue(&canard);   // 发送成功，移出队列
- 640              		.loc 1 173 9 is_stmt 1 view .LVU166
+ 627              		.loc 1 173 9 is_stmt 1 view .LVU166
  173:../../My_Top/Drone_CAN/my_uav_can.cpp ****             canardPopTxQueue(&canard);   // 发送成功，移出队列
- 641              		.loc 1 173 33 is_stmt 0 view .LVU167
- 642 0014 1846     		mov	r0, r3
+ 628              		.loc 1 173 33 is_stmt 0 view .LVU167
+ 629 0014 1846     		mov	r0, r3
  173:../../My_Top/Drone_CAN/my_uav_can.cpp ****             canardPopTxQueue(&canard);   // 发送成功，移出队列
- 643              		.loc 1 173 33 view .LVU168
- 644 0016 FFF7FEFF 		bl	_Z20dronecan_if_transmitPK14CanardCANFrame
- 645              	.LVL42:
+ 630              		.loc 1 173 33 view .LVU168
+ 631 0016 FFF7FEFF 		bl	_Z20dronecan_if_transmitPK14CanardCANFrame
+ 632              	.LVL49:
  173:../../My_Top/Drone_CAN/my_uav_can.cpp ****             canardPopTxQueue(&canard);   // 发送成功，移出队列
- 646              		.loc 1 173 9 discriminator 1 view .LVU169
-ARM GAS  /tmp/ccb7iuxU.s 			page 20
-
-
- 647 001a 0128     		cmp	r0, #1
- 648 001c F2D0     		beq	.L56
- 649              	.L51:
+ 633              		.loc 1 173 9 discriminator 1 view .LVU169
+ 634 001a 0128     		cmp	r0, #1
+ 635 001c F2D0     		beq	.L55
+ 636              	.L50:
  178:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 650              		.loc 1 178 1 view .LVU170
- 651 001e 08BD     		pop	{r3, pc}
- 652              	.L58:
- 653              		.align	2
- 654              	.L57:
- 655 0020 00000000 		.word	canard
- 656              		.cfi_endproc
- 657              	.LFE1130:
- 659              		.section	.text._Z20My_Canard_Process_Rxv,"ax",%progbits
- 660              		.align	1
- 661              		.global	_Z20My_Canard_Process_Rxv
- 662              		.syntax unified
- 663              		.thumb
- 664              		.thumb_func
- 666              	_Z20My_Canard_Process_Rxv:
- 667              	.LFB1131:
+ 637              		.loc 1 178 1 view .LVU170
+ 638 001e 08BD     		pop	{r3, pc}
+ 639              	.L57:
+ 640              		.align	2
+ 641              	.L56:
+ 642 0020 00000000 		.word	canard
+ 643              		.cfi_endproc
+ 644              	.LFE1130:
+ 646              		.section	.text._Z20My_Canard_Process_Rxv,"ax",%progbits
+ 647              		.align	1
+ 648              		.global	_Z20My_Canard_Process_Rxv
+ 649              		.syntax unified
+ 650              		.thumb
+ARM GAS  /tmp/ccvzT2gd.s 			page 20
+
+
+ 651              		.thumb_func
+ 653              	_Z20My_Canard_Process_Rxv:
+ 654              	.LFB1131:
  185:../../My_Top/Drone_CAN/my_uav_can.cpp ****     CanardCANFrame rx_frame;
- 668              		.loc 1 185 1 is_stmt 1 view -0
- 669              		.cfi_startproc
- 670              		@ args = 0, pretend = 0, frame = 16
- 671              		@ frame_needed = 0, uses_anonymous_args = 0
- 672 0000 00B5     		push	{lr}
- 673              	.LCFI17:
- 674              		.cfi_def_cfa_offset 4
- 675              		.cfi_offset 14, -4
- 676 0002 85B0     		sub	sp, sp, #20
- 677              	.LCFI18:
- 678              		.cfi_def_cfa_offset 24
+ 655              		.loc 1 185 1 is_stmt 1 view -0
+ 656              		.cfi_startproc
+ 657              		@ args = 0, pretend = 0, frame = 16
+ 658              		@ frame_needed = 0, uses_anonymous_args = 0
+ 659 0000 00B5     		push	{lr}
+ 660              	.LCFI16:
+ 661              		.cfi_def_cfa_offset 4
+ 662              		.cfi_offset 14, -4
+ 663 0002 85B0     		sub	sp, sp, #20
+ 664              	.LCFI17:
+ 665              		.cfi_def_cfa_offset 24
  186:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 679              		.loc 1 186 5 view .LVU172
+ 666              		.loc 1 186 5 view .LVU172
  189:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 680              		.loc 1 189 5 view .LVU173
- 681 0004 07E0     		b	.L60
- 682              	.L61:
+ 667              		.loc 1 189 5 view .LVU173
+ 668 0004 07E0     		b	.L59
+ 669              	.L60:
  192:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 683              		.loc 1 192 9 view .LVU174
+ 670              		.loc 1 192 9 view .LVU174
  192:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 684              		.loc 1 192 28 is_stmt 0 view .LVU175
- 685 0006 FFF7FEFF 		bl	_ZN10HAL_System11get_tick_usEv
- 686              	.LVL43:
- 687 000a 0246     		mov	r2, r0
- 688 000c 0B46     		mov	r3, r1
+ 671              		.loc 1 192 28 is_stmt 0 view .LVU175
+ 672 0006 FFF7FEFF 		bl	_ZN10HAL_System11get_tick_usEv
+ 673              	.LVL50:
+ 674 000a 0246     		mov	r2, r0
+ 675 000c 0B46     		mov	r3, r1
  192:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 689              		.loc 1 192 28 discriminator 1 view .LVU176
- 690 000e 6946     		mov	r1, sp
- 691 0010 0548     		ldr	r0, .L63
- 692 0012 FFF7FEFF 		bl	canardHandleRxFrame
- 693              	.LVL44:
- 694              	.L60:
+ 676              		.loc 1 192 28 discriminator 1 view .LVU176
+ 677 000e 6946     		mov	r1, sp
+ 678 0010 0548     		ldr	r0, .L62
+ 679 0012 FFF7FEFF 		bl	canardHandleRxFrame
+ 680              	.LVL51:
+ 681              	.L59:
  189:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 695              		.loc 1 189 43 is_stmt 1 view .LVU177
+ 682              		.loc 1 189 43 is_stmt 1 view .LVU177
  189:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 696              		.loc 1 189 31 is_stmt 0 view .LVU178
-ARM GAS  /tmp/ccb7iuxU.s 			page 21
-
-
- 697 0016 6846     		mov	r0, sp
- 698 0018 FFF7FEFF 		bl	_Z19dronecan_if_receiveP14CanardCANFrame
- 699              	.LVL45:
+ 683              		.loc 1 189 31 is_stmt 0 view .LVU178
+ 684 0016 6846     		mov	r0, sp
+ 685 0018 FFF7FEFF 		bl	_Z19dronecan_if_receiveP14CanardCANFrame
+ 686              	.LVL52:
  189:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 700              		.loc 1 189 43 discriminator 1 view .LVU179
- 701 001c 0128     		cmp	r0, #1
- 702 001e F2D0     		beq	.L61
+ 687              		.loc 1 189 43 discriminator 1 view .LVU179
+ 688 001c 0128     		cmp	r0, #1
+ 689 001e F2D0     		beq	.L60
  194:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 703              		.loc 1 194 1 view .LVU180
- 704 0020 05B0     		add	sp, sp, #20
- 705              	.LCFI19:
- 706              		.cfi_def_cfa_offset 4
- 707              		@ sp needed
- 708 0022 5DF804FB 		ldr	pc, [sp], #4
- 709              	.L64:
- 710 0026 00BF     		.align	2
- 711              	.L63:
- 712 0028 00000000 		.word	canard
- 713              		.cfi_endproc
- 714              	.LFE1131:
- 716              		.section	.text._Z22My_DroneCanard_Processv,"ax",%progbits
- 717              		.align	1
- 718              		.global	_Z22My_DroneCanard_Processv
- 719              		.syntax unified
- 720              		.thumb
- 721              		.thumb_func
- 723              	_Z22My_DroneCanard_Processv:
- 724              	.LFB1132:
+ 690              		.loc 1 194 1 view .LVU180
+ 691 0020 05B0     		add	sp, sp, #20
+ 692              	.LCFI18:
+ 693              		.cfi_def_cfa_offset 4
+ 694              		@ sp needed
+ 695 0022 5DF804FB 		ldr	pc, [sp], #4
+ 696              	.L63:
+ 697 0026 00BF     		.align	2
+ 698              	.L62:
+ARM GAS  /tmp/ccvzT2gd.s 			page 21
+
+
+ 699 0028 00000000 		.word	canard
+ 700              		.cfi_endproc
+ 701              	.LFE1131:
+ 703              		.section	.text._Z22My_DroneCanard_Processv,"ax",%progbits
+ 704              		.align	1
+ 705              		.global	_Z22My_DroneCanard_Processv
+ 706              		.syntax unified
+ 707              		.thumb
+ 708              		.thumb_func
+ 710              	_Z22My_DroneCanard_Processv:
+ 711              	.LFB1132:
  203:../../My_Top/Drone_CAN/my_uav_can.cpp ****     // 发一帧 → 立刻收一帧，防止多帧传输时 RX FIFO（仅3槽）溢出丢帧
- 725              		.loc 1 203 1 is_stmt 1 view -0
- 726              		.cfi_startproc
- 727              		@ args = 0, pretend = 0, frame = 0
- 728              		@ frame_needed = 0, uses_anonymous_args = 0
- 729 0000 10B5     		push	{r4, lr}
- 730              	.LCFI20:
- 731              		.cfi_def_cfa_offset 8
- 732              		.cfi_offset 4, -8
- 733              		.cfi_offset 14, -4
+ 712              		.loc 1 203 1 is_stmt 1 view -0
+ 713              		.cfi_startproc
+ 714              		@ args = 0, pretend = 0, frame = 0
+ 715              		@ frame_needed = 0, uses_anonymous_args = 0
+ 716 0000 10B5     		push	{r4, lr}
+ 717              	.LCFI19:
+ 718              		.cfi_def_cfa_offset 8
+ 719              		.cfi_offset 4, -8
+ 720              		.cfi_offset 14, -4
  205:../../My_Top/Drone_CAN/my_uav_can.cpp ****     while ((tx_frame = canardPeekTxQueue(&canard)) != NULL)
- 734              		.loc 1 205 5 view .LVU182
+ 721              		.loc 1 205 5 view .LVU182
  206:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 735              		.loc 1 206 5 view .LVU183
- 736 0002 04E0     		b	.L66
- 737              	.LVL46:
- 738              	.L71:
+ 722              		.loc 1 206 5 view .LVU183
+ 723 0002 04E0     		b	.L65
+ 724              	.LVL53:
+ 725              	.L70:
  210:../../My_Top/Drone_CAN/my_uav_can.cpp ****             My_Canard_Process_Rx();             // 立刻收回来
- 739              		.loc 1 210 13 view .LVU184
+ 726              		.loc 1 210 13 view .LVU184
  210:../../My_Top/Drone_CAN/my_uav_can.cpp ****             My_Canard_Process_Rx();             // 立刻收回来
- 740              		.loc 1 210 29 is_stmt 0 view .LVU185
- 741 0004 1248     		ldr	r0, .L73
- 742 0006 FFF7FEFF 		bl	canardPopTxQueue
- 743              	.LVL47:
+ 727              		.loc 1 210 29 is_stmt 0 view .LVU185
+ 728 0004 1248     		ldr	r0, .L72
+ 729 0006 FFF7FEFF 		bl	canardPopTxQueue
+ 730              	.LVL54:
  211:../../My_Top/Drone_CAN/my_uav_can.cpp ****         }
- 744              		.loc 1 211 13 is_stmt 1 view .LVU186
+ 731              		.loc 1 211 13 is_stmt 1 view .LVU186
  211:../../My_Top/Drone_CAN/my_uav_can.cpp ****         }
- 745              		.loc 1 211 33 is_stmt 0 view .LVU187
- 746 000a FFF7FEFF 		bl	_Z20My_Canard_Process_Rxv
-ARM GAS  /tmp/ccb7iuxU.s 			page 22
+ 732              		.loc 1 211 33 is_stmt 0 view .LVU187
+ 733 000a FFF7FEFF 		bl	_Z20My_Canard_Process_Rxv
+ 734              	.LVL55:
+ 735              	.L65:
+ 206:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
+ 736              		.loc 1 206 52 is_stmt 1 view .LVU188
+ 206:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
+ 737              		.loc 1 206 41 is_stmt 0 view .LVU189
+ 738 000e 1048     		ldr	r0, .L72
+ 739 0010 FFF7FEFF 		bl	canardPeekTxQueue
+ 740              	.LVL56:
+ 206:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
+ 741              		.loc 1 206 52 discriminator 1 view .LVU190
+ 742 0014 0346     		mov	r3, r0
+ 743 0016 20B1     		cbz	r0, .L66
+ 208:../../My_Top/Drone_CAN/my_uav_can.cpp ****         {
+ 744              		.loc 1 208 9 is_stmt 1 view .LVU191
+ 208:../../My_Top/Drone_CAN/my_uav_can.cpp ****         {
+ 745              		.loc 1 208 33 is_stmt 0 view .LVU192
+ARM GAS  /tmp/ccvzT2gd.s 			page 22
 
 
- 747              	.LVL48:
- 748              	.L66:
- 206:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 749              		.loc 1 206 52 is_stmt 1 view .LVU188
- 206:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 750              		.loc 1 206 41 is_stmt 0 view .LVU189
- 751 000e 1048     		ldr	r0, .L73
- 752 0010 FFF7FEFF 		bl	canardPeekTxQueue
- 753              	.LVL49:
- 206:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 754              		.loc 1 206 52 discriminator 1 view .LVU190
- 755 0014 0346     		mov	r3, r0
- 756 0016 20B1     		cbz	r0, .L67
+ 746 0018 1846     		mov	r0, r3
  208:../../My_Top/Drone_CAN/my_uav_can.cpp ****         {
- 757              		.loc 1 208 9 is_stmt 1 view .LVU191
+ 747              		.loc 1 208 33 view .LVU193
+ 748 001a FFF7FEFF 		bl	_Z20dronecan_if_transmitPK14CanardCANFrame
+ 749              	.LVL57:
  208:../../My_Top/Drone_CAN/my_uav_can.cpp ****         {
- 758              		.loc 1 208 33 is_stmt 0 view .LVU192
- 759 0018 1846     		mov	r0, r3
- 208:../../My_Top/Drone_CAN/my_uav_can.cpp ****         {
- 760              		.loc 1 208 33 view .LVU193
- 761 001a FFF7FEFF 		bl	_Z20dronecan_if_transmitPK14CanardCANFrame
- 762              	.LVL50:
- 208:../../My_Top/Drone_CAN/my_uav_can.cpp ****         {
- 763              		.loc 1 208 9 discriminator 1 view .LVU194
- 764 001e 0128     		cmp	r0, #1
- 765 0020 F0D0     		beq	.L71
- 766              	.L67:
+ 750              		.loc 1 208 9 discriminator 1 view .LVU194
+ 751 001e 0128     		cmp	r0, #1
+ 752 0020 F0D0     		beq	.L70
+ 753              	.L66:
  217:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 767              		.loc 1 217 5 is_stmt 1 view .LVU195
+ 754              		.loc 1 217 5 is_stmt 1 view .LVU195
  217:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 768              		.loc 1 217 25 is_stmt 0 view .LVU196
- 769 0022 FFF7FEFF 		bl	_Z20My_Canard_Process_Rxv
- 770              	.LVL51:
+ 755              		.loc 1 217 25 is_stmt 0 view .LVU196
+ 756 0022 FFF7FEFF 		bl	_Z20My_Canard_Process_Rxv
+ 757              	.LVL58:
  220:../../My_Top/Drone_CAN/my_uav_can.cpp ****     uint32_t now = HAL_System::get_tick_ms();
- 771              		.loc 1 220 5 is_stmt 1 view .LVU197
+ 758              		.loc 1 220 5 is_stmt 1 view .LVU197
  221:../../My_Top/Drone_CAN/my_uav_can.cpp ****     if (now - last_cleanup > 1000)
- 772              		.loc 1 221 5 view .LVU198
+ 759              		.loc 1 221 5 view .LVU198
  221:../../My_Top/Drone_CAN/my_uav_can.cpp ****     if (now - last_cleanup > 1000)
- 773              		.loc 1 221 43 is_stmt 0 view .LVU199
- 774 0026 FFF7FEFF 		bl	_ZN10HAL_System11get_tick_msEv
- 775              	.LVL52:
- 776 002a 0446     		mov	r4, r0
- 777              	.LVL53:
+ 760              		.loc 1 221 43 is_stmt 0 view .LVU199
+ 761 0026 FFF7FEFF 		bl	_ZN10HAL_System11get_tick_msEv
+ 762              	.LVL59:
+ 763 002a 0446     		mov	r4, r0
+ 764              	.LVL60:
  222:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 778              		.loc 1 222 5 is_stmt 1 view .LVU200
+ 765              		.loc 1 222 5 is_stmt 1 view .LVU200
  222:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 779              		.loc 1 222 13 is_stmt 0 view .LVU201
- 780 002c 094B     		ldr	r3, .L73+4
- 781 002e 1B68     		ldr	r3, [r3]
- 782 0030 C31A     		subs	r3, r0, r3
+ 766              		.loc 1 222 13 is_stmt 0 view .LVU201
+ 767 002c 094B     		ldr	r3, .L72+4
+ 768 002e 1B68     		ldr	r3, [r3]
+ 769 0030 C31A     		subs	r3, r0, r3
  222:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 783              		.loc 1 222 5 view .LVU202
- 784 0032 B3F57A7F 		cmp	r3, #1000
- 785 0036 00D8     		bhi	.L72
- 786              	.LVL54:
- 787              	.L65:
+ 770              		.loc 1 222 5 view .LVU202
+ 771 0032 B3F57A7F 		cmp	r3, #1000
+ 772 0036 00D8     		bhi	.L71
+ 773              	.LVL61:
+ 774              	.L64:
  227:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
-ARM GAS  /tmp/ccb7iuxU.s 			page 23
+ 775              		.loc 1 227 1 view .LVU203
+ 776 0038 10BD     		pop	{r4, pc}
+ 777              	.LVL62:
+ 778              	.L71:
+ 224:../../My_Top/Drone_CAN/my_uav_can.cpp ****         last_cleanup = now;
+ 779              		.loc 1 224 9 is_stmt 1 view .LVU204
+ 224:../../My_Top/Drone_CAN/my_uav_can.cpp ****         last_cleanup = now;
+ 780              		.loc 1 224 36 is_stmt 0 view .LVU205
+ 781 003a 4FF47A72 		mov	r2, #1000
+ 782 003e 00FB02F2 		mul	r2, r0, r2
+ 783 0042 0023     		movs	r3, #0
+ 784 0044 0248     		ldr	r0, .L72
+ 785              	.LVL63:
+ 224:../../My_Top/Drone_CAN/my_uav_can.cpp ****         last_cleanup = now;
+ 786              		.loc 1 224 36 view .LVU206
+ 787 0046 FFF7FEFF 		bl	canardCleanupStaleTransfers
+ 788              	.LVL64:
+ARM GAS  /tmp/ccvzT2gd.s 			page 23
 
 
- 788              		.loc 1 227 1 view .LVU203
- 789 0038 10BD     		pop	{r4, pc}
- 790              	.LVL55:
- 791              	.L72:
- 224:../../My_Top/Drone_CAN/my_uav_can.cpp ****         last_cleanup = now;
- 792              		.loc 1 224 9 is_stmt 1 view .LVU204
- 224:../../My_Top/Drone_CAN/my_uav_can.cpp ****         last_cleanup = now;
- 793              		.loc 1 224 36 is_stmt 0 view .LVU205
- 794 003a 4FF47A72 		mov	r2, #1000
- 795 003e 00FB02F2 		mul	r2, r0, r2
- 796 0042 0023     		movs	r3, #0
- 797 0044 0248     		ldr	r0, .L73
- 798              	.LVL56:
- 224:../../My_Top/Drone_CAN/my_uav_can.cpp ****         last_cleanup = now;
- 799              		.loc 1 224 36 view .LVU206
- 800 0046 FFF7FEFF 		bl	canardCleanupStaleTransfers
- 801              	.LVL57:
  225:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 802              		.loc 1 225 9 is_stmt 1 view .LVU207
+ 789              		.loc 1 225 9 is_stmt 1 view .LVU207
  225:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 803              		.loc 1 225 22 is_stmt 0 view .LVU208
- 804 004a 024B     		ldr	r3, .L73+4
- 805 004c 1C60     		str	r4, [r3]
+ 790              		.loc 1 225 22 is_stmt 0 view .LVU208
+ 791 004a 024B     		ldr	r3, .L72+4
+ 792 004c 1C60     		str	r4, [r3]
  227:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 806              		.loc 1 227 1 view .LVU209
- 807 004e F3E7     		b	.L65
- 808              	.L74:
- 809              		.align	2
- 810              	.L73:
- 811 0050 00000000 		.word	canard
- 812 0054 00000000 		.word	_ZZ22My_DroneCanard_ProcessvE12last_cleanup
- 813              		.cfi_endproc
- 814              	.LFE1132:
- 816              		.section	.text._Z17My_Canard_Processv,"ax",%progbits
- 817              		.align	1
- 818              		.global	_Z17My_Canard_Processv
- 819              		.syntax unified
- 820              		.thumb
- 821              		.thumb_func
- 823              	_Z17My_Canard_Processv:
- 824              	.LFB1133:
+ 793              		.loc 1 227 1 view .LVU209
+ 794 004e F3E7     		b	.L64
+ 795              	.L73:
+ 796              		.align	2
+ 797              	.L72:
+ 798 0050 00000000 		.word	canard
+ 799 0054 00000000 		.word	_ZZ22My_DroneCanard_ProcessvE12last_cleanup
+ 800              		.cfi_endproc
+ 801              	.LFE1132:
+ 803              		.section	.text._Z17My_Canard_Processv,"ax",%progbits
+ 804              		.align	1
+ 805              		.global	_Z17My_Canard_Processv
+ 806              		.syntax unified
+ 807              		.thumb
+ 808              		.thumb_func
+ 810              	_Z17My_Canard_Processv:
+ 811              	.LFB1133:
  231:../../My_Top/Drone_CAN/my_uav_can.cpp ****     My_Canard_Process_Tx();  // 从队列取帧 → 调硬件发出去
- 825              		.loc 1 231 1 is_stmt 1 view -0
- 826              		.cfi_startproc
- 827              		@ args = 0, pretend = 0, frame = 0
- 828              		@ frame_needed = 0, uses_anonymous_args = 0
- 829 0000 10B5     		push	{r4, lr}
- 830              	.LCFI21:
- 831              		.cfi_def_cfa_offset 8
- 832              		.cfi_offset 4, -8
- 833              		.cfi_offset 14, -4
+ 812              		.loc 1 231 1 is_stmt 1 view -0
+ 813              		.cfi_startproc
+ 814              		@ args = 0, pretend = 0, frame = 0
+ 815              		@ frame_needed = 0, uses_anonymous_args = 0
+ 816 0000 10B5     		push	{r4, lr}
+ 817              	.LCFI20:
+ 818              		.cfi_def_cfa_offset 8
+ 819              		.cfi_offset 4, -8
+ 820              		.cfi_offset 14, -4
  232:../../My_Top/Drone_CAN/my_uav_can.cpp ****     My_Canard_Process_Rx();  // 从硬件收帧 → 喂协议栈解析 → 回调
- 834              		.loc 1 232 5 view .LVU211
+ 821              		.loc 1 232 5 view .LVU211
  232:../../My_Top/Drone_CAN/my_uav_can.cpp ****     My_Canard_Process_Rx();  // 从硬件收帧 → 喂协议栈解析 → 回调
- 835              		.loc 1 232 25 is_stmt 0 view .LVU212
- 836 0002 FFF7FEFF 		bl	_Z20My_Canard_Process_Txv
- 837              	.LVL58:
-ARM GAS  /tmp/ccb7iuxU.s 			page 24
-
-
+ 822              		.loc 1 232 25 is_stmt 0 view .LVU212
+ 823 0002 FFF7FEFF 		bl	_Z20My_Canard_Process_Txv
+ 824              	.LVL65:
  233:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 838              		.loc 1 233 5 is_stmt 1 view .LVU213
+ 825              		.loc 1 233 5 is_stmt 1 view .LVU213
  233:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 839              		.loc 1 233 25 is_stmt 0 view .LVU214
- 840 0006 FFF7FEFF 		bl	_Z20My_Canard_Process_Rxv
- 841              	.LVL59:
+ 826              		.loc 1 233 25 is_stmt 0 view .LVU214
+ 827 0006 FFF7FEFF 		bl	_Z20My_Canard_Process_Rxv
+ 828              	.LVL66:
  236:../../My_Top/Drone_CAN/my_uav_can.cpp ****     uint32_t now = HAL_System::get_tick_ms();
- 842              		.loc 1 236 5 is_stmt 1 view .LVU215
+ 829              		.loc 1 236 5 is_stmt 1 view .LVU215
  237:../../My_Top/Drone_CAN/my_uav_can.cpp ****     if (now - last_cleanup > 1000)
- 843              		.loc 1 237 5 view .LVU216
+ 830              		.loc 1 237 5 view .LVU216
  237:../../My_Top/Drone_CAN/my_uav_can.cpp ****     if (now - last_cleanup > 1000)
- 844              		.loc 1 237 43 is_stmt 0 view .LVU217
- 845 000a FFF7FEFF 		bl	_ZN10HAL_System11get_tick_msEv
- 846              	.LVL60:
+ 831              		.loc 1 237 43 is_stmt 0 view .LVU217
+ 832 000a FFF7FEFF 		bl	_ZN10HAL_System11get_tick_msEv
+ 833              	.LVL67:
  238:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 847              		.loc 1 238 5 is_stmt 1 view .LVU218
+ 834              		.loc 1 238 5 is_stmt 1 view .LVU218
  238:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 848              		.loc 1 238 13 is_stmt 0 view .LVU219
- 849 000e 094B     		ldr	r3, .L79
- 850 0010 1B68     		ldr	r3, [r3]
- 851 0012 C31A     		subs	r3, r0, r3
- 238:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
- 852              		.loc 1 238 5 view .LVU220
- 853 0014 B3F57A7F 		cmp	r3, #1000
- 854 0018 00D8     		bhi	.L78
- 855              	.LVL61:
- 856              	.L75:
- 243:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 857              		.loc 1 243 1 view .LVU221
- 858 001a 10BD     		pop	{r4, pc}
- 859              	.LVL62:
- 860              	.L78:
- 243:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 861              		.loc 1 243 1 view .LVU222
- 862 001c 0446     		mov	r4, r0
- 240:../../My_Top/Drone_CAN/my_uav_can.cpp ****         last_cleanup = now;
- 863              		.loc 1 240 9 is_stmt 1 view .LVU223
- 240:../../My_Top/Drone_CAN/my_uav_can.cpp ****         last_cleanup = now;
- 864              		.loc 1 240 36 is_stmt 0 view .LVU224
- 865 001e 4FF47A72 		mov	r2, #1000
- 866 0022 00FB02F2 		mul	r2, r0, r2
- 867 0026 0023     		movs	r3, #0
- 868 0028 0348     		ldr	r0, .L79+4
- 869              	.LVL63:
- 240:../../My_Top/Drone_CAN/my_uav_can.cpp ****         last_cleanup = now;
- 870              		.loc 1 240 36 view .LVU225
- 871 002a FFF7FEFF 		bl	canardCleanupStaleTransfers
- 872              	.LVL64:
- 241:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 873              		.loc 1 241 9 is_stmt 1 view .LVU226
- 241:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
- 874              		.loc 1 241 22 is_stmt 0 view .LVU227
- 875 002e 014B     		ldr	r3, .L79
- 876 0030 1C60     		str	r4, [r3]
- 243:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
- 877              		.loc 1 243 1 view .LVU228
- 878 0032 F2E7     		b	.L75
-ARM GAS  /tmp/ccb7iuxU.s 			page 25
+ARM GAS  /tmp/ccvzT2gd.s 			page 24
 
 
- 879              	.L80:
- 880              		.align	2
- 881              	.L79:
- 882 0034 00000000 		.word	_ZZ17My_Canard_ProcessvE12last_cleanup
- 883 0038 00000000 		.word	canard
- 884              		.cfi_endproc
- 885              	.LFE1133:
- 887              		.section	.rodata._Z16Canard_Test_TxRxv.str1.4,"aMS",%progbits,1
- 888              		.align	2
- 889              	.LC1:
- 890 0000 11223344 		.ascii	"\021\"3DUfw\210\000"
- 890      55667788 
- 890      00
- 891              		.section	.text._Z16Canard_Test_TxRxv,"ax",%progbits
- 892              		.align	1
- 893              		.global	_Z16Canard_Test_TxRxv
- 894              		.syntax unified
- 895              		.thumb
- 896              		.thumb_func
- 898              	_Z16Canard_Test_TxRxv:
- 899              	.LFB1142:
+ 835              		.loc 1 238 13 is_stmt 0 view .LVU219
+ 836 000e 094B     		ldr	r3, .L78
+ 837 0010 1B68     		ldr	r3, [r3]
+ 838 0012 C31A     		subs	r3, r0, r3
+ 238:../../My_Top/Drone_CAN/my_uav_can.cpp ****     {
+ 839              		.loc 1 238 5 view .LVU220
+ 840 0014 B3F57A7F 		cmp	r3, #1000
+ 841 0018 00D8     		bhi	.L77
+ 842              	.LVL68:
+ 843              	.L74:
+ 243:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
+ 844              		.loc 1 243 1 view .LVU221
+ 845 001a 10BD     		pop	{r4, pc}
+ 846              	.LVL69:
+ 847              	.L77:
+ 243:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
+ 848              		.loc 1 243 1 view .LVU222
+ 849 001c 0446     		mov	r4, r0
+ 240:../../My_Top/Drone_CAN/my_uav_can.cpp ****         last_cleanup = now;
+ 850              		.loc 1 240 9 is_stmt 1 view .LVU223
+ 240:../../My_Top/Drone_CAN/my_uav_can.cpp ****         last_cleanup = now;
+ 851              		.loc 1 240 36 is_stmt 0 view .LVU224
+ 852 001e 4FF47A72 		mov	r2, #1000
+ 853 0022 00FB02F2 		mul	r2, r0, r2
+ 854 0026 0023     		movs	r3, #0
+ 855 0028 0348     		ldr	r0, .L78+4
+ 856              	.LVL70:
+ 240:../../My_Top/Drone_CAN/my_uav_can.cpp ****         last_cleanup = now;
+ 857              		.loc 1 240 36 view .LVU225
+ 858 002a FFF7FEFF 		bl	canardCleanupStaleTransfers
+ 859              	.LVL71:
+ 241:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
+ 860              		.loc 1 241 9 is_stmt 1 view .LVU226
+ 241:../../My_Top/Drone_CAN/my_uav_can.cpp ****     }
+ 861              		.loc 1 241 22 is_stmt 0 view .LVU227
+ 862 002e 014B     		ldr	r3, .L78
+ 863 0030 1C60     		str	r4, [r3]
+ 243:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
+ 864              		.loc 1 243 1 view .LVU228
+ 865 0032 F2E7     		b	.L74
+ 866              	.L79:
+ 867              		.align	2
+ 868              	.L78:
+ 869 0034 00000000 		.word	_ZZ17My_Canard_ProcessvE12last_cleanup
+ 870 0038 00000000 		.word	canard
+ 871              		.cfi_endproc
+ 872              	.LFE1133:
+ 874              		.section	.rodata._Z16Canard_Test_TxRxv.str1.4,"aMS",%progbits,1
+ 875              		.align	2
+ 876              	.LC0:
+ 877 0000 11223344 		.ascii	"\021\"3DUfw\210\000"
+ 877      55667788 
+ 877      00
+ 878              		.section	.text._Z16Canard_Test_TxRxv,"ax",%progbits
+ 879              		.align	1
+ 880              		.global	_Z16Canard_Test_TxRxv
+ 881              		.syntax unified
+ARM GAS  /tmp/ccvzT2gd.s 			page 25
+
+
+ 882              		.thumb
+ 883              		.thumb_func
+ 885              	_Z16Canard_Test_TxRxv:
+ 886              	.LFB1142:
  304:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  305:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  306:../../My_Top/Drone_CAN/my_uav_can.cpp **** void Canard_Test_TxRx() //测试 Canard 收发
  307:../../My_Top/Drone_CAN/my_uav_can.cpp **** {
- 900              		.loc 1 307 1 is_stmt 1 view -0
- 901              		.cfi_startproc
- 902              		@ args = 0, pretend = 0, frame = 48
- 903              		@ frame_needed = 0, uses_anonymous_args = 0
- 904 0000 30B5     		push	{r4, r5, lr}
- 905              	.LCFI22:
- 906              		.cfi_def_cfa_offset 12
- 907              		.cfi_offset 4, -12
- 908              		.cfi_offset 5, -8
- 909              		.cfi_offset 14, -4
- 910 0002 8DB0     		sub	sp, sp, #52
- 911              	.LCFI23:
- 912              		.cfi_def_cfa_offset 64
+ 887              		.loc 1 307 1 is_stmt 1 view -0
+ 888              		.cfi_startproc
+ 889              		@ args = 0, pretend = 0, frame = 48
+ 890              		@ frame_needed = 0, uses_anonymous_args = 0
+ 891 0000 30B5     		push	{r4, r5, lr}
+ 892              	.LCFI21:
+ 893              		.cfi_def_cfa_offset 12
+ 894              		.cfi_offset 4, -12
+ 895              		.cfi_offset 5, -8
+ 896              		.cfi_offset 14, -4
+ 897 0002 8DB0     		sub	sp, sp, #52
+ 898              	.LCFI22:
+ 899              		.cfi_def_cfa_offset 64
  308:../../My_Top/Drone_CAN/my_uav_can.cpp ****     uint8_t data[8] = {0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88}; //低于8字节的数据不
- 913              		.loc 1 308 5 view .LVU230
- 914              		.loc 1 308 13 is_stmt 0 view .LVU231
- 915 0004 164B     		ldr	r3, .L86+8
- 916 0006 0AAC     		add	r4, sp, #40
- 917 0008 93E80300 		ldm	r3, {r0, r1}
- 918 000c 84E80300 		stm	r4, {r0, r1}
+ 900              		.loc 1 308 5 view .LVU230
+ 901              		.loc 1 308 13 is_stmt 0 view .LVU231
+ 902 0004 164B     		ldr	r3, .L85+8
+ 903 0006 0AAC     		add	r4, sp, #40
+ 904 0008 93E80300 		ldm	r3, {r0, r1}
+ 905 000c 84E80300 		stm	r4, {r0, r1}
  309:../../My_Top/Drone_CAN/my_uav_can.cpp ****     uint16_t len = sizeof(data)/sizeof(data[0]);
- 919              		.loc 1 309 5 is_stmt 1 view .LVU232
- 920              	.LVL65:
+ 906              		.loc 1 309 5 is_stmt 1 view .LVU232
+ 907              	.LVL72:
  310:../../My_Top/Drone_CAN/my_uav_can.cpp ****     static uint8_t transfer_id = 0;  // ← 传输ID，协议栈自动递增
- 921              		.loc 1 310 5 view .LVU233
+ 908              		.loc 1 310 5 view .LVU233
  311:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  312:../../My_Top/Drone_CAN/my_uav_can.cpp ****     CanardTxTransfer t = {};
- 922              		.loc 1 312 5 view .LVU234
- 923              		.loc 1 312 22 is_stmt 0 view .LVU235
- 924 0010 2822     		movs	r2, #40
- 925 0012 0021     		movs	r1, #0
- 926 0014 6846     		mov	r0, sp
-ARM GAS  /tmp/ccb7iuxU.s 			page 26
-
-
- 927 0016 FFF7FEFF 		bl	memset
- 928              	.LVL66:
+ 909              		.loc 1 312 5 view .LVU234
+ 910              		.loc 1 312 22 is_stmt 0 view .LVU235
+ 911 0010 2822     		movs	r2, #40
+ 912 0012 0021     		movs	r1, #0
+ 913 0014 6846     		mov	r0, sp
+ 914 0016 FFF7FEFF 		bl	memset
+ 915              	.LVL73:
  313:../../My_Top/Drone_CAN/my_uav_can.cpp ****     t.transfer_type       = CanardTransferTypeBroadcast; // 表示这条消息是广播消息 发�
- 929              		.loc 1 313 5 is_stmt 1 view .LVU236
- 930              		.loc 1 313 27 is_stmt 0 view .LVU237
- 931 001a 0223     		movs	r3, #2
- 932 001c 8DF80030 		strb	r3, [sp]
+ 916              		.loc 1 313 5 is_stmt 1 view .LVU236
+ 917              		.loc 1 313 27 is_stmt 0 view .LVU237
+ 918 001a 0223     		movs	r3, #2
+ 919 001c 8DF80030 		strb	r3, [sp]
  314:../../My_Top/Drone_CAN/my_uav_can.cpp ****     t.data_type_signature = 0x12358925;  //模拟假签名
- 933              		.loc 1 314 5 is_stmt 1 view .LVU238
- 934              		.loc 1 314 27 is_stmt 0 view .LVU239
- 935 0020 0DA3     		adr	r3, .L86
- 936 0022 D3E90023 		ldrd	r2, [r3]
- 937 0026 CDE90223 		strd	r2, [sp, #8]
+ 920              		.loc 1 314 5 is_stmt 1 view .LVU238
+ 921              		.loc 1 314 27 is_stmt 0 view .LVU239
+ 922 0020 0DA3     		adr	r3, .L85
+ 923 0022 D3E90023 		ldrd	r2, [r3]
+ 924 0026 CDE90223 		strd	r2, [sp, #8]
  315:../../My_Top/Drone_CAN/my_uav_can.cpp ****     t.data_type_id        = 5231; // 消息类型ID
- 938              		.loc 1 315 5 is_stmt 1 view .LVU240
- 939              		.loc 1 315 27 is_stmt 0 view .LVU241
- 940 002a 41F26F43 		movw	r3, #5231
- 941 002e ADF81030 		strh	r3, [sp, #16]	@ movhi
+ 925              		.loc 1 315 5 is_stmt 1 view .LVU240
+ 926              		.loc 1 315 27 is_stmt 0 view .LVU241
+ 927 002a 41F26F43 		movw	r3, #5231
+ARM GAS  /tmp/ccvzT2gd.s 			page 26
+
+
+ 928 002e ADF81030 		strh	r3, [sp, #16]	@ movhi
  316:../../My_Top/Drone_CAN/my_uav_can.cpp ****     t.inout_transfer_id   = &transfer_id;  // 必须设传输ID 协议栈自动递增
- 942              		.loc 1 316 5 is_stmt 1 view .LVU242
- 943              		.loc 1 316 27 is_stmt 0 view .LVU243
- 944 0032 0C4B     		ldr	r3, .L86+12
- 945 0034 0593     		str	r3, [sp, #20]
+ 929              		.loc 1 316 5 is_stmt 1 view .LVU242
+ 930              		.loc 1 316 27 is_stmt 0 view .LVU243
+ 931 0032 0C4B     		ldr	r3, .L85+12
+ 932 0034 0593     		str	r3, [sp, #20]
  317:../../My_Top/Drone_CAN/my_uav_can.cpp ****     t.payload             = data;
- 946              		.loc 1 317 5 is_stmt 1 view .LVU244
- 947              		.loc 1 317 27 is_stmt 0 view .LVU245
- 948 0036 0794     		str	r4, [sp, #28]
+ 933              		.loc 1 317 5 is_stmt 1 view .LVU244
+ 934              		.loc 1 317 27 is_stmt 0 view .LVU245
+ 935 0036 0794     		str	r4, [sp, #28]
  318:../../My_Top/Drone_CAN/my_uav_can.cpp ****     t.payload_len         = len;
- 949              		.loc 1 318 5 is_stmt 1 view .LVU246
- 950              		.loc 1 318 27 is_stmt 0 view .LVU247
- 951 0038 0823     		movs	r3, #8
- 952 003a ADF82030 		strh	r3, [sp, #32]	@ movhi
+ 936              		.loc 1 318 5 is_stmt 1 view .LVU246
+ 937              		.loc 1 318 27 is_stmt 0 view .LVU247
+ 938 0038 0823     		movs	r3, #8
+ 939 003a ADF82030 		strh	r3, [sp, #32]	@ movhi
  319:../../My_Top/Drone_CAN/my_uav_can.cpp ****     
  320:../../My_Top/Drone_CAN/my_uav_can.cpp **** 
  321:../../My_Top/Drone_CAN/my_uav_can.cpp ****     int16_t ret = canardBroadcastObj(&canard, &t); //把数据打包成 Canard 协议格式 → 进
- 953              		.loc 1 321 5 is_stmt 1 view .LVU248
- 954              		.loc 1 321 37 is_stmt 0 view .LVU249
- 955 003e 6946     		mov	r1, sp
- 956 0040 0948     		ldr	r0, .L86+16
- 957 0042 FFF7FEFF 		bl	canardBroadcastObj
- 958              	.LVL67:
+ 940              		.loc 1 321 5 is_stmt 1 view .LVU248
+ 941              		.loc 1 321 37 is_stmt 0 view .LVU249
+ 942 003e 6946     		mov	r1, sp
+ 943 0040 0948     		ldr	r0, .L85+16
+ 944 0042 FFF7FEFF 		bl	canardBroadcastObj
+ 945              	.LVL74:
  322:../../My_Top/Drone_CAN/my_uav_can.cpp ****     if (ret == 0) return; //  失败，没进队列
- 959              		.loc 1 322 5 is_stmt 1 view .LVU250
- 960 0046 08B9     		cbnz	r0, .L85
- 961              	.LVL68:
- 962              	.L81:
+ 946              		.loc 1 322 5 is_stmt 1 view .LVU250
+ 947 0046 08B9     		cbnz	r0, .L84
+ 948              	.LVL75:
+ 949              	.L80:
  323:../../My_Top/Drone_CAN/my_uav_can.cpp ****     My_Canard_Process(); // 处理实际的收发
  324:../../My_Top/Drone_CAN/my_uav_can.cpp **** }
- 963              		.loc 1 324 1 is_stmt 0 view .LVU251
- 964 0048 0DB0     		add	sp, sp, #52
- 965              	.LCFI24:
- 966              		.cfi_remember_state
- 967              		.cfi_def_cfa_offset 12
- 968              		@ sp needed
- 969 004a 30BD     		pop	{r4, r5, pc}
- 970              	.LVL69:
- 971              	.L85:
-ARM GAS  /tmp/ccb7iuxU.s 			page 27
+ 950              		.loc 1 324 1 is_stmt 0 view .LVU251
+ 951 0048 0DB0     		add	sp, sp, #52
+ 952              	.LCFI23:
+ 953              		.cfi_remember_state
+ 954              		.cfi_def_cfa_offset 12
+ 955              		@ sp needed
+ 956 004a 30BD     		pop	{r4, r5, pc}
+ 957              	.LVL76:
+ 958              	.L84:
+ 959              	.LCFI24:
+ 960              		.cfi_restore_state
+ 323:../../My_Top/Drone_CAN/my_uav_can.cpp ****     My_Canard_Process(); // 处理实际的收发
+ 961              		.loc 1 323 5 is_stmt 1 view .LVU252
+ 323:../../My_Top/Drone_CAN/my_uav_can.cpp ****     My_Canard_Process(); // 处理实际的收发
+ 962              		.loc 1 323 22 is_stmt 0 view .LVU253
+ 963 004c FFF7FEFF 		bl	_Z17My_Canard_Processv
+ 964              	.LVL77:
+ 323:../../My_Top/Drone_CAN/my_uav_can.cpp ****     My_Canard_Process(); // 处理实际的收发
+ 965              		.loc 1 323 22 view .LVU254
+ 966 0050 FAE7     		b	.L80
+ 967              	.L86:
+ 968 0052 00BFAFF3 		.align	3
+ 968      0080
+ 969              	.L85:
+ 970 0058 25893512 		.word	305498405
+ 971 005c 00000000 		.word	0
+ARM GAS  /tmp/ccvzT2gd.s 			page 27
 
 
- 972              	.LCFI25:
- 973              		.cfi_restore_state
- 323:../../My_Top/Drone_CAN/my_uav_can.cpp ****     My_Canard_Process(); // 处理实际的收发
- 974              		.loc 1 323 5 is_stmt 1 view .LVU252
- 323:../../My_Top/Drone_CAN/my_uav_can.cpp ****     My_Canard_Process(); // 处理实际的收发
- 975              		.loc 1 323 22 is_stmt 0 view .LVU253
- 976 004c FFF7FEFF 		bl	_Z17My_Canard_Processv
- 977              	.LVL70:
- 323:../../My_Top/Drone_CAN/my_uav_can.cpp ****     My_Canard_Process(); // 处理实际的收发
- 978              		.loc 1 323 22 view .LVU254
- 979 0050 FAE7     		b	.L81
- 980              	.L87:
- 981 0052 00BFAFF3 		.align	3
- 981      0080
- 982              	.L86:
- 983 0058 25893512 		.word	305498405
- 984 005c 00000000 		.word	0
- 985 0060 00000000 		.word	.LC1
- 986 0064 00000000 		.word	_ZZ16Canard_Test_TxRxvE11transfer_id
- 987 0068 00000000 		.word	canard
- 988              		.cfi_endproc
- 989              	.LFE1142:
- 991              		.section	.bss._ZZ16Canard_Test_TxRxvE11transfer_id,"aw",%nobits
- 994              	_ZZ16Canard_Test_TxRxvE11transfer_id:
- 995 0000 00       		.space	1
- 996              		.section	.bss._ZZ17My_Canard_ProcessvE12last_cleanup,"aw",%nobits
+ 972 0060 00000000 		.word	.LC0
+ 973 0064 00000000 		.word	_ZZ16Canard_Test_TxRxvE11transfer_id
+ 974 0068 00000000 		.word	canard
+ 975              		.cfi_endproc
+ 976              	.LFE1142:
+ 978              		.section	.bss._ZZ16Canard_Test_TxRxvE11transfer_id,"aw",%nobits
+ 981              	_ZZ16Canard_Test_TxRxvE11transfer_id:
+ 982 0000 00       		.space	1
+ 983              		.section	.bss._ZZ17My_Canard_ProcessvE12last_cleanup,"aw",%nobits
+ 984              		.align	2
+ 987              	_ZZ17My_Canard_ProcessvE12last_cleanup:
+ 988 0000 00000000 		.space	4
+ 989              		.section	.bss._ZZ22My_DroneCanard_ProcessvE12last_cleanup,"aw",%nobits
+ 990              		.align	2
+ 993              	_ZZ22My_DroneCanard_ProcessvE12last_cleanup:
+ 994 0000 00000000 		.space	4
+ 995              		.global	canard
+ 996              		.section	.bss.canard,"aw",%nobits
  997              		.align	2
- 1000              	_ZZ17My_Canard_ProcessvE12last_cleanup:
- 1001 0000 00000000 		.space	4
- 1002              		.section	.bss._ZZ22My_DroneCanard_ProcessvE12last_cleanup,"aw",%nobits
+ 1000              	canard:
+ 1001 0000 00000000 		.space	44
+ 1001      00000000 
+ 1001      00000000 
+ 1001      00000000 
+ 1001      00000000 
+ 1002              		.section	.bss._ZL15canard_mem_pool,"aw",%nobits
  1003              		.align	2
- 1006              	_ZZ22My_DroneCanard_ProcessvE12last_cleanup:
- 1007 0000 00000000 		.space	4
- 1008              		.global	canard
- 1009              		.section	.bss.canard,"aw",%nobits
- 1010              		.align	2
- 1013              	canard:
- 1014 0000 00000000 		.space	44
- 1014      00000000 
- 1014      00000000 
- 1014      00000000 
- 1014      00000000 
- 1015              		.section	.bss._ZL15canard_mem_pool,"aw",%nobits
- 1016              		.align	2
- 1019              	_ZL15canard_mem_pool:
- 1020 0000 00000000 		.space	4096
- 1020      00000000 
- 1020      00000000 
- 1020      00000000 
- 1020      00000000 
- 1021              		.text
- 1022              	.Letext0:
- 1023              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
- 1024              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
- 1025              		.file 4 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
- 1026              		.file 5 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
- 1027              		.file 6 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
-ARM GAS  /tmp/ccb7iuxU.s 			page 28
+ 1006              	_ZL15canard_mem_pool:
+ 1007 0000 00000000 		.space	4096
+ 1007      00000000 
+ 1007      00000000 
+ 1007      00000000 
+ 1007      00000000 
+ 1008              		.text
+ 1009              	.Letext0:
+ 1010              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 1011              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 1012              		.file 4 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 1013              		.file 5 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
+ 1014              		.file 6 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
+ 1015              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 1016              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 1017              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 1018              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 1019              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+d
+ 1020              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 1021              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 1022              		.file 14 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 1023              		.file 15 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 1024              		.file 16 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 1025              		.file 17 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_fdcan.h"
+ 1026              		.file 18 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+ 1027              		.file 19 "../../My_Top/Drone_CAN/canard.h"
+ 1028              		.file 20 "../../My_Top/System/HAL_System.hpp"
+ 1029              		.file 21 "../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+ 1030              		.file 22 "../../CM7/Core/Inc/fdcan.h"
+ 1031              		.file 23 "../../My_Top/Drone_CAN/my_uav_can.hpp"
+ARM GAS  /tmp/ccvzT2gd.s 			page 28
 
 
- 1028              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
- 1029              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
- 1030              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
- 1031              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
- 1032              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+d
- 1033              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
- 1034              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
- 1035              		.file 14 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
- 1036              		.file 15 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
- 1037              		.file 16 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
- 1038              		.file 17 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_fdcan.h"
- 1039              		.file 18 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
- 1040              		.file 19 "../../My_Top/Drone_CAN/canard.h"
- 1041              		.file 20 "../../My_Top/System/HAL_System.hpp"
- 1042              		.file 21 "../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
- 1043              		.file 22 "../../CM7/Core/Inc/fdcan.h"
- 1044              		.file 23 "../../My_Top/Drone_CAN/my_uav_can.hpp"
- 1045              		.file 24 "../../My_Top/Drone_CAN/dronecan_jiexi.hpp"
- 1046              		.file 25 "../../Lib/serial/printf.h"
- 1047              		.file 26 "../../My_Top/Drone_CAN/my_fdcan.hpp"
- 1048              		.file 27 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/string.h"
- 1049              		.file 28 "../../Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
-ARM GAS  /tmp/ccb7iuxU.s 			page 29
+ 1032              		.file 24 "../../My_Top/Drone_CAN/dronecan_jiexi.hpp"
+ 1033              		.file 25 "../../My_Top/Drone_CAN/my_fdcan.hpp"
+ 1034              		.file 26 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/string.h"
+ 1035              		.file 27 "../../Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ARM GAS  /tmp/ccvzT2gd.s 			page 29
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 my_uav_can.cpp
-     /tmp/ccb7iuxU.s:20     .rodata._ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh.str1.4:00000000 $d
-     /tmp/ccb7iuxU.s:24     .text._ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh:00000000 $t
-     /tmp/ccb7iuxU.s:29     .text._ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh:00000000 _ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh
-     /tmp/ccb7iuxU.s:122    .text._ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh:00000068 $d
-     /tmp/ccb7iuxU.s:133    .text._ZL20on_transfer_receivedP14CanardInstanceP16CanardRxTransfer:00000000 $t
-     /tmp/ccb7iuxU.s:138    .text._ZL20on_transfer_receivedP14CanardInstanceP16CanardRxTransfer:00000000 _ZL20on_transfer_receivedP14CanardInstanceP16CanardRxTransfer
-     /tmp/ccb7iuxU.s:175    .text._Z20dronecan_if_transmitPK14CanardCANFrame:00000000 $t
-     /tmp/ccb7iuxU.s:181    .text._Z20dronecan_if_transmitPK14CanardCANFrame:00000000 _Z20dronecan_if_transmitPK14CanardCANFrame
-     /tmp/ccb7iuxU.s:314    .text._Z20dronecan_if_transmitPK14CanardCANFrame:00000060 $d
-     /tmp/ccb7iuxU.s:319    .text._Z19dronecan_if_receiveP14CanardCANFrame:00000000 $t
-     /tmp/ccb7iuxU.s:325    .text._Z19dronecan_if_receiveP14CanardCANFrame:00000000 _Z19dronecan_if_receiveP14CanardCANFrame
-     /tmp/ccb7iuxU.s:445    .text._Z19dronecan_if_receiveP14CanardCANFrame:00000068 $d
-     /tmp/ccb7iuxU.s:450    .text._Z11test_uavcanv:00000000 $t
-     /tmp/ccb7iuxU.s:456    .text._Z11test_uavcanv:00000000 _Z11test_uavcanv
-     /tmp/ccb7iuxU.s:539    .text._Z11test_uavcanv:0000005c $d
-     /tmp/ccb7iuxU.s:544    .text._Z14My_Canard_Initv:00000000 $t
-     /tmp/ccb7iuxU.s:550    .text._Z14My_Canard_Initv:00000000 _Z14My_Canard_Initv
-     /tmp/ccb7iuxU.s:596    .text._Z14My_Canard_Initv:0000002c $d
-     /tmp/ccb7iuxU.s:1013   .bss.canard:00000000 canard
-     /tmp/ccb7iuxU.s:1019   .bss._ZL15canard_mem_pool:00000000 _ZL15canard_mem_pool
-     /tmp/ccb7iuxU.s:604    .text._Z20My_Canard_Process_Txv:00000000 $t
-     /tmp/ccb7iuxU.s:610    .text._Z20My_Canard_Process_Txv:00000000 _Z20My_Canard_Process_Txv
-     /tmp/ccb7iuxU.s:655    .text._Z20My_Canard_Process_Txv:00000020 $d
-     /tmp/ccb7iuxU.s:660    .text._Z20My_Canard_Process_Rxv:00000000 $t
-     /tmp/ccb7iuxU.s:666    .text._Z20My_Canard_Process_Rxv:00000000 _Z20My_Canard_Process_Rxv
-     /tmp/ccb7iuxU.s:712    .text._Z20My_Canard_Process_Rxv:00000028 $d
-     /tmp/ccb7iuxU.s:717    .text._Z22My_DroneCanard_Processv:00000000 $t
-     /tmp/ccb7iuxU.s:723    .text._Z22My_DroneCanard_Processv:00000000 _Z22My_DroneCanard_Processv
-     /tmp/ccb7iuxU.s:811    .text._Z22My_DroneCanard_Processv:00000050 $d
-     /tmp/ccb7iuxU.s:1006   .bss._ZZ22My_DroneCanard_ProcessvE12last_cleanup:00000000 _ZZ22My_DroneCanard_ProcessvE12last_cleanup
-     /tmp/ccb7iuxU.s:817    .text._Z17My_Canard_Processv:00000000 $t
-     /tmp/ccb7iuxU.s:823    .text._Z17My_Canard_Processv:00000000 _Z17My_Canard_Processv
-     /tmp/ccb7iuxU.s:882    .text._Z17My_Canard_Processv:00000034 $d
-     /tmp/ccb7iuxU.s:1000   .bss._ZZ17My_Canard_ProcessvE12last_cleanup:00000000 _ZZ17My_Canard_ProcessvE12last_cleanup
-     /tmp/ccb7iuxU.s:888    .rodata._Z16Canard_Test_TxRxv.str1.4:00000000 $d
-     /tmp/ccb7iuxU.s:892    .text._Z16Canard_Test_TxRxv:00000000 $t
-     /tmp/ccb7iuxU.s:898    .text._Z16Canard_Test_TxRxv:00000000 _Z16Canard_Test_TxRxv
-     /tmp/ccb7iuxU.s:983    .text._Z16Canard_Test_TxRxv:00000058 $d
-     /tmp/ccb7iuxU.s:994    .bss._ZZ16Canard_Test_TxRxvE11transfer_id:00000000 _ZZ16Canard_Test_TxRxvE11transfer_id
-     /tmp/ccb7iuxU.s:995    .bss._ZZ16Canard_Test_TxRxvE11transfer_id:00000000 $d
-     /tmp/ccb7iuxU.s:997    .bss._ZZ17My_Canard_ProcessvE12last_cleanup:00000000 $d
-     /tmp/ccb7iuxU.s:1003   .bss._ZZ22My_DroneCanard_ProcessvE12last_cleanup:00000000 $d
-     /tmp/ccb7iuxU.s:1010   .bss.canard:00000000 $d
-     /tmp/ccb7iuxU.s:1016   .bss._ZL15canard_mem_pool:00000000 $d
+     /tmp/ccvzT2gd.s:20     .text._ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh:00000000 $t
+     /tmp/ccvzT2gd.s:25     .text._ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh:00000000 _ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh
+     /tmp/ccvzT2gd.s:110    .text._ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh:00000050 $d
+     /tmp/ccvzT2gd.s:120    .text._ZL20on_transfer_receivedP14CanardInstanceP16CanardRxTransfer:00000000 $t
+     /tmp/ccvzT2gd.s:125    .text._ZL20on_transfer_receivedP14CanardInstanceP16CanardRxTransfer:00000000 _ZL20on_transfer_receivedP14CanardInstanceP16CanardRxTransfer
+     /tmp/ccvzT2gd.s:162    .text._Z20dronecan_if_transmitPK14CanardCANFrame:00000000 $t
+     /tmp/ccvzT2gd.s:168    .text._Z20dronecan_if_transmitPK14CanardCANFrame:00000000 _Z20dronecan_if_transmitPK14CanardCANFrame
+     /tmp/ccvzT2gd.s:301    .text._Z20dronecan_if_transmitPK14CanardCANFrame:00000060 $d
+     /tmp/ccvzT2gd.s:306    .text._Z19dronecan_if_receiveP14CanardCANFrame:00000000 $t
+     /tmp/ccvzT2gd.s:312    .text._Z19dronecan_if_receiveP14CanardCANFrame:00000000 _Z19dronecan_if_receiveP14CanardCANFrame
+     /tmp/ccvzT2gd.s:432    .text._Z19dronecan_if_receiveP14CanardCANFrame:00000068 $d
+     /tmp/ccvzT2gd.s:437    .text._Z11test_uavcanv:00000000 $t
+     /tmp/ccvzT2gd.s:443    .text._Z11test_uavcanv:00000000 _Z11test_uavcanv
+     /tmp/ccvzT2gd.s:526    .text._Z11test_uavcanv:0000005c $d
+     /tmp/ccvzT2gd.s:531    .text._Z14My_Canard_Initv:00000000 $t
+     /tmp/ccvzT2gd.s:537    .text._Z14My_Canard_Initv:00000000 _Z14My_Canard_Initv
+     /tmp/ccvzT2gd.s:583    .text._Z14My_Canard_Initv:0000002c $d
+     /tmp/ccvzT2gd.s:1000   .bss.canard:00000000 canard
+     /tmp/ccvzT2gd.s:1006   .bss._ZL15canard_mem_pool:00000000 _ZL15canard_mem_pool
+     /tmp/ccvzT2gd.s:591    .text._Z20My_Canard_Process_Txv:00000000 $t
+     /tmp/ccvzT2gd.s:597    .text._Z20My_Canard_Process_Txv:00000000 _Z20My_Canard_Process_Txv
+     /tmp/ccvzT2gd.s:642    .text._Z20My_Canard_Process_Txv:00000020 $d
+     /tmp/ccvzT2gd.s:647    .text._Z20My_Canard_Process_Rxv:00000000 $t
+     /tmp/ccvzT2gd.s:653    .text._Z20My_Canard_Process_Rxv:00000000 _Z20My_Canard_Process_Rxv
+     /tmp/ccvzT2gd.s:699    .text._Z20My_Canard_Process_Rxv:00000028 $d
+     /tmp/ccvzT2gd.s:704    .text._Z22My_DroneCanard_Processv:00000000 $t
+     /tmp/ccvzT2gd.s:710    .text._Z22My_DroneCanard_Processv:00000000 _Z22My_DroneCanard_Processv
+     /tmp/ccvzT2gd.s:798    .text._Z22My_DroneCanard_Processv:00000050 $d
+     /tmp/ccvzT2gd.s:993    .bss._ZZ22My_DroneCanard_ProcessvE12last_cleanup:00000000 _ZZ22My_DroneCanard_ProcessvE12last_cleanup
+     /tmp/ccvzT2gd.s:804    .text._Z17My_Canard_Processv:00000000 $t
+     /tmp/ccvzT2gd.s:810    .text._Z17My_Canard_Processv:00000000 _Z17My_Canard_Processv
+     /tmp/ccvzT2gd.s:869    .text._Z17My_Canard_Processv:00000034 $d
+     /tmp/ccvzT2gd.s:987    .bss._ZZ17My_Canard_ProcessvE12last_cleanup:00000000 _ZZ17My_Canard_ProcessvE12last_cleanup
+     /tmp/ccvzT2gd.s:875    .rodata._Z16Canard_Test_TxRxv.str1.4:00000000 $d
+     /tmp/ccvzT2gd.s:879    .text._Z16Canard_Test_TxRxv:00000000 $t
+     /tmp/ccvzT2gd.s:885    .text._Z16Canard_Test_TxRxv:00000000 _Z16Canard_Test_TxRxv
+     /tmp/ccvzT2gd.s:970    .text._Z16Canard_Test_TxRxv:00000058 $d
+     /tmp/ccvzT2gd.s:981    .bss._ZZ16Canard_Test_TxRxvE11transfer_id:00000000 _ZZ16Canard_Test_TxRxvE11transfer_id
+     /tmp/ccvzT2gd.s:982    .bss._ZZ16Canard_Test_TxRxvE11transfer_id:00000000 $d
+     /tmp/ccvzT2gd.s:984    .bss._ZZ17My_Canard_ProcessvE12last_cleanup:00000000 $d
+     /tmp/ccvzT2gd.s:990    .bss._ZZ22My_DroneCanard_ProcessvE12last_cleanup:00000000 $d
+     /tmp/ccvzT2gd.s:997    .bss.canard:00000000 $d
+     /tmp/ccvzT2gd.s:1003   .bss._ZL15canard_mem_pool:00000000 $d
 
 UNDEFINED SYMBOLS
-printf_
 _Z14DroneCan_ParseP16CanardRxTransfer
 canardReleaseRxTransferPayload
 memset
@@ -1703,11 +1683,11 @@ HAL_FDCAN_AddMessageToTxFifoQ
 hfdcan1
 HAL_FDCAN_GetRxFifoFillLevel
 HAL_FDCAN_GetRxMessage
-ARM GAS  /tmp/ccb7iuxU.s 			page 30
-
-
 memcpy
 _Z11My_Can_Initv
+ARM GAS  /tmp/ccvzT2gd.s 			page 30
+
+
 canardInit
 canardSetLocalNodeID
 canardPopTxQueue

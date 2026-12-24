@@ -21,7 +21,7 @@
 #define CLI_huart (&huart1)     //CLI打印输出
 
 #define FD_CAN1       (&hfdcan1)      // FDCAN 句柄
-
+#define SPI_DEV          (&hspi1)   // SPI 句柄
 
 
 

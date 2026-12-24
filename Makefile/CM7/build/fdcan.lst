@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccCHOFB2.s 			page 1
+ARM GAS  /tmp/ccPOWe0I.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccCHOFB2.s 			page 1
   29:../../CM7/Core/Src/fdcan.c **** /* FDCAN1 init function */
   30:../../CM7/Core/Src/fdcan.c **** void MX_FDCAN1_Init(void)
   31:../../CM7/Core/Src/fdcan.c **** {
-ARM GAS  /tmp/ccCHOFB2.s 			page 2
+ARM GAS  /tmp/ccPOWe0I.s 			page 2
 
 
   28              		.loc 1 31 1 view -0
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccCHOFB2.s 			page 1
   66 001c 8161     		str	r1, [r0, #24]
   48:../../CM7/Core/Src/fdcan.c ****   hfdcan1.Init.NominalTimeSeg1 = 5;
   67              		.loc 1 48 3 is_stmt 1 view .LVU17
-ARM GAS  /tmp/ccCHOFB2.s 			page 3
+ARM GAS  /tmp/ccPOWe0I.s 			page 3
 
 
   68              		.loc 1 48 32 is_stmt 0 view .LVU18
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccCHOFB2.s 			page 1
  109              		.loc 1 61 29 is_stmt 0 view .LVU44
  110 003c 0365     		str	r3, [r0, #80]
   62:../../CM7/Core/Src/fdcan.c ****   hfdcan1.Init.RxBufferSize = FDCAN_DATA_BYTES_8;
-ARM GAS  /tmp/ccCHOFB2.s 			page 4
+ARM GAS  /tmp/ccPOWe0I.s 			page 4
 
 
  111              		.loc 1 62 3 is_stmt 1 view .LVU45
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccCHOFB2.s 			page 1
  150              	.LFE146:
  152              		.section	.text.HAL_FDCAN_MspInit,"ax",%progbits
  153              		.align	1
-ARM GAS  /tmp/ccCHOFB2.s 			page 5
+ARM GAS  /tmp/ccPOWe0I.s 			page 5
 
 
  154              		.global	HAL_FDCAN_MspInit
@@ -253,57 +253,54 @@ ARM GAS  /tmp/ccCHOFB2.s 			page 1
   79:../../CM7/Core/Src/fdcan.c **** {
  162              		.loc 1 79 1 is_stmt 1 view -0
  163              		.cfi_startproc
- 164              		@ args = 0, pretend = 0, frame = 240
+ 164              		@ args = 0, pretend = 0, frame = 232
  165              		@ frame_needed = 0, uses_anonymous_args = 0
  166              		.loc 1 79 1 is_stmt 0 view .LVU64
- 167 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 167 0000 10B5     		push	{r4, lr}
  168              	.LCFI1:
- 169              		.cfi_def_cfa_offset 20
- 170              		.cfi_offset 4, -20
- 171              		.cfi_offset 5, -16
- 172              		.cfi_offset 6, -12
- 173              		.cfi_offset 7, -8
- 174              		.cfi_offset 14, -4
- 175 0002 BDB0     		sub	sp, sp, #244
- 176              	.LCFI2:
- 177              		.cfi_def_cfa_offset 264
- 178 0004 0446     		mov	r4, r0
+ 169              		.cfi_def_cfa_offset 8
+ 170              		.cfi_offset 4, -8
+ 171              		.cfi_offset 14, -4
+ 172 0002 BAB0     		sub	sp, sp, #232
+ 173              	.LCFI2:
+ 174              		.cfi_def_cfa_offset 240
+ 175 0004 0446     		mov	r4, r0
   80:../../CM7/Core/Src/fdcan.c **** 
   81:../../CM7/Core/Src/fdcan.c ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
- 179              		.loc 1 81 3 is_stmt 1 view .LVU65
- 180              		.loc 1 81 20 is_stmt 0 view .LVU66
- 181 0006 0021     		movs	r1, #0
- 182 0008 3791     		str	r1, [sp, #220]
- 183 000a 3891     		str	r1, [sp, #224]
- 184 000c 3991     		str	r1, [sp, #228]
- 185 000e 3A91     		str	r1, [sp, #232]
- 186 0010 3B91     		str	r1, [sp, #236]
+ 176              		.loc 1 81 3 is_stmt 1 view .LVU65
+ 177              		.loc 1 81 20 is_stmt 0 view .LVU66
+ 178 0006 0021     		movs	r1, #0
+ 179 0008 3591     		str	r1, [sp, #212]
+ 180 000a 3691     		str	r1, [sp, #216]
+ 181 000c 3791     		str	r1, [sp, #220]
+ 182 000e 3891     		str	r1, [sp, #224]
+ 183 0010 3991     		str	r1, [sp, #228]
   82:../../CM7/Core/Src/fdcan.c ****   RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = {0};
- 187              		.loc 1 82 3 is_stmt 1 view .LVU67
- 188              		.loc 1 82 28 is_stmt 0 view .LVU68
- 189 0012 C822     		movs	r2, #200
- 190 0014 04A8     		add	r0, sp, #16
- 191              	.LVL3:
- 192              		.loc 1 82 28 view .LVU69
- 193 0016 FFF7FEFF 		bl	memset
- 194              	.LVL4:
+ 184              		.loc 1 82 3 is_stmt 1 view .LVU67
+ 185              		.loc 1 82 28 is_stmt 0 view .LVU68
+ 186 0012 C822     		movs	r2, #200
+ 187 0014 02A8     		add	r0, sp, #8
+ 188              	.LVL3:
+ 189              		.loc 1 82 28 view .LVU69
+ 190 0016 FFF7FEFF 		bl	memset
+ 191              	.LVL4:
   83:../../CM7/Core/Src/fdcan.c ****   if(fdcanHandle->Instance==FDCAN1)
- 195              		.loc 1 83 3 is_stmt 1 view .LVU70
- 196              		.loc 1 83 17 is_stmt 0 view .LVU71
- 197 001a 2268     		ldr	r2, [r4]
- 198              		.loc 1 83 5 view .LVU72
- 199 001c 3C4B     		ldr	r3, .L13
- 200 001e 9A42     		cmp	r2, r3
- 201 0020 01D0     		beq	.L11
- 202              	.LVL5:
- 203              	.L7:
+ 192              		.loc 1 83 3 is_stmt 1 view .LVU70
+ 193              		.loc 1 83 17 is_stmt 0 view .LVU71
+ 194 001a 2268     		ldr	r2, [r4]
+ 195              		.loc 1 83 5 view .LVU72
+ 196 001c 304B     		ldr	r3, .L13
+ 197 001e 9A42     		cmp	r2, r3
+ 198 0020 01D0     		beq	.L11
+ 199              	.LVL5:
+ 200              	.L7:
   84:../../CM7/Core/Src/fdcan.c ****   {
-ARM GAS  /tmp/ccCHOFB2.s 			page 6
-
-
   85:../../CM7/Core/Src/fdcan.c ****   /* USER CODE BEGIN FDCAN1_MspInit 0 */
   86:../../CM7/Core/Src/fdcan.c **** 
   87:../../CM7/Core/Src/fdcan.c ****   /* USER CODE END FDCAN1_MspInit 0 */
+ARM GAS  /tmp/ccPOWe0I.s 			page 6
+
+
   88:../../CM7/Core/Src/fdcan.c **** 
   89:../../CM7/Core/Src/fdcan.c ****   /** Initializes the peripherals clock
   90:../../CM7/Core/Src/fdcan.c ****   */
@@ -325,473 +322,398 @@ ARM GAS  /tmp/ccCHOFB2.s 			page 1
  106:../../CM7/Core/Src/fdcan.c ****     /* FDCAN1 clock enable */
  107:../../CM7/Core/Src/fdcan.c ****     __HAL_RCC_FDCAN_CLK_ENABLE();
  108:../../CM7/Core/Src/fdcan.c **** 
- 109:../../CM7/Core/Src/fdcan.c ****     __HAL_RCC_GPIOH_CLK_ENABLE();
- 110:../../CM7/Core/Src/fdcan.c ****     __HAL_RCC_GPIOB_CLK_ENABLE();
- 111:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
- 112:../../CM7/Core/Src/fdcan.c ****     PH14     ------> FDCAN1_RX
- 113:../../CM7/Core/Src/fdcan.c ****     PB9     ------> FDCAN1_TX
- 114:../../CM7/Core/Src/fdcan.c ****     */
- 115:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Pin = GPIO_PIN_14;
- 116:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
- 117:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
- 118:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
- 119:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Alternate = GPIO_AF9_FDCAN1;
- 120:../../CM7/Core/Src/fdcan.c ****     HAL_GPIO_Init(GPIOH, &GPIO_InitStruct);
- 121:../../CM7/Core/Src/fdcan.c **** 
- 122:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Pin = GPIO_PIN_9;
- 123:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
- 124:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
- 125:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
- 126:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Alternate = GPIO_AF9_FDCAN1;
- 127:../../CM7/Core/Src/fdcan.c ****     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
- 128:../../CM7/Core/Src/fdcan.c **** 
- 129:../../CM7/Core/Src/fdcan.c ****     /* FDCAN1 interrupt Init */
- 130:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_SetPriority(FDCAN1_IT0_IRQn, 5, 0);
- 131:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_EnableIRQ(FDCAN1_IT0_IRQn);
- 132:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_SetPriority(FDCAN1_IT1_IRQn, 5, 0);
- 133:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_EnableIRQ(FDCAN1_IT1_IRQn);
- 134:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_SetPriority(FDCAN_CAL_IRQn, 5, 0);
- 135:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_EnableIRQ(FDCAN_CAL_IRQn);
- 136:../../CM7/Core/Src/fdcan.c ****   /* USER CODE BEGIN FDCAN1_MspInit 1 */
- 137:../../CM7/Core/Src/fdcan.c **** 
- 138:../../CM7/Core/Src/fdcan.c ****   /* USER CODE END FDCAN1_MspInit 1 */
- 139:../../CM7/Core/Src/fdcan.c ****   }
- 140:../../CM7/Core/Src/fdcan.c **** }
- 204              		.loc 1 140 1 view .LVU73
-ARM GAS  /tmp/ccCHOFB2.s 			page 7
-
-
- 205 0022 3DB0     		add	sp, sp, #244
- 206              	.LCFI3:
- 207              		.cfi_remember_state
- 208              		.cfi_def_cfa_offset 20
- 209              		@ sp needed
- 210 0024 F0BD     		pop	{r4, r5, r6, r7, pc}
- 211              	.LVL6:
- 212              	.L11:
- 213              	.LCFI4:
- 214              		.cfi_restore_state
-  91:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2M = 2;
- 215              		.loc 1 91 5 is_stmt 1 view .LVU74
-  91:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2M = 2;
- 216              		.loc 1 91 46 is_stmt 0 view .LVU75
- 217 0026 4FF40042 		mov	r2, #32768
- 218 002a 0023     		movs	r3, #0
- 219 002c CDE90423 		strd	r2, [sp, #16]
-  92:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2N = 12;
- 220              		.loc 1 92 5 is_stmt 1 view .LVU76
-  92:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2N = 12;
- 221              		.loc 1 92 36 is_stmt 0 view .LVU77
- 222 0030 0223     		movs	r3, #2
- 223 0032 0693     		str	r3, [sp, #24]
-  93:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2P = 2;
- 224              		.loc 1 93 5 is_stmt 1 view .LVU78
-  93:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2P = 2;
- 225              		.loc 1 93 36 is_stmt 0 view .LVU79
- 226 0034 0C22     		movs	r2, #12
- 227 0036 0792     		str	r2, [sp, #28]
-  94:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2Q = 3;
- 228              		.loc 1 94 5 is_stmt 1 view .LVU80
-  94:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2Q = 3;
- 229              		.loc 1 94 36 is_stmt 0 view .LVU81
- 230 0038 0893     		str	r3, [sp, #32]
-  95:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2R = 2;
- 231              		.loc 1 95 5 is_stmt 1 view .LVU82
-  95:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2R = 2;
- 232              		.loc 1 95 36 is_stmt 0 view .LVU83
- 233 003a 0322     		movs	r2, #3
- 234 003c 0992     		str	r2, [sp, #36]
-  96:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2RGE = RCC_PLL2VCIRANGE_3;
- 235              		.loc 1 96 5 is_stmt 1 view .LVU84
-  96:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2RGE = RCC_PLL2VCIRANGE_3;
- 236              		.loc 1 96 36 is_stmt 0 view .LVU85
- 237 003e 0A93     		str	r3, [sp, #40]
-  97:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2VCOSEL = RCC_PLL2VCOMEDIUM;
- 238              		.loc 1 97 5 is_stmt 1 view .LVU86
-  97:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2VCOSEL = RCC_PLL2VCOMEDIUM;
- 239              		.loc 1 97 38 is_stmt 0 view .LVU87
- 240 0040 C023     		movs	r3, #192
- 241 0042 0B93     		str	r3, [sp, #44]
-  98:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2FRACN = 0;
- 242              		.loc 1 98 5 is_stmt 1 view .LVU88
-  98:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2FRACN = 0;
- 243              		.loc 1 98 41 is_stmt 0 view .LVU89
- 244 0044 2023     		movs	r3, #32
- 245 0046 0C93     		str	r3, [sp, #48]
-ARM GAS  /tmp/ccCHOFB2.s 			page 8
-
-
-  99:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.FdcanClockSelection = RCC_FDCANCLKSOURCE_PLL2;
- 246              		.loc 1 99 5 is_stmt 1 view .LVU90
- 100:../../CM7/Core/Src/fdcan.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
- 247              		.loc 1 100 5 view .LVU91
- 100:../../CM7/Core/Src/fdcan.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
- 248              		.loc 1 100 45 is_stmt 0 view .LVU92
- 249 0048 4FF00053 		mov	r3, #536870912
- 250 004c 2193     		str	r3, [sp, #132]
- 101:../../CM7/Core/Src/fdcan.c ****     {
- 251              		.loc 1 101 5 is_stmt 1 view .LVU93
- 101:../../CM7/Core/Src/fdcan.c ****     {
- 252              		.loc 1 101 9 is_stmt 0 view .LVU94
- 253 004e 04A8     		add	r0, sp, #16
- 254 0050 FFF7FEFF 		bl	HAL_RCCEx_PeriphCLKConfig
- 255              	.LVL7:
- 101:../../CM7/Core/Src/fdcan.c ****     {
- 256              		.loc 1 101 8 discriminator 1 view .LVU95
- 257 0054 0028     		cmp	r0, #0
- 258 0056 57D1     		bne	.L12
- 259              	.L9:
- 107:../../CM7/Core/Src/fdcan.c **** 
- 260              		.loc 1 107 5 is_stmt 1 view .LVU96
- 261              	.LBB2:
- 107:../../CM7/Core/Src/fdcan.c **** 
- 262              		.loc 1 107 5 view .LVU97
- 107:../../CM7/Core/Src/fdcan.c **** 
- 263              		.loc 1 107 5 view .LVU98
- 264 0058 2E4B     		ldr	r3, .L13+4
- 265 005a D3F8EC20 		ldr	r2, [r3, #236]
- 266 005e 42F48072 		orr	r2, r2, #256
- 267 0062 C3F8EC20 		str	r2, [r3, #236]
- 107:../../CM7/Core/Src/fdcan.c **** 
- 268              		.loc 1 107 5 view .LVU99
- 269 0066 D3F8EC20 		ldr	r2, [r3, #236]
- 270 006a 02F48072 		and	r2, r2, #256
- 271 006e 0192     		str	r2, [sp, #4]
- 107:../../CM7/Core/Src/fdcan.c **** 
- 272              		.loc 1 107 5 view .LVU100
- 273 0070 019A     		ldr	r2, [sp, #4]
- 274              	.LBE2:
- 107:../../CM7/Core/Src/fdcan.c **** 
- 275              		.loc 1 107 5 view .LVU101
  109:../../CM7/Core/Src/fdcan.c ****     __HAL_RCC_GPIOB_CLK_ENABLE();
- 276              		.loc 1 109 5 view .LVU102
- 277              	.LBB3:
- 109:../../CM7/Core/Src/fdcan.c ****     __HAL_RCC_GPIOB_CLK_ENABLE();
- 278              		.loc 1 109 5 view .LVU103
- 109:../../CM7/Core/Src/fdcan.c ****     __HAL_RCC_GPIOB_CLK_ENABLE();
- 279              		.loc 1 109 5 view .LVU104
- 280 0072 D3F8E020 		ldr	r2, [r3, #224]
- 281 0076 42F08002 		orr	r2, r2, #128
- 282 007a C3F8E020 		str	r2, [r3, #224]
- 109:../../CM7/Core/Src/fdcan.c ****     __HAL_RCC_GPIOB_CLK_ENABLE();
- 283              		.loc 1 109 5 view .LVU105
- 284 007e D3F8E020 		ldr	r2, [r3, #224]
- 285 0082 02F08002 		and	r2, r2, #128
- 286 0086 0292     		str	r2, [sp, #8]
-ARM GAS  /tmp/ccCHOFB2.s 			page 9
-
-
- 109:../../CM7/Core/Src/fdcan.c ****     __HAL_RCC_GPIOB_CLK_ENABLE();
- 287              		.loc 1 109 5 view .LVU106
- 288 0088 029A     		ldr	r2, [sp, #8]
- 289              	.LBE3:
- 109:../../CM7/Core/Src/fdcan.c ****     __HAL_RCC_GPIOB_CLK_ENABLE();
- 290              		.loc 1 109 5 view .LVU107
  110:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
- 291              		.loc 1 110 5 view .LVU108
- 292              	.LBB4:
- 110:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
- 293              		.loc 1 110 5 view .LVU109
- 110:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
- 294              		.loc 1 110 5 view .LVU110
- 295 008a D3F8E020 		ldr	r2, [r3, #224]
- 296 008e 42F00202 		orr	r2, r2, #2
- 297 0092 C3F8E020 		str	r2, [r3, #224]
- 110:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
- 298              		.loc 1 110 5 view .LVU111
- 299 0096 D3F8E030 		ldr	r3, [r3, #224]
- 300 009a 03F00203 		and	r3, r3, #2
- 301 009e 0393     		str	r3, [sp, #12]
- 110:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
- 302              		.loc 1 110 5 view .LVU112
- 303 00a0 039B     		ldr	r3, [sp, #12]
- 304              	.LBE4:
- 110:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
- 305              		.loc 1 110 5 view .LVU113
+ 111:../../CM7/Core/Src/fdcan.c ****     PB9     ------> FDCAN1_TX
+ 112:../../CM7/Core/Src/fdcan.c ****     PB8     ------> FDCAN1_RX
+ 113:../../CM7/Core/Src/fdcan.c ****     */
+ 114:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Pin = GPIO_PIN_9|GPIO_PIN_8;
  115:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
- 306              		.loc 1 115 5 view .LVU114
- 115:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
- 307              		.loc 1 115 25 is_stmt 0 view .LVU115
- 308 00a2 4FF48043 		mov	r3, #16384
- 309 00a6 3793     		str	r3, [sp, #220]
  116:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
- 310              		.loc 1 116 5 is_stmt 1 view .LVU116
- 116:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
- 311              		.loc 1 116 26 is_stmt 0 view .LVU117
- 312 00a8 0227     		movs	r7, #2
- 313 00aa 3897     		str	r7, [sp, #224]
  117:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
- 314              		.loc 1 117 5 is_stmt 1 view .LVU118
- 117:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
- 315              		.loc 1 117 26 is_stmt 0 view .LVU119
- 316 00ac 0024     		movs	r4, #0
- 317              	.LVL8:
- 117:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
- 318              		.loc 1 117 26 view .LVU120
- 319 00ae 3994     		str	r4, [sp, #228]
  118:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Alternate = GPIO_AF9_FDCAN1;
- 320              		.loc 1 118 5 is_stmt 1 view .LVU121
- 118:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Alternate = GPIO_AF9_FDCAN1;
- 321              		.loc 1 118 27 is_stmt 0 view .LVU122
- 322 00b0 3A94     		str	r4, [sp, #232]
- 119:../../CM7/Core/Src/fdcan.c ****     HAL_GPIO_Init(GPIOH, &GPIO_InitStruct);
- 323              		.loc 1 119 5 is_stmt 1 view .LVU123
- 119:../../CM7/Core/Src/fdcan.c ****     HAL_GPIO_Init(GPIOH, &GPIO_InitStruct);
- 324              		.loc 1 119 31 is_stmt 0 view .LVU124
-ARM GAS  /tmp/ccCHOFB2.s 			page 10
-
-
- 325 00b2 0926     		movs	r6, #9
- 326 00b4 3B96     		str	r6, [sp, #236]
+ 119:../../CM7/Core/Src/fdcan.c ****     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
  120:../../CM7/Core/Src/fdcan.c **** 
- 327              		.loc 1 120 5 is_stmt 1 view .LVU125
- 328 00b6 37AD     		add	r5, sp, #220
- 329 00b8 2946     		mov	r1, r5
- 330 00ba 1748     		ldr	r0, .L13+8
- 331 00bc FFF7FEFF 		bl	HAL_GPIO_Init
- 332              	.LVL9:
- 122:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
- 333              		.loc 1 122 5 view .LVU126
- 122:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
- 334              		.loc 1 122 25 is_stmt 0 view .LVU127
- 335 00c0 4FF40073 		mov	r3, #512
- 336 00c4 3793     		str	r3, [sp, #220]
- 123:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
- 337              		.loc 1 123 5 is_stmt 1 view .LVU128
- 123:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
- 338              		.loc 1 123 26 is_stmt 0 view .LVU129
- 339 00c6 3897     		str	r7, [sp, #224]
- 124:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
- 340              		.loc 1 124 5 is_stmt 1 view .LVU130
- 124:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
- 341              		.loc 1 124 26 is_stmt 0 view .LVU131
- 342 00c8 3994     		str	r4, [sp, #228]
- 125:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Alternate = GPIO_AF9_FDCAN1;
- 343              		.loc 1 125 5 is_stmt 1 view .LVU132
- 125:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Alternate = GPIO_AF9_FDCAN1;
- 344              		.loc 1 125 27 is_stmt 0 view .LVU133
- 345 00ca 3A94     		str	r4, [sp, #232]
- 126:../../CM7/Core/Src/fdcan.c ****     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
- 346              		.loc 1 126 5 is_stmt 1 view .LVU134
- 126:../../CM7/Core/Src/fdcan.c ****     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
- 347              		.loc 1 126 31 is_stmt 0 view .LVU135
- 348 00cc 3B96     		str	r6, [sp, #236]
- 127:../../CM7/Core/Src/fdcan.c **** 
- 349              		.loc 1 127 5 is_stmt 1 view .LVU136
- 350 00ce 2946     		mov	r1, r5
- 351 00d0 1248     		ldr	r0, .L13+12
- 352 00d2 FFF7FEFF 		bl	HAL_GPIO_Init
- 353              	.LVL10:
- 130:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_EnableIRQ(FDCAN1_IT0_IRQn);
- 354              		.loc 1 130 5 view .LVU137
- 355 00d6 2246     		mov	r2, r4
- 356 00d8 0521     		movs	r1, #5
- 357 00da 1320     		movs	r0, #19
- 358 00dc FFF7FEFF 		bl	HAL_NVIC_SetPriority
- 359              	.LVL11:
- 131:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_SetPriority(FDCAN1_IT1_IRQn, 5, 0);
- 360              		.loc 1 131 5 view .LVU138
- 361 00e0 1320     		movs	r0, #19
- 362 00e2 FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
- 363              	.LVL12:
- 132:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_EnableIRQ(FDCAN1_IT1_IRQn);
- 364              		.loc 1 132 5 view .LVU139
- 365 00e6 2246     		mov	r2, r4
- 366 00e8 0521     		movs	r1, #5
-ARM GAS  /tmp/ccCHOFB2.s 			page 11
+ 121:../../CM7/Core/Src/fdcan.c ****     /* FDCAN1 interrupt Init */
+ 122:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_SetPriority(FDCAN1_IT0_IRQn, 5, 0);
+ 123:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_EnableIRQ(FDCAN1_IT0_IRQn);
+ 124:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_SetPriority(FDCAN1_IT1_IRQn, 5, 0);
+ 125:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_EnableIRQ(FDCAN1_IT1_IRQn);
+ 126:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_SetPriority(FDCAN_CAL_IRQn, 5, 0);
+ 127:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_EnableIRQ(FDCAN_CAL_IRQn);
+ 128:../../CM7/Core/Src/fdcan.c ****   /* USER CODE BEGIN FDCAN1_MspInit 1 */
+ 129:../../CM7/Core/Src/fdcan.c **** 
+ 130:../../CM7/Core/Src/fdcan.c ****   /* USER CODE END FDCAN1_MspInit 1 */
+ 131:../../CM7/Core/Src/fdcan.c ****   }
+ 132:../../CM7/Core/Src/fdcan.c **** }
+ 201              		.loc 1 132 1 view .LVU73
+ 202 0022 3AB0     		add	sp, sp, #232
+ 203              	.LCFI3:
+ 204              		.cfi_remember_state
+ 205              		.cfi_def_cfa_offset 8
+ 206              		@ sp needed
+ 207 0024 10BD     		pop	{r4, pc}
+ 208              	.LVL6:
+ 209              	.L11:
+ 210              	.LCFI4:
+ 211              		.cfi_restore_state
+  91:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2M = 2;
+ARM GAS  /tmp/ccPOWe0I.s 			page 7
 
 
- 367 00ea 1520     		movs	r0, #21
- 368 00ec FFF7FEFF 		bl	HAL_NVIC_SetPriority
- 369              	.LVL13:
- 133:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_SetPriority(FDCAN_CAL_IRQn, 5, 0);
- 370              		.loc 1 133 5 view .LVU140
- 371 00f0 1520     		movs	r0, #21
- 372 00f2 FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
- 373              	.LVL14:
- 134:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_EnableIRQ(FDCAN_CAL_IRQn);
- 374              		.loc 1 134 5 view .LVU141
- 375 00f6 2246     		mov	r2, r4
- 376 00f8 0521     		movs	r1, #5
- 377 00fa 3F20     		movs	r0, #63
- 378 00fc FFF7FEFF 		bl	HAL_NVIC_SetPriority
- 379              	.LVL15:
- 135:../../CM7/Core/Src/fdcan.c ****   /* USER CODE BEGIN FDCAN1_MspInit 1 */
- 380              		.loc 1 135 5 view .LVU142
- 381 0100 3F20     		movs	r0, #63
- 382 0102 FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
- 383              	.LVL16:
- 384              		.loc 1 140 1 is_stmt 0 view .LVU143
- 385 0106 8CE7     		b	.L7
- 386              	.LVL17:
- 387              	.L12:
+ 212              		.loc 1 91 5 is_stmt 1 view .LVU74
+  91:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2M = 2;
+ 213              		.loc 1 91 46 is_stmt 0 view .LVU75
+ 214 0026 4FF40042 		mov	r2, #32768
+ 215 002a 0023     		movs	r3, #0
+ 216 002c CDE90223 		strd	r2, [sp, #8]
+  92:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2N = 12;
+ 217              		.loc 1 92 5 is_stmt 1 view .LVU76
+  92:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2N = 12;
+ 218              		.loc 1 92 36 is_stmt 0 view .LVU77
+ 219 0030 0223     		movs	r3, #2
+ 220 0032 0493     		str	r3, [sp, #16]
+  93:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2P = 2;
+ 221              		.loc 1 93 5 is_stmt 1 view .LVU78
+  93:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2P = 2;
+ 222              		.loc 1 93 36 is_stmt 0 view .LVU79
+ 223 0034 0C22     		movs	r2, #12
+ 224 0036 0592     		str	r2, [sp, #20]
+  94:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2Q = 3;
+ 225              		.loc 1 94 5 is_stmt 1 view .LVU80
+  94:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2Q = 3;
+ 226              		.loc 1 94 36 is_stmt 0 view .LVU81
+ 227 0038 0693     		str	r3, [sp, #24]
+  95:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2R = 2;
+ 228              		.loc 1 95 5 is_stmt 1 view .LVU82
+  95:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2R = 2;
+ 229              		.loc 1 95 36 is_stmt 0 view .LVU83
+ 230 003a 0322     		movs	r2, #3
+ 231 003c 0792     		str	r2, [sp, #28]
+  96:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2RGE = RCC_PLL2VCIRANGE_3;
+ 232              		.loc 1 96 5 is_stmt 1 view .LVU84
+  96:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2RGE = RCC_PLL2VCIRANGE_3;
+ 233              		.loc 1 96 36 is_stmt 0 view .LVU85
+ 234 003e 0893     		str	r3, [sp, #32]
+  97:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2VCOSEL = RCC_PLL2VCOMEDIUM;
+ 235              		.loc 1 97 5 is_stmt 1 view .LVU86
+  97:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2VCOSEL = RCC_PLL2VCOMEDIUM;
+ 236              		.loc 1 97 38 is_stmt 0 view .LVU87
+ 237 0040 C023     		movs	r3, #192
+ 238 0042 0993     		str	r3, [sp, #36]
+  98:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2FRACN = 0;
+ 239              		.loc 1 98 5 is_stmt 1 view .LVU88
+  98:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.PLL2.PLL2FRACN = 0;
+ 240              		.loc 1 98 41 is_stmt 0 view .LVU89
+ 241 0044 2023     		movs	r3, #32
+ 242 0046 0A93     		str	r3, [sp, #40]
+  99:../../CM7/Core/Src/fdcan.c ****     PeriphClkInitStruct.FdcanClockSelection = RCC_FDCANCLKSOURCE_PLL2;
+ 243              		.loc 1 99 5 is_stmt 1 view .LVU90
+ 100:../../CM7/Core/Src/fdcan.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+ 244              		.loc 1 100 5 view .LVU91
+ 100:../../CM7/Core/Src/fdcan.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+ 245              		.loc 1 100 45 is_stmt 0 view .LVU92
+ 246 0048 4FF00053 		mov	r3, #536870912
+ 247 004c 1F93     		str	r3, [sp, #124]
+ 101:../../CM7/Core/Src/fdcan.c ****     {
+ 248              		.loc 1 101 5 is_stmt 1 view .LVU93
+ 101:../../CM7/Core/Src/fdcan.c ****     {
+ARM GAS  /tmp/ccPOWe0I.s 			page 8
+
+
+ 249              		.loc 1 101 9 is_stmt 0 view .LVU94
+ 250 004e 02A8     		add	r0, sp, #8
+ 251 0050 FFF7FEFF 		bl	HAL_RCCEx_PeriphCLKConfig
+ 252              	.LVL7:
+ 101:../../CM7/Core/Src/fdcan.c ****     {
+ 253              		.loc 1 101 8 discriminator 1 view .LVU95
+ 254 0054 0028     		cmp	r0, #0
+ 255 0056 3FD1     		bne	.L12
+ 256              	.L9:
+ 107:../../CM7/Core/Src/fdcan.c **** 
+ 257              		.loc 1 107 5 is_stmt 1 view .LVU96
+ 258              	.LBB2:
+ 107:../../CM7/Core/Src/fdcan.c **** 
+ 259              		.loc 1 107 5 view .LVU97
+ 107:../../CM7/Core/Src/fdcan.c **** 
+ 260              		.loc 1 107 5 view .LVU98
+ 261 0058 224B     		ldr	r3, .L13+4
+ 262 005a D3F8EC20 		ldr	r2, [r3, #236]
+ 263 005e 42F48072 		orr	r2, r2, #256
+ 264 0062 C3F8EC20 		str	r2, [r3, #236]
+ 107:../../CM7/Core/Src/fdcan.c **** 
+ 265              		.loc 1 107 5 view .LVU99
+ 266 0066 D3F8EC20 		ldr	r2, [r3, #236]
+ 267 006a 02F48072 		and	r2, r2, #256
+ 268 006e 0092     		str	r2, [sp]
+ 107:../../CM7/Core/Src/fdcan.c **** 
+ 269              		.loc 1 107 5 view .LVU100
+ 270 0070 009A     		ldr	r2, [sp]
+ 271              	.LBE2:
+ 107:../../CM7/Core/Src/fdcan.c **** 
+ 272              		.loc 1 107 5 view .LVU101
+ 109:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
+ 273              		.loc 1 109 5 view .LVU102
+ 274              	.LBB3:
+ 109:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
+ 275              		.loc 1 109 5 view .LVU103
+ 109:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
+ 276              		.loc 1 109 5 view .LVU104
+ 277 0072 D3F8E020 		ldr	r2, [r3, #224]
+ 278 0076 42F00202 		orr	r2, r2, #2
+ 279 007a C3F8E020 		str	r2, [r3, #224]
+ 109:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
+ 280              		.loc 1 109 5 view .LVU105
+ 281 007e D3F8E030 		ldr	r3, [r3, #224]
+ 282 0082 03F00203 		and	r3, r3, #2
+ 283 0086 0193     		str	r3, [sp, #4]
+ 109:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
+ 284              		.loc 1 109 5 view .LVU106
+ 285 0088 019B     		ldr	r3, [sp, #4]
+ 286              	.LBE3:
+ 109:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
+ 287              		.loc 1 109 5 view .LVU107
+ 114:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 288              		.loc 1 114 5 view .LVU108
+ 114:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 289              		.loc 1 114 25 is_stmt 0 view .LVU109
+ 290 008a 4FF44073 		mov	r3, #768
+ARM GAS  /tmp/ccPOWe0I.s 			page 9
+
+
+ 291 008e 3593     		str	r3, [sp, #212]
+ 115:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 292              		.loc 1 115 5 is_stmt 1 view .LVU110
+ 115:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 293              		.loc 1 115 26 is_stmt 0 view .LVU111
+ 294 0090 0223     		movs	r3, #2
+ 295 0092 3693     		str	r3, [sp, #216]
+ 116:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 296              		.loc 1 116 5 is_stmt 1 view .LVU112
+ 116:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 297              		.loc 1 116 26 is_stmt 0 view .LVU113
+ 298 0094 0024     		movs	r4, #0
+ 299              	.LVL8:
+ 116:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 300              		.loc 1 116 26 view .LVU114
+ 301 0096 3794     		str	r4, [sp, #220]
+ 117:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Alternate = GPIO_AF9_FDCAN1;
+ 302              		.loc 1 117 5 is_stmt 1 view .LVU115
+ 117:../../CM7/Core/Src/fdcan.c ****     GPIO_InitStruct.Alternate = GPIO_AF9_FDCAN1;
+ 303              		.loc 1 117 27 is_stmt 0 view .LVU116
+ 304 0098 3894     		str	r4, [sp, #224]
+ 118:../../CM7/Core/Src/fdcan.c ****     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+ 305              		.loc 1 118 5 is_stmt 1 view .LVU117
+ 118:../../CM7/Core/Src/fdcan.c ****     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+ 306              		.loc 1 118 31 is_stmt 0 view .LVU118
+ 307 009a 0923     		movs	r3, #9
+ 308 009c 3993     		str	r3, [sp, #228]
+ 119:../../CM7/Core/Src/fdcan.c **** 
+ 309              		.loc 1 119 5 is_stmt 1 view .LVU119
+ 310 009e 35A9     		add	r1, sp, #212
+ 311 00a0 1148     		ldr	r0, .L13+8
+ 312 00a2 FFF7FEFF 		bl	HAL_GPIO_Init
+ 313              	.LVL9:
+ 122:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_EnableIRQ(FDCAN1_IT0_IRQn);
+ 314              		.loc 1 122 5 view .LVU120
+ 315 00a6 2246     		mov	r2, r4
+ 316 00a8 0521     		movs	r1, #5
+ 317 00aa 1320     		movs	r0, #19
+ 318 00ac FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 319              	.LVL10:
+ 123:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_SetPriority(FDCAN1_IT1_IRQn, 5, 0);
+ 320              		.loc 1 123 5 view .LVU121
+ 321 00b0 1320     		movs	r0, #19
+ 322 00b2 FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 323              	.LVL11:
+ 124:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_EnableIRQ(FDCAN1_IT1_IRQn);
+ 324              		.loc 1 124 5 view .LVU122
+ 325 00b6 2246     		mov	r2, r4
+ 326 00b8 0521     		movs	r1, #5
+ 327 00ba 1520     		movs	r0, #21
+ 328 00bc FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 329              	.LVL12:
+ 125:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_SetPriority(FDCAN_CAL_IRQn, 5, 0);
+ 330              		.loc 1 125 5 view .LVU123
+ 331 00c0 1520     		movs	r0, #21
+ 332 00c2 FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 333              	.LVL13:
+ARM GAS  /tmp/ccPOWe0I.s 			page 10
+
+
+ 126:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_EnableIRQ(FDCAN_CAL_IRQn);
+ 334              		.loc 1 126 5 view .LVU124
+ 335 00c6 2246     		mov	r2, r4
+ 336 00c8 0521     		movs	r1, #5
+ 337 00ca 3F20     		movs	r0, #63
+ 338 00cc FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 339              	.LVL14:
+ 127:../../CM7/Core/Src/fdcan.c ****   /* USER CODE BEGIN FDCAN1_MspInit 1 */
+ 340              		.loc 1 127 5 view .LVU125
+ 341 00d0 3F20     		movs	r0, #63
+ 342 00d2 FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 343              	.LVL15:
+ 344              		.loc 1 132 1 is_stmt 0 view .LVU126
+ 345 00d6 A4E7     		b	.L7
+ 346              	.LVL16:
+ 347              	.L12:
  103:../../CM7/Core/Src/fdcan.c ****     }
- 388              		.loc 1 103 7 is_stmt 1 view .LVU144
- 389 0108 FFF7FEFF 		bl	Error_Handler
- 390              	.LVL18:
- 391 010c A4E7     		b	.L9
- 392              	.L14:
- 393 010e 00BF     		.align	2
- 394              	.L13:
- 395 0110 00A00040 		.word	1073782784
- 396 0114 00440258 		.word	1476543488
- 397 0118 001C0258 		.word	1476533248
- 398 011c 00040258 		.word	1476527104
- 399              		.cfi_endproc
- 400              	.LFE147:
- 402              		.section	.text.HAL_FDCAN_MspDeInit,"ax",%progbits
- 403              		.align	1
- 404              		.global	HAL_FDCAN_MspDeInit
- 405              		.syntax unified
- 406              		.thumb
- 407              		.thumb_func
- 409              	HAL_FDCAN_MspDeInit:
- 410              	.LVL19:
- 411              	.LFB148:
- 141:../../CM7/Core/Src/fdcan.c **** 
- 142:../../CM7/Core/Src/fdcan.c **** void HAL_FDCAN_MspDeInit(FDCAN_HandleTypeDef* fdcanHandle)
- 143:../../CM7/Core/Src/fdcan.c **** {
- 412              		.loc 1 143 1 view -0
- 413              		.cfi_startproc
- 414              		@ args = 0, pretend = 0, frame = 0
- 415              		@ frame_needed = 0, uses_anonymous_args = 0
- 416              		.loc 1 143 1 is_stmt 0 view .LVU146
- 417 0000 08B5     		push	{r3, lr}
- 418              	.LCFI5:
-ARM GAS  /tmp/ccCHOFB2.s 			page 12
+ 348              		.loc 1 103 7 is_stmt 1 view .LVU127
+ 349 00d8 FFF7FEFF 		bl	Error_Handler
+ 350              	.LVL17:
+ 351 00dc BCE7     		b	.L9
+ 352              	.L14:
+ 353 00de 00BF     		.align	2
+ 354              	.L13:
+ 355 00e0 00A00040 		.word	1073782784
+ 356 00e4 00440258 		.word	1476543488
+ 357 00e8 00040258 		.word	1476527104
+ 358              		.cfi_endproc
+ 359              	.LFE147:
+ 361              		.section	.text.HAL_FDCAN_MspDeInit,"ax",%progbits
+ 362              		.align	1
+ 363              		.global	HAL_FDCAN_MspDeInit
+ 364              		.syntax unified
+ 365              		.thumb
+ 366              		.thumb_func
+ 368              	HAL_FDCAN_MspDeInit:
+ 369              	.LVL18:
+ 370              	.LFB148:
+ 133:../../CM7/Core/Src/fdcan.c **** 
+ 134:../../CM7/Core/Src/fdcan.c **** void HAL_FDCAN_MspDeInit(FDCAN_HandleTypeDef* fdcanHandle)
+ 135:../../CM7/Core/Src/fdcan.c **** {
+ 371              		.loc 1 135 1 view -0
+ 372              		.cfi_startproc
+ 373              		@ args = 0, pretend = 0, frame = 0
+ 374              		@ frame_needed = 0, uses_anonymous_args = 0
+ 375              		.loc 1 135 1 is_stmt 0 view .LVU129
+ 376 0000 08B5     		push	{r3, lr}
+ 377              	.LCFI5:
+ 378              		.cfi_def_cfa_offset 8
+ 379              		.cfi_offset 3, -8
+ 380              		.cfi_offset 14, -4
+ 136:../../CM7/Core/Src/fdcan.c **** 
+ 137:../../CM7/Core/Src/fdcan.c ****   if(fdcanHandle->Instance==FDCAN1)
+ 381              		.loc 1 137 3 is_stmt 1 view .LVU130
+ 382              		.loc 1 137 17 is_stmt 0 view .LVU131
+ 383 0002 0268     		ldr	r2, [r0]
+ 384              		.loc 1 137 5 view .LVU132
+ARM GAS  /tmp/ccPOWe0I.s 			page 11
 
 
- 419              		.cfi_def_cfa_offset 8
- 420              		.cfi_offset 3, -8
- 421              		.cfi_offset 14, -4
+ 385 0004 0C4B     		ldr	r3, .L19
+ 386 0006 9A42     		cmp	r2, r3
+ 387 0008 00D0     		beq	.L18
+ 388              	.LVL19:
+ 389              	.L15:
+ 138:../../CM7/Core/Src/fdcan.c ****   {
+ 139:../../CM7/Core/Src/fdcan.c ****   /* USER CODE BEGIN FDCAN1_MspDeInit 0 */
+ 140:../../CM7/Core/Src/fdcan.c **** 
+ 141:../../CM7/Core/Src/fdcan.c ****   /* USER CODE END FDCAN1_MspDeInit 0 */
+ 142:../../CM7/Core/Src/fdcan.c ****     /* Peripheral clock disable */
+ 143:../../CM7/Core/Src/fdcan.c ****     __HAL_RCC_FDCAN_CLK_DISABLE();
  144:../../CM7/Core/Src/fdcan.c **** 
- 145:../../CM7/Core/Src/fdcan.c ****   if(fdcanHandle->Instance==FDCAN1)
- 422              		.loc 1 145 3 is_stmt 1 view .LVU147
- 423              		.loc 1 145 17 is_stmt 0 view .LVU148
- 424 0002 0268     		ldr	r2, [r0]
- 425              		.loc 1 145 5 view .LVU149
- 426 0004 0F4B     		ldr	r3, .L19
- 427 0006 9A42     		cmp	r2, r3
- 428 0008 00D0     		beq	.L18
- 429              	.LVL20:
- 430              	.L15:
- 146:../../CM7/Core/Src/fdcan.c ****   {
- 147:../../CM7/Core/Src/fdcan.c ****   /* USER CODE BEGIN FDCAN1_MspDeInit 0 */
- 148:../../CM7/Core/Src/fdcan.c **** 
- 149:../../CM7/Core/Src/fdcan.c ****   /* USER CODE END FDCAN1_MspDeInit 0 */
- 150:../../CM7/Core/Src/fdcan.c ****     /* Peripheral clock disable */
- 151:../../CM7/Core/Src/fdcan.c ****     __HAL_RCC_FDCAN_CLK_DISABLE();
- 152:../../CM7/Core/Src/fdcan.c **** 
- 153:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
- 154:../../CM7/Core/Src/fdcan.c ****     PH14     ------> FDCAN1_RX
- 155:../../CM7/Core/Src/fdcan.c ****     PB9     ------> FDCAN1_TX
- 156:../../CM7/Core/Src/fdcan.c ****     */
- 157:../../CM7/Core/Src/fdcan.c ****     HAL_GPIO_DeInit(GPIOH, GPIO_PIN_14);
- 158:../../CM7/Core/Src/fdcan.c **** 
- 159:../../CM7/Core/Src/fdcan.c ****     HAL_GPIO_DeInit(GPIOB, GPIO_PIN_9);
- 160:../../CM7/Core/Src/fdcan.c **** 
- 161:../../CM7/Core/Src/fdcan.c ****     /* FDCAN1 interrupt Deinit */
- 162:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_DisableIRQ(FDCAN1_IT0_IRQn);
- 163:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_DisableIRQ(FDCAN1_IT1_IRQn);
- 164:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_DisableIRQ(FDCAN_CAL_IRQn);
- 165:../../CM7/Core/Src/fdcan.c ****   /* USER CODE BEGIN FDCAN1_MspDeInit 1 */
- 166:../../CM7/Core/Src/fdcan.c **** 
- 167:../../CM7/Core/Src/fdcan.c ****   /* USER CODE END FDCAN1_MspDeInit 1 */
- 168:../../CM7/Core/Src/fdcan.c ****   }
- 169:../../CM7/Core/Src/fdcan.c **** }
- 431              		.loc 1 169 1 view .LVU150
- 432 000a 08BD     		pop	{r3, pc}
- 433              	.LVL21:
- 434              	.L18:
- 151:../../CM7/Core/Src/fdcan.c **** 
- 435              		.loc 1 151 5 is_stmt 1 view .LVU151
- 436 000c 0E4A     		ldr	r2, .L19+4
- 437 000e D2F8EC30 		ldr	r3, [r2, #236]
- 438 0012 23F48073 		bic	r3, r3, #256
- 439 0016 C2F8EC30 		str	r3, [r2, #236]
- 157:../../CM7/Core/Src/fdcan.c **** 
- 440              		.loc 1 157 5 view .LVU152
- 441 001a 4FF48041 		mov	r1, #16384
- 442 001e 0B48     		ldr	r0, .L19+8
- 443              	.LVL22:
- 157:../../CM7/Core/Src/fdcan.c **** 
- 444              		.loc 1 157 5 is_stmt 0 view .LVU153
- 445 0020 FFF7FEFF 		bl	HAL_GPIO_DeInit
- 446              	.LVL23:
-ARM GAS  /tmp/ccCHOFB2.s 			page 13
+ 145:../../CM7/Core/Src/fdcan.c ****     /**FDCAN1 GPIO Configuration
+ 146:../../CM7/Core/Src/fdcan.c ****     PB9     ------> FDCAN1_TX
+ 147:../../CM7/Core/Src/fdcan.c ****     PB8     ------> FDCAN1_RX
+ 148:../../CM7/Core/Src/fdcan.c ****     */
+ 149:../../CM7/Core/Src/fdcan.c ****     HAL_GPIO_DeInit(GPIOB, GPIO_PIN_9|GPIO_PIN_8);
+ 150:../../CM7/Core/Src/fdcan.c **** 
+ 151:../../CM7/Core/Src/fdcan.c ****     /* FDCAN1 interrupt Deinit */
+ 152:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_DisableIRQ(FDCAN1_IT0_IRQn);
+ 153:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_DisableIRQ(FDCAN1_IT1_IRQn);
+ 154:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_DisableIRQ(FDCAN_CAL_IRQn);
+ 155:../../CM7/Core/Src/fdcan.c ****   /* USER CODE BEGIN FDCAN1_MspDeInit 1 */
+ 156:../../CM7/Core/Src/fdcan.c **** 
+ 157:../../CM7/Core/Src/fdcan.c ****   /* USER CODE END FDCAN1_MspDeInit 1 */
+ 158:../../CM7/Core/Src/fdcan.c ****   }
+ 159:../../CM7/Core/Src/fdcan.c **** }
+ 390              		.loc 1 159 1 view .LVU133
+ 391 000a 08BD     		pop	{r3, pc}
+ 392              	.LVL20:
+ 393              	.L18:
+ 143:../../CM7/Core/Src/fdcan.c **** 
+ 394              		.loc 1 143 5 is_stmt 1 view .LVU134
+ 395 000c 0B4A     		ldr	r2, .L19+4
+ 396 000e D2F8EC30 		ldr	r3, [r2, #236]
+ 397 0012 23F48073 		bic	r3, r3, #256
+ 398 0016 C2F8EC30 		str	r3, [r2, #236]
+ 149:../../CM7/Core/Src/fdcan.c **** 
+ 399              		.loc 1 149 5 view .LVU135
+ 400 001a 4FF44071 		mov	r1, #768
+ 401 001e 0848     		ldr	r0, .L19+8
+ 402              	.LVL21:
+ 149:../../CM7/Core/Src/fdcan.c **** 
+ 403              		.loc 1 149 5 is_stmt 0 view .LVU136
+ 404 0020 FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 405              	.LVL22:
+ 152:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_DisableIRQ(FDCAN1_IT1_IRQn);
+ 406              		.loc 1 152 5 is_stmt 1 view .LVU137
+ 407 0024 1320     		movs	r0, #19
+ 408 0026 FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
+ 409              	.LVL23:
+ 153:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_DisableIRQ(FDCAN_CAL_IRQn);
+ 410              		.loc 1 153 5 view .LVU138
+ 411 002a 1520     		movs	r0, #21
+ 412 002c FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
+ 413              	.LVL24:
+ 154:../../CM7/Core/Src/fdcan.c ****   /* USER CODE BEGIN FDCAN1_MspDeInit 1 */
+ARM GAS  /tmp/ccPOWe0I.s 			page 12
 
 
- 159:../../CM7/Core/Src/fdcan.c **** 
- 447              		.loc 1 159 5 is_stmt 1 view .LVU154
- 448 0024 4FF40071 		mov	r1, #512
- 449 0028 0948     		ldr	r0, .L19+12
- 450 002a FFF7FEFF 		bl	HAL_GPIO_DeInit
- 451              	.LVL24:
- 162:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_DisableIRQ(FDCAN1_IT1_IRQn);
- 452              		.loc 1 162 5 view .LVU155
- 453 002e 1320     		movs	r0, #19
- 454 0030 FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
- 455              	.LVL25:
- 163:../../CM7/Core/Src/fdcan.c ****     HAL_NVIC_DisableIRQ(FDCAN_CAL_IRQn);
- 456              		.loc 1 163 5 view .LVU156
- 457 0034 1520     		movs	r0, #21
- 458 0036 FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
- 459              	.LVL26:
- 164:../../CM7/Core/Src/fdcan.c ****   /* USER CODE BEGIN FDCAN1_MspDeInit 1 */
- 460              		.loc 1 164 5 view .LVU157
- 461 003a 3F20     		movs	r0, #63
- 462 003c FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
- 463              	.LVL27:
- 464              		.loc 1 169 1 is_stmt 0 view .LVU158
- 465 0040 E3E7     		b	.L15
- 466              	.L20:
- 467 0042 00BF     		.align	2
- 468              	.L19:
- 469 0044 00A00040 		.word	1073782784
- 470 0048 00440258 		.word	1476543488
- 471 004c 001C0258 		.word	1476533248
- 472 0050 00040258 		.word	1476527104
- 473              		.cfi_endproc
- 474              	.LFE148:
- 476              		.global	hfdcan1
- 477              		.section	.bss.hfdcan1,"aw",%nobits
- 478              		.align	2
- 481              	hfdcan1:
- 482 0000 00000000 		.space	236
- 482      00000000 
- 482      00000000 
- 482      00000000 
- 482      00000000 
- 483              		.text
- 484              	.Letext0:
- 485              		.file 2 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
- 486              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
- 487              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
- 488              		.file 5 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
- 489              		.file 6 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
- 490              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc_ex.h"
- 491              		.file 8 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h"
- 492              		.file 9 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_fdcan.h"
- 493              		.file 10 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h"
- 494              		.file 11 "../../CM7/Core/Inc/fdcan.h"
- 495              		.file 12 "../../CM7/Core/Inc/main.h"
- 496              		.file 13 "<built-in>"
-ARM GAS  /tmp/ccCHOFB2.s 			page 14
+ 414              		.loc 1 154 5 view .LVU139
+ 415 0030 3F20     		movs	r0, #63
+ 416 0032 FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
+ 417              	.LVL25:
+ 418              		.loc 1 159 1 is_stmt 0 view .LVU140
+ 419 0036 E8E7     		b	.L15
+ 420              	.L20:
+ 421              		.align	2
+ 422              	.L19:
+ 423 0038 00A00040 		.word	1073782784
+ 424 003c 00440258 		.word	1476543488
+ 425 0040 00040258 		.word	1476527104
+ 426              		.cfi_endproc
+ 427              	.LFE148:
+ 429              		.global	hfdcan1
+ 430              		.section	.bss.hfdcan1,"aw",%nobits
+ 431              		.align	2
+ 434              	hfdcan1:
+ 435 0000 00000000 		.space	236
+ 435      00000000 
+ 435      00000000 
+ 435      00000000 
+ 435      00000000 
+ 436              		.text
+ 437              	.Letext0:
+ 438              		.file 2 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 439              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 440              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 441              		.file 5 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
+ 442              		.file 6 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 443              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc_ex.h"
+ 444              		.file 8 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h"
+ 445              		.file 9 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_fdcan.h"
+ 446              		.file 10 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h"
+ 447              		.file 11 "../../CM7/Core/Inc/fdcan.h"
+ 448              		.file 12 "../../CM7/Core/Inc/main.h"
+ 449              		.file 13 "<built-in>"
+ARM GAS  /tmp/ccPOWe0I.s 			page 13
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 fdcan.c
-     /tmp/ccCHOFB2.s:20     .text.MX_FDCAN1_Init:00000000 $t
-     /tmp/ccCHOFB2.s:26     .text.MX_FDCAN1_Init:00000000 MX_FDCAN1_Init
-     /tmp/ccCHOFB2.s:147    .text.MX_FDCAN1_Init:00000058 $d
-     /tmp/ccCHOFB2.s:481    .bss.hfdcan1:00000000 hfdcan1
-     /tmp/ccCHOFB2.s:153    .text.HAL_FDCAN_MspInit:00000000 $t
-     /tmp/ccCHOFB2.s:159    .text.HAL_FDCAN_MspInit:00000000 HAL_FDCAN_MspInit
-     /tmp/ccCHOFB2.s:395    .text.HAL_FDCAN_MspInit:00000110 $d
-     /tmp/ccCHOFB2.s:403    .text.HAL_FDCAN_MspDeInit:00000000 $t
-     /tmp/ccCHOFB2.s:409    .text.HAL_FDCAN_MspDeInit:00000000 HAL_FDCAN_MspDeInit
-     /tmp/ccCHOFB2.s:469    .text.HAL_FDCAN_MspDeInit:00000044 $d
-     /tmp/ccCHOFB2.s:478    .bss.hfdcan1:00000000 $d
+     /tmp/ccPOWe0I.s:20     .text.MX_FDCAN1_Init:00000000 $t
+     /tmp/ccPOWe0I.s:26     .text.MX_FDCAN1_Init:00000000 MX_FDCAN1_Init
+     /tmp/ccPOWe0I.s:147    .text.MX_FDCAN1_Init:00000058 $d
+     /tmp/ccPOWe0I.s:434    .bss.hfdcan1:00000000 hfdcan1
+     /tmp/ccPOWe0I.s:153    .text.HAL_FDCAN_MspInit:00000000 $t
+     /tmp/ccPOWe0I.s:159    .text.HAL_FDCAN_MspInit:00000000 HAL_FDCAN_MspInit
+     /tmp/ccPOWe0I.s:355    .text.HAL_FDCAN_MspInit:000000e0 $d
+     /tmp/ccPOWe0I.s:362    .text.HAL_FDCAN_MspDeInit:00000000 $t
+     /tmp/ccPOWe0I.s:368    .text.HAL_FDCAN_MspDeInit:00000000 HAL_FDCAN_MspDeInit
+     /tmp/ccPOWe0I.s:423    .text.HAL_FDCAN_MspDeInit:00000038 $d
+     /tmp/ccPOWe0I.s:431    .bss.hfdcan1:00000000 $d
 
 UNDEFINED SYMBOLS
 HAL_FDCAN_Init

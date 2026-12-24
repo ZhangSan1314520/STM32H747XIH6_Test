@@ -56,7 +56,8 @@ build/Task_Test.o: ../../My_Top/Task/Task_Test.cpp \
  ../../CM7/Core/Inc/tim.h ../../CM7/Core/Inc/gpio.h \
  ../../My_Top/System/HAL_System.hpp ../../CM7/Core/Inc/fdcan.h \
  ../../My_Top/MC/My_Vofa.hpp ../../Lib/uorb/uorb.hpp \
- ../../My_Top/Control/my_tim.hpp
+ ../../My_Top/Control/my_tim.hpp ../../My_Top/System/my_spi.hpp \
+ ../../CM7/Core/Inc/spi.h
 ../../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h:
 ../../CM7/Core/Inc/FreeRTOSConfig.h:
 ../../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h:
@@ -122,3 +123,5 @@ build/Task_Test.o: ../../My_Top/Task/Task_Test.cpp \
 ../../My_Top/MC/My_Vofa.hpp:
 ../../Lib/uorb/uorb.hpp:
 ../../My_Top/Control/my_tim.hpp:
+../../My_Top/System/my_spi.hpp:
+../../CM7/Core/Inc/spi.h:
