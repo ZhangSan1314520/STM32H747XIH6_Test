@@ -9,8 +9,7 @@
 			"cwd": "${workspaceFolder}",
 			"executable": "${workspaceFolder}/Makefile/CM7/build/STM32H747XIH6_Test_CM7.elf",
 			"configFiles": [
-				"interface/stlink.cfg",
-				"target/stm32h7x.cfg"
+				"openocd_h7.cfg"
 			],
 			"gdbpath": "/opt/arm-gnu-toolchain-14.2/bin/arm-none-eabi-gdb",
 			"runToEntryPoint": "main",

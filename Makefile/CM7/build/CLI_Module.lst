@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cchvhAc5.s 			page 1
+ARM GAS  /tmp/ccRDMaKV.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
   29:../../My_Top/Modules/CLI_Module.cpp ****     // 设置任务轮询间隔，最小保护为10ms，避免过于频繁调度
   30:../../My_Top/Modules/CLI_Module.cpp ****     _process_internal = internal < 10 ? 10 : internal;
   31:../../My_Top/Modules/CLI_Module.cpp **** 
-ARM GAS  /tmp/cchvhAc5.s 			page 2
+ARM GAS  /tmp/ccRDMaKV.s 			page 2
 
 
   32:../../My_Top/Modules/CLI_Module.cpp ****     // 配置 embedded-cli 库的初始化参数
@@ -118,7 +118,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
   86:../../My_Top/Modules/CLI_Module.cpp **** {
   87:../../My_Top/Modules/CLI_Module.cpp ****     // 回调函数不能为NULL
   88:../../My_Top/Modules/CLI_Module.cpp ****     if (write_data == NULL)
-ARM GAS  /tmp/cchvhAc5.s 			page 3
+ARM GAS  /tmp/ccRDMaKV.s 			page 3
 
 
   89:../../My_Top/Modules/CLI_Module.cpp ****         return false;
@@ -178,7 +178,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
   54              		.loc 1 116 31 is_stmt 1 discriminator 1 view .LVU5
   55 000a 632C     		cmp	r4, #99
   56 000c 0CD8     		bhi	.L1
-ARM GAS  /tmp/cchvhAc5.s 			page 4
+ARM GAS  /tmp/ccRDMaKV.s 			page 4
 
 
  117:../../My_Top/Modules/CLI_Module.cpp ****             if (serial->send_data(data, size)) return; // 发送成功则返回
@@ -238,7 +238,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  104              	.LCFI1:
  105              		.cfi_def_cfa_offset 8
  106              		.cfi_offset 3, -8
-ARM GAS  /tmp/cchvhAc5.s 			page 5
+ARM GAS  /tmp/ccRDMaKV.s 			page 5
 
 
  107              		.cfi_offset 14, -4
@@ -298,7 +298,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  155:../../My_Top/Modules/CLI_Module.cpp **** void CLI_Module::_low_level_receive_char(EmbeddedCli *embeddedCli, char c)
  156:../../My_Top/Modules/CLI_Module.cpp **** {
  157:../../My_Top/Modules/CLI_Module.cpp ****     // embeddedCli为NULL则不处理
-ARM GAS  /tmp/cchvhAc5.s 			page 6
+ARM GAS  /tmp/ccRDMaKV.s 			page 6
 
 
  158:../../My_Top/Modules/CLI_Module.cpp ****     if (embeddedCli == NULL)
@@ -358,7 +358,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  212:../../My_Top/Modules/CLI_Module.cpp **** 
  213:../../My_Top/Modules/CLI_Module.cpp **** // 按Serial指针查找对应的CLI_Module实例（静态方法）
  214:../../My_Top/Modules/CLI_Module.cpp **** // 用于在串口回调中直接通过serial找到对应的CLI实例
-ARM GAS  /tmp/cchvhAc5.s 			page 7
+ARM GAS  /tmp/ccRDMaKV.s 			page 7
 
 
  215:../../My_Top/Modules/CLI_Module.cpp **** CLI_Module *CLI_Module::get_cli_module(Serial *serial)
@@ -418,7 +418,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  269:../../My_Top/Modules/CLI_Module.cpp ****     // 遍历所有实例，逐个调用start()；任意一个失败则最终返回false
  270:../../My_Top/Modules/CLI_Module.cpp ****     for (uint8_t i = 0; i < _cli_count; i++)
  271:../../My_Top/Modules/CLI_Module.cpp ****     {
-ARM GAS  /tmp/cchvhAc5.s 			page 8
+ARM GAS  /tmp/ccRDMaKV.s 			page 8
 
 
  272:../../My_Top/Modules/CLI_Module.cpp ****         ret &= _cli_list[i]->start();
@@ -478,7 +478,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  311:../../My_Top/Modules/CLI_Module.cpp ****         // 任务启动时打印欢迎信息，格式如 "DBG-CLI DBG-CLI Start!"
  312:../../My_Top/Modules/CLI_Module.cpp ****         // cli_module->print("%s%s Start!\r\n", cli_module->_invitation, cli_module->_name);
  313:../../My_Top/Modules/CLI_Module.cpp ****     }
-ARM GAS  /tmp/cchvhAc5.s 			page 9
+ARM GAS  /tmp/ccRDMaKV.s 			page 9
 
 
  314:../../My_Top/Modules/CLI_Module.cpp ****     while (1)
@@ -538,7 +538,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  190              		@ frame_needed = 0, uses_anonymous_args = 0
   16:../../My_Top/Modules/CLI_Module.cpp ****         return false;
  191              		.loc 1 16 5 view .LVU31
-ARM GAS  /tmp/cchvhAc5.s 			page 10
+ARM GAS  /tmp/ccRDMaKV.s 			page 10
 
 
  192 0000 0029     		cmp	r1, #0
@@ -598,7 +598,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
   25:../../My_Top/Modules/CLI_Module.cpp ****     // 在_invitation末尾追加"-CLI > "，形如 "DBG-CLI > "
  236              		.loc 1 25 13 is_stmt 0 view .LVU42
  237 0030 04F11805 		add	r5, r4, #24
-ARM GAS  /tmp/cchvhAc5.s 			page 11
+ARM GAS  /tmp/ccRDMaKV.s 			page 11
 
 
   25:../../My_Top/Modules/CLI_Module.cpp ****     // 在_invitation末尾追加"-CLI > "，形如 "DBG-CLI > "
@@ -658,7 +658,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  282              		.loc 1 41 35 view .LVU52
  283 0088 0395     		str	r5, [sp, #12]
   44:../../My_Top/Modules/CLI_Module.cpp **** 
-ARM GAS  /tmp/cchvhAc5.s 			page 12
+ARM GAS  /tmp/ccRDMaKV.s 			page 12
 
 
  284              		.loc 1 44 5 is_stmt 1 view .LVU53
@@ -718,7 +718,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  326              	.LVL23:
  327              	.L22:
  328              	.LCFI6:
-ARM GAS  /tmp/cchvhAc5.s 			page 13
+ARM GAS  /tmp/ccRDMaKV.s 			page 13
 
 
  329              		.cfi_restore_state
@@ -778,7 +778,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  372              		.cfi_offset 6, -16
  373              		.cfi_offset 7, -12
  374              		.cfi_offset 8, -8
-ARM GAS  /tmp/cchvhAc5.s 			page 14
+ARM GAS  /tmp/ccRDMaKV.s 			page 14
 
 
  375              		.cfi_offset 14, -4
@@ -838,7 +838,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
   78:../../My_Top/Modules/CLI_Module.cpp **** 
  424              		.loc 1 78 5 is_stmt 1 view .LVU84
   78:../../My_Top/Modules/CLI_Module.cpp **** 
-ARM GAS  /tmp/cchvhAc5.s 			page 15
+ARM GAS  /tmp/ccRDMaKV.s 			page 15
 
 
  425              		.loc 1 78 16 is_stmt 0 view .LVU85
@@ -898,7 +898,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  468              		.loc 1 89 16 view .LVU98
  469 000a 0020     		movs	r0, #0
  470              	.LVL36:
-ARM GAS  /tmp/cchvhAc5.s 			page 16
+ARM GAS  /tmp/ccRDMaKV.s 			page 16
 
 
   97:../../My_Top/Modules/CLI_Module.cpp **** 
@@ -958,7 +958,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  123:../../My_Top/Modules/CLI_Module.cpp **** 
  514              		.loc 1 123 1 view .LVU112
  515 0010 7047     		bx	lr
-ARM GAS  /tmp/cchvhAc5.s 			page 17
+ARM GAS  /tmp/ccRDMaKV.s 			page 17
 
 
  516              	.L36:
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  566              		.thumb
  567              		.thumb_func
  569              	_ZN10CLI_Module12receive_dataEPht:
-ARM GAS  /tmp/cchvhAc5.s 			page 18
+ARM GAS  /tmp/ccRDMaKV.s 			page 18
 
 
  570              	.LVL44:
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  614              	.LVL47:
  177:../../My_Top/Modules/CLI_Module.cpp ****     {
  615              		.loc 1 177 5 is_stmt 0 discriminator 3 view .LVU130
-ARM GAS  /tmp/cchvhAc5.s 			page 19
+ARM GAS  /tmp/ccRDMaKV.s 			page 19
 
 
  616 002a A4B2     		uxth	r4, r4
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  662              		.loc 1 192 5 is_stmt 1 view .LVU140
  192:../../My_Top/Modules/CLI_Module.cpp **** }
  663              		.loc 1 192 27 is_stmt 0 view .LVU141
-ARM GAS  /tmp/cchvhAc5.s 			page 20
+ARM GAS  /tmp/ccRDMaKV.s 			page 20
 
 
  664 000c 044B     		ldr	r3, .L54+4
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  712              	.LVL58:
  713              	.L58:
  203:../../My_Top/Modules/CLI_Module.cpp ****     {
-ARM GAS  /tmp/cchvhAc5.s 			page 21
+ARM GAS  /tmp/ccRDMaKV.s 			page 21
 
 
  714              		.loc 1 203 27 is_stmt 1 discriminator 1 view .LVU150
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  758              		.section	.text._ZN10CLI_Module21_low_level_write_charEP11EmbeddedClic,"ax",%progbits
  759              		.align	1
  760              		.global	_ZN10CLI_Module21_low_level_write_charEP11EmbeddedClic
-ARM GAS  /tmp/cchvhAc5.s 			page 22
+ARM GAS  /tmp/ccRDMaKV.s 			page 22
 
 
  761              		.syntax unified
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  806              		.cfi_endproc
  807              	.LFE1128:
  809              		.section	.text._ZN10CLI_Module23_low_level_write_stringEP11EmbeddedCliPKc,"ax",%progbits
-ARM GAS  /tmp/cchvhAc5.s 			page 23
+ARM GAS  /tmp/ccRDMaKV.s 			page 23
 
 
  810              		.align	1
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  855              	.L67:
  151:../../My_Top/Modules/CLI_Module.cpp **** 
  856              		.loc 1 151 1 view .LVU182
-ARM GAS  /tmp/cchvhAc5.s 			page 24
+ARM GAS  /tmp/ccRDMaKV.s 			page 24
 
 
  857 001e 70BD     		pop	{r4, r5, r6, pc}
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  902              		.loc 1 222 5 is_stmt 0 discriminator 2 view .LVU193
  903 001c DBB2     		uxtb	r3, r3
  904              	.LVL75:
-ARM GAS  /tmp/cchvhAc5.s 			page 25
+ARM GAS  /tmp/ccRDMaKV.s 			page 25
 
 
  222:../../My_Top/Modules/CLI_Module.cpp ****     {
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  270:../../My_Top/Modules/CLI_Module.cpp ****     {
  953              		.loc 1 270 18 is_stmt 0 view .LVU202
  954 0002 0024     		movs	r4, #0
-ARM GAS  /tmp/cchvhAc5.s 			page 26
+ARM GAS  /tmp/ccRDMaKV.s 			page 26
 
 
  955              	.LBE9:
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  1000              		.global	_ZN10CLI_Module14execute_subcmdEPS_PKcPv
  1001              		.syntax unified
  1002              		.thumb
-ARM GAS  /tmp/cchvhAc5.s 			page 27
+ARM GAS  /tmp/ccRDMaKV.s 			page 27
 
 
  1003              		.thumb_func
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  1053 0008 FFF7FEFF 		bl	embeddedCliGetTokenCount
  1054              	.LVL88:
  291:../../My_Top/Modules/CLI_Module.cpp ****     // arg_list[0]置空字符串，对应"命令名"占位（不使用）
-ARM GAS  /tmp/cchvhAc5.s 			page 28
+ARM GAS  /tmp/ccRDMaKV.s 			page 28
 
 
  1055              		.loc 1 291 50 discriminator 1 view .LVU220
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  1096 002c A742     		cmp	r7, r4
  1097 002e F6DA     		bge	.L88
  1098              	.LBE12:
-ARM GAS  /tmp/cchvhAc5.s 			page 29
+ARM GAS  /tmp/ccRDMaKV.s 			page 29
 
 
  301:../../My_Top/Modules/CLI_Module.cpp **** }
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  1143              		.loc 1 328 5 is_stmt 1 view .LVU239
  1144              		.loc 1 328 9 is_stmt 0 view .LVU240
  1145 0006 4368     		ldr	r3, [r0, #4]
-ARM GAS  /tmp/cchvhAc5.s 			page 30
+ARM GAS  /tmp/ccRDMaKV.s 			page 30
 
 
  1146              		.loc 1 328 5 view .LVU241
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  1181 002c 9847     		blx	r3
  1182              	.LVL102:
  348:../../My_Top/Modules/CLI_Module.cpp **** 
-ARM GAS  /tmp/cchvhAc5.s 			page 31
+ARM GAS  /tmp/ccRDMaKV.s 			page 31
 
 
  349:../../My_Top/Modules/CLI_Module.cpp ****     // 释放堆内存，防止内存泄漏
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  1230              		.thumb
  1231              		.thumb_func
  1233              	_ZN10CLI_Module11add_commandE17CliCommandBinding:
-ARM GAS  /tmp/cchvhAc5.s 			page 32
+ARM GAS  /tmp/ccRDMaKV.s 			page 32
 
 
  1234              	.LVL106:
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  1273 0026 0ECB     		ldm	r3, {r1, r2, r3}
  1274 0028 DCF82C00 		ldr	r0, [ip, #44]
  1275 002c FFF7FEFF 		bl	embeddedCliAddBinding
-ARM GAS  /tmp/cchvhAc5.s 			page 33
+ARM GAS  /tmp/ccRDMaKV.s 			page 33
 
 
  1276              	.LVL108:
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  1329              	.LCFI35:
  1330              		.cfi_def_cfa_offset 40
  1331 0006 06AC     		add	r4, sp, #24
-ARM GAS  /tmp/cchvhAc5.s 			page 34
+ARM GAS  /tmp/ccRDMaKV.s 			page 34
 
 
  1332 0008 84E80F00 		stm	r4, {r0, r1, r2, r3}
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  244:../../My_Top/Modules/CLI_Module.cpp **** }
  1375              		.loc 1 244 5 view .LVU286
  245:../../My_Top/Modules/CLI_Module.cpp **** 
-ARM GAS  /tmp/cchvhAc5.s 			page 35
+ARM GAS  /tmp/ccRDMaKV.s 			page 35
 
 
  1376              		.loc 1 245 1 is_stmt 0 view .LVU287
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  259:../../My_Top/Modules/CLI_Module.cpp ****     // 转发给结构体版本的add_command_to_all
  1428              		.loc 1 259 56 is_stmt 0 view .LVU292
  1429 0006 0390     		str	r0, [sp, #12]
-ARM GAS  /tmp/cchvhAc5.s 			page 36
+ARM GAS  /tmp/ccRDMaKV.s 			page 36
 
 
  1430 0008 0491     		str	r1, [sp, #16]
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  1479              		.file 10 "../../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h"
  1480              		.file 11 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stdarg.h"
  1481              		.file 12 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
-ARM GAS  /tmp/cchvhAc5.s 			page 37
+ARM GAS  /tmp/ccRDMaKV.s 			page 37
 
 
  1482              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
@@ -2179,71 +2179,71 @@ ARM GAS  /tmp/cchvhAc5.s 			page 1
  1497              		.file 28 "../../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h"
  1498              		.file 29 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/string.h"
  1499              		.file 30 "<built-in>"
-ARM GAS  /tmp/cchvhAc5.s 			page 38
+ARM GAS  /tmp/ccRDMaKV.s 			page 38
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 CLI_Module.cpp
-     /tmp/cchvhAc5.s:20     .text._ZZN10CLI_Module15bind_write_dataEP6SerialENKUlPhtPvE_clES2_tS3_:00000000 $t
-     /tmp/cchvhAc5.s:25     .text._ZZN10CLI_Module15bind_write_dataEP6SerialENKUlPhtPvE_clES2_tS3_:00000000 _ZZN10CLI_Module15bind_write_dataEP6SerialENKUlPhtPvE_clES2_tS3_
-     /tmp/cchvhAc5.s:92     .text._ZZN10CLI_Module15bind_write_dataEP6SerialENUlPhtPvE_4_FUNES2_tS3_:00000000 $t
-     /tmp/cchvhAc5.s:97     .text._ZZN10CLI_Module15bind_write_dataEP6SerialENUlPhtPvE_4_FUNES2_tS3_:00000000 _ZZN10CLI_Module15bind_write_dataEP6SerialENUlPhtPvE_4_FUNES2_tS3_
-     /tmp/cchvhAc5.s:120    .text._ZN10CLI_Module13_process_taskEPv:00000000 $t
-     /tmp/cchvhAc5.s:126    .text._ZN10CLI_Module13_process_taskEPv:00000000 _ZN10CLI_Module13_process_taskEPv
-     /tmp/cchvhAc5.s:166    .text._ZN10CLI_Module13_process_taskEPv:00000024 $d
-     /tmp/cchvhAc5.s:171    .rodata._ZN10CLI_Module4initEPKct.str1.4:00000000 $d
-     /tmp/cchvhAc5.s:178    .text._ZN10CLI_Module4initEPKct:00000000 $t
-     /tmp/cchvhAc5.s:184    .text._ZN10CLI_Module4initEPKct:00000000 _ZN10CLI_Module4initEPKct
-     /tmp/cchvhAc5.s:382    .text._ZN10CLI_Module4initEPKct:000000e4 $d
-     /tmp/cchvhAc5.s:765    .text._ZN10CLI_Module21_low_level_write_charEP11EmbeddedClic:00000000 _ZN10CLI_Module21_low_level_write_charEP11EmbeddedClic
-     /tmp/cchvhAc5.s:816    .text._ZN10CLI_Module23_low_level_write_stringEP11EmbeddedCliPKc:00000000 _ZN10CLI_Module23_low_level_write_stringEP11EmbeddedCliPKc
-     /tmp/cchvhAc5.s:1460   .bss._ZN10CLI_Module10_cli_countE:00000000 _ZN10CLI_Module10_cli_countE
-     /tmp/cchvhAc5.s:1467   .bss._ZN10CLI_Module9_cli_listE:00000000 _ZN10CLI_Module9_cli_listE
-     /tmp/cchvhAc5.s:393    .text._ZN10CLI_Module5startEv:00000000 $t
-     /tmp/cchvhAc5.s:399    .text._ZN10CLI_Module5startEv:00000000 _ZN10CLI_Module5startEv
-     /tmp/cchvhAc5.s:438    .text._ZN10CLI_Module15bind_write_dataEPFvPhtPvES1_:00000000 $t
-     /tmp/cchvhAc5.s:444    .text._ZN10CLI_Module15bind_write_dataEPFvPhtPvES1_:00000000 _ZN10CLI_Module15bind_write_dataEPFvPhtPvES1_
-     /tmp/cchvhAc5.s:477    .text._ZN10CLI_Module15bind_write_dataEP6Serial:00000000 $t
-     /tmp/cchvhAc5.s:483    .text._ZN10CLI_Module15bind_write_dataEP6Serial:00000000 _ZN10CLI_Module15bind_write_dataEP6Serial
-     /tmp/cchvhAc5.s:519    .text._ZN10CLI_Module15bind_write_dataEP6Serial:00000014 $d
-     /tmp/cchvhAc5.s:524    .text._ZN10CLI_Module23_low_level_receive_charEP11EmbeddedClic:00000000 $t
-     /tmp/cchvhAc5.s:530    .text._ZN10CLI_Module23_low_level_receive_charEP11EmbeddedClic:00000000 _ZN10CLI_Module23_low_level_receive_charEP11EmbeddedClic
-     /tmp/cchvhAc5.s:563    .text._ZN10CLI_Module12receive_dataEPht:00000000 $t
-     /tmp/cchvhAc5.s:569    .text._ZN10CLI_Module12receive_dataEPht:00000000 _ZN10CLI_Module12receive_dataEPht
-     /tmp/cchvhAc5.s:638    .text._ZN10CLI_Module14get_cli_moduleEi:00000000 $t
-     /tmp/cchvhAc5.s:644    .text._ZN10CLI_Module14get_cli_moduleEi:00000000 _ZN10CLI_Module14get_cli_moduleEi
-     /tmp/cchvhAc5.s:686    .text._ZN10CLI_Module14get_cli_moduleEi:0000001c $d
-     /tmp/cchvhAc5.s:692    .text._ZN10CLI_Module14get_cli_moduleEP11EmbeddedCli:00000000 $t
-     /tmp/cchvhAc5.s:698    .text._ZN10CLI_Module14get_cli_moduleEP11EmbeddedCli:00000000 _ZN10CLI_Module14get_cli_moduleEP11EmbeddedCli
-     /tmp/cchvhAc5.s:753    .text._ZN10CLI_Module14get_cli_moduleEP11EmbeddedCli:00000028 $d
-     /tmp/cchvhAc5.s:759    .text._ZN10CLI_Module21_low_level_write_charEP11EmbeddedClic:00000000 $t
-     /tmp/cchvhAc5.s:810    .text._ZN10CLI_Module23_low_level_write_stringEP11EmbeddedCliPKc:00000000 $t
-     /tmp/cchvhAc5.s:863    .text._ZN10CLI_Module14get_cli_moduleEP6Serial:00000000 $t
-     /tmp/cchvhAc5.s:869    .text._ZN10CLI_Module14get_cli_moduleEP6Serial:00000000 _ZN10CLI_Module14get_cli_moduleEP6Serial
-     /tmp/cchvhAc5.s:924    .text._ZN10CLI_Module14get_cli_moduleEP6Serial:00000028 $d
-     /tmp/cchvhAc5.s:930    .text._ZN10CLI_Module9start_allEv:00000000 $t
-     /tmp/cchvhAc5.s:936    .text._ZN10CLI_Module9start_allEv:00000000 _ZN10CLI_Module9start_allEv
-     /tmp/cchvhAc5.s:993    .text._ZN10CLI_Module9start_allEv:00000024 $d
-     /tmp/cchvhAc5.s:999    .text._ZN10CLI_Module14execute_subcmdEPS_PKcPv:00000000 $t
-     /tmp/cchvhAc5.s:1005   .text._ZN10CLI_Module14execute_subcmdEPS_PKcPv:00000000 _ZN10CLI_Module14execute_subcmdEPS_PKcPv
-     /tmp/cchvhAc5.s:1019   .rodata._ZN10CLI_Module13init_arg_listEPPKcS1_.str1.4:00000000 $d
-     /tmp/cchvhAc5.s:1023   .text._ZN10CLI_Module13init_arg_listEPPKcS1_:00000000 $t
-     /tmp/cchvhAc5.s:1029   .text._ZN10CLI_Module13init_arg_listEPPKcS1_:00000000 _ZN10CLI_Module13init_arg_listEPPKcS1_
-     /tmp/cchvhAc5.s:1108   .text._ZN10CLI_Module13init_arg_listEPPKcS1_:00000034 $d
-     /tmp/cchvhAc5.s:1113   .text._ZN10CLI_Module5printEPKcz:00000000 $t
-     /tmp/cchvhAc5.s:1119   .text._ZN10CLI_Module5printEPKcz:00000000 _ZN10CLI_Module5printEPKcz
-     /tmp/cchvhAc5.s:1227   .text._ZN10CLI_Module11add_commandE17CliCommandBinding:00000000 $t
-     /tmp/cchvhAc5.s:1233   .text._ZN10CLI_Module11add_commandE17CliCommandBinding:00000000 _ZN10CLI_Module11add_commandE17CliCommandBinding
-     /tmp/cchvhAc5.s:1306   .text._ZN10CLI_Module18add_command_to_allE17CliCommandBinding:00000000 $t
-     /tmp/cchvhAc5.s:1312   .text._ZN10CLI_Module18add_command_to_allE17CliCommandBinding:00000000 _ZN10CLI_Module18add_command_to_allE17CliCommandBinding
-     /tmp/cchvhAc5.s:1398   .text._ZN10CLI_Module18add_command_to_allE17CliCommandBinding:00000048 $d
-     /tmp/cchvhAc5.s:1404   .text._ZN10CLI_Module18add_command_to_allEPKcS1_bPvPFvP11EmbeddedCliPcS2_E:00000000 $t
-     /tmp/cchvhAc5.s:1410   .text._ZN10CLI_Module18add_command_to_allEPKcS1_bPvPFvP11EmbeddedCliPcS2_E:00000000 _ZN10CLI_Module18add_command_to_allEPKcS1_bPvPFvP11EmbeddedCliPcS2_E
-ARM GAS  /tmp/cchvhAc5.s 			page 39
+     /tmp/ccRDMaKV.s:20     .text._ZZN10CLI_Module15bind_write_dataEP6SerialENKUlPhtPvE_clES2_tS3_:00000000 $t
+     /tmp/ccRDMaKV.s:25     .text._ZZN10CLI_Module15bind_write_dataEP6SerialENKUlPhtPvE_clES2_tS3_:00000000 _ZZN10CLI_Module15bind_write_dataEP6SerialENKUlPhtPvE_clES2_tS3_
+     /tmp/ccRDMaKV.s:92     .text._ZZN10CLI_Module15bind_write_dataEP6SerialENUlPhtPvE_4_FUNES2_tS3_:00000000 $t
+     /tmp/ccRDMaKV.s:97     .text._ZZN10CLI_Module15bind_write_dataEP6SerialENUlPhtPvE_4_FUNES2_tS3_:00000000 _ZZN10CLI_Module15bind_write_dataEP6SerialENUlPhtPvE_4_FUNES2_tS3_
+     /tmp/ccRDMaKV.s:120    .text._ZN10CLI_Module13_process_taskEPv:00000000 $t
+     /tmp/ccRDMaKV.s:126    .text._ZN10CLI_Module13_process_taskEPv:00000000 _ZN10CLI_Module13_process_taskEPv
+     /tmp/ccRDMaKV.s:166    .text._ZN10CLI_Module13_process_taskEPv:00000024 $d
+     /tmp/ccRDMaKV.s:171    .rodata._ZN10CLI_Module4initEPKct.str1.4:00000000 $d
+     /tmp/ccRDMaKV.s:178    .text._ZN10CLI_Module4initEPKct:00000000 $t
+     /tmp/ccRDMaKV.s:184    .text._ZN10CLI_Module4initEPKct:00000000 _ZN10CLI_Module4initEPKct
+     /tmp/ccRDMaKV.s:382    .text._ZN10CLI_Module4initEPKct:000000e4 $d
+     /tmp/ccRDMaKV.s:765    .text._ZN10CLI_Module21_low_level_write_charEP11EmbeddedClic:00000000 _ZN10CLI_Module21_low_level_write_charEP11EmbeddedClic
+     /tmp/ccRDMaKV.s:816    .text._ZN10CLI_Module23_low_level_write_stringEP11EmbeddedCliPKc:00000000 _ZN10CLI_Module23_low_level_write_stringEP11EmbeddedCliPKc
+     /tmp/ccRDMaKV.s:1460   .bss._ZN10CLI_Module10_cli_countE:00000000 _ZN10CLI_Module10_cli_countE
+     /tmp/ccRDMaKV.s:1467   .bss._ZN10CLI_Module9_cli_listE:00000000 _ZN10CLI_Module9_cli_listE
+     /tmp/ccRDMaKV.s:393    .text._ZN10CLI_Module5startEv:00000000 $t
+     /tmp/ccRDMaKV.s:399    .text._ZN10CLI_Module5startEv:00000000 _ZN10CLI_Module5startEv
+     /tmp/ccRDMaKV.s:438    .text._ZN10CLI_Module15bind_write_dataEPFvPhtPvES1_:00000000 $t
+     /tmp/ccRDMaKV.s:444    .text._ZN10CLI_Module15bind_write_dataEPFvPhtPvES1_:00000000 _ZN10CLI_Module15bind_write_dataEPFvPhtPvES1_
+     /tmp/ccRDMaKV.s:477    .text._ZN10CLI_Module15bind_write_dataEP6Serial:00000000 $t
+     /tmp/ccRDMaKV.s:483    .text._ZN10CLI_Module15bind_write_dataEP6Serial:00000000 _ZN10CLI_Module15bind_write_dataEP6Serial
+     /tmp/ccRDMaKV.s:519    .text._ZN10CLI_Module15bind_write_dataEP6Serial:00000014 $d
+     /tmp/ccRDMaKV.s:524    .text._ZN10CLI_Module23_low_level_receive_charEP11EmbeddedClic:00000000 $t
+     /tmp/ccRDMaKV.s:530    .text._ZN10CLI_Module23_low_level_receive_charEP11EmbeddedClic:00000000 _ZN10CLI_Module23_low_level_receive_charEP11EmbeddedClic
+     /tmp/ccRDMaKV.s:563    .text._ZN10CLI_Module12receive_dataEPht:00000000 $t
+     /tmp/ccRDMaKV.s:569    .text._ZN10CLI_Module12receive_dataEPht:00000000 _ZN10CLI_Module12receive_dataEPht
+     /tmp/ccRDMaKV.s:638    .text._ZN10CLI_Module14get_cli_moduleEi:00000000 $t
+     /tmp/ccRDMaKV.s:644    .text._ZN10CLI_Module14get_cli_moduleEi:00000000 _ZN10CLI_Module14get_cli_moduleEi
+     /tmp/ccRDMaKV.s:686    .text._ZN10CLI_Module14get_cli_moduleEi:0000001c $d
+     /tmp/ccRDMaKV.s:692    .text._ZN10CLI_Module14get_cli_moduleEP11EmbeddedCli:00000000 $t
+     /tmp/ccRDMaKV.s:698    .text._ZN10CLI_Module14get_cli_moduleEP11EmbeddedCli:00000000 _ZN10CLI_Module14get_cli_moduleEP11EmbeddedCli
+     /tmp/ccRDMaKV.s:753    .text._ZN10CLI_Module14get_cli_moduleEP11EmbeddedCli:00000028 $d
+     /tmp/ccRDMaKV.s:759    .text._ZN10CLI_Module21_low_level_write_charEP11EmbeddedClic:00000000 $t
+     /tmp/ccRDMaKV.s:810    .text._ZN10CLI_Module23_low_level_write_stringEP11EmbeddedCliPKc:00000000 $t
+     /tmp/ccRDMaKV.s:863    .text._ZN10CLI_Module14get_cli_moduleEP6Serial:00000000 $t
+     /tmp/ccRDMaKV.s:869    .text._ZN10CLI_Module14get_cli_moduleEP6Serial:00000000 _ZN10CLI_Module14get_cli_moduleEP6Serial
+     /tmp/ccRDMaKV.s:924    .text._ZN10CLI_Module14get_cli_moduleEP6Serial:00000028 $d
+     /tmp/ccRDMaKV.s:930    .text._ZN10CLI_Module9start_allEv:00000000 $t
+     /tmp/ccRDMaKV.s:936    .text._ZN10CLI_Module9start_allEv:00000000 _ZN10CLI_Module9start_allEv
+     /tmp/ccRDMaKV.s:993    .text._ZN10CLI_Module9start_allEv:00000024 $d
+     /tmp/ccRDMaKV.s:999    .text._ZN10CLI_Module14execute_subcmdEPS_PKcPv:00000000 $t
+     /tmp/ccRDMaKV.s:1005   .text._ZN10CLI_Module14execute_subcmdEPS_PKcPv:00000000 _ZN10CLI_Module14execute_subcmdEPS_PKcPv
+     /tmp/ccRDMaKV.s:1019   .rodata._ZN10CLI_Module13init_arg_listEPPKcS1_.str1.4:00000000 $d
+     /tmp/ccRDMaKV.s:1023   .text._ZN10CLI_Module13init_arg_listEPPKcS1_:00000000 $t
+     /tmp/ccRDMaKV.s:1029   .text._ZN10CLI_Module13init_arg_listEPPKcS1_:00000000 _ZN10CLI_Module13init_arg_listEPPKcS1_
+     /tmp/ccRDMaKV.s:1108   .text._ZN10CLI_Module13init_arg_listEPPKcS1_:00000034 $d
+     /tmp/ccRDMaKV.s:1113   .text._ZN10CLI_Module5printEPKcz:00000000 $t
+     /tmp/ccRDMaKV.s:1119   .text._ZN10CLI_Module5printEPKcz:00000000 _ZN10CLI_Module5printEPKcz
+     /tmp/ccRDMaKV.s:1227   .text._ZN10CLI_Module11add_commandE17CliCommandBinding:00000000 $t
+     /tmp/ccRDMaKV.s:1233   .text._ZN10CLI_Module11add_commandE17CliCommandBinding:00000000 _ZN10CLI_Module11add_commandE17CliCommandBinding
+     /tmp/ccRDMaKV.s:1306   .text._ZN10CLI_Module18add_command_to_allE17CliCommandBinding:00000000 $t
+     /tmp/ccRDMaKV.s:1312   .text._ZN10CLI_Module18add_command_to_allE17CliCommandBinding:00000000 _ZN10CLI_Module18add_command_to_allE17CliCommandBinding
+     /tmp/ccRDMaKV.s:1398   .text._ZN10CLI_Module18add_command_to_allE17CliCommandBinding:00000048 $d
+     /tmp/ccRDMaKV.s:1404   .text._ZN10CLI_Module18add_command_to_allEPKcS1_bPvPFvP11EmbeddedCliPcS2_E:00000000 $t
+     /tmp/ccRDMaKV.s:1410   .text._ZN10CLI_Module18add_command_to_allEPKcS1_bPvPFvP11EmbeddedCliPcS2_E:00000000 _ZN10CLI_Module18add_command_to_allEPKcS1_bPvPFvP11EmbeddedCliPcS2_E
+ARM GAS  /tmp/ccRDMaKV.s 			page 39
 
 
-     /tmp/cchvhAc5.s:1457   .bss._ZN10CLI_Module10_cli_countE:00000000 $d
-     /tmp/cchvhAc5.s:1464   .bss._ZN10CLI_Module9_cli_listE:00000000 $d
+     /tmp/ccRDMaKV.s:1457   .bss._ZN10CLI_Module10_cli_countE:00000000 $d
+     /tmp/ccRDMaKV.s:1464   .bss._ZN10CLI_Module9_cli_listE:00000000 $d
 
 UNDEFINED SYMBOLS
 _ZN6Serial9send_dataEPhtm

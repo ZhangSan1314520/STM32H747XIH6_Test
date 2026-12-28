@@ -5,8 +5,8 @@
 #include "bsp.hpp"
 
 
-#define SPI_TIMEOUT_MS   100        // 单次收发超时（毫秒）
-#define SPI_DUMMY_BYTE   0xFF       // 只读时发的哑字节，用来驱动时钟
+#define SPI_TIMEOUT_MS   500        // 单次收发超时（毫秒）
+#define SPI_DUMMY_BYTE   0x91       // 只读时发的哑字节，用来驱动时钟
 #define SPI_CHUNK        32        // 内部拆包长度，避免大数组占栈
 
 // ============================================================

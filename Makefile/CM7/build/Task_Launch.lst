@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccWGJY8J.s 			page 1
+ARM GAS  /tmp/ccFsIpIl.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -45,8 +45,9 @@ ARM GAS  /tmp/ccWGJY8J.s 			page 1
   34      00
   35 0031 000000   		.align	2
   36              	.LC5:
-  37 0034 586C696E 		.ascii	"Xlink\000"
-  37      6B00
+  37 0034 586C696E 		.ascii	"Xlink_SPI\000"
+  37      6B5F5350 
+  37      4900
   38              		.section	.text.MC_TaskStart,"ax",%progbits
   39              		.align	1
   40              		.global	MC_TaskStart
@@ -57,10 +58,10 @@ ARM GAS  /tmp/ccWGJY8J.s 			page 1
   46              	.LFB1128:
    1:../../My_Top/Task/Task_Launch.cpp **** 
    2:../../My_Top/Task/Task_Launch.cpp **** /* FreeRTOS includes */
+ARM GAS  /tmp/ccFsIpIl.s 			page 2
+
+
    3:../../My_Top/Task/Task_Launch.cpp **** #include "cmsis_os2.h"
-ARM GAS  /tmp/ccWGJY8J.s 			page 2
-
-
    4:../../My_Top/Task/Task_Launch.cpp **** #include "FreeRTOS.h"
    5:../../My_Top/Task/Task_Launch.cpp **** #include "task.h"
    6:../../My_Top/Task/Task_Launch.cpp **** #include "timers.h"
@@ -81,7 +82,7 @@ ARM GAS  /tmp/ccWGJY8J.s 			page 1
   21:../../My_Top/Task/Task_Launch.cpp **** extern void Task_SystemInit(void *argument);
   22:../../My_Top/Task/Task_Launch.cpp **** extern void Task_Test(void *argument);
   23:../../My_Top/Task/Task_Launch.cpp **** extern void Task_CLI(void *argument);
-  24:../../My_Top/Task/Task_Launch.cpp **** extern void Task_Xlink(void *argument);
+  24:../../My_Top/Task/Task_Launch.cpp **** extern void Task_Xlink_SPI(void *argument);
   25:../../My_Top/Task/Task_Launch.cpp **** extern void Task_VofaTx(void *argument);
   26:../../My_Top/Task/Task_Launch.cpp **** extern void Task_DroneCAN(void *argument);
   27:../../My_Top/Task/Task_Launch.cpp **** 
@@ -117,10 +118,10 @@ ARM GAS  /tmp/ccWGJY8J.s 			page 1
   69 0010 1860     		str	r0, [r3]
   35:../../My_Top/Task/Task_Launch.cpp **** 
   36:../../My_Top/Task/Task_Launch.cpp ****     /* Task 创建 */
+ARM GAS  /tmp/ccFsIpIl.s 			page 3
+
+
   37:../../My_Top/Task/Task_Launch.cpp ****     xTaskCreate(Task_SystemInit, "SystemInit", 256, NULL, osPriorityHigh, &SystemInitHandle); //系
-ARM GAS  /tmp/ccWGJY8J.s 			page 3
-
-
   70              		.loc 1 37 5 is_stmt 1 view .LVU4
   71              		.loc 1 37 16 is_stmt 0 view .LVU5
   72 0012 214B     		ldr	r3, .L3+4
@@ -177,17 +178,17 @@ ARM GAS  /tmp/ccWGJY8J.s 			page 1
  119              		.loc 1 41 16 is_stmt 0 view .LVU13
  120 006a 0024     		movs	r4, #0
  121 006c 0194     		str	r4, [sp, #4]
+ARM GAS  /tmp/ccFsIpIl.s 			page 4
+
+
  122 006e 0095     		str	r5, [sp]
-ARM GAS  /tmp/ccWGJY8J.s 			page 4
-
-
  123 0070 2346     		mov	r3, r4
  124 0072 4FF48072 		mov	r2, #256
  125 0076 1449     		ldr	r1, .L3+52
  126 0078 1448     		ldr	r0, .L3+56
  127 007a FFF7FEFF 		bl	xTaskCreate
  128              	.LVL5:
-  42:../../My_Top/Task/Task_Launch.cpp ****     xTaskCreate(Task_Xlink, "Xlink", 256, NULL, osPriorityLow, NULL); //Xlink任务
+  42:../../My_Top/Task/Task_Launch.cpp ****     xTaskCreate(Task_Xlink_SPI, "Xlink_SPI", 256, NULL, osPriorityLow, NULL); //Xlink任务
  129              		.loc 1 42 5 is_stmt 1 view .LVU14
  130              		.loc 1 42 16 is_stmt 0 view .LVU15
  131 007e 0194     		str	r4, [sp, #4]
@@ -224,7 +225,7 @@ ARM GAS  /tmp/ccWGJY8J.s 			page 1
  161 00c8 28000000 		.word	.LC4
  162 00cc 00000000 		.word	_Z13Task_DroneCANPv
  163 00d0 34000000 		.word	.LC5
- 164 00d4 00000000 		.word	_Z10Task_XlinkPv
+ 164 00d4 00000000 		.word	_Z14Task_Xlink_SPIPv
  165              		.cfi_endproc
  166              	.LFE1128:
  168              		.section	.text.MC_ScheduleStart,"ax",%progbits
@@ -237,10 +238,10 @@ ARM GAS  /tmp/ccWGJY8J.s 			page 1
  176              	.LFB1129:
   44:../../My_Top/Task/Task_Launch.cpp **** 
   45:../../My_Top/Task/Task_Launch.cpp **** extern "C" void MC_ScheduleStart(void)
+ARM GAS  /tmp/ccFsIpIl.s 			page 5
+
+
   46:../../My_Top/Task/Task_Launch.cpp **** {
-ARM GAS  /tmp/ccWGJY8J.s 			page 5
-
-
  177              		.loc 1 46 1 is_stmt 1 view -0
  178              		.cfi_startproc
  179              		@ args = 0, pretend = 0, frame = 0
@@ -297,10 +298,10 @@ ARM GAS  /tmp/ccWGJY8J.s 			page 1
  239              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
  240              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
  241              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ARM GAS  /tmp/ccFsIpIl.s 			page 6
+
+
  242              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
-ARM GAS  /tmp/ccWGJY8J.s 			page 6
-
-
  243              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cstdlib"
  244              		.file 14 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+d
  245              		.file 15 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
@@ -310,27 +311,27 @@ ARM GAS  /tmp/ccWGJY8J.s 			page 1
  249              		.file 19 "../../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h"
  250              		.file 20 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/stdlib.h"
  251              		.file 21 "../../My_Top/MC/My_Vofa.hpp"
-ARM GAS  /tmp/ccWGJY8J.s 			page 7
+ARM GAS  /tmp/ccFsIpIl.s 			page 7
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 Task_Launch.cpp
-     /tmp/ccWGJY8J.s:20     .rodata.MC_TaskStart.str1.4:00000000 $d
-     /tmp/ccWGJY8J.s:39     .text.MC_TaskStart:00000000 $t
-     /tmp/ccWGJY8J.s:45     .text.MC_TaskStart:00000000 MC_TaskStart
-     /tmp/ccWGJY8J.s:148    .text.MC_TaskStart:00000094 $d
-     /tmp/ccWGJY8J.s:200    .bss.vofaRxQueue:00000000 vofaRxQueue
-     /tmp/ccWGJY8J.s:228    .bss.SystemInitHandle:00000000 SystemInitHandle
-     /tmp/ccWGJY8J.s:214    .bss.CLIHandle:00000000 CLIHandle
-     /tmp/ccWGJY8J.s:207    .bss.VofaTxHandle:00000000 VofaTxHandle
-     /tmp/ccWGJY8J.s:221    .bss.TestHandle:00000000 TestHandle
-     /tmp/ccWGJY8J.s:169    .text.MC_ScheduleStart:00000000 $t
-     /tmp/ccWGJY8J.s:175    .text.MC_ScheduleStart:00000000 MC_ScheduleStart
-     /tmp/ccWGJY8J.s:197    .bss.vofaRxQueue:00000000 $d
-     /tmp/ccWGJY8J.s:204    .bss.VofaTxHandle:00000000 $d
-     /tmp/ccWGJY8J.s:211    .bss.CLIHandle:00000000 $d
-     /tmp/ccWGJY8J.s:218    .bss.TestHandle:00000000 $d
-     /tmp/ccWGJY8J.s:225    .bss.SystemInitHandle:00000000 $d
+     /tmp/ccFsIpIl.s:20     .rodata.MC_TaskStart.str1.4:00000000 $d
+     /tmp/ccFsIpIl.s:39     .text.MC_TaskStart:00000000 $t
+     /tmp/ccFsIpIl.s:45     .text.MC_TaskStart:00000000 MC_TaskStart
+     /tmp/ccFsIpIl.s:148    .text.MC_TaskStart:00000094 $d
+     /tmp/ccFsIpIl.s:200    .bss.vofaRxQueue:00000000 vofaRxQueue
+     /tmp/ccFsIpIl.s:228    .bss.SystemInitHandle:00000000 SystemInitHandle
+     /tmp/ccFsIpIl.s:214    .bss.CLIHandle:00000000 CLIHandle
+     /tmp/ccFsIpIl.s:207    .bss.VofaTxHandle:00000000 VofaTxHandle
+     /tmp/ccFsIpIl.s:221    .bss.TestHandle:00000000 TestHandle
+     /tmp/ccFsIpIl.s:169    .text.MC_ScheduleStart:00000000 $t
+     /tmp/ccFsIpIl.s:175    .text.MC_ScheduleStart:00000000 MC_ScheduleStart
+     /tmp/ccFsIpIl.s:197    .bss.vofaRxQueue:00000000 $d
+     /tmp/ccFsIpIl.s:204    .bss.VofaTxHandle:00000000 $d
+     /tmp/ccFsIpIl.s:211    .bss.CLIHandle:00000000 $d
+     /tmp/ccFsIpIl.s:218    .bss.TestHandle:00000000 $d
+     /tmp/ccFsIpIl.s:225    .bss.SystemInitHandle:00000000 $d
 
 UNDEFINED SYMBOLS
 xQueueGenericCreate
@@ -340,4 +341,4 @@ _Z8Task_CLIPv
 _Z11Task_VofaTxPv
 _Z9Task_TestPv
 _Z13Task_DroneCANPv
-_Z10Task_XlinkPv
+_Z14Task_Xlink_SPIPv

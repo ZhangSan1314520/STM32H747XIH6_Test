@@ -89,6 +89,8 @@
 			"args": [
 				"-f",
 				"interface/stlink.cfg",
+				"-c",
+				"adapter serial 066CFF525251667187162342",
 				"-f",
 				"target/stm32h7x_dual_bank.cfg",
 				"-c",
@@ -106,6 +108,8 @@
 			"args": [
 				"-f",
 				"interface/stlink.cfg",
+				"-c",
+				"adapter serial 066CFF525251667187162342",
 				"-f",
 				"target/stm32h7x_dual_bank.cfg",
 				"-c",

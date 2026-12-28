@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccJhN19Y.s 			page 1
+ARM GAS  /tmp/ccadWVeB.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -19,561 +19,1053 @@ ARM GAS  /tmp/ccJhN19Y.s 			page 1
   16              	.Ltext0:
   17              		.cfi_sections	.debug_frame
   18              		.file 1 "../../My_Top/System/my_spi.cpp"
-  19              		.section	.text._Z13SPI_WriteReadPKhPht,"ax",%progbits
+  19              		.section	.text._ZL17spi_abort_if_busyv,"ax",%progbits
   20              		.align	1
-  21              		.global	_Z13SPI_WriteReadPKhPht
-  22              		.syntax unified
-  23              		.thumb
-  24              		.thumb_func
-  26              	_Z13SPI_WriteReadPKhPht:
-  27              	.LVL0:
-  28              	.LFB1111:
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	_ZL17spi_abort_if_busyv:
+  26              	.LFB1117:
    1:../../My_Top/System/my_spi.cpp **** #include "my_spi.hpp"
    2:../../My_Top/System/my_spi.cpp **** 
-   3:../../My_Top/System/my_spi.cpp **** // ============================================================
-   4:../../My_Top/System/my_spi.cpp **** // SPI1 读写封装
-   5:../../My_Top/System/my_spi.cpp **** 
+   3:../../My_Top/System/my_spi.cpp **** #define Poll_Or_DMA 1 //0轮询 1DMA
+   4:../../My_Top/System/my_spi.cpp **** 
+   5:../../My_Top/System/my_spi.cpp **** // SPI1 读写封装
    6:../../My_Top/System/my_spi.cpp **** 
-   7:../../My_Top/System/my_spi.cpp **** // 全双工核心收发。回环时 rx == tx；接器件时 rx 是器件返回值
-   8:../../My_Top/System/my_spi.cpp **** bool SPI_WriteRead(const uint8_t *tx, uint8_t *rx, uint16_t len)
-   9:../../My_Top/System/my_spi.cpp **** {
-  29              		.loc 1 9 1 view -0
-  30              		.cfi_startproc
-  31              		@ args = 0, pretend = 0, frame = 0
-  32              		@ frame_needed = 0, uses_anonymous_args = 0
-  33              		.loc 1 9 1 is_stmt 0 view .LVU1
-  34 0000 10B5     		push	{r4, lr}
-  35              	.LCFI0:
-  36              		.cfi_def_cfa_offset 8
-  37              		.cfi_offset 4, -8
-  38              		.cfi_offset 14, -4
-  39 0002 82B0     		sub	sp, sp, #8
-  40              	.LCFI1:
-  41              		.cfi_def_cfa_offset 16
-  10:../../My_Top/System/my_spi.cpp ****     if (tx == nullptr || rx == nullptr || len == 0)
-  42              		.loc 1 10 5 is_stmt 1 view .LVU2
-  43 0004 0029     		cmp	r1, #0
-  44 0006 18BF     		it	ne
-  45 0008 0028     		cmpne	r0, #0
-  46 000a 0CBF     		ite	eq
-  47 000c 0124     		moveq	r4, #1
-  48 000e 0024     		movne	r4, #0
-ARM GAS  /tmp/ccJhN19Y.s 			page 2
-
-
-  49 0010 0BD0     		beq	.L3
-  50              		.loc 1 10 40 is_stmt 0 discriminator 1 view .LVU3
-  51 0012 5AB1     		cbz	r2, .L2
-  11:../../My_Top/System/my_spi.cpp ****     {
-  12:../../My_Top/System/my_spi.cpp ****         return false;
-  13:../../My_Top/System/my_spi.cpp ****     }
-  14:../../My_Top/System/my_spi.cpp ****     if (HAL_SPI_TransmitReceive(SPI_DEV, tx, rx, len, SPI_TIMEOUT_MS) != HAL_OK)
-  52              		.loc 1 14 5 is_stmt 1 view .LVU4
-  53              		.loc 1 14 32 is_stmt 0 view .LVU5
-  54 0014 6423     		movs	r3, #100
-  55 0016 0093     		str	r3, [sp]
-  56 0018 1346     		mov	r3, r2
-  57 001a 0A46     		mov	r2, r1
-  58              	.LVL1:
-  59              		.loc 1 14 32 view .LVU6
-  60 001c 0146     		mov	r1, r0
-  61              	.LVL2:
-  62              		.loc 1 14 32 view .LVU7
-  63 001e 0548     		ldr	r0, .L5
-  64              	.LVL3:
-  65              		.loc 1 14 32 view .LVU8
-  66 0020 FFF7FEFF 		bl	HAL_SPI_TransmitReceive
-  67              	.LVL4:
-  68              		.loc 1 14 5 discriminator 1 view .LVU9
-  69 0024 10B9     		cbnz	r0, .L2
-  15:../../My_Top/System/my_spi.cpp ****     {
-  16:../../My_Top/System/my_spi.cpp ****         return false;
-  17:../../My_Top/System/my_spi.cpp ****     }
-  18:../../My_Top/System/my_spi.cpp ****     return true;
-  70              		.loc 1 18 12 view .LVU10
-  71 0026 0124     		movs	r4, #1
-  72 0028 00E0     		b	.L2
-  73              	.LVL5:
-  74              	.L3:
-  12:../../My_Top/System/my_spi.cpp ****     }
-  75              		.loc 1 12 16 view .LVU11
-  76 002a 0024     		movs	r4, #0
-  77              	.LVL6:
-  78              	.L2:
-  19:../../My_Top/System/my_spi.cpp **** }
-  79              		.loc 1 19 1 view .LVU12
-  80 002c 2046     		mov	r0, r4
-  81 002e 02B0     		add	sp, sp, #8
-  82              	.LCFI2:
-  83              		.cfi_def_cfa_offset 8
-  84              		@ sp needed
-  85 0030 10BD     		pop	{r4, pc}
-  86              	.L6:
-  87 0032 00BF     		.align	2
-  88              	.L5:
-  89 0034 00000000 		.word	hspi1
-  90              		.cfi_endproc
-  91              	.LFE1111:
-  93              		.section	.text._Z9SPI_WritePKht,"ax",%progbits
-  94              		.align	1
-  95              		.global	_Z9SPI_WritePKht
-  96              		.syntax unified
-ARM GAS  /tmp/ccJhN19Y.s 			page 3
-
-
-  97              		.thumb
-  98              		.thumb_func
- 100              	_Z9SPI_WritePKht:
- 101              	.LVL7:
- 102              	.LFB1112:
-  20:../../My_Top/System/my_spi.cpp **** 
-  21:../../My_Top/System/my_spi.cpp **** 
-  22:../../My_Top/System/my_spi.cpp **** // 只写。收进来的数据照样排空（丢弃），不留脏数据
-  23:../../My_Top/System/my_spi.cpp **** bool SPI_Write(const uint8_t *tx, uint16_t len)
-  24:../../My_Top/System/my_spi.cpp **** {
- 103              		.loc 1 24 1 is_stmt 1 view -0
- 104              		.cfi_startproc
- 105              		@ args = 0, pretend = 0, frame = 32
- 106              		@ frame_needed = 0, uses_anonymous_args = 0
- 107              		.loc 1 24 1 is_stmt 0 view .LVU14
- 108 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
- 109              	.LCFI3:
- 110              		.cfi_def_cfa_offset 24
- 111              		.cfi_offset 4, -24
- 112              		.cfi_offset 5, -20
- 113              		.cfi_offset 6, -16
- 114              		.cfi_offset 7, -12
- 115              		.cfi_offset 8, -8
- 116              		.cfi_offset 14, -4
- 117 0004 8AB0     		sub	sp, sp, #40
- 118              	.LCFI4:
- 119              		.cfi_def_cfa_offset 64
-  25:../../My_Top/System/my_spi.cpp ****     if (tx == nullptr || len == 0)
- 120              		.loc 1 25 5 is_stmt 1 view .LVU15
- 121 0006 0029     		cmp	r1, #0
- 122 0008 18BF     		it	ne
- 123 000a 0028     		cmpne	r0, #0
- 124 000c 0CBF     		ite	eq
- 125 000e 4FF00108 		moveq	r8, #1
- 126 0012 4FF00008 		movne	r8, #0
- 127 0016 19D0     		beq	.L12
- 128 0018 0746     		mov	r7, r0
- 129 001a 0E46     		mov	r6, r1
-  26:../../My_Top/System/my_spi.cpp ****     {
-  27:../../My_Top/System/my_spi.cpp ****         return false;
-  28:../../My_Top/System/my_spi.cpp ****     }
-  29:../../My_Top/System/my_spi.cpp ****     uint8_t rx_dummy[SPI_CHUNK]; // 拆包收，避免长数据占大栈
-  30:../../My_Top/System/my_spi.cpp ****     uint16_t done = 0;
- 130              		.loc 1 30 14 is_stmt 0 view .LVU16
- 131 001c 0024     		movs	r4, #0
- 132 001e 0AE0     		b	.L9
- 133              	.LVL8:
- 134              	.L10:
- 135              	.LBB2:
-  31:../../My_Top/System/my_spi.cpp ****     while (done < len)
+   7:../../My_Top/System/my_spi.cpp **** 
+   8:../../My_Top/System/my_spi.cpp **** #if Poll_Or_DMA
+   9:../../My_Top/System/my_spi.cpp **** #include "FreeRTOS.h"
+  10:../../My_Top/System/my_spi.cpp **** #include "semphr.h"
+  11:../../My_Top/System/my_spi.cpp **** 
+  12:../../My_Top/System/my_spi.cpp **** // DMA 完成信号量：由 HAL_SPI_TxRxCpltCallback / HAL_SPI_ErrorCallback 在中断里释放
+  13:../../My_Top/System/my_spi.cpp **** static SemaphoreHandle_t spi_done_sem = NULL;
+  14:../../My_Top/System/my_spi.cpp **** static volatile uint8_t  spi_dma_ok  = 0;   // 1=传输成功完成 0=失败/错误
+  15:../../My_Top/System/my_spi.cpp **** 
+  16:../../My_Top/System/my_spi.cpp **** // 只在本 SPI 外设的 DMA 收发完成回调里释放信号量，其他 SPI 实例不碰
+  17:../../My_Top/System/my_spi.cpp **** void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef *hspi)
+  18:../../My_Top/System/my_spi.cpp **** {
+  19:../../My_Top/System/my_spi.cpp ****     BaseType_t woken = pdFALSE;
+  20:../../My_Top/System/my_spi.cpp ****     if (hspi == SPI_DEV)
+  21:../../My_Top/System/my_spi.cpp ****     {
+  22:../../My_Top/System/my_spi.cpp ****         spi_dma_ok = 1;
+  23:../../My_Top/System/my_spi.cpp ****         if (spi_done_sem != NULL) xSemaphoreGiveFromISR(spi_done_sem, &woken);
+  24:../../My_Top/System/my_spi.cpp ****         portYIELD_FROM_ISR(woken);
+  25:../../My_Top/System/my_spi.cpp ****     }
+  26:../../My_Top/System/my_spi.cpp **** }
+  27:../../My_Top/System/my_spi.cpp **** 
+  28:../../My_Top/System/my_spi.cpp **** void HAL_SPI_ErrorCallback(SPI_HandleTypeDef *hspi)
+  29:../../My_Top/System/my_spi.cpp **** {
+  30:../../My_Top/System/my_spi.cpp ****     BaseType_t woken = pdFALSE;
+  31:../../My_Top/System/my_spi.cpp ****     if (hspi == SPI_DEV)
   32:../../My_Top/System/my_spi.cpp ****     {
-  33:../../My_Top/System/my_spi.cpp ****         uint16_t n = len - done;
-  34:../../My_Top/System/my_spi.cpp ****         if (n > SPI_CHUNK) n = SPI_CHUNK;
-  35:../../My_Top/System/my_spi.cpp ****         if (HAL_SPI_TransmitReceive(SPI_DEV, &tx[done], rx_dummy,
- 136              		.loc 1 35 9 is_stmt 1 view .LVU17
- 137              		.loc 1 35 36 is_stmt 0 view .LVU18
- 138 0020 6423     		movs	r3, #100
-ARM GAS  /tmp/ccJhN19Y.s 			page 4
+ARM GAS  /tmp/ccadWVeB.s 			page 2
 
 
- 139 0022 0093     		str	r3, [sp]
- 140 0024 2B46     		mov	r3, r5
- 141 0026 02AA     		add	r2, sp, #8
- 142 0028 3919     		adds	r1, r7, r4
- 143 002a 0B48     		ldr	r0, .L16
- 144 002c FFF7FEFF 		bl	HAL_SPI_TransmitReceive
- 145              	.LVL9:
- 146              		.loc 1 35 9 view .LVU19
- 147 0030 70B9     		cbnz	r0, .L8
-  36:../../My_Top/System/my_spi.cpp ****                                     n, SPI_TIMEOUT_MS) != HAL_OK)
-  37:../../My_Top/System/my_spi.cpp ****         {
-  38:../../My_Top/System/my_spi.cpp ****             return false;
-  39:../../My_Top/System/my_spi.cpp ****         }
-  40:../../My_Top/System/my_spi.cpp ****         done += n;
- 148              		.loc 1 40 9 is_stmt 1 view .LVU20
- 149              		.loc 1 40 14 is_stmt 0 view .LVU21
- 150 0032 2C44     		add	r4, r4, r5
+  33:../../My_Top/System/my_spi.cpp ****         spi_dma_ok = 0;
+  34:../../My_Top/System/my_spi.cpp ****         if (spi_done_sem != NULL) xSemaphoreGiveFromISR(spi_done_sem, &woken);
+  35:../../My_Top/System/my_spi.cpp ****         portYIELD_FROM_ISR(woken);
+  36:../../My_Top/System/my_spi.cpp ****     }
+  37:../../My_Top/System/my_spi.cpp **** }
+  38:../../My_Top/System/my_spi.cpp **** 
+  39:../../My_Top/System/my_spi.cpp **** // 出错/超时后把可能残留 BUSY 的 SPI 和两个 DMA 流都复位回 READY
+  40:../../My_Top/System/my_spi.cpp **** static void spi_abort_if_busy(void)
+  41:../../My_Top/System/my_spi.cpp **** {
+  27              		.loc 1 41 1 view -0
+  28              		.cfi_startproc
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31 0000 08B5     		push	{r3, lr}
+  32              	.LCFI0:
+  33              		.cfi_def_cfa_offset 8
+  34              		.cfi_offset 3, -8
+  35              		.cfi_offset 14, -4
+  42:../../My_Top/System/my_spi.cpp ****     if (SPI_DEV->State != HAL_SPI_STATE_READY)
+  36              		.loc 1 42 5 view .LVU1
+  37              		.loc 1 42 18 is_stmt 0 view .LVU2
+  38 0002 054B     		ldr	r3, .L5
+  39 0004 93F88130 		ldrb	r3, [r3, #129]	@ zero_extendqisi2
+  40              		.loc 1 42 5 view .LVU3
+  41 0008 012B     		cmp	r3, #1
+  42 000a 00D1     		bne	.L4
+  43              	.L1:
+  43:../../My_Top/System/my_spi.cpp ****     {
+  44:../../My_Top/System/my_spi.cpp ****         (void)HAL_SPI_Abort(SPI_DEV);
+  45:../../My_Top/System/my_spi.cpp ****     }
+  46:../../My_Top/System/my_spi.cpp **** }
+  44              		.loc 1 46 1 view .LVU4
+  45 000c 08BD     		pop	{r3, pc}
+  46              	.L4:
+  44:../../My_Top/System/my_spi.cpp ****     }
+  47              		.loc 1 44 9 is_stmt 1 view .LVU5
+  44:../../My_Top/System/my_spi.cpp ****     }
+  48              		.loc 1 44 28 is_stmt 0 view .LVU6
+  49 000e 0248     		ldr	r0, .L5
+  50 0010 FFF7FEFF 		bl	HAL_SPI_Abort
+  51              	.LVL0:
+  52              		.loc 1 46 1 view .LVU7
+  53 0014 FAE7     		b	.L1
+  54              	.L6:
+  55 0016 00BF     		.align	2
+  56              	.L5:
+  57 0018 00000000 		.word	hspi1
+  58              		.cfi_endproc
+  59              	.LFE1117:
+  61              		.section	.text._ZL12spi_dma_xferPKhPht,"ax",%progbits
+  62              		.align	1
+  63              		.syntax unified
+  64              		.thumb
+  65              		.thumb_func
+  67              	_ZL12spi_dma_xferPKhPht:
+  68              	.LVL1:
+  69              	.LFB1118:
+ARM GAS  /tmp/ccadWVeB.s 			page 3
+
+
+  47:../../My_Top/System/my_spi.cpp **** 
+  48:../../My_Top/System/my_spi.cpp **** // DMA 启动 + 阻塞等完成（带 SPI_TIMEOUT_MS 超时），成功返回 true
+  49:../../My_Top/System/my_spi.cpp **** static bool spi_dma_xfer(const uint8_t *tx, uint8_t *rx, uint16_t len)
+  50:../../My_Top/System/my_spi.cpp **** {
+  70              		.loc 1 50 1 is_stmt 1 view -0
+  71              		.cfi_startproc
+  72              		@ args = 0, pretend = 0, frame = 0
+  73              		@ frame_needed = 0, uses_anonymous_args = 0
+  74              		.loc 1 50 1 is_stmt 0 view .LVU9
+  75 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+  76              	.LCFI1:
+  77              		.cfi_def_cfa_offset 24
+  78              		.cfi_offset 3, -24
+  79              		.cfi_offset 4, -20
+  80              		.cfi_offset 5, -16
+  81              		.cfi_offset 6, -12
+  82              		.cfi_offset 7, -8
+  83              		.cfi_offset 14, -4
+  84 0002 0746     		mov	r7, r0
+  85 0004 0E46     		mov	r6, r1
+  86 0006 1546     		mov	r5, r2
+  51:../../My_Top/System/my_spi.cpp ****     if (spi_done_sem == NULL)
+  87              		.loc 1 51 5 is_stmt 1 view .LVU10
+  88              		.loc 1 51 22 is_stmt 0 view .LVU11
+  89 0008 194C     		ldr	r4, .L17
+  90 000a 2468     		ldr	r4, [r4]
+  91              		.loc 1 51 5 view .LVU12
+  92 000c E4B1     		cbz	r4, .L14
+  93              	.LVL2:
+  94              	.L8:
+  52:../../My_Top/System/my_spi.cpp ****     {
+  53:../../My_Top/System/my_spi.cpp ****         spi_done_sem = xSemaphoreCreateBinary();
+  54:../../My_Top/System/my_spi.cpp ****         if (spi_done_sem == NULL) return false;
+  55:../../My_Top/System/my_spi.cpp ****     }
+  56:../../My_Top/System/my_spi.cpp ****     xSemaphoreTake(spi_done_sem, 0);   // 清掉上一次可能残留的信号
+  95              		.loc 1 56 5 is_stmt 1 view .LVU13
+  96 000e 0021     		movs	r1, #0
+  97 0010 174B     		ldr	r3, .L17
+  98 0012 1868     		ldr	r0, [r3]
+  99 0014 FFF7FEFF 		bl	xQueueSemaphoreTake
+ 100              	.LVL3:
+  57:../../My_Top/System/my_spi.cpp ****     spi_dma_ok = 0;
+ 101              		.loc 1 57 5 view .LVU14
+ 102              		.loc 1 57 16 is_stmt 0 view .LVU15
+ 103 0018 164B     		ldr	r3, .L17+4
+ 104 001a 0022     		movs	r2, #0
+ 105 001c 1A70     		strb	r2, [r3]
+  58:../../My_Top/System/my_spi.cpp **** 
+  59:../../My_Top/System/my_spi.cpp ****     if (HAL_SPI_TransmitReceive_DMA(SPI_DEV, tx, rx, len) != HAL_OK)
+ 106              		.loc 1 59 5 is_stmt 1 view .LVU16
+ 107              		.loc 1 59 36 is_stmt 0 view .LVU17
+ 108 001e 2B46     		mov	r3, r5
+ 109 0020 3246     		mov	r2, r6
+ 110 0022 3946     		mov	r1, r7
+ 111 0024 1448     		ldr	r0, .L17+8
+ 112 0026 FFF7FEFF 		bl	HAL_SPI_TransmitReceive_DMA
+ 113              	.LVL4:
+ARM GAS  /tmp/ccadWVeB.s 			page 4
+
+
+ 114              		.loc 1 59 5 discriminator 1 view .LVU18
+ 115 002a C0B9     		cbnz	r0, .L15
+  60:../../My_Top/System/my_spi.cpp ****     {
+  61:../../My_Top/System/my_spi.cpp ****         spi_abort_if_busy();
+  62:../../My_Top/System/my_spi.cpp ****         return false;
+  63:../../My_Top/System/my_spi.cpp ****     }
+  64:../../My_Top/System/my_spi.cpp **** 
+  65:../../My_Top/System/my_spi.cpp ****     if (xSemaphoreTake(spi_done_sem, pdMS_TO_TICKS(SPI_TIMEOUT_MS)) != pdTRUE)
+ 116              		.loc 1 65 5 is_stmt 1 view .LVU19
+ 117              		.loc 1 65 9 is_stmt 0 view .LVU20
+ 118 002c 4FF4FA71 		mov	r1, #500
+ 119 0030 0F4B     		ldr	r3, .L17
+ 120 0032 1868     		ldr	r0, [r3]
+ 121 0034 FFF7FEFF 		bl	xQueueSemaphoreTake
+ 122              	.LVL5:
+ 123              		.loc 1 65 5 discriminator 1 view .LVU21
+ 124 0038 0128     		cmp	r0, #1
+ 125 003a 14D1     		bne	.L16
+  66:../../My_Top/System/my_spi.cpp ****     {
+  67:../../My_Top/System/my_spi.cpp ****         // 等不到主机时钟/传输中途出错：复位外设，避免 DMA 句柄一直 BUSY
+  68:../../My_Top/System/my_spi.cpp ****         spi_abort_if_busy();
+  69:../../My_Top/System/my_spi.cpp ****         return false;
+  70:../../My_Top/System/my_spi.cpp ****     }
+  71:../../My_Top/System/my_spi.cpp ****     return spi_dma_ok != 0;
+ 126              		.loc 1 71 5 is_stmt 1 view .LVU22
+ 127              		.loc 1 71 23 is_stmt 0 view .LVU23
+ 128 003c 0D4B     		ldr	r3, .L17+4
+ 129 003e 1878     		ldrb	r0, [r3]	@ zero_extendqisi2
+ 130              		.loc 1 71 26 view .LVU24
+ 131 0040 0038     		subs	r0, r0, #0
+ 132 0042 18BF     		it	ne
+ 133 0044 0120     		movne	r0, #1
+ 134              	.L9:
+  72:../../My_Top/System/my_spi.cpp **** }
+ 135              		.loc 1 72 1 view .LVU25
+ 136 0046 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 137              	.LVL6:
+ 138              	.L14:
+  53:../../My_Top/System/my_spi.cpp ****         if (spi_done_sem == NULL) return false;
+ 139              		.loc 1 53 9 is_stmt 1 view .LVU26
+  53:../../My_Top/System/my_spi.cpp ****         if (spi_done_sem == NULL) return false;
+ 140              		.loc 1 53 24 is_stmt 0 view .LVU27
+ 141 0048 0322     		movs	r2, #3
+ 142              	.LVL7:
+  53:../../My_Top/System/my_spi.cpp ****         if (spi_done_sem == NULL) return false;
+ 143              		.loc 1 53 24 view .LVU28
+ 144 004a 0021     		movs	r1, #0
+ 145              	.LVL8:
+  53:../../My_Top/System/my_spi.cpp ****         if (spi_done_sem == NULL) return false;
+ 146              		.loc 1 53 24 view .LVU29
+ 147 004c 0120     		movs	r0, #1
+ 148              	.LVL9:
+  53:../../My_Top/System/my_spi.cpp ****         if (spi_done_sem == NULL) return false;
+ 149              		.loc 1 53 24 view .LVU30
+ 150 004e FFF7FEFF 		bl	xQueueGenericCreate
  151              	.LVL10:
- 152              		.loc 1 40 14 view .LVU22
- 153 0034 A4B2     		uxth	r4, r4
- 154              	.LVL11:
- 155              	.L9:
- 156              		.loc 1 40 14 view .LVU23
- 157              	.LBE2:
-  31:../../My_Top/System/my_spi.cpp ****     while (done < len)
- 158              		.loc 1 31 17 is_stmt 1 view .LVU24
- 159 0036 B442     		cmp	r4, r6
- 160 0038 05D2     		bcs	.L15
- 161              	.LBB3:
-  33:../../My_Top/System/my_spi.cpp ****         if (n > SPI_CHUNK) n = SPI_CHUNK;
- 162              		.loc 1 33 9 view .LVU25
-  33:../../My_Top/System/my_spi.cpp ****         if (n > SPI_CHUNK) n = SPI_CHUNK;
- 163              		.loc 1 33 18 is_stmt 0 view .LVU26
- 164 003a 351B     		subs	r5, r6, r4
- 165 003c ADB2     		uxth	r5, r5
- 166              	.LVL12:
-  34:../../My_Top/System/my_spi.cpp ****         if (HAL_SPI_TransmitReceive(SPI_DEV, &tx[done], rx_dummy,
- 167              		.loc 1 34 9 is_stmt 1 view .LVU27
- 168 003e 202D     		cmp	r5, #32
- 169 0040 EED9     		bls	.L10
-  34:../../My_Top/System/my_spi.cpp ****         if (HAL_SPI_TransmitReceive(SPI_DEV, &tx[done], rx_dummy,
- 170              		.loc 1 34 30 is_stmt 0 discriminator 1 view .LVU28
- 171 0042 2025     		movs	r5, #32
- 172              	.LVL13:
-  34:../../My_Top/System/my_spi.cpp ****         if (HAL_SPI_TransmitReceive(SPI_DEV, &tx[done], rx_dummy,
- 173              		.loc 1 34 30 discriminator 1 view .LVU29
- 174 0044 ECE7     		b	.L10
- 175              	.LVL14:
- 176              	.L15:
-  34:../../My_Top/System/my_spi.cpp ****         if (HAL_SPI_TransmitReceive(SPI_DEV, &tx[done], rx_dummy,
- 177              		.loc 1 34 30 discriminator 1 view .LVU30
- 178              	.LBE3:
-  41:../../My_Top/System/my_spi.cpp ****     }
-  42:../../My_Top/System/my_spi.cpp ****     return true;
- 179              		.loc 1 42 12 view .LVU31
- 180 0046 4FF00108 		mov	r8, #1
- 181 004a 01E0     		b	.L8
-ARM GAS  /tmp/ccJhN19Y.s 			page 5
+  53:../../My_Top/System/my_spi.cpp ****         if (spi_done_sem == NULL) return false;
+ARM GAS  /tmp/ccadWVeB.s 			page 5
 
 
- 182              	.LVL15:
- 183              	.L12:
-  27:../../My_Top/System/my_spi.cpp ****     }
- 184              		.loc 1 27 16 view .LVU32
- 185 004c 4FF00008 		mov	r8, #0
- 186              	.LVL16:
- 187              	.L8:
-  43:../../My_Top/System/my_spi.cpp **** }
- 188              		.loc 1 43 1 view .LVU33
- 189 0050 4046     		mov	r0, r8
- 190 0052 0AB0     		add	sp, sp, #40
- 191              	.LCFI5:
- 192              		.cfi_def_cfa_offset 24
- 193              		@ sp needed
- 194 0054 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
- 195              	.L17:
- 196              		.align	2
- 197              	.L16:
- 198 0058 00000000 		.word	hspi1
- 199              		.cfi_endproc
- 200              	.LFE1112:
- 202              		.section	.text._Z8SPI_ReadPht,"ax",%progbits
- 203              		.align	1
- 204              		.global	_Z8SPI_ReadPht
- 205              		.syntax unified
- 206              		.thumb
- 207              		.thumb_func
- 209              	_Z8SPI_ReadPht:
- 210              	.LVL17:
- 211              	.LFB1113:
-  44:../../My_Top/System/my_spi.cpp **** 
-  45:../../My_Top/System/my_spi.cpp **** 
-  46:../../My_Top/System/my_spi.cpp **** // 只读。发哑字节驱动时钟，收到的存进 rx
-  47:../../My_Top/System/my_spi.cpp **** bool SPI_Read(uint8_t *rx, uint16_t len)
-  48:../../My_Top/System/my_spi.cpp **** {
- 212              		.loc 1 48 1 is_stmt 1 view -0
- 213              		.cfi_startproc
- 214              		@ args = 0, pretend = 0, frame = 32
- 215              		@ frame_needed = 0, uses_anonymous_args = 0
- 216              		.loc 1 48 1 is_stmt 0 view .LVU35
- 217 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
- 218              	.LCFI6:
- 219              		.cfi_def_cfa_offset 24
- 220              		.cfi_offset 4, -24
- 221              		.cfi_offset 5, -20
- 222              		.cfi_offset 6, -16
- 223              		.cfi_offset 7, -12
- 224              		.cfi_offset 8, -8
- 225              		.cfi_offset 14, -4
- 226 0004 8AB0     		sub	sp, sp, #40
- 227              	.LCFI7:
- 228              		.cfi_def_cfa_offset 64
-  49:../../My_Top/System/my_spi.cpp ****     if (rx == nullptr || len == 0)
- 229              		.loc 1 49 5 is_stmt 1 view .LVU36
- 230 0006 0029     		cmp	r1, #0
- 231 0008 18BF     		it	ne
- 232 000a 0028     		cmpne	r0, #0
-ARM GAS  /tmp/ccJhN19Y.s 			page 6
+ 152              		.loc 1 53 22 discriminator 1 view .LVU31
+ 153 0052 074B     		ldr	r3, .L17
+ 154 0054 1860     		str	r0, [r3]
+  54:../../My_Top/System/my_spi.cpp ****     }
+ 155              		.loc 1 54 9 is_stmt 1 view .LVU32
+ 156 0056 0028     		cmp	r0, #0
+ 157 0058 D9D1     		bne	.L8
+  54:../../My_Top/System/my_spi.cpp ****     }
+ 158              		.loc 1 54 42 is_stmt 0 discriminator 1 view .LVU33
+ 159 005a 0020     		movs	r0, #0
+ 160 005c F3E7     		b	.L9
+ 161              	.L15:
+  61:../../My_Top/System/my_spi.cpp ****         return false;
+ 162              		.loc 1 61 9 is_stmt 1 view .LVU34
+  61:../../My_Top/System/my_spi.cpp ****         return false;
+ 163              		.loc 1 61 26 is_stmt 0 view .LVU35
+ 164 005e FFF7FEFF 		bl	_ZL17spi_abort_if_busyv
+ 165              	.LVL11:
+  62:../../My_Top/System/my_spi.cpp ****     }
+ 166              		.loc 1 62 9 is_stmt 1 view .LVU36
+  62:../../My_Top/System/my_spi.cpp ****     }
+ 167              		.loc 1 62 16 is_stmt 0 view .LVU37
+ 168 0062 0020     		movs	r0, #0
+ 169 0064 EFE7     		b	.L9
+ 170              	.L16:
+  68:../../My_Top/System/my_spi.cpp ****         return false;
+ 171              		.loc 1 68 9 is_stmt 1 view .LVU38
+  68:../../My_Top/System/my_spi.cpp ****         return false;
+ 172              		.loc 1 68 26 is_stmt 0 view .LVU39
+ 173 0066 FFF7FEFF 		bl	_ZL17spi_abort_if_busyv
+ 174              	.LVL12:
+  69:../../My_Top/System/my_spi.cpp ****     }
+ 175              		.loc 1 69 9 is_stmt 1 view .LVU40
+  69:../../My_Top/System/my_spi.cpp ****     }
+ 176              		.loc 1 69 16 is_stmt 0 view .LVU41
+ 177 006a 0020     		movs	r0, #0
+ 178 006c EBE7     		b	.L9
+ 179              	.L18:
+ 180 006e 00BF     		.align	2
+ 181              	.L17:
+ 182 0070 00000000 		.word	_ZL12spi_done_sem
+ 183 0074 00000000 		.word	_ZL10spi_dma_ok
+ 184 0078 00000000 		.word	hspi1
+ 185              		.cfi_endproc
+ 186              	.LFE1118:
+ 188              		.section	.text.HAL_SPI_TxRxCpltCallback,"ax",%progbits
+ 189              		.align	1
+ 190              		.global	HAL_SPI_TxRxCpltCallback
+ 191              		.syntax unified
+ 192              		.thumb
+ 193              		.thumb_func
+ 195              	HAL_SPI_TxRxCpltCallback:
+ 196              	.LVL13:
+ 197              	.LFB1115:
+  18:../../My_Top/System/my_spi.cpp ****     BaseType_t woken = pdFALSE;
+ 198              		.loc 1 18 1 is_stmt 1 view -0
+ 199              		.cfi_startproc
+ARM GAS  /tmp/ccadWVeB.s 			page 6
 
 
- 233 000c 0CBF     		ite	eq
- 234 000e 4FF00108 		moveq	r8, #1
- 235 0012 4FF00008 		movne	r8, #0
- 236 0016 05D1     		bne	.L26
-  50:../../My_Top/System/my_spi.cpp ****     {
-  51:../../My_Top/System/my_spi.cpp ****         return false;
- 237              		.loc 1 51 16 is_stmt 0 view .LVU37
- 238 0018 4FF00008 		mov	r8, #0
- 239              	.LVL18:
- 240              	.L19:
-  52:../../My_Top/System/my_spi.cpp ****     }
-  53:../../My_Top/System/my_spi.cpp ****     uint8_t tx_dummy[SPI_CHUNK];
-  54:../../My_Top/System/my_spi.cpp ****     memset(tx_dummy, SPI_DUMMY_BYTE, SPI_CHUNK); // 全填 0xFF，对多数器件是安全的空操
-  55:../../My_Top/System/my_spi.cpp ****     uint16_t done = 0;
-  56:../../My_Top/System/my_spi.cpp ****     while (done < len)
-  57:../../My_Top/System/my_spi.cpp ****     {
-  58:../../My_Top/System/my_spi.cpp ****         uint16_t n = len - done;
-  59:../../My_Top/System/my_spi.cpp ****         if (n > SPI_CHUNK) n = SPI_CHUNK;
-  60:../../My_Top/System/my_spi.cpp ****         if (HAL_SPI_TransmitReceive(SPI_DEV, tx_dummy, &rx[done],
-  61:../../My_Top/System/my_spi.cpp ****                                     n, SPI_TIMEOUT_MS) != HAL_OK)
-  62:../../My_Top/System/my_spi.cpp ****         {
-  63:../../My_Top/System/my_spi.cpp ****             return false;
-  64:../../My_Top/System/my_spi.cpp ****         }
-  65:../../My_Top/System/my_spi.cpp ****         done += n;
-  66:../../My_Top/System/my_spi.cpp ****     }
-  67:../../My_Top/System/my_spi.cpp ****     return true;
-  68:../../My_Top/System/my_spi.cpp **** }
- 241              		.loc 1 68 1 view .LVU38
- 242 001c 4046     		mov	r0, r8
- 243 001e 0AB0     		add	sp, sp, #40
- 244              	.LCFI8:
- 245              		.cfi_remember_state
- 246              		.cfi_def_cfa_offset 24
- 247              		@ sp needed
- 248 0020 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
- 249              	.LVL19:
- 250              	.L26:
- 251              	.LCFI9:
- 252              		.cfi_restore_state
- 253              		.loc 1 68 1 view .LVU39
- 254 0024 0746     		mov	r7, r0
- 255 0026 0E46     		mov	r6, r1
-  53:../../My_Top/System/my_spi.cpp ****     memset(tx_dummy, SPI_DUMMY_BYTE, SPI_CHUNK); // 全填 0xFF，对多数器件是安全的空操
- 256              		.loc 1 53 5 is_stmt 1 view .LVU40
-  54:../../My_Top/System/my_spi.cpp ****     uint16_t done = 0;
- 257              		.loc 1 54 5 view .LVU41
-  54:../../My_Top/System/my_spi.cpp ****     uint16_t done = 0;
- 258              		.loc 1 54 11 is_stmt 0 view .LVU42
- 259 0028 2022     		movs	r2, #32
- 260 002a FF21     		movs	r1, #255
- 261              	.LVL20:
-  54:../../My_Top/System/my_spi.cpp ****     uint16_t done = 0;
- 262              		.loc 1 54 11 view .LVU43
- 263 002c 02A8     		add	r0, sp, #8
- 264              	.LVL21:
-  54:../../My_Top/System/my_spi.cpp ****     uint16_t done = 0;
- 265              		.loc 1 54 11 view .LVU44
-ARM GAS  /tmp/ccJhN19Y.s 			page 7
+ 200              		@ args = 0, pretend = 0, frame = 8
+ 201              		@ frame_needed = 0, uses_anonymous_args = 0
+  18:../../My_Top/System/my_spi.cpp ****     BaseType_t woken = pdFALSE;
+ 202              		.loc 1 18 1 is_stmt 0 view .LVU43
+ 203 0000 00B5     		push	{lr}
+ 204              	.LCFI2:
+ 205              		.cfi_def_cfa_offset 4
+ 206              		.cfi_offset 14, -4
+ 207 0002 83B0     		sub	sp, sp, #12
+ 208              	.LCFI3:
+ 209              		.cfi_def_cfa_offset 16
+  19:../../My_Top/System/my_spi.cpp ****     if (hspi == SPI_DEV)
+ 210              		.loc 1 19 5 is_stmt 1 view .LVU44
+  19:../../My_Top/System/my_spi.cpp ****     if (hspi == SPI_DEV)
+ 211              		.loc 1 19 16 is_stmt 0 view .LVU45
+ 212 0004 0023     		movs	r3, #0
+ 213 0006 0193     		str	r3, [sp, #4]
+  20:../../My_Top/System/my_spi.cpp ****     {
+ 214              		.loc 1 20 5 is_stmt 1 view .LVU46
+ 215 0008 0E4B     		ldr	r3, .L24
+ 216 000a 8342     		cmp	r3, r0
+ 217 000c 02D0     		beq	.L23
+ 218              	.LVL14:
+ 219              	.L19:
+  26:../../My_Top/System/my_spi.cpp **** 
+ 220              		.loc 1 26 1 is_stmt 0 view .LVU47
+ 221 000e 03B0     		add	sp, sp, #12
+ 222              	.LCFI4:
+ 223              		.cfi_remember_state
+ 224              		.cfi_def_cfa_offset 4
+ 225              		@ sp needed
+ 226 0010 5DF804FB 		ldr	pc, [sp], #4
+ 227              	.LVL15:
+ 228              	.L23:
+ 229              	.LCFI5:
+ 230              		.cfi_restore_state
+  22:../../My_Top/System/my_spi.cpp ****         if (spi_done_sem != NULL) xSemaphoreGiveFromISR(spi_done_sem, &woken);
+ 231              		.loc 1 22 9 is_stmt 1 view .LVU48
+  22:../../My_Top/System/my_spi.cpp ****         if (spi_done_sem != NULL) xSemaphoreGiveFromISR(spi_done_sem, &woken);
+ 232              		.loc 1 22 20 is_stmt 0 view .LVU49
+ 233 0014 0C4B     		ldr	r3, .L24+4
+ 234 0016 0122     		movs	r2, #1
+ 235 0018 1A70     		strb	r2, [r3]
+  23:../../My_Top/System/my_spi.cpp ****         portYIELD_FROM_ISR(woken);
+ 236              		.loc 1 23 9 is_stmt 1 view .LVU50
+  23:../../My_Top/System/my_spi.cpp ****         portYIELD_FROM_ISR(woken);
+ 237              		.loc 1 23 26 is_stmt 0 view .LVU51
+ 238 001a 0C4B     		ldr	r3, .L24+8
+ 239 001c 1868     		ldr	r0, [r3]
+ 240              	.LVL16:
+  23:../../My_Top/System/my_spi.cpp ****         portYIELD_FROM_ISR(woken);
+ 241              		.loc 1 23 9 view .LVU52
+ 242 001e 10B1     		cbz	r0, .L21
+  23:../../My_Top/System/my_spi.cpp ****         portYIELD_FROM_ISR(woken);
+ 243              		.loc 1 23 35 is_stmt 1 discriminator 1 view .LVU53
+ 244 0020 01A9     		add	r1, sp, #4
+ 245 0022 FFF7FEFF 		bl	xQueueGiveFromISR
+ARM GAS  /tmp/ccadWVeB.s 			page 7
 
 
- 266 002e FFF7FEFF 		bl	memset
- 267              	.LVL22:
-  55:../../My_Top/System/my_spi.cpp ****     while (done < len)
- 268              		.loc 1 55 5 is_stmt 1 view .LVU45
-  56:../../My_Top/System/my_spi.cpp ****     {
- 269              		.loc 1 56 5 view .LVU46
-  55:../../My_Top/System/my_spi.cpp ****     while (done < len)
- 270              		.loc 1 55 14 is_stmt 0 view .LVU47
- 271 0032 0024     		movs	r4, #0
-  56:../../My_Top/System/my_spi.cpp ****     {
- 272              		.loc 1 56 5 view .LVU48
- 273 0034 0BE0     		b	.L20
- 274              	.LVL23:
- 275              	.L21:
- 276              	.LBB4:
-  60:../../My_Top/System/my_spi.cpp ****                                     n, SPI_TIMEOUT_MS) != HAL_OK)
- 277              		.loc 1 60 9 is_stmt 1 view .LVU49
-  60:../../My_Top/System/my_spi.cpp ****                                     n, SPI_TIMEOUT_MS) != HAL_OK)
- 278              		.loc 1 60 36 is_stmt 0 view .LVU50
- 279 0036 6423     		movs	r3, #100
- 280 0038 0093     		str	r3, [sp]
- 281 003a 2B46     		mov	r3, r5
- 282 003c 3A19     		adds	r2, r7, r4
- 283 003e 02A9     		add	r1, sp, #8
- 284 0040 0848     		ldr	r0, .L28
- 285 0042 FFF7FEFF 		bl	HAL_SPI_TransmitReceive
- 286              	.LVL24:
-  60:../../My_Top/System/my_spi.cpp ****                                     n, SPI_TIMEOUT_MS) != HAL_OK)
- 287              		.loc 1 60 9 view .LVU51
- 288 0046 0028     		cmp	r0, #0
- 289 0048 E8D1     		bne	.L19
-  65:../../My_Top/System/my_spi.cpp ****     }
- 290              		.loc 1 65 9 is_stmt 1 view .LVU52
-  65:../../My_Top/System/my_spi.cpp ****     }
- 291              		.loc 1 65 14 is_stmt 0 view .LVU53
- 292 004a 2C44     		add	r4, r4, r5
- 293              	.LVL25:
-  65:../../My_Top/System/my_spi.cpp ****     }
- 294              		.loc 1 65 14 view .LVU54
- 295 004c A4B2     		uxth	r4, r4
- 296              	.LVL26:
- 297              	.L20:
-  65:../../My_Top/System/my_spi.cpp ****     }
- 298              		.loc 1 65 14 view .LVU55
- 299              	.LBE4:
-  56:../../My_Top/System/my_spi.cpp ****     {
- 300              		.loc 1 56 17 is_stmt 1 view .LVU56
- 301 004e B442     		cmp	r4, r6
- 302 0050 05D2     		bcs	.L27
- 303              	.LBB5:
-  58:../../My_Top/System/my_spi.cpp ****         if (n > SPI_CHUNK) n = SPI_CHUNK;
- 304              		.loc 1 58 9 view .LVU57
-  58:../../My_Top/System/my_spi.cpp ****         if (n > SPI_CHUNK) n = SPI_CHUNK;
- 305              		.loc 1 58 18 is_stmt 0 view .LVU58
- 306 0052 351B     		subs	r5, r6, r4
- 307 0054 ADB2     		uxth	r5, r5
- 308              	.LVL27:
-ARM GAS  /tmp/ccJhN19Y.s 			page 8
+ 246              	.LVL17:
+ 247              	.L21:
+  24:../../My_Top/System/my_spi.cpp ****     }
+ 248              		.loc 1 24 9 view .LVU54
+  24:../../My_Top/System/my_spi.cpp ****     }
+ 249              		.loc 1 24 9 view .LVU55
+ 250 0026 019B     		ldr	r3, [sp, #4]
+ 251 0028 002B     		cmp	r3, #0
+ 252 002a F0D0     		beq	.L19
+  24:../../My_Top/System/my_spi.cpp ****     }
+ 253              		.loc 1 24 9 discriminator 1 view .LVU56
+ 254 002c 4FF0E023 		mov	r3, #-536813568
+ 255 0030 4FF08052 		mov	r2, #268435456
+ 256 0034 C3F8042D 		str	r2, [r3, #3332]
+  24:../../My_Top/System/my_spi.cpp ****     }
+ 257              		.loc 1 24 9 view .LVU57
+  24:../../My_Top/System/my_spi.cpp ****     }
+ 258              		.loc 1 24 9 is_stmt 0 discriminator 1 view .LVU58
+ 259              		.syntax unified
+ 260              	@ 24 "../../My_Top/System/my_spi.cpp" 1
+ 261 0038 BFF34F8F 		dsb
+ 262              	@ 0 "" 2
+  24:../../My_Top/System/my_spi.cpp ****     }
+ 263              		.loc 1 24 9 is_stmt 1 view .LVU59
+  24:../../My_Top/System/my_spi.cpp ****     }
+ 264              		.loc 1 24 9 is_stmt 0 discriminator 1 view .LVU60
+ 265              	@ 24 "../../My_Top/System/my_spi.cpp" 1
+ 266 003c BFF36F8F 		isb
+ 267              	@ 0 "" 2
+  26:../../My_Top/System/my_spi.cpp **** 
+ 268              		.loc 1 26 1 view .LVU61
+ 269              		.thumb
+ 270              		.syntax unified
+ 271 0040 E5E7     		b	.L19
+ 272              	.L25:
+ 273 0042 00BF     		.align	2
+ 274              	.L24:
+ 275 0044 00000000 		.word	hspi1
+ 276 0048 00000000 		.word	_ZL10spi_dma_ok
+ 277 004c 00000000 		.word	_ZL12spi_done_sem
+ 278              		.cfi_endproc
+ 279              	.LFE1115:
+ 281              		.section	.text.HAL_SPI_ErrorCallback,"ax",%progbits
+ 282              		.align	1
+ 283              		.global	HAL_SPI_ErrorCallback
+ 284              		.syntax unified
+ 285              		.thumb
+ 286              		.thumb_func
+ 288              	HAL_SPI_ErrorCallback:
+ 289              	.LVL18:
+ 290              	.LFB1116:
+  29:../../My_Top/System/my_spi.cpp ****     BaseType_t woken = pdFALSE;
+ 291              		.loc 1 29 1 is_stmt 1 view -0
+ 292              		.cfi_startproc
+ 293              		@ args = 0, pretend = 0, frame = 8
+ 294              		@ frame_needed = 0, uses_anonymous_args = 0
+  29:../../My_Top/System/my_spi.cpp ****     BaseType_t woken = pdFALSE;
+ARM GAS  /tmp/ccadWVeB.s 			page 8
 
 
-  59:../../My_Top/System/my_spi.cpp ****         if (HAL_SPI_TransmitReceive(SPI_DEV, tx_dummy, &rx[done],
- 309              		.loc 1 59 9 is_stmt 1 view .LVU59
- 310 0056 202D     		cmp	r5, #32
- 311 0058 EDD9     		bls	.L21
-  59:../../My_Top/System/my_spi.cpp ****         if (HAL_SPI_TransmitReceive(SPI_DEV, tx_dummy, &rx[done],
- 312              		.loc 1 59 30 is_stmt 0 discriminator 1 view .LVU60
- 313 005a 2025     		movs	r5, #32
- 314              	.LVL28:
-  59:../../My_Top/System/my_spi.cpp ****         if (HAL_SPI_TransmitReceive(SPI_DEV, tx_dummy, &rx[done],
- 315              		.loc 1 59 30 discriminator 1 view .LVU61
- 316 005c EBE7     		b	.L21
- 317              	.LVL29:
- 318              	.L27:
-  59:../../My_Top/System/my_spi.cpp ****         if (HAL_SPI_TransmitReceive(SPI_DEV, tx_dummy, &rx[done],
- 319              		.loc 1 59 30 discriminator 1 view .LVU62
- 320              	.LBE5:
-  67:../../My_Top/System/my_spi.cpp **** }
- 321              		.loc 1 67 12 view .LVU63
- 322 005e 4FF00108 		mov	r8, #1
- 323 0062 DBE7     		b	.L19
- 324              	.L29:
- 325              		.align	2
- 326              	.L28:
- 327 0064 00000000 		.word	hspi1
- 328              		.cfi_endproc
- 329              	.LFE1113:
- 331              		.section	.text._Z16SPI_LoopbackTestv,"ax",%progbits
- 332              		.align	1
- 333              		.global	_Z16SPI_LoopbackTestv
- 334              		.syntax unified
- 335              		.thumb
- 336              		.thumb_func
- 338              	_Z16SPI_LoopbackTestv:
- 339              	.LFB1114:
-  69:../../My_Top/System/my_spi.cpp **** 
-  70:../../My_Top/System/my_spi.cpp **** 
-  71:../../My_Top/System/my_spi.cpp **** bool SPI_LoopbackTest(void)
-  72:../../My_Top/System/my_spi.cpp **** {
- 340              		.loc 1 72 1 is_stmt 1 view -0
- 341              		.cfi_startproc
- 342              		@ args = 0, pretend = 0, frame = 16
- 343              		@ frame_needed = 0, uses_anonymous_args = 0
- 344 0000 00B5     		push	{lr}
- 345              	.LCFI10:
- 346              		.cfi_def_cfa_offset 4
- 347              		.cfi_offset 14, -4
- 348 0002 85B0     		sub	sp, sp, #20
- 349              	.LCFI11:
- 350              		.cfi_def_cfa_offset 24
-  73:../../My_Top/System/my_spi.cpp ****     const uint8_t tx[8] = {0xA5, 0x5A, 0x00, 0xFF, 0x12, 0x34, 0x56, 0x78};
- 351              		.loc 1 73 5 view .LVU65
- 352              		.loc 1 73 19 is_stmt 0 view .LVU66
- 353 0004 0D4A     		ldr	r2, .L33
- 354 0006 02AB     		add	r3, sp, #8
- 355 0008 92E80300 		ldm	r2, {r0, r1}
- 356 000c 83E80300 		stm	r3, {r0, r1}
-  74:../../My_Top/System/my_spi.cpp ****     uint8_t rx[8] = {0};
-ARM GAS  /tmp/ccJhN19Y.s 			page 9
+ 295              		.loc 1 29 1 is_stmt 0 view .LVU63
+ 296 0000 00B5     		push	{lr}
+ 297              	.LCFI6:
+ 298              		.cfi_def_cfa_offset 4
+ 299              		.cfi_offset 14, -4
+ 300 0002 83B0     		sub	sp, sp, #12
+ 301              	.LCFI7:
+ 302              		.cfi_def_cfa_offset 16
+  30:../../My_Top/System/my_spi.cpp ****     if (hspi == SPI_DEV)
+ 303              		.loc 1 30 5 is_stmt 1 view .LVU64
+  30:../../My_Top/System/my_spi.cpp ****     if (hspi == SPI_DEV)
+ 304              		.loc 1 30 16 is_stmt 0 view .LVU65
+ 305 0004 0023     		movs	r3, #0
+ 306 0006 0193     		str	r3, [sp, #4]
+  31:../../My_Top/System/my_spi.cpp ****     {
+ 307              		.loc 1 31 5 is_stmt 1 view .LVU66
+ 308 0008 0E4B     		ldr	r3, .L31
+ 309 000a 8342     		cmp	r3, r0
+ 310 000c 02D0     		beq	.L30
+ 311              	.LVL19:
+ 312              	.L26:
+  37:../../My_Top/System/my_spi.cpp **** 
+ 313              		.loc 1 37 1 is_stmt 0 view .LVU67
+ 314 000e 03B0     		add	sp, sp, #12
+ 315              	.LCFI8:
+ 316              		.cfi_remember_state
+ 317              		.cfi_def_cfa_offset 4
+ 318              		@ sp needed
+ 319 0010 5DF804FB 		ldr	pc, [sp], #4
+ 320              	.LVL20:
+ 321              	.L30:
+ 322              	.LCFI9:
+ 323              		.cfi_restore_state
+  33:../../My_Top/System/my_spi.cpp ****         if (spi_done_sem != NULL) xSemaphoreGiveFromISR(spi_done_sem, &woken);
+ 324              		.loc 1 33 9 is_stmt 1 view .LVU68
+  33:../../My_Top/System/my_spi.cpp ****         if (spi_done_sem != NULL) xSemaphoreGiveFromISR(spi_done_sem, &woken);
+ 325              		.loc 1 33 20 is_stmt 0 view .LVU69
+ 326 0014 0C4B     		ldr	r3, .L31+4
+ 327 0016 0022     		movs	r2, #0
+ 328 0018 1A70     		strb	r2, [r3]
+  34:../../My_Top/System/my_spi.cpp ****         portYIELD_FROM_ISR(woken);
+ 329              		.loc 1 34 9 is_stmt 1 view .LVU70
+  34:../../My_Top/System/my_spi.cpp ****         portYIELD_FROM_ISR(woken);
+ 330              		.loc 1 34 26 is_stmt 0 view .LVU71
+ 331 001a 0C4B     		ldr	r3, .L31+8
+ 332 001c 1868     		ldr	r0, [r3]
+ 333              	.LVL21:
+  34:../../My_Top/System/my_spi.cpp ****         portYIELD_FROM_ISR(woken);
+ 334              		.loc 1 34 9 view .LVU72
+ 335 001e 10B1     		cbz	r0, .L28
+  34:../../My_Top/System/my_spi.cpp ****         portYIELD_FROM_ISR(woken);
+ 336              		.loc 1 34 35 is_stmt 1 discriminator 1 view .LVU73
+ 337 0020 01A9     		add	r1, sp, #4
+ 338 0022 FFF7FEFF 		bl	xQueueGiveFromISR
+ 339              	.LVL22:
+ 340              	.L28:
+  35:../../My_Top/System/my_spi.cpp ****     }
+ARM GAS  /tmp/ccadWVeB.s 			page 9
 
 
- 357              		.loc 1 74 5 is_stmt 1 view .LVU67
- 358              		.loc 1 74 13 is_stmt 0 view .LVU68
- 359 0010 6946     		mov	r1, sp
- 360 0012 0022     		movs	r2, #0
- 361 0014 0092     		str	r2, [sp]
- 362 0016 0192     		str	r2, [sp, #4]
+ 341              		.loc 1 35 9 view .LVU74
+  35:../../My_Top/System/my_spi.cpp ****     }
+ 342              		.loc 1 35 9 view .LVU75
+ 343 0026 019B     		ldr	r3, [sp, #4]
+ 344 0028 002B     		cmp	r3, #0
+ 345 002a F0D0     		beq	.L26
+  35:../../My_Top/System/my_spi.cpp ****     }
+ 346              		.loc 1 35 9 discriminator 1 view .LVU76
+ 347 002c 4FF0E023 		mov	r3, #-536813568
+ 348 0030 4FF08052 		mov	r2, #268435456
+ 349 0034 C3F8042D 		str	r2, [r3, #3332]
+  35:../../My_Top/System/my_spi.cpp ****     }
+ 350              		.loc 1 35 9 view .LVU77
+  35:../../My_Top/System/my_spi.cpp ****     }
+ 351              		.loc 1 35 9 is_stmt 0 discriminator 1 view .LVU78
+ 352              		.syntax unified
+ 353              	@ 35 "../../My_Top/System/my_spi.cpp" 1
+ 354 0038 BFF34F8F 		dsb
+ 355              	@ 0 "" 2
+  35:../../My_Top/System/my_spi.cpp ****     }
+ 356              		.loc 1 35 9 is_stmt 1 view .LVU79
+  35:../../My_Top/System/my_spi.cpp ****     }
+ 357              		.loc 1 35 9 is_stmt 0 discriminator 1 view .LVU80
+ 358              	@ 35 "../../My_Top/System/my_spi.cpp" 1
+ 359 003c BFF36F8F 		isb
+ 360              	@ 0 "" 2
+  37:../../My_Top/System/my_spi.cpp **** 
+ 361              		.loc 1 37 1 view .LVU81
+ 362              		.thumb
+ 363              		.syntax unified
+ 364 0040 E5E7     		b	.L26
+ 365              	.L32:
+ 366 0042 00BF     		.align	2
+ 367              	.L31:
+ 368 0044 00000000 		.word	hspi1
+ 369 0048 00000000 		.word	_ZL10spi_dma_ok
+ 370 004c 00000000 		.word	_ZL12spi_done_sem
+ 371              		.cfi_endproc
+ 372              	.LFE1116:
+ 374              		.section	.text._Z13SPI_WriteReadPKhPht,"ax",%progbits
+ 375              		.align	1
+ 376              		.global	_Z13SPI_WriteReadPKhPht
+ 377              		.syntax unified
+ 378              		.thumb
+ 379              		.thumb_func
+ 381              	_Z13SPI_WriteReadPKhPht:
+ 382              	.LVL23:
+ 383              	.LFB1119:
+  73:../../My_Top/System/my_spi.cpp **** #endif
+  74:../../My_Top/System/my_spi.cpp **** 
   75:../../My_Top/System/my_spi.cpp **** 
-  76:../../My_Top/System/my_spi.cpp ****     if (!SPI_WriteRead(tx, rx, sizeof(tx)))
- 363              		.loc 1 76 5 is_stmt 1 view .LVU69
- 364              		.loc 1 76 23 is_stmt 0 view .LVU70
- 365 0018 0822     		movs	r2, #8
- 366 001a 1846     		mov	r0, r3
- 367 001c FFF7FEFF 		bl	_Z13SPI_WriteReadPKhPht
- 368              	.LVL30:
- 369              		.loc 1 76 5 discriminator 1 view .LVU71
- 370 0020 40B1     		cbz	r0, .L31
-  77:../../My_Top/System/my_spi.cpp ****     {
-  78:../../My_Top/System/my_spi.cpp ****         return false; // 收发超时或出错
-  79:../../My_Top/System/my_spi.cpp ****     }
-  80:../../My_Top/System/my_spi.cpp ****     return memcmp(tx, rx, sizeof(tx)) == 0; //判断是否一致 0表示一致
- 371              		.loc 1 80 5 is_stmt 1 view .LVU72
- 372              		.loc 1 80 18 is_stmt 0 view .LVU73
- 373 0022 0822     		movs	r2, #8
- 374 0024 6946     		mov	r1, sp
- 375 0026 0DEB0200 		add	r0, sp, r2
- 376 002a FFF7FEFF 		bl	memcmp
- 377              	.LVL31:
- 378              		.loc 1 80 42 discriminator 1 view .LVU74
- 379 002e B0FA80F0 		clz	r0, r0
- 380 0032 4009     		lsrs	r0, r0, #5
- 381              	.L31:
-  81:../../My_Top/System/my_spi.cpp **** }
- 382              		.loc 1 81 1 view .LVU75
- 383 0034 05B0     		add	sp, sp, #20
- 384              	.LCFI12:
- 385              		.cfi_def_cfa_offset 4
- 386              		@ sp needed
- 387 0036 5DF804FB 		ldr	pc, [sp], #4
- 388              	.L34:
- 389 003a 00BF     		.align	2
- 390              	.L33:
- 391 003c 00000000 		.word	.LANCHOR0
- 392              		.cfi_endproc
- 393              	.LFE1114:
- 395              		.section	.rodata
- 396              		.align	2
- 397              		.set	.LANCHOR0,. + 0
- 398              	.LC0:
- 399 0000 A55A00FF 		.ascii	"\245Z\000\377\0224Vx"
- 399      12345678 
- 400              		.text
- 401              	.Letext0:
- 402              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
- 403              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
- 404              		.file 4 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
- 405              		.file 5 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
- 406              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
-ARM GAS  /tmp/ccJhN19Y.s 			page 10
+  76:../../My_Top/System/my_spi.cpp **** // 全双工核心收发。回环时 rx == tx；接器件时 rx 是器件返回值
+  77:../../My_Top/System/my_spi.cpp **** bool SPI_WriteRead(const uint8_t *tx, uint8_t *rx, uint16_t len)
+  78:../../My_Top/System/my_spi.cpp **** {
+ 384              		.loc 1 78 1 is_stmt 1 view -0
+ 385              		.cfi_startproc
+ 386              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  /tmp/ccadWVeB.s 			page 10
 
 
- 407              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
- 408              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
- 409              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
- 410              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+d
- 411              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
- 412              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
- 413              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
- 414              		.file 14 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
- 415              		.file 15 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
- 416              		.file 16 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_spi.h"
- 417              		.file 17 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/string.h"
- 418              		.file 18 "../../CM7/Core/Inc/spi.h"
-ARM GAS  /tmp/ccJhN19Y.s 			page 11
+ 387              		@ frame_needed = 0, uses_anonymous_args = 0
+ 388              		.loc 1 78 1 is_stmt 0 view .LVU83
+ 389 0000 08B5     		push	{r3, lr}
+ 390              	.LCFI10:
+ 391              		.cfi_def_cfa_offset 8
+ 392              		.cfi_offset 3, -8
+ 393              		.cfi_offset 14, -4
+ 394 0002 0346     		mov	r3, r0
+  79:../../My_Top/System/my_spi.cpp ****     if (tx == nullptr || rx == nullptr || len == 0) return false;
+ 395              		.loc 1 79 5 is_stmt 1 view .LVU84
+ 396 0004 0029     		cmp	r1, #0
+ 397 0006 18BF     		it	ne
+ 398 0008 0028     		cmpne	r0, #0
+ 399 000a 0CBF     		ite	eq
+ 400 000c 0120     		moveq	r0, #1
+ 401              	.LVL24:
+ 402              		.loc 1 79 5 is_stmt 0 view .LVU85
+ 403 000e 0020     		movne	r0, #0
+ 404 0010 04D0     		beq	.L35
+ 405              		.loc 1 79 40 discriminator 2 view .LVU86
+ 406 0012 22B1     		cbz	r2, .L34
+  80:../../My_Top/System/my_spi.cpp **** #if Poll_Or_DMA == 0
+  81:../../My_Top/System/my_spi.cpp ****     if (HAL_SPI_TransmitReceive(SPI_DEV, tx, rx, len, SPI_TIMEOUT_MS) != HAL_OK) return false;
+  82:../../My_Top/System/my_spi.cpp ****     return true;
+  83:../../My_Top/System/my_spi.cpp **** #else
+  84:../../My_Top/System/my_spi.cpp ****     return spi_dma_xfer(tx, rx, len);
+ 407              		.loc 1 84 5 is_stmt 1 view .LVU87
+ 408              		.loc 1 84 24 is_stmt 0 view .LVU88
+ 409 0014 1846     		mov	r0, r3
+ 410 0016 FFF7FEFF 		bl	_ZL12spi_dma_xferPKhPht
+ 411              	.LVL25:
+ 412              		.loc 1 84 36 view .LVU89
+ 413 001a 00E0     		b	.L34
+ 414              	.LVL26:
+ 415              	.L35:
+  79:../../My_Top/System/my_spi.cpp ****     if (tx == nullptr || rx == nullptr || len == 0) return false;
+ 416              		.loc 1 79 60 discriminator 3 view .LVU90
+ 417 001c 0020     		movs	r0, #0
+ 418              	.LVL27:
+ 419              	.L34:
+  85:../../My_Top/System/my_spi.cpp **** #endif
+  86:../../My_Top/System/my_spi.cpp **** }
+ 420              		.loc 1 86 1 view .LVU91
+ 421 001e 08BD     		pop	{r3, pc}
+ 422              		.cfi_endproc
+ 423              	.LFE1119:
+ 425              		.section	.text._Z9SPI_WritePKht,"ax",%progbits
+ 426              		.align	1
+ 427              		.global	_Z9SPI_WritePKht
+ 428              		.syntax unified
+ 429              		.thumb
+ 430              		.thumb_func
+ 432              	_Z9SPI_WritePKht:
+ 433              	.LVL28:
+ 434              	.LFB1120:
+  87:../../My_Top/System/my_spi.cpp **** 
+  88:../../My_Top/System/my_spi.cpp **** 
+ARM GAS  /tmp/ccadWVeB.s 			page 11
+
+
+  89:../../My_Top/System/my_spi.cpp **** // 只写。收进来的数据照样排空（丢弃），不留脏数据
+  90:../../My_Top/System/my_spi.cpp **** bool SPI_Write(const uint8_t *tx, uint16_t len)
+  91:../../My_Top/System/my_spi.cpp **** {
+ 435              		.loc 1 91 1 is_stmt 1 view -0
+ 436              		.cfi_startproc
+ 437              		@ args = 0, pretend = 0, frame = 32
+ 438              		@ frame_needed = 0, uses_anonymous_args = 0
+  92:../../My_Top/System/my_spi.cpp ****     if (tx == nullptr || len == 0)
+ 439              		.loc 1 92 5 view .LVU93
+ 440 0000 0029     		cmp	r1, #0
+ 441 0002 18BF     		it	ne
+ 442 0004 0028     		cmpne	r0, #0
+ 443 0006 1AD0     		beq	.L42
+  91:../../My_Top/System/my_spi.cpp ****     if (tx == nullptr || len == 0)
+ 444              		.loc 1 91 1 is_stmt 0 view .LVU94
+ 445 0008 F0B5     		push	{r4, r5, r6, r7, lr}
+ 446              	.LCFI11:
+ 447              		.cfi_def_cfa_offset 20
+ 448              		.cfi_offset 4, -20
+ 449              		.cfi_offset 5, -16
+ 450              		.cfi_offset 6, -12
+ 451              		.cfi_offset 7, -8
+ 452              		.cfi_offset 14, -4
+ 453 000a 89B0     		sub	sp, sp, #36
+ 454              	.LCFI12:
+ 455              		.cfi_def_cfa_offset 56
+ 456 000c 0746     		mov	r7, r0
+ 457 000e 0E46     		mov	r6, r1
+  93:../../My_Top/System/my_spi.cpp ****     {
+  94:../../My_Top/System/my_spi.cpp ****         return false;
+  95:../../My_Top/System/my_spi.cpp ****     }
+  96:../../My_Top/System/my_spi.cpp ****     uint8_t rx_dummy[SPI_CHUNK]; // 拆包收，避免长数据占大栈
+  97:../../My_Top/System/my_spi.cpp ****     uint16_t done = 0;//当前已经发送的字节数
+ 458              		.loc 1 97 14 view .LVU95
+ 459 0010 0024     		movs	r4, #0
+ 460 0012 08E0     		b	.L39
+ 461              	.LVL29:
+ 462              	.L40:
+ 463              	.LBB2:
+  98:../../My_Top/System/my_spi.cpp ****     while (done < len)
+  99:../../My_Top/System/my_spi.cpp ****     {
+ 100:../../My_Top/System/my_spi.cpp ****         uint16_t n = len - done;
+ 101:../../My_Top/System/my_spi.cpp ****         if (n > SPI_CHUNK) n = SPI_CHUNK;//当前要发N个
+ 102:../../My_Top/System/my_spi.cpp **** #if Poll_Or_DMA == 0
+ 103:../../My_Top/System/my_spi.cpp ****         if (HAL_SPI_TransmitReceive(SPI_DEV, &tx[done], rx_dummy, n, SPI_TIMEOUT_MS) != HAL_OK) ret
+ 104:../../My_Top/System/my_spi.cpp **** #else
+ 105:../../My_Top/System/my_spi.cpp ****         if (!spi_dma_xfer(&tx[done], rx_dummy, n)) return false;
+ 464              		.loc 1 105 9 is_stmt 1 view .LVU96
+ 465              		.loc 1 105 26 is_stmt 0 view .LVU97
+ 466 0014 2A46     		mov	r2, r5
+ 467 0016 6946     		mov	r1, sp
+ 468 0018 3819     		adds	r0, r7, r4
+ 469 001a FFF7FEFF 		bl	_ZL12spi_dma_xferPKhPht
+ 470              	.LVL30:
+ 471              		.loc 1 105 9 discriminator 1 view .LVU98
+ 472 001e 0346     		mov	r3, r0
+ 473 0020 50B1     		cbz	r0, .L38
+ARM GAS  /tmp/ccadWVeB.s 			page 12
+
+
+ 106:../../My_Top/System/my_spi.cpp **** #endif
+ 107:../../My_Top/System/my_spi.cpp ****         done += n;
+ 474              		.loc 1 107 9 is_stmt 1 view .LVU99
+ 475              		.loc 1 107 14 is_stmt 0 view .LVU100
+ 476 0022 2C44     		add	r4, r4, r5
+ 477              	.LVL31:
+ 478              		.loc 1 107 14 view .LVU101
+ 479 0024 A4B2     		uxth	r4, r4
+ 480              	.LVL32:
+ 481              	.L39:
+ 482              		.loc 1 107 14 view .LVU102
+ 483              	.LBE2:
+  98:../../My_Top/System/my_spi.cpp ****     while (done < len)
+ 484              		.loc 1 98 17 is_stmt 1 view .LVU103
+ 485 0026 B442     		cmp	r4, r6
+ 486 0028 05D2     		bcs	.L48
+ 487              	.LBB3:
+ 100:../../My_Top/System/my_spi.cpp ****         if (n > SPI_CHUNK) n = SPI_CHUNK;//当前要发N个
+ 488              		.loc 1 100 9 view .LVU104
+ 100:../../My_Top/System/my_spi.cpp ****         if (n > SPI_CHUNK) n = SPI_CHUNK;//当前要发N个
+ 489              		.loc 1 100 18 is_stmt 0 view .LVU105
+ 490 002a 351B     		subs	r5, r6, r4
+ 491 002c ADB2     		uxth	r5, r5
+ 492              	.LVL33:
+ 101:../../My_Top/System/my_spi.cpp **** #if Poll_Or_DMA == 0
+ 493              		.loc 1 101 9 is_stmt 1 view .LVU106
+ 494 002e 202D     		cmp	r5, #32
+ 495 0030 F0D9     		bls	.L40
+ 101:../../My_Top/System/my_spi.cpp **** #if Poll_Or_DMA == 0
+ 496              		.loc 1 101 30 is_stmt 0 discriminator 1 view .LVU107
+ 497 0032 2025     		movs	r5, #32
+ 498              	.LVL34:
+ 101:../../My_Top/System/my_spi.cpp **** #if Poll_Or_DMA == 0
+ 499              		.loc 1 101 30 discriminator 1 view .LVU108
+ 500 0034 EEE7     		b	.L40
+ 501              	.LVL35:
+ 502              	.L48:
+ 101:../../My_Top/System/my_spi.cpp **** #if Poll_Or_DMA == 0
+ 503              		.loc 1 101 30 discriminator 1 view .LVU109
+ 504              	.LBE3:
+ 108:../../My_Top/System/my_spi.cpp ****     }
+ 109:../../My_Top/System/my_spi.cpp ****     return true;
+ 505              		.loc 1 109 12 view .LVU110
+ 506 0036 0123     		movs	r3, #1
+ 507              	.L38:
+ 110:../../My_Top/System/my_spi.cpp **** }
+ 508              		.loc 1 110 1 view .LVU111
+ 509 0038 1846     		mov	r0, r3
+ 510 003a 09B0     		add	sp, sp, #36
+ 511              	.LCFI13:
+ 512              		.cfi_def_cfa_offset 20
+ 513              		@ sp needed
+ 514 003c F0BD     		pop	{r4, r5, r6, r7, pc}
+ 515              	.LVL36:
+ 516              	.L42:
+ 517              	.LCFI14:
+ 518              		.cfi_def_cfa_offset 0
+ARM GAS  /tmp/ccadWVeB.s 			page 13
+
+
+ 519              		.cfi_restore 4
+ 520              		.cfi_restore 5
+ 521              		.cfi_restore 6
+ 522              		.cfi_restore 7
+ 523              		.cfi_restore 14
+  94:../../My_Top/System/my_spi.cpp ****     }
+ 524              		.loc 1 94 16 view .LVU112
+ 525 003e 0023     		movs	r3, #0
+ 526              		.loc 1 110 1 view .LVU113
+ 527 0040 1846     		mov	r0, r3
+ 528              	.LVL37:
+ 529              		.loc 1 110 1 view .LVU114
+ 530 0042 7047     		bx	lr
+ 531              		.cfi_endproc
+ 532              	.LFE1120:
+ 534              		.section	.text._Z8SPI_ReadPht,"ax",%progbits
+ 535              		.align	1
+ 536              		.global	_Z8SPI_ReadPht
+ 537              		.syntax unified
+ 538              		.thumb
+ 539              		.thumb_func
+ 541              	_Z8SPI_ReadPht:
+ 542              	.LVL38:
+ 543              	.LFB1121:
+ 111:../../My_Top/System/my_spi.cpp **** 
+ 112:../../My_Top/System/my_spi.cpp **** 
+ 113:../../My_Top/System/my_spi.cpp **** // 只读。发哑字节驱动时钟，收到的存进 rx
+ 114:../../My_Top/System/my_spi.cpp **** bool SPI_Read(uint8_t *rx, uint16_t len)
+ 115:../../My_Top/System/my_spi.cpp **** {
+ 544              		.loc 1 115 1 is_stmt 1 view -0
+ 545              		.cfi_startproc
+ 546              		@ args = 0, pretend = 0, frame = 32
+ 547              		@ frame_needed = 0, uses_anonymous_args = 0
+ 116:../../My_Top/System/my_spi.cpp ****     if (rx == nullptr || len == 0)
+ 548              		.loc 1 116 5 view .LVU116
+ 549 0000 0029     		cmp	r1, #0
+ 550 0002 18BF     		it	ne
+ 551 0004 0028     		cmpne	r0, #0
+ 552 0006 02D1     		bne	.L60
+ 117:../../My_Top/System/my_spi.cpp ****     {
+ 118:../../My_Top/System/my_spi.cpp ****         return false;
+ 553              		.loc 1 118 16 is_stmt 0 view .LVU117
+ 554 0008 0023     		movs	r3, #0
+ 119:../../My_Top/System/my_spi.cpp ****     }
+ 120:../../My_Top/System/my_spi.cpp ****     uint8_t tx_dummy[SPI_CHUNK];
+ 121:../../My_Top/System/my_spi.cpp ****     memset(tx_dummy, SPI_DUMMY_BYTE, SPI_CHUNK); //tx_dummy清成0xFF
+ 122:../../My_Top/System/my_spi.cpp ****     uint16_t done = 0;
+ 123:../../My_Top/System/my_spi.cpp ****     while (done < len)
+ 124:../../My_Top/System/my_spi.cpp ****     {
+ 125:../../My_Top/System/my_spi.cpp ****         uint16_t n = len - done;
+ 126:../../My_Top/System/my_spi.cpp ****         if (n > SPI_CHUNK) n = SPI_CHUNK;
+ 127:../../My_Top/System/my_spi.cpp **** 
+ 128:../../My_Top/System/my_spi.cpp **** #if Poll_Or_DMA == 0
+ 129:../../My_Top/System/my_spi.cpp ****         if (HAL_SPI_TransmitReceive(SPI_DEV, tx_dummy, &rx[done], n, SPI_TIMEOUT_MS) != HAL_OK) ret
+ 130:../../My_Top/System/my_spi.cpp **** #else
+ 131:../../My_Top/System/my_spi.cpp ****         if (!spi_dma_xfer(tx_dummy, &rx[done], n)) return false;
+ 132:../../My_Top/System/my_spi.cpp **** #endif
+ARM GAS  /tmp/ccadWVeB.s 			page 14
+
+
+ 133:../../My_Top/System/my_spi.cpp ****         done += n;
+ 134:../../My_Top/System/my_spi.cpp ****     }
+ 135:../../My_Top/System/my_spi.cpp ****     return true;
+ 136:../../My_Top/System/my_spi.cpp **** }
+ 555              		.loc 1 136 1 view .LVU118
+ 556 000a 1846     		mov	r0, r3
+ 557              	.LVL39:
+ 558              		.loc 1 136 1 view .LVU119
+ 559 000c 7047     		bx	lr
+ 560              	.LVL40:
+ 561              	.L60:
+ 115:../../My_Top/System/my_spi.cpp ****     if (rx == nullptr || len == 0)
+ 562              		.loc 1 115 1 view .LVU120
+ 563 000e F0B5     		push	{r4, r5, r6, r7, lr}
+ 564              	.LCFI15:
+ 565              		.cfi_def_cfa_offset 20
+ 566              		.cfi_offset 4, -20
+ 567              		.cfi_offset 5, -16
+ 568              		.cfi_offset 6, -12
+ 569              		.cfi_offset 7, -8
+ 570              		.cfi_offset 14, -4
+ 571 0010 89B0     		sub	sp, sp, #36
+ 572              	.LCFI16:
+ 573              		.cfi_def_cfa_offset 56
+ 574 0012 0746     		mov	r7, r0
+ 575 0014 0E46     		mov	r6, r1
+ 120:../../My_Top/System/my_spi.cpp ****     memset(tx_dummy, SPI_DUMMY_BYTE, SPI_CHUNK); //tx_dummy清成0xFF
+ 576              		.loc 1 120 5 is_stmt 1 view .LVU121
+ 121:../../My_Top/System/my_spi.cpp ****     uint16_t done = 0;
+ 577              		.loc 1 121 5 view .LVU122
+ 121:../../My_Top/System/my_spi.cpp ****     uint16_t done = 0;
+ 578              		.loc 1 121 11 is_stmt 0 view .LVU123
+ 579 0016 2022     		movs	r2, #32
+ 580 0018 9121     		movs	r1, #145
+ 581              	.LVL41:
+ 121:../../My_Top/System/my_spi.cpp ****     uint16_t done = 0;
+ 582              		.loc 1 121 11 view .LVU124
+ 583 001a 6846     		mov	r0, sp
+ 584              	.LVL42:
+ 121:../../My_Top/System/my_spi.cpp ****     uint16_t done = 0;
+ 585              		.loc 1 121 11 view .LVU125
+ 586 001c FFF7FEFF 		bl	memset
+ 587              	.LVL43:
+ 122:../../My_Top/System/my_spi.cpp ****     while (done < len)
+ 588              		.loc 1 122 5 is_stmt 1 view .LVU126
+ 123:../../My_Top/System/my_spi.cpp ****     {
+ 589              		.loc 1 123 5 view .LVU127
+ 122:../../My_Top/System/my_spi.cpp ****     while (done < len)
+ 590              		.loc 1 122 14 is_stmt 0 view .LVU128
+ 591 0020 0024     		movs	r4, #0
+ 123:../../My_Top/System/my_spi.cpp ****     {
+ 592              		.loc 1 123 5 view .LVU129
+ 593 0022 08E0     		b	.L51
+ 594              	.LVL44:
+ 595              	.L52:
+ 596              	.LBB4:
+ 131:../../My_Top/System/my_spi.cpp **** #endif
+ARM GAS  /tmp/ccadWVeB.s 			page 15
+
+
+ 597              		.loc 1 131 9 is_stmt 1 view .LVU130
+ 131:../../My_Top/System/my_spi.cpp **** #endif
+ 598              		.loc 1 131 26 is_stmt 0 view .LVU131
+ 599 0024 2A46     		mov	r2, r5
+ 600 0026 3919     		adds	r1, r7, r4
+ 601 0028 6846     		mov	r0, sp
+ 602 002a FFF7FEFF 		bl	_ZL12spi_dma_xferPKhPht
+ 603              	.LVL45:
+ 131:../../My_Top/System/my_spi.cpp **** #endif
+ 604              		.loc 1 131 9 discriminator 1 view .LVU132
+ 605 002e 0346     		mov	r3, r0
+ 606 0030 50B1     		cbz	r0, .L50
+ 133:../../My_Top/System/my_spi.cpp ****     }
+ 607              		.loc 1 133 9 is_stmt 1 view .LVU133
+ 133:../../My_Top/System/my_spi.cpp ****     }
+ 608              		.loc 1 133 14 is_stmt 0 view .LVU134
+ 609 0032 2C44     		add	r4, r4, r5
+ 610              	.LVL46:
+ 133:../../My_Top/System/my_spi.cpp ****     }
+ 611              		.loc 1 133 14 view .LVU135
+ 612 0034 A4B2     		uxth	r4, r4
+ 613              	.LVL47:
+ 614              	.L51:
+ 133:../../My_Top/System/my_spi.cpp ****     }
+ 615              		.loc 1 133 14 view .LVU136
+ 616              	.LBE4:
+ 123:../../My_Top/System/my_spi.cpp ****     {
+ 617              		.loc 1 123 17 is_stmt 1 view .LVU137
+ 618 0036 B442     		cmp	r4, r6
+ 619 0038 05D2     		bcs	.L61
+ 620              	.LBB5:
+ 125:../../My_Top/System/my_spi.cpp ****         if (n > SPI_CHUNK) n = SPI_CHUNK;
+ 621              		.loc 1 125 9 view .LVU138
+ 125:../../My_Top/System/my_spi.cpp ****         if (n > SPI_CHUNK) n = SPI_CHUNK;
+ 622              		.loc 1 125 18 is_stmt 0 view .LVU139
+ 623 003a 351B     		subs	r5, r6, r4
+ 624 003c ADB2     		uxth	r5, r5
+ 625              	.LVL48:
+ 126:../../My_Top/System/my_spi.cpp **** 
+ 626              		.loc 1 126 9 is_stmt 1 view .LVU140
+ 627 003e 202D     		cmp	r5, #32
+ 628 0040 F0D9     		bls	.L52
+ 126:../../My_Top/System/my_spi.cpp **** 
+ 629              		.loc 1 126 30 is_stmt 0 discriminator 1 view .LVU141
+ 630 0042 2025     		movs	r5, #32
+ 631              	.LVL49:
+ 126:../../My_Top/System/my_spi.cpp **** 
+ 632              		.loc 1 126 30 discriminator 1 view .LVU142
+ 633 0044 EEE7     		b	.L52
+ 634              	.LVL50:
+ 635              	.L61:
+ 126:../../My_Top/System/my_spi.cpp **** 
+ 636              		.loc 1 126 30 discriminator 1 view .LVU143
+ 637              	.LBE5:
+ 135:../../My_Top/System/my_spi.cpp **** }
+ 638              		.loc 1 135 12 view .LVU144
+ 639 0046 0123     		movs	r3, #1
+ARM GAS  /tmp/ccadWVeB.s 			page 16
+
+
+ 640              	.L50:
+ 641              		.loc 1 136 1 view .LVU145
+ 642 0048 1846     		mov	r0, r3
+ 643 004a 09B0     		add	sp, sp, #36
+ 644              	.LCFI17:
+ 645              		.cfi_def_cfa_offset 20
+ 646              		@ sp needed
+ 647 004c F0BD     		pop	{r4, r5, r6, r7, pc}
+ 648              		.loc 1 136 1 view .LVU146
+ 649              		.cfi_endproc
+ 650              	.LFE1121:
+ 652              		.section	.text._Z16SPI_LoopbackTestv,"ax",%progbits
+ 653              		.align	1
+ 654              		.global	_Z16SPI_LoopbackTestv
+ 655              		.syntax unified
+ 656              		.thumb
+ 657              		.thumb_func
+ 659              	_Z16SPI_LoopbackTestv:
+ 660              	.LFB1122:
+ 137:../../My_Top/System/my_spi.cpp **** 
+ 138:../../My_Top/System/my_spi.cpp **** 
+ 139:../../My_Top/System/my_spi.cpp **** bool SPI_LoopbackTest(void)
+ 140:../../My_Top/System/my_spi.cpp **** {
+ 661              		.loc 1 140 1 is_stmt 1 view -0
+ 662              		.cfi_startproc
+ 663              		@ args = 0, pretend = 0, frame = 16
+ 664              		@ frame_needed = 0, uses_anonymous_args = 0
+ 665 0000 00B5     		push	{lr}
+ 666              	.LCFI18:
+ 667              		.cfi_def_cfa_offset 4
+ 668              		.cfi_offset 14, -4
+ 669 0002 85B0     		sub	sp, sp, #20
+ 670              	.LCFI19:
+ 671              		.cfi_def_cfa_offset 24
+ 141:../../My_Top/System/my_spi.cpp ****     const uint8_t tx[8] = {0xA5, 0x5A, 0x00, 0xFF, 0x12, 0x34, 0x56, 0x78};
+ 672              		.loc 1 141 5 view .LVU148
+ 673              		.loc 1 141 19 is_stmt 0 view .LVU149
+ 674 0004 0D4A     		ldr	r2, .L65
+ 675 0006 02AB     		add	r3, sp, #8
+ 676 0008 92E80300 		ldm	r2, {r0, r1}
+ 677 000c 83E80300 		stm	r3, {r0, r1}
+ 142:../../My_Top/System/my_spi.cpp ****     uint8_t rx[8] = {0};
+ 678              		.loc 1 142 5 is_stmt 1 view .LVU150
+ 679              		.loc 1 142 13 is_stmt 0 view .LVU151
+ 680 0010 6946     		mov	r1, sp
+ 681 0012 0022     		movs	r2, #0
+ 682 0014 0092     		str	r2, [sp]
+ 683 0016 0192     		str	r2, [sp, #4]
+ 143:../../My_Top/System/my_spi.cpp **** 
+ 144:../../My_Top/System/my_spi.cpp ****     if (!SPI_WriteRead(tx, rx, sizeof(tx)))
+ 684              		.loc 1 144 5 is_stmt 1 view .LVU152
+ 685              		.loc 1 144 23 is_stmt 0 view .LVU153
+ 686 0018 0822     		movs	r2, #8
+ 687 001a 1846     		mov	r0, r3
+ 688 001c FFF7FEFF 		bl	_Z13SPI_WriteReadPKhPht
+ 689              	.LVL51:
+ 690              		.loc 1 144 5 discriminator 1 view .LVU154
+ARM GAS  /tmp/ccadWVeB.s 			page 17
+
+
+ 691 0020 40B1     		cbz	r0, .L63
+ 145:../../My_Top/System/my_spi.cpp ****     {
+ 146:../../My_Top/System/my_spi.cpp ****         return false; // 收发超时或出错
+ 147:../../My_Top/System/my_spi.cpp ****     }
+ 148:../../My_Top/System/my_spi.cpp ****     return memcmp(tx, rx, sizeof(tx)) == 0; //判断是否一致 0表示一致
+ 692              		.loc 1 148 5 is_stmt 1 view .LVU155
+ 693              		.loc 1 148 18 is_stmt 0 view .LVU156
+ 694 0022 0822     		movs	r2, #8
+ 695 0024 6946     		mov	r1, sp
+ 696 0026 0DEB0200 		add	r0, sp, r2
+ 697 002a FFF7FEFF 		bl	memcmp
+ 698              	.LVL52:
+ 699              		.loc 1 148 42 discriminator 1 view .LVU157
+ 700 002e B0FA80F0 		clz	r0, r0
+ 701 0032 4009     		lsrs	r0, r0, #5
+ 702              	.L63:
+ 149:../../My_Top/System/my_spi.cpp **** }
+ 703              		.loc 1 149 1 view .LVU158
+ 704 0034 05B0     		add	sp, sp, #20
+ 705              	.LCFI20:
+ 706              		.cfi_def_cfa_offset 4
+ 707              		@ sp needed
+ 708 0036 5DF804FB 		ldr	pc, [sp], #4
+ 709              	.L66:
+ 710 003a 00BF     		.align	2
+ 711              	.L65:
+ 712 003c 00000000 		.word	.LANCHOR0
+ 713              		.cfi_endproc
+ 714              	.LFE1122:
+ 716              		.section	.bss._ZL10spi_dma_ok,"aw",%nobits
+ 719              	_ZL10spi_dma_ok:
+ 720 0000 00       		.space	1
+ 721              		.section	.bss._ZL12spi_done_sem,"aw",%nobits
+ 722              		.align	2
+ 725              	_ZL12spi_done_sem:
+ 726 0000 00000000 		.space	4
+ 727              		.section	.rodata
+ 728              		.align	2
+ 729              		.set	.LANCHOR0,. + 0
+ 730              	.LC0:
+ 731 0000 A55A00FF 		.ascii	"\245Z\000\377\0224Vx"
+ 731      12345678 
+ 732              		.text
+ 733              	.Letext0:
+ 734              		.file 2 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 735              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 736              		.file 4 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
+ 737              		.file 5 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 738              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/cmath"
+ 739              		.file 7 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/type_traits"
+ 740              		.file 8 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/debug/debug.h"
+ 741              		.file 9 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/std_abs.h"
+ 742              		.file 10 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/arm-none-eabi/thumb/v7e-m+d
+ 743              		.file 11 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/bits/predefined_ops.h"
+ 744              		.file 12 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/math.h"
+ 745              		.file 13 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/c++/14.2.1/math.h"
+ 746              		.file 14 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ARM GAS  /tmp/ccadWVeB.s 			page 18
+
+
+ 747              		.file 15 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 748              		.file 16 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_spi.h"
+ 749              		.file 17 "../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+ 750              		.file 18 "../../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h"
+ 751              		.file 19 "../../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h"
+ 752              		.file 20 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/string.h"
+ 753              		.file 21 "../../CM7/Core/Inc/spi.h"
+ARM GAS  /tmp/ccadWVeB.s 			page 19
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 my_spi.cpp
-     /tmp/ccJhN19Y.s:20     .text._Z13SPI_WriteReadPKhPht:00000000 $t
-     /tmp/ccJhN19Y.s:26     .text._Z13SPI_WriteReadPKhPht:00000000 _Z13SPI_WriteReadPKhPht
-     /tmp/ccJhN19Y.s:89     .text._Z13SPI_WriteReadPKhPht:00000034 $d
-     /tmp/ccJhN19Y.s:94     .text._Z9SPI_WritePKht:00000000 $t
-     /tmp/ccJhN19Y.s:100    .text._Z9SPI_WritePKht:00000000 _Z9SPI_WritePKht
-     /tmp/ccJhN19Y.s:198    .text._Z9SPI_WritePKht:00000058 $d
-     /tmp/ccJhN19Y.s:203    .text._Z8SPI_ReadPht:00000000 $t
-     /tmp/ccJhN19Y.s:209    .text._Z8SPI_ReadPht:00000000 _Z8SPI_ReadPht
-     /tmp/ccJhN19Y.s:327    .text._Z8SPI_ReadPht:00000064 $d
-     /tmp/ccJhN19Y.s:332    .text._Z16SPI_LoopbackTestv:00000000 $t
-     /tmp/ccJhN19Y.s:338    .text._Z16SPI_LoopbackTestv:00000000 _Z16SPI_LoopbackTestv
-     /tmp/ccJhN19Y.s:391    .text._Z16SPI_LoopbackTestv:0000003c $d
-     /tmp/ccJhN19Y.s:396    .rodata:00000000 $d
+     /tmp/ccadWVeB.s:20     .text._ZL17spi_abort_if_busyv:00000000 $t
+     /tmp/ccadWVeB.s:25     .text._ZL17spi_abort_if_busyv:00000000 _ZL17spi_abort_if_busyv
+     /tmp/ccadWVeB.s:57     .text._ZL17spi_abort_if_busyv:00000018 $d
+     /tmp/ccadWVeB.s:62     .text._ZL12spi_dma_xferPKhPht:00000000 $t
+     /tmp/ccadWVeB.s:67     .text._ZL12spi_dma_xferPKhPht:00000000 _ZL12spi_dma_xferPKhPht
+     /tmp/ccadWVeB.s:182    .text._ZL12spi_dma_xferPKhPht:00000070 $d
+     /tmp/ccadWVeB.s:725    .bss._ZL12spi_done_sem:00000000 _ZL12spi_done_sem
+     /tmp/ccadWVeB.s:719    .bss._ZL10spi_dma_ok:00000000 _ZL10spi_dma_ok
+     /tmp/ccadWVeB.s:189    .text.HAL_SPI_TxRxCpltCallback:00000000 $t
+     /tmp/ccadWVeB.s:195    .text.HAL_SPI_TxRxCpltCallback:00000000 HAL_SPI_TxRxCpltCallback
+     /tmp/ccadWVeB.s:275    .text.HAL_SPI_TxRxCpltCallback:00000044 $d
+     /tmp/ccadWVeB.s:282    .text.HAL_SPI_ErrorCallback:00000000 $t
+     /tmp/ccadWVeB.s:288    .text.HAL_SPI_ErrorCallback:00000000 HAL_SPI_ErrorCallback
+     /tmp/ccadWVeB.s:368    .text.HAL_SPI_ErrorCallback:00000044 $d
+     /tmp/ccadWVeB.s:375    .text._Z13SPI_WriteReadPKhPht:00000000 $t
+     /tmp/ccadWVeB.s:381    .text._Z13SPI_WriteReadPKhPht:00000000 _Z13SPI_WriteReadPKhPht
+     /tmp/ccadWVeB.s:426    .text._Z9SPI_WritePKht:00000000 $t
+     /tmp/ccadWVeB.s:432    .text._Z9SPI_WritePKht:00000000 _Z9SPI_WritePKht
+     /tmp/ccadWVeB.s:535    .text._Z8SPI_ReadPht:00000000 $t
+     /tmp/ccadWVeB.s:541    .text._Z8SPI_ReadPht:00000000 _Z8SPI_ReadPht
+     /tmp/ccadWVeB.s:653    .text._Z16SPI_LoopbackTestv:00000000 $t
+     /tmp/ccadWVeB.s:659    .text._Z16SPI_LoopbackTestv:00000000 _Z16SPI_LoopbackTestv
+     /tmp/ccadWVeB.s:712    .text._Z16SPI_LoopbackTestv:0000003c $d
+     /tmp/ccadWVeB.s:720    .bss._ZL10spi_dma_ok:00000000 $d
+     /tmp/ccadWVeB.s:722    .bss._ZL12spi_done_sem:00000000 $d
+     /tmp/ccadWVeB.s:728    .rodata:00000000 $d
 
 UNDEFINED SYMBOLS
-HAL_SPI_TransmitReceive
+HAL_SPI_Abort
 hspi1
+xQueueSemaphoreTake
+HAL_SPI_TransmitReceive_DMA
+xQueueGenericCreate
+xQueueGiveFromISR
 memset
 memcmp

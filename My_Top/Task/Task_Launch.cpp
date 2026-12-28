@@ -21,7 +21,7 @@ TaskHandle_t VofaTxHandle;
 extern void Task_SystemInit(void *argument);
 extern void Task_Test(void *argument);
 extern void Task_CLI(void *argument);
-extern void Task_Xlink(void *argument);
+extern void Task_Xlink_SPI(void *argument);
 extern void Task_VofaTx(void *argument);
 extern void Task_DroneCAN(void *argument);
 
@@ -39,7 +39,7 @@ extern "C" void MC_TaskStart(void)
     xTaskCreate(Task_VofaTx,"VofaTx",  512, NULL, osPriorityLow4, &VofaTxHandle); //Vofa发送任务
     xTaskCreate(Task_Test, "Test", 256, NULL, osPriorityLow, &TestHandle); //测试任务 
     xTaskCreate(Task_DroneCAN, "DroneCAN", 256, NULL, osPriorityLow, NULL); //DroneCAN任务
-    xTaskCreate(Task_Xlink, "Xlink", 256, NULL, osPriorityLow, NULL); //Xlink任务
+    xTaskCreate(Task_Xlink_SPI, "Xlink_SPI", 256, NULL, osPriorityLow, NULL); //Xlink任务
 }
 
 extern "C" void MC_ScheduleStart(void)

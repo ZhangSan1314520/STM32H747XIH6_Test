@@ -47,3 +47,9 @@ ITCMRAM (xrw)      : ORIGIN = 0x00000000, LENGTH = 64K
 
 
 */
+
+
+// st-info --probe 查询STLINK序列号
+
+
+

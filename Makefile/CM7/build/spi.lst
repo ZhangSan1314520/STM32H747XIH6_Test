@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cc3JegOV.s 			page 1
+ARM GAS  /tmp/ccg6bcLJ.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/cc3JegOV.s 			page 1
   29:../../CM7/Core/Src/spi.c **** DMA_HandleTypeDef hdma_spi1_tx;
   30:../../CM7/Core/Src/spi.c **** 
   31:../../CM7/Core/Src/spi.c **** /* SPI1 init function */
-ARM GAS  /tmp/cc3JegOV.s 			page 2
+ARM GAS  /tmp/ccg6bcLJ.s 			page 2
 
 
   32:../../CM7/Core/Src/spi.c **** void MX_SPI1_Init(void)
@@ -83,762 +83,754 @@ ARM GAS  /tmp/cc3JegOV.s 			page 1
   42:../../CM7/Core/Src/spi.c ****   hspi1.Instance = SPI1;
   37              		.loc 1 42 3 view .LVU1
   38              		.loc 1 42 18 is_stmt 0 view .LVU2
-  39 0002 1448     		ldr	r0, .L5
-  40 0004 144B     		ldr	r3, .L5+4
+  39 0002 1048     		ldr	r0, .L5
+  40 0004 104B     		ldr	r3, .L5+4
   41 0006 0360     		str	r3, [r0]
-  43:../../CM7/Core/Src/spi.c ****   hspi1.Init.Mode = SPI_MODE_MASTER;
+  43:../../CM7/Core/Src/spi.c ****   hspi1.Init.Mode = SPI_MODE_SLAVE;
   42              		.loc 1 43 3 is_stmt 1 view .LVU3
   43              		.loc 1 43 19 is_stmt 0 view .LVU4
-  44 0008 4FF48003 		mov	r3, #4194304
-  45 000c 4360     		str	r3, [r0, #4]
+  44 0008 0023     		movs	r3, #0
+  45 000a 4360     		str	r3, [r0, #4]
   44:../../CM7/Core/Src/spi.c ****   hspi1.Init.Direction = SPI_DIRECTION_2LINES;
   46              		.loc 1 44 3 is_stmt 1 view .LVU5
   47              		.loc 1 44 24 is_stmt 0 view .LVU6
-  48 000e 0023     		movs	r3, #0
-  49 0010 8360     		str	r3, [r0, #8]
+  48 000c 8360     		str	r3, [r0, #8]
   45:../../CM7/Core/Src/spi.c ****   hspi1.Init.DataSize = SPI_DATASIZE_8BIT;
-  50              		.loc 1 45 3 is_stmt 1 view .LVU7
-  51              		.loc 1 45 23 is_stmt 0 view .LVU8
-  52 0012 0722     		movs	r2, #7
-  53 0014 C260     		str	r2, [r0, #12]
+  49              		.loc 1 45 3 is_stmt 1 view .LVU7
+  50              		.loc 1 45 23 is_stmt 0 view .LVU8
+  51 000e 0722     		movs	r2, #7
+  52 0010 C260     		str	r2, [r0, #12]
   46:../../CM7/Core/Src/spi.c ****   hspi1.Init.CLKPolarity = SPI_POLARITY_LOW;
-  54              		.loc 1 46 3 is_stmt 1 view .LVU9
-  55              		.loc 1 46 26 is_stmt 0 view .LVU10
-  56 0016 0361     		str	r3, [r0, #16]
+  53              		.loc 1 46 3 is_stmt 1 view .LVU9
+  54              		.loc 1 46 26 is_stmt 0 view .LVU10
+  55 0012 0361     		str	r3, [r0, #16]
   47:../../CM7/Core/Src/spi.c ****   hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;
-  57              		.loc 1 47 3 is_stmt 1 view .LVU11
-  58              		.loc 1 47 23 is_stmt 0 view .LVU12
-  59 0018 4361     		str	r3, [r0, #20]
-  48:../../CM7/Core/Src/spi.c ****   hspi1.Init.NSS = SPI_NSS_HARD_OUTPUT;
-  60              		.loc 1 48 3 is_stmt 1 view .LVU13
-  61              		.loc 1 48 18 is_stmt 0 view .LVU14
-  62 001a 4FF00052 		mov	r2, #536870912
-  63 001e 8261     		str	r2, [r0, #24]
-  49:../../CM7/Core/Src/spi.c ****   hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_16;
-  64              		.loc 1 49 3 is_stmt 1 view .LVU15
-  65              		.loc 1 49 32 is_stmt 0 view .LVU16
-  66 0020 4FF04052 		mov	r2, #805306368
-ARM GAS  /tmp/cc3JegOV.s 			page 3
+  56              		.loc 1 47 3 is_stmt 1 view .LVU11
+  57              		.loc 1 47 23 is_stmt 0 view .LVU12
+  58 0014 4361     		str	r3, [r0, #20]
+  48:../../CM7/Core/Src/spi.c ****   hspi1.Init.NSS = SPI_NSS_HARD_INPUT;
+  59              		.loc 1 48 3 is_stmt 1 view .LVU13
+  60              		.loc 1 48 18 is_stmt 0 view .LVU14
+  61 0016 8361     		str	r3, [r0, #24]
+  49:../../CM7/Core/Src/spi.c ****   hspi1.Init.FirstBit = SPI_FIRSTBIT_MSB;
+  62              		.loc 1 49 3 is_stmt 1 view .LVU15
+  63              		.loc 1 49 23 is_stmt 0 view .LVU16
+  64 0018 0362     		str	r3, [r0, #32]
+  50:../../CM7/Core/Src/spi.c ****   hspi1.Init.TIMode = SPI_TIMODE_DISABLE;
+  65              		.loc 1 50 3 is_stmt 1 view .LVU17
+ARM GAS  /tmp/ccg6bcLJ.s 			page 3
 
 
-  67 0024 C261     		str	r2, [r0, #28]
-  50:../../CM7/Core/Src/spi.c ****   hspi1.Init.FirstBit = SPI_FIRSTBIT_MSB;
-  68              		.loc 1 50 3 is_stmt 1 view .LVU17
-  69              		.loc 1 50 23 is_stmt 0 view .LVU18
-  70 0026 0362     		str	r3, [r0, #32]
-  51:../../CM7/Core/Src/spi.c ****   hspi1.Init.TIMode = SPI_TIMODE_DISABLE;
-  71              		.loc 1 51 3 is_stmt 1 view .LVU19
-  72              		.loc 1 51 21 is_stmt 0 view .LVU20
-  73 0028 4362     		str	r3, [r0, #36]
-  52:../../CM7/Core/Src/spi.c ****   hspi1.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
-  74              		.loc 1 52 3 is_stmt 1 view .LVU21
-  75              		.loc 1 52 29 is_stmt 0 view .LVU22
-  76 002a 8362     		str	r3, [r0, #40]
-  53:../../CM7/Core/Src/spi.c ****   hspi1.Init.CRCPolynomial = 0x0;
-  77              		.loc 1 53 3 is_stmt 1 view .LVU23
-  78              		.loc 1 53 28 is_stmt 0 view .LVU24
-  79 002c C362     		str	r3, [r0, #44]
-  54:../../CM7/Core/Src/spi.c ****   hspi1.Init.NSSPMode = SPI_NSS_PULSE_ENABLE;
-  80              		.loc 1 54 3 is_stmt 1 view .LVU25
-  81              		.loc 1 54 23 is_stmt 0 view .LVU26
-  82 002e 4FF08042 		mov	r2, #1073741824
-  83 0032 4263     		str	r2, [r0, #52]
-  55:../../CM7/Core/Src/spi.c ****   hspi1.Init.NSSPolarity = SPI_NSS_POLARITY_LOW;
-  84              		.loc 1 55 3 is_stmt 1 view .LVU27
-  85              		.loc 1 55 26 is_stmt 0 view .LVU28
-  86 0034 8363     		str	r3, [r0, #56]
-  56:../../CM7/Core/Src/spi.c ****   hspi1.Init.FifoThreshold = SPI_FIFO_THRESHOLD_01DATA;
-  87              		.loc 1 56 3 is_stmt 1 view .LVU29
-  88              		.loc 1 56 28 is_stmt 0 view .LVU30
-  89 0036 C363     		str	r3, [r0, #60]
-  57:../../CM7/Core/Src/spi.c ****   hspi1.Init.TxCRCInitializationPattern = SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN;
-  90              		.loc 1 57 3 is_stmt 1 view .LVU31
-  91              		.loc 1 57 41 is_stmt 0 view .LVU32
-  92 0038 0364     		str	r3, [r0, #64]
-  58:../../CM7/Core/Src/spi.c ****   hspi1.Init.RxCRCInitializationPattern = SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN;
-  93              		.loc 1 58 3 is_stmt 1 view .LVU33
-  94              		.loc 1 58 41 is_stmt 0 view .LVU34
-  95 003a 4364     		str	r3, [r0, #68]
-  59:../../CM7/Core/Src/spi.c ****   hspi1.Init.MasterSSIdleness = SPI_MASTER_SS_IDLENESS_00CYCLE;
-  96              		.loc 1 59 3 is_stmt 1 view .LVU35
-  97              		.loc 1 59 31 is_stmt 0 view .LVU36
-  98 003c 8364     		str	r3, [r0, #72]
-  60:../../CM7/Core/Src/spi.c ****   hspi1.Init.MasterInterDataIdleness = SPI_MASTER_INTERDATA_IDLENESS_00CYCLE;
-  99              		.loc 1 60 3 is_stmt 1 view .LVU37
- 100              		.loc 1 60 38 is_stmt 0 view .LVU38
- 101 003e C364     		str	r3, [r0, #76]
-  61:../../CM7/Core/Src/spi.c ****   hspi1.Init.MasterReceiverAutoSusp = SPI_MASTER_RX_AUTOSUSP_DISABLE;
- 102              		.loc 1 61 3 is_stmt 1 view .LVU39
- 103              		.loc 1 61 37 is_stmt 0 view .LVU40
- 104 0040 0365     		str	r3, [r0, #80]
-  62:../../CM7/Core/Src/spi.c ****   hspi1.Init.MasterKeepIOState = SPI_MASTER_KEEP_IO_STATE_DISABLE;
- 105              		.loc 1 62 3 is_stmt 1 view .LVU41
- 106              		.loc 1 62 32 is_stmt 0 view .LVU42
- 107 0042 4365     		str	r3, [r0, #84]
-  63:../../CM7/Core/Src/spi.c ****   hspi1.Init.IOSwap = SPI_IO_SWAP_DISABLE;
- 108              		.loc 1 63 3 is_stmt 1 view .LVU43
- 109              		.loc 1 63 21 is_stmt 0 view .LVU44
-ARM GAS  /tmp/cc3JegOV.s 			page 4
+  66              		.loc 1 50 21 is_stmt 0 view .LVU18
+  67 001a 4362     		str	r3, [r0, #36]
+  51:../../CM7/Core/Src/spi.c ****   hspi1.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
+  68              		.loc 1 51 3 is_stmt 1 view .LVU19
+  69              		.loc 1 51 29 is_stmt 0 view .LVU20
+  70 001c 8362     		str	r3, [r0, #40]
+  52:../../CM7/Core/Src/spi.c ****   hspi1.Init.CRCPolynomial = 0x0;
+  71              		.loc 1 52 3 is_stmt 1 view .LVU21
+  72              		.loc 1 52 28 is_stmt 0 view .LVU22
+  73 001e C362     		str	r3, [r0, #44]
+  53:../../CM7/Core/Src/spi.c ****   hspi1.Init.NSSPMode = SPI_NSS_PULSE_DISABLE;
+  74              		.loc 1 53 3 is_stmt 1 view .LVU23
+  75              		.loc 1 53 23 is_stmt 0 view .LVU24
+  76 0020 4363     		str	r3, [r0, #52]
+  54:../../CM7/Core/Src/spi.c ****   hspi1.Init.NSSPolarity = SPI_NSS_POLARITY_LOW;
+  77              		.loc 1 54 3 is_stmt 1 view .LVU25
+  78              		.loc 1 54 26 is_stmt 0 view .LVU26
+  79 0022 8363     		str	r3, [r0, #56]
+  55:../../CM7/Core/Src/spi.c ****   hspi1.Init.FifoThreshold = SPI_FIFO_THRESHOLD_01DATA;
+  80              		.loc 1 55 3 is_stmt 1 view .LVU27
+  81              		.loc 1 55 28 is_stmt 0 view .LVU28
+  82 0024 C363     		str	r3, [r0, #60]
+  56:../../CM7/Core/Src/spi.c ****   hspi1.Init.TxCRCInitializationPattern = SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN;
+  83              		.loc 1 56 3 is_stmt 1 view .LVU29
+  84              		.loc 1 56 41 is_stmt 0 view .LVU30
+  85 0026 0364     		str	r3, [r0, #64]
+  57:../../CM7/Core/Src/spi.c ****   hspi1.Init.RxCRCInitializationPattern = SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN;
+  86              		.loc 1 57 3 is_stmt 1 view .LVU31
+  87              		.loc 1 57 41 is_stmt 0 view .LVU32
+  88 0028 4364     		str	r3, [r0, #68]
+  58:../../CM7/Core/Src/spi.c ****   hspi1.Init.MasterSSIdleness = SPI_MASTER_SS_IDLENESS_00CYCLE;
+  89              		.loc 1 58 3 is_stmt 1 view .LVU33
+  90              		.loc 1 58 31 is_stmt 0 view .LVU34
+  91 002a 8364     		str	r3, [r0, #72]
+  59:../../CM7/Core/Src/spi.c ****   hspi1.Init.MasterInterDataIdleness = SPI_MASTER_INTERDATA_IDLENESS_00CYCLE;
+  92              		.loc 1 59 3 is_stmt 1 view .LVU35
+  93              		.loc 1 59 38 is_stmt 0 view .LVU36
+  94 002c C364     		str	r3, [r0, #76]
+  60:../../CM7/Core/Src/spi.c ****   hspi1.Init.MasterReceiverAutoSusp = SPI_MASTER_RX_AUTOSUSP_DISABLE;
+  95              		.loc 1 60 3 is_stmt 1 view .LVU37
+  96              		.loc 1 60 37 is_stmt 0 view .LVU38
+  97 002e 0365     		str	r3, [r0, #80]
+  61:../../CM7/Core/Src/spi.c ****   hspi1.Init.MasterKeepIOState = SPI_MASTER_KEEP_IO_STATE_DISABLE;
+  98              		.loc 1 61 3 is_stmt 1 view .LVU39
+  99              		.loc 1 61 32 is_stmt 0 view .LVU40
+ 100 0030 4365     		str	r3, [r0, #84]
+  62:../../CM7/Core/Src/spi.c ****   hspi1.Init.IOSwap = SPI_IO_SWAP_DISABLE;
+ 101              		.loc 1 62 3 is_stmt 1 view .LVU41
+ 102              		.loc 1 62 21 is_stmt 0 view .LVU42
+ 103 0032 8365     		str	r3, [r0, #88]
+  63:../../CM7/Core/Src/spi.c ****   if (HAL_SPI_Init(&hspi1) != HAL_OK)
+ 104              		.loc 1 63 3 is_stmt 1 view .LVU43
+ 105              		.loc 1 63 7 is_stmt 0 view .LVU44
+ 106 0034 FFF7FEFF 		bl	HAL_SPI_Init
+ 107              	.LVL0:
+ 108              		.loc 1 63 6 discriminator 1 view .LVU45
+ 109 0038 00B9     		cbnz	r0, .L4
+ARM GAS  /tmp/ccg6bcLJ.s 			page 4
 
 
- 110 0044 8365     		str	r3, [r0, #88]
-  64:../../CM7/Core/Src/spi.c ****   if (HAL_SPI_Init(&hspi1) != HAL_OK)
- 111              		.loc 1 64 3 is_stmt 1 view .LVU45
- 112              		.loc 1 64 7 is_stmt 0 view .LVU46
- 113 0046 FFF7FEFF 		bl	HAL_SPI_Init
- 114              	.LVL0:
- 115              		.loc 1 64 6 discriminator 1 view .LVU47
- 116 004a 00B9     		cbnz	r0, .L4
- 117              	.L1:
-  65:../../CM7/Core/Src/spi.c ****   {
-  66:../../CM7/Core/Src/spi.c ****     Error_Handler();
-  67:../../CM7/Core/Src/spi.c ****   }
-  68:../../CM7/Core/Src/spi.c ****   /* USER CODE BEGIN SPI1_Init 2 */
-  69:../../CM7/Core/Src/spi.c **** 
-  70:../../CM7/Core/Src/spi.c ****   /* USER CODE END SPI1_Init 2 */
-  71:../../CM7/Core/Src/spi.c **** 
-  72:../../CM7/Core/Src/spi.c **** }
- 118              		.loc 1 72 1 view .LVU48
- 119 004c 08BD     		pop	{r3, pc}
- 120              	.L4:
+ 110              	.L1:
+  64:../../CM7/Core/Src/spi.c ****   {
+  65:../../CM7/Core/Src/spi.c ****     Error_Handler();
   66:../../CM7/Core/Src/spi.c ****   }
- 121              		.loc 1 66 5 is_stmt 1 view .LVU49
- 122 004e FFF7FEFF 		bl	Error_Handler
- 123              	.LVL1:
- 124              		.loc 1 72 1 is_stmt 0 view .LVU50
- 125 0052 FBE7     		b	.L1
- 126              	.L6:
- 127              		.align	2
- 128              	.L5:
- 129 0054 00000000 		.word	hspi1
- 130 0058 00300140 		.word	1073819648
- 131              		.cfi_endproc
- 132              	.LFE146:
- 134              		.section	.text.HAL_SPI_MspInit,"ax",%progbits
- 135              		.align	1
- 136              		.global	HAL_SPI_MspInit
- 137              		.syntax unified
- 138              		.thumb
- 139              		.thumb_func
- 141              	HAL_SPI_MspInit:
- 142              	.LVL2:
- 143              	.LFB147:
-  73:../../CM7/Core/Src/spi.c **** 
-  74:../../CM7/Core/Src/spi.c **** void HAL_SPI_MspInit(SPI_HandleTypeDef* spiHandle)
-  75:../../CM7/Core/Src/spi.c **** {
- 144              		.loc 1 75 1 is_stmt 1 view -0
- 145              		.cfi_startproc
- 146              		@ args = 0, pretend = 0, frame = 232
- 147              		@ frame_needed = 0, uses_anonymous_args = 0
- 148              		.loc 1 75 1 is_stmt 0 view .LVU52
- 149 0000 30B5     		push	{r4, r5, lr}
- 150              	.LCFI1:
- 151              		.cfi_def_cfa_offset 12
- 152              		.cfi_offset 4, -12
- 153              		.cfi_offset 5, -8
- 154              		.cfi_offset 14, -4
- 155 0002 BBB0     		sub	sp, sp, #236
-ARM GAS  /tmp/cc3JegOV.s 			page 5
+  67:../../CM7/Core/Src/spi.c ****   /* USER CODE BEGIN SPI1_Init 2 */
+  68:../../CM7/Core/Src/spi.c **** 
+  69:../../CM7/Core/Src/spi.c ****   /* USER CODE END SPI1_Init 2 */
+  70:../../CM7/Core/Src/spi.c **** 
+  71:../../CM7/Core/Src/spi.c **** }
+ 111              		.loc 1 71 1 view .LVU46
+ 112 003a 08BD     		pop	{r3, pc}
+ 113              	.L4:
+  65:../../CM7/Core/Src/spi.c ****   }
+ 114              		.loc 1 65 5 is_stmt 1 view .LVU47
+ 115 003c FFF7FEFF 		bl	Error_Handler
+ 116              	.LVL1:
+ 117              		.loc 1 71 1 is_stmt 0 view .LVU48
+ 118 0040 FBE7     		b	.L1
+ 119              	.L6:
+ 120 0042 00BF     		.align	2
+ 121              	.L5:
+ 122 0044 00000000 		.word	hspi1
+ 123 0048 00300140 		.word	1073819648
+ 124              		.cfi_endproc
+ 125              	.LFE146:
+ 127              		.section	.text.HAL_SPI_MspInit,"ax",%progbits
+ 128              		.align	1
+ 129              		.global	HAL_SPI_MspInit
+ 130              		.syntax unified
+ 131              		.thumb
+ 132              		.thumb_func
+ 134              	HAL_SPI_MspInit:
+ 135              	.LVL2:
+ 136              	.LFB147:
+  72:../../CM7/Core/Src/spi.c **** 
+  73:../../CM7/Core/Src/spi.c **** void HAL_SPI_MspInit(SPI_HandleTypeDef* spiHandle)
+  74:../../CM7/Core/Src/spi.c **** {
+ 137              		.loc 1 74 1 is_stmt 1 view -0
+ 138              		.cfi_startproc
+ 139              		@ args = 0, pretend = 0, frame = 232
+ 140              		@ frame_needed = 0, uses_anonymous_args = 0
+ 141              		.loc 1 74 1 is_stmt 0 view .LVU50
+ 142 0000 30B5     		push	{r4, r5, lr}
+ 143              	.LCFI1:
+ 144              		.cfi_def_cfa_offset 12
+ 145              		.cfi_offset 4, -12
+ 146              		.cfi_offset 5, -8
+ 147              		.cfi_offset 14, -4
+ 148 0002 BBB0     		sub	sp, sp, #236
+ 149              	.LCFI2:
+ 150              		.cfi_def_cfa_offset 248
+ 151 0004 0446     		mov	r4, r0
+  75:../../CM7/Core/Src/spi.c **** 
+  76:../../CM7/Core/Src/spi.c ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
+ 152              		.loc 1 76 3 is_stmt 1 view .LVU51
+ 153              		.loc 1 76 20 is_stmt 0 view .LVU52
+ 154 0006 0021     		movs	r1, #0
+ARM GAS  /tmp/ccg6bcLJ.s 			page 5
 
 
- 156              	.LCFI2:
- 157              		.cfi_def_cfa_offset 248
- 158 0004 0446     		mov	r4, r0
-  76:../../CM7/Core/Src/spi.c **** 
-  77:../../CM7/Core/Src/spi.c ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
- 159              		.loc 1 77 3 is_stmt 1 view .LVU53
- 160              		.loc 1 77 20 is_stmt 0 view .LVU54
- 161 0006 0021     		movs	r1, #0
- 162 0008 3591     		str	r1, [sp, #212]
- 163 000a 3691     		str	r1, [sp, #216]
- 164 000c 3791     		str	r1, [sp, #220]
- 165 000e 3891     		str	r1, [sp, #224]
- 166 0010 3991     		str	r1, [sp, #228]
-  78:../../CM7/Core/Src/spi.c ****   RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = {0};
- 167              		.loc 1 78 3 is_stmt 1 view .LVU55
- 168              		.loc 1 78 28 is_stmt 0 view .LVU56
- 169 0012 C822     		movs	r2, #200
- 170 0014 02A8     		add	r0, sp, #8
- 171              	.LVL3:
- 172              		.loc 1 78 28 view .LVU57
- 173 0016 FFF7FEFF 		bl	memset
- 174              	.LVL4:
-  79:../../CM7/Core/Src/spi.c ****   if(spiHandle->Instance==SPI1)
- 175              		.loc 1 79 3 is_stmt 1 view .LVU58
- 176              		.loc 1 79 15 is_stmt 0 view .LVU59
- 177 001a 2268     		ldr	r2, [r4]
- 178              		.loc 1 79 5 view .LVU60
- 179 001c 394B     		ldr	r3, .L17
- 180 001e 9A42     		cmp	r2, r3
- 181 0020 01D0     		beq	.L13
- 182              	.L7:
-  80:../../CM7/Core/Src/spi.c ****   {
-  81:../../CM7/Core/Src/spi.c ****   /* USER CODE BEGIN SPI1_MspInit 0 */
-  82:../../CM7/Core/Src/spi.c **** 
-  83:../../CM7/Core/Src/spi.c ****   /* USER CODE END SPI1_MspInit 0 */
-  84:../../CM7/Core/Src/spi.c **** 
-  85:../../CM7/Core/Src/spi.c ****   /** Initializes the peripherals clock
-  86:../../CM7/Core/Src/spi.c ****   */
-  87:../../CM7/Core/Src/spi.c ****     PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_SPI1;
-  88:../../CM7/Core/Src/spi.c ****     PeriphClkInitStruct.Spi123ClockSelection = RCC_SPI123CLKSOURCE_PLL;
-  89:../../CM7/Core/Src/spi.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
-  90:../../CM7/Core/Src/spi.c ****     {
-  91:../../CM7/Core/Src/spi.c ****       Error_Handler();
-  92:../../CM7/Core/Src/spi.c ****     }
-  93:../../CM7/Core/Src/spi.c **** 
-  94:../../CM7/Core/Src/spi.c ****     /* SPI1 clock enable */
-  95:../../CM7/Core/Src/spi.c ****     __HAL_RCC_SPI1_CLK_ENABLE();
-  96:../../CM7/Core/Src/spi.c **** 
-  97:../../CM7/Core/Src/spi.c ****     __HAL_RCC_GPIOA_CLK_ENABLE();
-  98:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
-  99:../../CM7/Core/Src/spi.c ****     PA6     ------> SPI1_MISO
- 100:../../CM7/Core/Src/spi.c ****     PA7     ------> SPI1_MOSI
- 101:../../CM7/Core/Src/spi.c ****     PA5     ------> SPI1_SCK
- 102:../../CM7/Core/Src/spi.c ****     PA4     ------> SPI1_NSS
- 103:../../CM7/Core/Src/spi.c ****     */
- 104:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Pin = GPIO_PIN_6|GPIO_PIN_7|GPIO_PIN_5|GPIO_PIN_4;
- 105:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
-ARM GAS  /tmp/cc3JegOV.s 			page 6
-
-
- 106:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
- 107:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
- 108:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Alternate = GPIO_AF5_SPI1;
- 109:../../CM7/Core/Src/spi.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
- 110:../../CM7/Core/Src/spi.c **** 
- 111:../../CM7/Core/Src/spi.c ****     /* SPI1 DMA Init */
- 112:../../CM7/Core/Src/spi.c ****     /* SPI1_RX Init */
- 113:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Instance = DMA1_Stream4;
- 114:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Request = DMA_REQUEST_SPI1_RX;
- 115:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
- 116:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.PeriphInc = DMA_PINC_DISABLE;
- 117:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.MemInc = DMA_MINC_ENABLE;
- 118:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
- 119:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
- 120:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Mode = DMA_NORMAL;
- 121:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Priority = DMA_PRIORITY_LOW;
- 122:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
- 123:../../CM7/Core/Src/spi.c ****     if (HAL_DMA_Init(&hdma_spi1_rx) != HAL_OK)
- 124:../../CM7/Core/Src/spi.c ****     {
- 125:../../CM7/Core/Src/spi.c ****       Error_Handler();
- 126:../../CM7/Core/Src/spi.c ****     }
- 127:../../CM7/Core/Src/spi.c **** 
- 128:../../CM7/Core/Src/spi.c ****     __HAL_LINKDMA(spiHandle,hdmarx,hdma_spi1_rx);
- 129:../../CM7/Core/Src/spi.c **** 
- 130:../../CM7/Core/Src/spi.c ****     /* SPI1_TX Init */
- 131:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Instance = DMA1_Stream5;
- 132:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Request = DMA_REQUEST_SPI1_TX;
- 133:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
- 134:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.PeriphInc = DMA_PINC_DISABLE;
- 135:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.MemInc = DMA_MINC_ENABLE;
- 136:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
- 137:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
- 138:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Mode = DMA_NORMAL;
- 139:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Priority = DMA_PRIORITY_LOW;
- 140:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
- 141:../../CM7/Core/Src/spi.c ****     if (HAL_DMA_Init(&hdma_spi1_tx) != HAL_OK)
- 142:../../CM7/Core/Src/spi.c ****     {
- 143:../../CM7/Core/Src/spi.c ****       Error_Handler();
- 144:../../CM7/Core/Src/spi.c ****     }
- 145:../../CM7/Core/Src/spi.c **** 
- 146:../../CM7/Core/Src/spi.c ****     __HAL_LINKDMA(spiHandle,hdmatx,hdma_spi1_tx);
- 147:../../CM7/Core/Src/spi.c **** 
- 148:../../CM7/Core/Src/spi.c ****     /* SPI1 interrupt Init */
- 149:../../CM7/Core/Src/spi.c ****     HAL_NVIC_SetPriority(SPI1_IRQn, 5, 0);
- 150:../../CM7/Core/Src/spi.c ****     HAL_NVIC_EnableIRQ(SPI1_IRQn);
- 151:../../CM7/Core/Src/spi.c ****   /* USER CODE BEGIN SPI1_MspInit 1 */
- 152:../../CM7/Core/Src/spi.c **** 
- 153:../../CM7/Core/Src/spi.c ****   /* USER CODE END SPI1_MspInit 1 */
- 154:../../CM7/Core/Src/spi.c ****   }
- 155:../../CM7/Core/Src/spi.c **** }
- 183              		.loc 1 155 1 view .LVU61
- 184 0022 3BB0     		add	sp, sp, #236
- 185              	.LCFI3:
- 186              		.cfi_remember_state
- 187              		.cfi_def_cfa_offset 12
- 188              		@ sp needed
- 189 0024 30BD     		pop	{r4, r5, pc}
-ARM GAS  /tmp/cc3JegOV.s 			page 7
-
-
- 190              	.LVL5:
- 191              	.L13:
- 192              	.LCFI4:
- 193              		.cfi_restore_state
+ 155 0008 3591     		str	r1, [sp, #212]
+ 156 000a 3691     		str	r1, [sp, #216]
+ 157 000c 3791     		str	r1, [sp, #220]
+ 158 000e 3891     		str	r1, [sp, #224]
+ 159 0010 3991     		str	r1, [sp, #228]
+  77:../../CM7/Core/Src/spi.c ****   RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = {0};
+ 160              		.loc 1 77 3 is_stmt 1 view .LVU53
+ 161              		.loc 1 77 28 is_stmt 0 view .LVU54
+ 162 0012 C822     		movs	r2, #200
+ 163 0014 02A8     		add	r0, sp, #8
+ 164              	.LVL3:
+ 165              		.loc 1 77 28 view .LVU55
+ 166 0016 FFF7FEFF 		bl	memset
+ 167              	.LVL4:
+  78:../../CM7/Core/Src/spi.c ****   if(spiHandle->Instance==SPI1)
+ 168              		.loc 1 78 3 is_stmt 1 view .LVU56
+ 169              		.loc 1 78 15 is_stmt 0 view .LVU57
+ 170 001a 2268     		ldr	r2, [r4]
+ 171              		.loc 1 78 5 view .LVU58
+ 172 001c 394B     		ldr	r3, .L17
+ 173 001e 9A42     		cmp	r2, r3
+ 174 0020 01D0     		beq	.L13
+ 175              	.L7:
+  79:../../CM7/Core/Src/spi.c ****   {
+  80:../../CM7/Core/Src/spi.c ****   /* USER CODE BEGIN SPI1_MspInit 0 */
+  81:../../CM7/Core/Src/spi.c **** 
+  82:../../CM7/Core/Src/spi.c ****   /* USER CODE END SPI1_MspInit 0 */
+  83:../../CM7/Core/Src/spi.c **** 
+  84:../../CM7/Core/Src/spi.c ****   /** Initializes the peripherals clock
+  85:../../CM7/Core/Src/spi.c ****   */
+  86:../../CM7/Core/Src/spi.c ****     PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_SPI1;
   87:../../CM7/Core/Src/spi.c ****     PeriphClkInitStruct.Spi123ClockSelection = RCC_SPI123CLKSOURCE_PLL;
- 194              		.loc 1 87 5 is_stmt 1 view .LVU62
-  87:../../CM7/Core/Src/spi.c ****     PeriphClkInitStruct.Spi123ClockSelection = RCC_SPI123CLKSOURCE_PLL;
- 195              		.loc 1 87 46 is_stmt 0 view .LVU63
- 196 0026 4FF48052 		mov	r2, #4096
- 197 002a 0023     		movs	r3, #0
- 198 002c CDE90223 		strd	r2, [sp, #8]
   88:../../CM7/Core/Src/spi.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
- 199              		.loc 1 88 5 is_stmt 1 view .LVU64
   89:../../CM7/Core/Src/spi.c ****     {
- 200              		.loc 1 89 5 view .LVU65
-  89:../../CM7/Core/Src/spi.c ****     {
- 201              		.loc 1 89 9 is_stmt 0 view .LVU66
- 202 0030 02A8     		add	r0, sp, #8
- 203 0032 FFF7FEFF 		bl	HAL_RCCEx_PeriphCLKConfig
- 204              	.LVL6:
-  89:../../CM7/Core/Src/spi.c ****     {
- 205              		.loc 1 89 8 discriminator 1 view .LVU67
- 206 0036 0028     		cmp	r0, #0
- 207 0038 5AD1     		bne	.L14
- 208              	.L9:
-  95:../../CM7/Core/Src/spi.c **** 
- 209              		.loc 1 95 5 is_stmt 1 view .LVU68
- 210              	.LBB2:
-  95:../../CM7/Core/Src/spi.c **** 
- 211              		.loc 1 95 5 view .LVU69
-  95:../../CM7/Core/Src/spi.c **** 
- 212              		.loc 1 95 5 view .LVU70
- 213 003a 334B     		ldr	r3, .L17+4
- 214 003c D3F8F020 		ldr	r2, [r3, #240]
- 215 0040 42F48052 		orr	r2, r2, #4096
- 216 0044 C3F8F020 		str	r2, [r3, #240]
-  95:../../CM7/Core/Src/spi.c **** 
- 217              		.loc 1 95 5 view .LVU71
- 218 0048 D3F8F020 		ldr	r2, [r3, #240]
- 219 004c 02F48052 		and	r2, r2, #4096
- 220 0050 0092     		str	r2, [sp]
-  95:../../CM7/Core/Src/spi.c **** 
- 221              		.loc 1 95 5 view .LVU72
- 222 0052 009A     		ldr	r2, [sp]
- 223              	.LBE2:
-  95:../../CM7/Core/Src/spi.c **** 
- 224              		.loc 1 95 5 view .LVU73
-  97:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
- 225              		.loc 1 97 5 view .LVU74
- 226              	.LBB3:
-  97:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
- 227              		.loc 1 97 5 view .LVU75
-  97:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
- 228              		.loc 1 97 5 view .LVU76
- 229 0054 D3F8E020 		ldr	r2, [r3, #224]
- 230 0058 42F00102 		orr	r2, r2, #1
- 231 005c C3F8E020 		str	r2, [r3, #224]
-ARM GAS  /tmp/cc3JegOV.s 			page 8
-
-
-  97:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
- 232              		.loc 1 97 5 view .LVU77
- 233 0060 D3F8E030 		ldr	r3, [r3, #224]
- 234 0064 03F00103 		and	r3, r3, #1
- 235 0068 0193     		str	r3, [sp, #4]
-  97:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
- 236              		.loc 1 97 5 view .LVU78
- 237 006a 019B     		ldr	r3, [sp, #4]
- 238              	.LBE3:
-  97:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
- 239              		.loc 1 97 5 view .LVU79
- 104:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
- 240              		.loc 1 104 5 view .LVU80
- 104:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
- 241              		.loc 1 104 25 is_stmt 0 view .LVU81
- 242 006c F023     		movs	r3, #240
- 243 006e 3593     		str	r3, [sp, #212]
- 105:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
- 244              		.loc 1 105 5 is_stmt 1 view .LVU82
- 105:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
- 245              		.loc 1 105 26 is_stmt 0 view .LVU83
- 246 0070 0223     		movs	r3, #2
- 247 0072 3693     		str	r3, [sp, #216]
- 106:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
- 248              		.loc 1 106 5 is_stmt 1 view .LVU84
- 106:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
- 249              		.loc 1 106 26 is_stmt 0 view .LVU85
- 250 0074 0025     		movs	r5, #0
- 251 0076 3795     		str	r5, [sp, #220]
- 107:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Alternate = GPIO_AF5_SPI1;
- 252              		.loc 1 107 5 is_stmt 1 view .LVU86
- 107:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Alternate = GPIO_AF5_SPI1;
- 253              		.loc 1 107 27 is_stmt 0 view .LVU87
- 254 0078 3895     		str	r5, [sp, #224]
- 108:../../CM7/Core/Src/spi.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
- 255              		.loc 1 108 5 is_stmt 1 view .LVU88
- 108:../../CM7/Core/Src/spi.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
- 256              		.loc 1 108 31 is_stmt 0 view .LVU89
- 257 007a 0523     		movs	r3, #5
- 258 007c 3993     		str	r3, [sp, #228]
- 109:../../CM7/Core/Src/spi.c **** 
- 259              		.loc 1 109 5 is_stmt 1 view .LVU90
- 260 007e 35A9     		add	r1, sp, #212
- 261 0080 2248     		ldr	r0, .L17+8
- 262 0082 FFF7FEFF 		bl	HAL_GPIO_Init
- 263              	.LVL7:
- 113:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Request = DMA_REQUEST_SPI1_RX;
- 264              		.loc 1 113 5 view .LVU91
- 113:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Request = DMA_REQUEST_SPI1_RX;
- 265              		.loc 1 113 27 is_stmt 0 view .LVU92
- 266 0086 2248     		ldr	r0, .L17+12
- 267 0088 224B     		ldr	r3, .L17+16
- 268 008a 0360     		str	r3, [r0]
- 114:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
- 269              		.loc 1 114 5 is_stmt 1 view .LVU93
- 114:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
- 270              		.loc 1 114 31 is_stmt 0 view .LVU94
-ARM GAS  /tmp/cc3JegOV.s 			page 9
-
-
- 271 008c 2523     		movs	r3, #37
- 272 008e 4360     		str	r3, [r0, #4]
- 115:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.PeriphInc = DMA_PINC_DISABLE;
- 273              		.loc 1 115 5 is_stmt 1 view .LVU95
- 115:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.PeriphInc = DMA_PINC_DISABLE;
- 274              		.loc 1 115 33 is_stmt 0 view .LVU96
- 275 0090 8560     		str	r5, [r0, #8]
- 116:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.MemInc = DMA_MINC_ENABLE;
- 276              		.loc 1 116 5 is_stmt 1 view .LVU97
- 116:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.MemInc = DMA_MINC_ENABLE;
- 277              		.loc 1 116 33 is_stmt 0 view .LVU98
- 278 0092 C560     		str	r5, [r0, #12]
- 117:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
- 279              		.loc 1 117 5 is_stmt 1 view .LVU99
- 117:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
- 280              		.loc 1 117 30 is_stmt 0 view .LVU100
- 281 0094 4FF48063 		mov	r3, #1024
- 282 0098 0361     		str	r3, [r0, #16]
- 118:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
- 283              		.loc 1 118 5 is_stmt 1 view .LVU101
- 118:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
- 284              		.loc 1 118 43 is_stmt 0 view .LVU102
- 285 009a 4561     		str	r5, [r0, #20]
- 119:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Mode = DMA_NORMAL;
- 286              		.loc 1 119 5 is_stmt 1 view .LVU103
- 119:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Mode = DMA_NORMAL;
- 287              		.loc 1 119 40 is_stmt 0 view .LVU104
- 288 009c 8561     		str	r5, [r0, #24]
- 120:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Priority = DMA_PRIORITY_LOW;
- 289              		.loc 1 120 5 is_stmt 1 view .LVU105
- 120:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Priority = DMA_PRIORITY_LOW;
- 290              		.loc 1 120 28 is_stmt 0 view .LVU106
- 291 009e C561     		str	r5, [r0, #28]
- 121:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
- 292              		.loc 1 121 5 is_stmt 1 view .LVU107
- 121:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
- 293              		.loc 1 121 32 is_stmt 0 view .LVU108
- 294 00a0 0562     		str	r5, [r0, #32]
- 122:../../CM7/Core/Src/spi.c ****     if (HAL_DMA_Init(&hdma_spi1_rx) != HAL_OK)
- 295              		.loc 1 122 5 is_stmt 1 view .LVU109
- 122:../../CM7/Core/Src/spi.c ****     if (HAL_DMA_Init(&hdma_spi1_rx) != HAL_OK)
- 296              		.loc 1 122 32 is_stmt 0 view .LVU110
- 297 00a2 4562     		str	r5, [r0, #36]
- 123:../../CM7/Core/Src/spi.c ****     {
- 298              		.loc 1 123 5 is_stmt 1 view .LVU111
- 123:../../CM7/Core/Src/spi.c ****     {
- 299              		.loc 1 123 9 is_stmt 0 view .LVU112
- 300 00a4 FFF7FEFF 		bl	HAL_DMA_Init
- 301              	.LVL8:
- 123:../../CM7/Core/Src/spi.c ****     {
- 302              		.loc 1 123 8 discriminator 1 view .LVU113
- 303 00a8 28BB     		cbnz	r0, .L15
- 304              	.L10:
- 128:../../CM7/Core/Src/spi.c **** 
- 305              		.loc 1 128 5 is_stmt 1 view .LVU114
- 128:../../CM7/Core/Src/spi.c **** 
- 306              		.loc 1 128 5 view .LVU115
-ARM GAS  /tmp/cc3JegOV.s 			page 10
-
-
- 307 00aa 194B     		ldr	r3, .L17+12
- 308 00ac E367     		str	r3, [r4, #124]
- 128:../../CM7/Core/Src/spi.c **** 
- 309              		.loc 1 128 5 view .LVU116
- 310 00ae 9C63     		str	r4, [r3, #56]
- 128:../../CM7/Core/Src/spi.c **** 
- 311              		.loc 1 128 5 view .LVU117
- 131:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Request = DMA_REQUEST_SPI1_TX;
- 312              		.loc 1 131 5 view .LVU118
- 131:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Request = DMA_REQUEST_SPI1_TX;
- 313              		.loc 1 131 27 is_stmt 0 view .LVU119
- 314 00b0 1948     		ldr	r0, .L17+20
- 315 00b2 1A4B     		ldr	r3, .L17+24
- 316 00b4 0360     		str	r3, [r0]
- 132:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
- 317              		.loc 1 132 5 is_stmt 1 view .LVU120
- 132:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
- 318              		.loc 1 132 31 is_stmt 0 view .LVU121
- 319 00b6 2623     		movs	r3, #38
- 320 00b8 4360     		str	r3, [r0, #4]
- 133:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.PeriphInc = DMA_PINC_DISABLE;
- 321              		.loc 1 133 5 is_stmt 1 view .LVU122
- 133:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.PeriphInc = DMA_PINC_DISABLE;
- 322              		.loc 1 133 33 is_stmt 0 view .LVU123
- 323 00ba 4023     		movs	r3, #64
- 324 00bc 8360     		str	r3, [r0, #8]
- 134:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.MemInc = DMA_MINC_ENABLE;
- 325              		.loc 1 134 5 is_stmt 1 view .LVU124
- 134:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.MemInc = DMA_MINC_ENABLE;
- 326              		.loc 1 134 33 is_stmt 0 view .LVU125
- 327 00be 0023     		movs	r3, #0
- 328 00c0 C360     		str	r3, [r0, #12]
- 135:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
- 329              		.loc 1 135 5 is_stmt 1 view .LVU126
- 135:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
- 330              		.loc 1 135 30 is_stmt 0 view .LVU127
- 331 00c2 4FF48062 		mov	r2, #1024
- 332 00c6 0261     		str	r2, [r0, #16]
- 136:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
- 333              		.loc 1 136 5 is_stmt 1 view .LVU128
- 136:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
- 334              		.loc 1 136 43 is_stmt 0 view .LVU129
- 335 00c8 4361     		str	r3, [r0, #20]
- 137:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Mode = DMA_NORMAL;
- 336              		.loc 1 137 5 is_stmt 1 view .LVU130
- 137:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Mode = DMA_NORMAL;
- 337              		.loc 1 137 40 is_stmt 0 view .LVU131
- 338 00ca 8361     		str	r3, [r0, #24]
- 138:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Priority = DMA_PRIORITY_LOW;
- 339              		.loc 1 138 5 is_stmt 1 view .LVU132
- 138:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Priority = DMA_PRIORITY_LOW;
- 340              		.loc 1 138 28 is_stmt 0 view .LVU133
- 341 00cc C361     		str	r3, [r0, #28]
- 139:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
- 342              		.loc 1 139 5 is_stmt 1 view .LVU134
- 139:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
- 343              		.loc 1 139 32 is_stmt 0 view .LVU135
-ARM GAS  /tmp/cc3JegOV.s 			page 11
-
-
- 344 00ce 0362     		str	r3, [r0, #32]
- 140:../../CM7/Core/Src/spi.c ****     if (HAL_DMA_Init(&hdma_spi1_tx) != HAL_OK)
- 345              		.loc 1 140 5 is_stmt 1 view .LVU136
- 140:../../CM7/Core/Src/spi.c ****     if (HAL_DMA_Init(&hdma_spi1_tx) != HAL_OK)
- 346              		.loc 1 140 32 is_stmt 0 view .LVU137
- 347 00d0 4362     		str	r3, [r0, #36]
- 141:../../CM7/Core/Src/spi.c ****     {
- 348              		.loc 1 141 5 is_stmt 1 view .LVU138
- 141:../../CM7/Core/Src/spi.c ****     {
- 349              		.loc 1 141 9 is_stmt 0 view .LVU139
- 350 00d2 FFF7FEFF 		bl	HAL_DMA_Init
- 351              	.LVL9:
- 141:../../CM7/Core/Src/spi.c ****     {
- 352              		.loc 1 141 8 discriminator 1 view .LVU140
- 353 00d6 88B9     		cbnz	r0, .L16
- 354              	.L11:
- 146:../../CM7/Core/Src/spi.c **** 
- 355              		.loc 1 146 5 is_stmt 1 view .LVU141
- 146:../../CM7/Core/Src/spi.c **** 
- 356              		.loc 1 146 5 view .LVU142
- 357 00d8 0F4B     		ldr	r3, .L17+20
- 358 00da A367     		str	r3, [r4, #120]
- 146:../../CM7/Core/Src/spi.c **** 
- 359              		.loc 1 146 5 view .LVU143
- 360 00dc 9C63     		str	r4, [r3, #56]
- 146:../../CM7/Core/Src/spi.c **** 
- 361              		.loc 1 146 5 view .LVU144
- 149:../../CM7/Core/Src/spi.c ****     HAL_NVIC_EnableIRQ(SPI1_IRQn);
- 362              		.loc 1 149 5 view .LVU145
- 363 00de 0022     		movs	r2, #0
- 364 00e0 0521     		movs	r1, #5
- 365 00e2 2320     		movs	r0, #35
- 366 00e4 FFF7FEFF 		bl	HAL_NVIC_SetPriority
- 367              	.LVL10:
- 150:../../CM7/Core/Src/spi.c ****   /* USER CODE BEGIN SPI1_MspInit 1 */
- 368              		.loc 1 150 5 view .LVU146
- 369 00e8 2320     		movs	r0, #35
- 370 00ea FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
- 371              	.LVL11:
- 372              		.loc 1 155 1 is_stmt 0 view .LVU147
- 373 00ee 98E7     		b	.L7
- 374              	.L14:
+  90:../../CM7/Core/Src/spi.c ****       Error_Handler();
   91:../../CM7/Core/Src/spi.c ****     }
- 375              		.loc 1 91 7 is_stmt 1 view .LVU148
- 376 00f0 FFF7FEFF 		bl	Error_Handler
- 377              	.LVL12:
- 378 00f4 A1E7     		b	.L9
- 379              	.L15:
+  92:../../CM7/Core/Src/spi.c **** 
+  93:../../CM7/Core/Src/spi.c ****     /* SPI1 clock enable */
+  94:../../CM7/Core/Src/spi.c ****     __HAL_RCC_SPI1_CLK_ENABLE();
+  95:../../CM7/Core/Src/spi.c **** 
+  96:../../CM7/Core/Src/spi.c ****     __HAL_RCC_GPIOA_CLK_ENABLE();
+  97:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
+  98:../../CM7/Core/Src/spi.c ****     PA6     ------> SPI1_MISO
+  99:../../CM7/Core/Src/spi.c ****     PA7     ------> SPI1_MOSI
+ 100:../../CM7/Core/Src/spi.c ****     PA5     ------> SPI1_SCK
+ 101:../../CM7/Core/Src/spi.c ****     PA4     ------> SPI1_NSS
+ 102:../../CM7/Core/Src/spi.c ****     */
+ 103:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Pin = GPIO_PIN_6|GPIO_PIN_7|GPIO_PIN_5|GPIO_PIN_4;
+ 104:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 105:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 106:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 107:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Alternate = GPIO_AF5_SPI1;
+ 108:../../CM7/Core/Src/spi.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 109:../../CM7/Core/Src/spi.c **** 
+ 110:../../CM7/Core/Src/spi.c ****     /* SPI1 DMA Init */
+ 111:../../CM7/Core/Src/spi.c ****     /* SPI1_RX Init */
+ 112:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Instance = DMA1_Stream4;
+ARM GAS  /tmp/ccg6bcLJ.s 			page 6
+
+
+ 113:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Request = DMA_REQUEST_SPI1_RX;
+ 114:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
+ 115:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.PeriphInc = DMA_PINC_DISABLE;
+ 116:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.MemInc = DMA_MINC_ENABLE;
+ 117:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+ 118:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+ 119:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Mode = DMA_NORMAL;
+ 120:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Priority = DMA_PRIORITY_LOW;
+ 121:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+ 122:../../CM7/Core/Src/spi.c ****     if (HAL_DMA_Init(&hdma_spi1_rx) != HAL_OK)
+ 123:../../CM7/Core/Src/spi.c ****     {
+ 124:../../CM7/Core/Src/spi.c ****       Error_Handler();
  125:../../CM7/Core/Src/spi.c ****     }
- 380              		.loc 1 125 7 view .LVU149
- 381 00f6 FFF7FEFF 		bl	Error_Handler
- 382              	.LVL13:
- 383 00fa D6E7     		b	.L10
- 384              	.L16:
+ 126:../../CM7/Core/Src/spi.c **** 
+ 127:../../CM7/Core/Src/spi.c ****     __HAL_LINKDMA(spiHandle,hdmarx,hdma_spi1_rx);
+ 128:../../CM7/Core/Src/spi.c **** 
+ 129:../../CM7/Core/Src/spi.c ****     /* SPI1_TX Init */
+ 130:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Instance = DMA1_Stream5;
+ 131:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Request = DMA_REQUEST_SPI1_TX;
+ 132:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+ 133:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+ 134:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.MemInc = DMA_MINC_ENABLE;
+ 135:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+ 136:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+ 137:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Mode = DMA_NORMAL;
+ 138:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Priority = DMA_PRIORITY_LOW;
+ 139:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+ 140:../../CM7/Core/Src/spi.c ****     if (HAL_DMA_Init(&hdma_spi1_tx) != HAL_OK)
+ 141:../../CM7/Core/Src/spi.c ****     {
+ 142:../../CM7/Core/Src/spi.c ****       Error_Handler();
  143:../../CM7/Core/Src/spi.c ****     }
- 385              		.loc 1 143 7 view .LVU150
- 386 00fc FFF7FEFF 		bl	Error_Handler
-ARM GAS  /tmp/cc3JegOV.s 			page 12
+ 144:../../CM7/Core/Src/spi.c **** 
+ 145:../../CM7/Core/Src/spi.c ****     __HAL_LINKDMA(spiHandle,hdmatx,hdma_spi1_tx);
+ 146:../../CM7/Core/Src/spi.c **** 
+ 147:../../CM7/Core/Src/spi.c ****     /* SPI1 interrupt Init */
+ 148:../../CM7/Core/Src/spi.c ****     HAL_NVIC_SetPriority(SPI1_IRQn, 5, 0);
+ 149:../../CM7/Core/Src/spi.c ****     HAL_NVIC_EnableIRQ(SPI1_IRQn);
+ 150:../../CM7/Core/Src/spi.c ****   /* USER CODE BEGIN SPI1_MspInit 1 */
+ 151:../../CM7/Core/Src/spi.c **** 
+ 152:../../CM7/Core/Src/spi.c ****   /* USER CODE END SPI1_MspInit 1 */
+ 153:../../CM7/Core/Src/spi.c ****   }
+ 154:../../CM7/Core/Src/spi.c **** }
+ 176              		.loc 1 154 1 view .LVU59
+ 177 0022 3BB0     		add	sp, sp, #236
+ 178              	.LCFI3:
+ 179              		.cfi_remember_state
+ 180              		.cfi_def_cfa_offset 12
+ 181              		@ sp needed
+ 182 0024 30BD     		pop	{r4, r5, pc}
+ 183              	.LVL5:
+ 184              	.L13:
+ 185              	.LCFI4:
+ 186              		.cfi_restore_state
+  86:../../CM7/Core/Src/spi.c ****     PeriphClkInitStruct.Spi123ClockSelection = RCC_SPI123CLKSOURCE_PLL;
+ 187              		.loc 1 86 5 is_stmt 1 view .LVU60
+  86:../../CM7/Core/Src/spi.c ****     PeriphClkInitStruct.Spi123ClockSelection = RCC_SPI123CLKSOURCE_PLL;
+ 188              		.loc 1 86 46 is_stmt 0 view .LVU61
+ARM GAS  /tmp/ccg6bcLJ.s 			page 7
 
 
- 387              	.LVL14:
- 388 0100 EAE7     		b	.L11
- 389              	.L18:
- 390 0102 00BF     		.align	2
- 391              	.L17:
- 392 0104 00300140 		.word	1073819648
- 393 0108 00440258 		.word	1476543488
- 394 010c 00000258 		.word	1476526080
- 395 0110 00000000 		.word	hdma_spi1_rx
- 396 0114 70000240 		.word	1073873008
- 397 0118 00000000 		.word	hdma_spi1_tx
- 398 011c 88000240 		.word	1073873032
- 399              		.cfi_endproc
- 400              	.LFE147:
- 402              		.section	.text.HAL_SPI_MspDeInit,"ax",%progbits
- 403              		.align	1
- 404              		.global	HAL_SPI_MspDeInit
- 405              		.syntax unified
- 406              		.thumb
- 407              		.thumb_func
- 409              	HAL_SPI_MspDeInit:
- 410              	.LVL15:
- 411              	.LFB148:
- 156:../../CM7/Core/Src/spi.c **** 
- 157:../../CM7/Core/Src/spi.c **** void HAL_SPI_MspDeInit(SPI_HandleTypeDef* spiHandle)
- 158:../../CM7/Core/Src/spi.c **** {
- 412              		.loc 1 158 1 view -0
- 413              		.cfi_startproc
- 414              		@ args = 0, pretend = 0, frame = 0
- 415              		@ frame_needed = 0, uses_anonymous_args = 0
- 159:../../CM7/Core/Src/spi.c **** 
- 160:../../CM7/Core/Src/spi.c ****   if(spiHandle->Instance==SPI1)
- 416              		.loc 1 160 3 view .LVU152
- 417              		.loc 1 160 15 is_stmt 0 view .LVU153
- 418 0000 0268     		ldr	r2, [r0]
- 419              		.loc 1 160 5 view .LVU154
- 420 0002 0D4B     		ldr	r3, .L26
- 421 0004 9A42     		cmp	r2, r3
- 422 0006 00D0     		beq	.L25
- 423 0008 7047     		bx	lr
- 424              	.L25:
+ 189 0026 4FF48052 		mov	r2, #4096
+ 190 002a 0023     		movs	r3, #0
+ 191 002c CDE90223 		strd	r2, [sp, #8]
+  87:../../CM7/Core/Src/spi.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+ 192              		.loc 1 87 5 is_stmt 1 view .LVU62
+  88:../../CM7/Core/Src/spi.c ****     {
+ 193              		.loc 1 88 5 view .LVU63
+  88:../../CM7/Core/Src/spi.c ****     {
+ 194              		.loc 1 88 9 is_stmt 0 view .LVU64
+ 195 0030 02A8     		add	r0, sp, #8
+ 196 0032 FFF7FEFF 		bl	HAL_RCCEx_PeriphCLKConfig
+ 197              	.LVL6:
+  88:../../CM7/Core/Src/spi.c ****     {
+ 198              		.loc 1 88 8 discriminator 1 view .LVU65
+ 199 0036 0028     		cmp	r0, #0
+ 200 0038 5AD1     		bne	.L14
+ 201              	.L9:
+  94:../../CM7/Core/Src/spi.c **** 
+ 202              		.loc 1 94 5 is_stmt 1 view .LVU66
+ 203              	.LBB2:
+  94:../../CM7/Core/Src/spi.c **** 
+ 204              		.loc 1 94 5 view .LVU67
+  94:../../CM7/Core/Src/spi.c **** 
+ 205              		.loc 1 94 5 view .LVU68
+ 206 003a 334B     		ldr	r3, .L17+4
+ 207 003c D3F8F020 		ldr	r2, [r3, #240]
+ 208 0040 42F48052 		orr	r2, r2, #4096
+ 209 0044 C3F8F020 		str	r2, [r3, #240]
+  94:../../CM7/Core/Src/spi.c **** 
+ 210              		.loc 1 94 5 view .LVU69
+ 211 0048 D3F8F020 		ldr	r2, [r3, #240]
+ 212 004c 02F48052 		and	r2, r2, #4096
+ 213 0050 0092     		str	r2, [sp]
+  94:../../CM7/Core/Src/spi.c **** 
+ 214              		.loc 1 94 5 view .LVU70
+ 215 0052 009A     		ldr	r2, [sp]
+ 216              	.LBE2:
+  94:../../CM7/Core/Src/spi.c **** 
+ 217              		.loc 1 94 5 view .LVU71
+  96:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
+ 218              		.loc 1 96 5 view .LVU72
+ 219              	.LBB3:
+  96:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
+ 220              		.loc 1 96 5 view .LVU73
+  96:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
+ 221              		.loc 1 96 5 view .LVU74
+ 222 0054 D3F8E020 		ldr	r2, [r3, #224]
+ 223 0058 42F00102 		orr	r2, r2, #1
+ 224 005c C3F8E020 		str	r2, [r3, #224]
+  96:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
+ 225              		.loc 1 96 5 view .LVU75
+ 226 0060 D3F8E030 		ldr	r3, [r3, #224]
+ 227 0064 03F00103 		and	r3, r3, #1
+ 228 0068 0193     		str	r3, [sp, #4]
+  96:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
+ 229              		.loc 1 96 5 view .LVU76
+ 230 006a 019B     		ldr	r3, [sp, #4]
+ARM GAS  /tmp/ccg6bcLJ.s 			page 8
+
+
+ 231              	.LBE3:
+  96:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
+ 232              		.loc 1 96 5 view .LVU77
+ 103:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 233              		.loc 1 103 5 view .LVU78
+ 103:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 234              		.loc 1 103 25 is_stmt 0 view .LVU79
+ 235 006c F023     		movs	r3, #240
+ 236 006e 3593     		str	r3, [sp, #212]
+ 104:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 237              		.loc 1 104 5 is_stmt 1 view .LVU80
+ 104:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 238              		.loc 1 104 26 is_stmt 0 view .LVU81
+ 239 0070 0223     		movs	r3, #2
+ 240 0072 3693     		str	r3, [sp, #216]
+ 105:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 241              		.loc 1 105 5 is_stmt 1 view .LVU82
+ 105:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 242              		.loc 1 105 26 is_stmt 0 view .LVU83
+ 243 0074 0025     		movs	r5, #0
+ 244 0076 3795     		str	r5, [sp, #220]
+ 106:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Alternate = GPIO_AF5_SPI1;
+ 245              		.loc 1 106 5 is_stmt 1 view .LVU84
+ 106:../../CM7/Core/Src/spi.c ****     GPIO_InitStruct.Alternate = GPIO_AF5_SPI1;
+ 246              		.loc 1 106 27 is_stmt 0 view .LVU85
+ 247 0078 3895     		str	r5, [sp, #224]
+ 107:../../CM7/Core/Src/spi.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 248              		.loc 1 107 5 is_stmt 1 view .LVU86
+ 107:../../CM7/Core/Src/spi.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 249              		.loc 1 107 31 is_stmt 0 view .LVU87
+ 250 007a 0523     		movs	r3, #5
+ 251 007c 3993     		str	r3, [sp, #228]
+ 108:../../CM7/Core/Src/spi.c **** 
+ 252              		.loc 1 108 5 is_stmt 1 view .LVU88
+ 253 007e 35A9     		add	r1, sp, #212
+ 254 0080 2248     		ldr	r0, .L17+8
+ 255 0082 FFF7FEFF 		bl	HAL_GPIO_Init
+ 256              	.LVL7:
+ 112:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Request = DMA_REQUEST_SPI1_RX;
+ 257              		.loc 1 112 5 view .LVU89
+ 112:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Request = DMA_REQUEST_SPI1_RX;
+ 258              		.loc 1 112 27 is_stmt 0 view .LVU90
+ 259 0086 2248     		ldr	r0, .L17+12
+ 260 0088 224B     		ldr	r3, .L17+16
+ 261 008a 0360     		str	r3, [r0]
+ 113:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
+ 262              		.loc 1 113 5 is_stmt 1 view .LVU91
+ 113:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
+ 263              		.loc 1 113 31 is_stmt 0 view .LVU92
+ 264 008c 2523     		movs	r3, #37
+ 265 008e 4360     		str	r3, [r0, #4]
+ 114:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.PeriphInc = DMA_PINC_DISABLE;
+ 266              		.loc 1 114 5 is_stmt 1 view .LVU93
+ 114:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.PeriphInc = DMA_PINC_DISABLE;
+ 267              		.loc 1 114 33 is_stmt 0 view .LVU94
+ 268 0090 8560     		str	r5, [r0, #8]
+ 115:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.MemInc = DMA_MINC_ENABLE;
+ARM GAS  /tmp/ccg6bcLJ.s 			page 9
+
+
+ 269              		.loc 1 115 5 is_stmt 1 view .LVU95
+ 115:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.MemInc = DMA_MINC_ENABLE;
+ 270              		.loc 1 115 33 is_stmt 0 view .LVU96
+ 271 0092 C560     		str	r5, [r0, #12]
+ 116:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+ 272              		.loc 1 116 5 is_stmt 1 view .LVU97
+ 116:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+ 273              		.loc 1 116 30 is_stmt 0 view .LVU98
+ 274 0094 4FF48063 		mov	r3, #1024
+ 275 0098 0361     		str	r3, [r0, #16]
+ 117:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+ 276              		.loc 1 117 5 is_stmt 1 view .LVU99
+ 117:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+ 277              		.loc 1 117 43 is_stmt 0 view .LVU100
+ 278 009a 4561     		str	r5, [r0, #20]
+ 118:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Mode = DMA_NORMAL;
+ 279              		.loc 1 118 5 is_stmt 1 view .LVU101
+ 118:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Mode = DMA_NORMAL;
+ 280              		.loc 1 118 40 is_stmt 0 view .LVU102
+ 281 009c 8561     		str	r5, [r0, #24]
+ 119:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Priority = DMA_PRIORITY_LOW;
+ 282              		.loc 1 119 5 is_stmt 1 view .LVU103
+ 119:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.Priority = DMA_PRIORITY_LOW;
+ 283              		.loc 1 119 28 is_stmt 0 view .LVU104
+ 284 009e C561     		str	r5, [r0, #28]
+ 120:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+ 285              		.loc 1 120 5 is_stmt 1 view .LVU105
+ 120:../../CM7/Core/Src/spi.c ****     hdma_spi1_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+ 286              		.loc 1 120 32 is_stmt 0 view .LVU106
+ 287 00a0 0562     		str	r5, [r0, #32]
+ 121:../../CM7/Core/Src/spi.c ****     if (HAL_DMA_Init(&hdma_spi1_rx) != HAL_OK)
+ 288              		.loc 1 121 5 is_stmt 1 view .LVU107
+ 121:../../CM7/Core/Src/spi.c ****     if (HAL_DMA_Init(&hdma_spi1_rx) != HAL_OK)
+ 289              		.loc 1 121 32 is_stmt 0 view .LVU108
+ 290 00a2 4562     		str	r5, [r0, #36]
+ 122:../../CM7/Core/Src/spi.c ****     {
+ 291              		.loc 1 122 5 is_stmt 1 view .LVU109
+ 122:../../CM7/Core/Src/spi.c ****     {
+ 292              		.loc 1 122 9 is_stmt 0 view .LVU110
+ 293 00a4 FFF7FEFF 		bl	HAL_DMA_Init
+ 294              	.LVL8:
+ 122:../../CM7/Core/Src/spi.c ****     {
+ 295              		.loc 1 122 8 discriminator 1 view .LVU111
+ 296 00a8 28BB     		cbnz	r0, .L15
+ 297              	.L10:
+ 127:../../CM7/Core/Src/spi.c **** 
+ 298              		.loc 1 127 5 is_stmt 1 view .LVU112
+ 127:../../CM7/Core/Src/spi.c **** 
+ 299              		.loc 1 127 5 view .LVU113
+ 300 00aa 194B     		ldr	r3, .L17+12
+ 301 00ac E367     		str	r3, [r4, #124]
+ 127:../../CM7/Core/Src/spi.c **** 
+ 302              		.loc 1 127 5 view .LVU114
+ 303 00ae 9C63     		str	r4, [r3, #56]
+ 127:../../CM7/Core/Src/spi.c **** 
+ 304              		.loc 1 127 5 view .LVU115
+ 130:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Request = DMA_REQUEST_SPI1_TX;
+ARM GAS  /tmp/ccg6bcLJ.s 			page 10
+
+
+ 305              		.loc 1 130 5 view .LVU116
+ 130:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Request = DMA_REQUEST_SPI1_TX;
+ 306              		.loc 1 130 27 is_stmt 0 view .LVU117
+ 307 00b0 1948     		ldr	r0, .L17+20
+ 308 00b2 1A4B     		ldr	r3, .L17+24
+ 309 00b4 0360     		str	r3, [r0]
+ 131:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+ 310              		.loc 1 131 5 is_stmt 1 view .LVU118
+ 131:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+ 311              		.loc 1 131 31 is_stmt 0 view .LVU119
+ 312 00b6 2623     		movs	r3, #38
+ 313 00b8 4360     		str	r3, [r0, #4]
+ 132:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+ 314              		.loc 1 132 5 is_stmt 1 view .LVU120
+ 132:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+ 315              		.loc 1 132 33 is_stmt 0 view .LVU121
+ 316 00ba 4023     		movs	r3, #64
+ 317 00bc 8360     		str	r3, [r0, #8]
+ 133:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.MemInc = DMA_MINC_ENABLE;
+ 318              		.loc 1 133 5 is_stmt 1 view .LVU122
+ 133:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.MemInc = DMA_MINC_ENABLE;
+ 319              		.loc 1 133 33 is_stmt 0 view .LVU123
+ 320 00be 0023     		movs	r3, #0
+ 321 00c0 C360     		str	r3, [r0, #12]
+ 134:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+ 322              		.loc 1 134 5 is_stmt 1 view .LVU124
+ 134:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+ 323              		.loc 1 134 30 is_stmt 0 view .LVU125
+ 324 00c2 4FF48062 		mov	r2, #1024
+ 325 00c6 0261     		str	r2, [r0, #16]
+ 135:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+ 326              		.loc 1 135 5 is_stmt 1 view .LVU126
+ 135:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+ 327              		.loc 1 135 43 is_stmt 0 view .LVU127
+ 328 00c8 4361     		str	r3, [r0, #20]
+ 136:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Mode = DMA_NORMAL;
+ 329              		.loc 1 136 5 is_stmt 1 view .LVU128
+ 136:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Mode = DMA_NORMAL;
+ 330              		.loc 1 136 40 is_stmt 0 view .LVU129
+ 331 00ca 8361     		str	r3, [r0, #24]
+ 137:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Priority = DMA_PRIORITY_LOW;
+ 332              		.loc 1 137 5 is_stmt 1 view .LVU130
+ 137:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.Priority = DMA_PRIORITY_LOW;
+ 333              		.loc 1 137 28 is_stmt 0 view .LVU131
+ 334 00cc C361     		str	r3, [r0, #28]
+ 138:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+ 335              		.loc 1 138 5 is_stmt 1 view .LVU132
+ 138:../../CM7/Core/Src/spi.c ****     hdma_spi1_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+ 336              		.loc 1 138 32 is_stmt 0 view .LVU133
+ 337 00ce 0362     		str	r3, [r0, #32]
+ 139:../../CM7/Core/Src/spi.c ****     if (HAL_DMA_Init(&hdma_spi1_tx) != HAL_OK)
+ 338              		.loc 1 139 5 is_stmt 1 view .LVU134
+ 139:../../CM7/Core/Src/spi.c ****     if (HAL_DMA_Init(&hdma_spi1_tx) != HAL_OK)
+ 339              		.loc 1 139 32 is_stmt 0 view .LVU135
+ 340 00d0 4362     		str	r3, [r0, #36]
+ 140:../../CM7/Core/Src/spi.c ****     {
+ 341              		.loc 1 140 5 is_stmt 1 view .LVU136
+ARM GAS  /tmp/ccg6bcLJ.s 			page 11
+
+
+ 140:../../CM7/Core/Src/spi.c ****     {
+ 342              		.loc 1 140 9 is_stmt 0 view .LVU137
+ 343 00d2 FFF7FEFF 		bl	HAL_DMA_Init
+ 344              	.LVL9:
+ 140:../../CM7/Core/Src/spi.c ****     {
+ 345              		.loc 1 140 8 discriminator 1 view .LVU138
+ 346 00d6 88B9     		cbnz	r0, .L16
+ 347              	.L11:
+ 145:../../CM7/Core/Src/spi.c **** 
+ 348              		.loc 1 145 5 is_stmt 1 view .LVU139
+ 145:../../CM7/Core/Src/spi.c **** 
+ 349              		.loc 1 145 5 view .LVU140
+ 350 00d8 0F4B     		ldr	r3, .L17+20
+ 351 00da A367     		str	r3, [r4, #120]
+ 145:../../CM7/Core/Src/spi.c **** 
+ 352              		.loc 1 145 5 view .LVU141
+ 353 00dc 9C63     		str	r4, [r3, #56]
+ 145:../../CM7/Core/Src/spi.c **** 
+ 354              		.loc 1 145 5 view .LVU142
+ 148:../../CM7/Core/Src/spi.c ****     HAL_NVIC_EnableIRQ(SPI1_IRQn);
+ 355              		.loc 1 148 5 view .LVU143
+ 356 00de 0022     		movs	r2, #0
+ 357 00e0 0521     		movs	r1, #5
+ 358 00e2 2320     		movs	r0, #35
+ 359 00e4 FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 360              	.LVL10:
+ 149:../../CM7/Core/Src/spi.c ****   /* USER CODE BEGIN SPI1_MspInit 1 */
+ 361              		.loc 1 149 5 view .LVU144
+ 362 00e8 2320     		movs	r0, #35
+ 363 00ea FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 364              	.LVL11:
+ 365              		.loc 1 154 1 is_stmt 0 view .LVU145
+ 366 00ee 98E7     		b	.L7
+ 367              	.L14:
+  90:../../CM7/Core/Src/spi.c ****     }
+ 368              		.loc 1 90 7 is_stmt 1 view .LVU146
+ 369 00f0 FFF7FEFF 		bl	Error_Handler
+ 370              	.LVL12:
+ 371 00f4 A1E7     		b	.L9
+ 372              	.L15:
+ 124:../../CM7/Core/Src/spi.c ****     }
+ 373              		.loc 1 124 7 view .LVU147
+ 374 00f6 FFF7FEFF 		bl	Error_Handler
+ 375              	.LVL13:
+ 376 00fa D6E7     		b	.L10
+ 377              	.L16:
+ 142:../../CM7/Core/Src/spi.c ****     }
+ 378              		.loc 1 142 7 view .LVU148
+ 379 00fc FFF7FEFF 		bl	Error_Handler
+ 380              	.LVL14:
+ 381 0100 EAE7     		b	.L11
+ 382              	.L18:
+ 383 0102 00BF     		.align	2
+ 384              	.L17:
+ 385 0104 00300140 		.word	1073819648
+ 386 0108 00440258 		.word	1476543488
+ 387 010c 00000258 		.word	1476526080
+ARM GAS  /tmp/ccg6bcLJ.s 			page 12
+
+
+ 388 0110 00000000 		.word	hdma_spi1_rx
+ 389 0114 70000240 		.word	1073873008
+ 390 0118 00000000 		.word	hdma_spi1_tx
+ 391 011c 88000240 		.word	1073873032
+ 392              		.cfi_endproc
+ 393              	.LFE147:
+ 395              		.section	.text.HAL_SPI_MspDeInit,"ax",%progbits
+ 396              		.align	1
+ 397              		.global	HAL_SPI_MspDeInit
+ 398              		.syntax unified
+ 399              		.thumb
+ 400              		.thumb_func
+ 402              	HAL_SPI_MspDeInit:
+ 403              	.LVL15:
+ 404              	.LFB148:
+ 155:../../CM7/Core/Src/spi.c **** 
+ 156:../../CM7/Core/Src/spi.c **** void HAL_SPI_MspDeInit(SPI_HandleTypeDef* spiHandle)
+ 157:../../CM7/Core/Src/spi.c **** {
+ 405              		.loc 1 157 1 view -0
+ 406              		.cfi_startproc
+ 407              		@ args = 0, pretend = 0, frame = 0
+ 408              		@ frame_needed = 0, uses_anonymous_args = 0
  158:../../CM7/Core/Src/spi.c **** 
- 425              		.loc 1 158 1 view .LVU155
- 426 000a 10B5     		push	{r4, lr}
- 427              	.LCFI5:
- 428              		.cfi_def_cfa_offset 8
- 429              		.cfi_offset 4, -8
- 430              		.cfi_offset 14, -4
- 431 000c 0446     		mov	r4, r0
- 161:../../CM7/Core/Src/spi.c ****   {
- 162:../../CM7/Core/Src/spi.c ****   /* USER CODE BEGIN SPI1_MspDeInit 0 */
- 163:../../CM7/Core/Src/spi.c **** 
- 164:../../CM7/Core/Src/spi.c ****   /* USER CODE END SPI1_MspDeInit 0 */
- 165:../../CM7/Core/Src/spi.c ****     /* Peripheral clock disable */
- 166:../../CM7/Core/Src/spi.c ****     __HAL_RCC_SPI1_CLK_DISABLE();
- 432              		.loc 1 166 5 is_stmt 1 view .LVU156
- 433 000e 0B4A     		ldr	r2, .L26+4
-ARM GAS  /tmp/cc3JegOV.s 			page 13
+ 159:../../CM7/Core/Src/spi.c ****   if(spiHandle->Instance==SPI1)
+ 409              		.loc 1 159 3 view .LVU150
+ 410              		.loc 1 159 15 is_stmt 0 view .LVU151
+ 411 0000 0268     		ldr	r2, [r0]
+ 412              		.loc 1 159 5 view .LVU152
+ 413 0002 0D4B     		ldr	r3, .L26
+ 414 0004 9A42     		cmp	r2, r3
+ 415 0006 00D0     		beq	.L25
+ 416 0008 7047     		bx	lr
+ 417              	.L25:
+ 157:../../CM7/Core/Src/spi.c **** 
+ 418              		.loc 1 157 1 view .LVU153
+ 419 000a 10B5     		push	{r4, lr}
+ 420              	.LCFI5:
+ 421              		.cfi_def_cfa_offset 8
+ 422              		.cfi_offset 4, -8
+ 423              		.cfi_offset 14, -4
+ 424 000c 0446     		mov	r4, r0
+ 160:../../CM7/Core/Src/spi.c ****   {
+ 161:../../CM7/Core/Src/spi.c ****   /* USER CODE BEGIN SPI1_MspDeInit 0 */
+ 162:../../CM7/Core/Src/spi.c **** 
+ 163:../../CM7/Core/Src/spi.c ****   /* USER CODE END SPI1_MspDeInit 0 */
+ 164:../../CM7/Core/Src/spi.c ****     /* Peripheral clock disable */
+ 165:../../CM7/Core/Src/spi.c ****     __HAL_RCC_SPI1_CLK_DISABLE();
+ 425              		.loc 1 165 5 is_stmt 1 view .LVU154
+ 426 000e 0B4A     		ldr	r2, .L26+4
+ 427 0010 D2F8F030 		ldr	r3, [r2, #240]
+ 428 0014 23F48053 		bic	r3, r3, #4096
+ 429 0018 C2F8F030 		str	r3, [r2, #240]
+ 166:../../CM7/Core/Src/spi.c **** 
+ 167:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
+ 168:../../CM7/Core/Src/spi.c ****     PA6     ------> SPI1_MISO
+ 169:../../CM7/Core/Src/spi.c ****     PA7     ------> SPI1_MOSI
+ 170:../../CM7/Core/Src/spi.c ****     PA5     ------> SPI1_SCK
+ARM GAS  /tmp/ccg6bcLJ.s 			page 13
 
 
- 434 0010 D2F8F030 		ldr	r3, [r2, #240]
- 435 0014 23F48053 		bic	r3, r3, #4096
- 436 0018 C2F8F030 		str	r3, [r2, #240]
- 167:../../CM7/Core/Src/spi.c **** 
- 168:../../CM7/Core/Src/spi.c ****     /**SPI1 GPIO Configuration
- 169:../../CM7/Core/Src/spi.c ****     PA6     ------> SPI1_MISO
- 170:../../CM7/Core/Src/spi.c ****     PA7     ------> SPI1_MOSI
- 171:../../CM7/Core/Src/spi.c ****     PA5     ------> SPI1_SCK
- 172:../../CM7/Core/Src/spi.c ****     PA4     ------> SPI1_NSS
- 173:../../CM7/Core/Src/spi.c ****     */
- 174:../../CM7/Core/Src/spi.c ****     HAL_GPIO_DeInit(GPIOA, GPIO_PIN_6|GPIO_PIN_7|GPIO_PIN_5|GPIO_PIN_4);
- 437              		.loc 1 174 5 view .LVU157
- 438 001c F021     		movs	r1, #240
- 439 001e 0848     		ldr	r0, .L26+8
- 440              	.LVL16:
- 441              		.loc 1 174 5 is_stmt 0 view .LVU158
- 442 0020 FFF7FEFF 		bl	HAL_GPIO_DeInit
- 443              	.LVL17:
- 175:../../CM7/Core/Src/spi.c **** 
- 176:../../CM7/Core/Src/spi.c ****     /* SPI1 DMA DeInit */
- 177:../../CM7/Core/Src/spi.c ****     HAL_DMA_DeInit(spiHandle->hdmarx);
- 444              		.loc 1 177 5 is_stmt 1 view .LVU159
- 445 0024 E06F     		ldr	r0, [r4, #124]
- 446 0026 FFF7FEFF 		bl	HAL_DMA_DeInit
- 447              	.LVL18:
- 178:../../CM7/Core/Src/spi.c ****     HAL_DMA_DeInit(spiHandle->hdmatx);
- 448              		.loc 1 178 5 view .LVU160
- 449 002a A06F     		ldr	r0, [r4, #120]
- 450 002c FFF7FEFF 		bl	HAL_DMA_DeInit
- 451              	.LVL19:
- 179:../../CM7/Core/Src/spi.c **** 
- 180:../../CM7/Core/Src/spi.c ****     /* SPI1 interrupt Deinit */
- 181:../../CM7/Core/Src/spi.c ****     HAL_NVIC_DisableIRQ(SPI1_IRQn);
- 452              		.loc 1 181 5 view .LVU161
- 453 0030 2320     		movs	r0, #35
- 454 0032 FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
- 455              	.LVL20:
- 182:../../CM7/Core/Src/spi.c ****   /* USER CODE BEGIN SPI1_MspDeInit 1 */
- 183:../../CM7/Core/Src/spi.c **** 
- 184:../../CM7/Core/Src/spi.c ****   /* USER CODE END SPI1_MspDeInit 1 */
- 185:../../CM7/Core/Src/spi.c ****   }
- 186:../../CM7/Core/Src/spi.c **** }
- 456              		.loc 1 186 1 is_stmt 0 view .LVU162
- 457 0036 10BD     		pop	{r4, pc}
- 458              	.LVL21:
- 459              	.L27:
- 460              		.loc 1 186 1 view .LVU163
- 461              		.align	2
- 462              	.L26:
- 463 0038 00300140 		.word	1073819648
- 464 003c 00440258 		.word	1476543488
- 465 0040 00000258 		.word	1476526080
- 466              		.cfi_endproc
- 467              	.LFE148:
- 469              		.global	hdma_spi1_tx
- 470              		.section	.bss.hdma_spi1_tx,"aw",%nobits
+ 171:../../CM7/Core/Src/spi.c ****     PA4     ------> SPI1_NSS
+ 172:../../CM7/Core/Src/spi.c ****     */
+ 173:../../CM7/Core/Src/spi.c ****     HAL_GPIO_DeInit(GPIOA, GPIO_PIN_6|GPIO_PIN_7|GPIO_PIN_5|GPIO_PIN_4);
+ 430              		.loc 1 173 5 view .LVU155
+ 431 001c F021     		movs	r1, #240
+ 432 001e 0848     		ldr	r0, .L26+8
+ 433              	.LVL16:
+ 434              		.loc 1 173 5 is_stmt 0 view .LVU156
+ 435 0020 FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 436              	.LVL17:
+ 174:../../CM7/Core/Src/spi.c **** 
+ 175:../../CM7/Core/Src/spi.c ****     /* SPI1 DMA DeInit */
+ 176:../../CM7/Core/Src/spi.c ****     HAL_DMA_DeInit(spiHandle->hdmarx);
+ 437              		.loc 1 176 5 is_stmt 1 view .LVU157
+ 438 0024 E06F     		ldr	r0, [r4, #124]
+ 439 0026 FFF7FEFF 		bl	HAL_DMA_DeInit
+ 440              	.LVL18:
+ 177:../../CM7/Core/Src/spi.c ****     HAL_DMA_DeInit(spiHandle->hdmatx);
+ 441              		.loc 1 177 5 view .LVU158
+ 442 002a A06F     		ldr	r0, [r4, #120]
+ 443 002c FFF7FEFF 		bl	HAL_DMA_DeInit
+ 444              	.LVL19:
+ 178:../../CM7/Core/Src/spi.c **** 
+ 179:../../CM7/Core/Src/spi.c ****     /* SPI1 interrupt Deinit */
+ 180:../../CM7/Core/Src/spi.c ****     HAL_NVIC_DisableIRQ(SPI1_IRQn);
+ 445              		.loc 1 180 5 view .LVU159
+ 446 0030 2320     		movs	r0, #35
+ 447 0032 FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
+ 448              	.LVL20:
+ 181:../../CM7/Core/Src/spi.c ****   /* USER CODE BEGIN SPI1_MspDeInit 1 */
+ 182:../../CM7/Core/Src/spi.c **** 
+ 183:../../CM7/Core/Src/spi.c ****   /* USER CODE END SPI1_MspDeInit 1 */
+ 184:../../CM7/Core/Src/spi.c ****   }
+ 185:../../CM7/Core/Src/spi.c **** }
+ 449              		.loc 1 185 1 is_stmt 0 view .LVU160
+ 450 0036 10BD     		pop	{r4, pc}
+ 451              	.LVL21:
+ 452              	.L27:
+ 453              		.loc 1 185 1 view .LVU161
+ 454              		.align	2
+ 455              	.L26:
+ 456 0038 00300140 		.word	1073819648
+ 457 003c 00440258 		.word	1476543488
+ 458 0040 00000258 		.word	1476526080
+ 459              		.cfi_endproc
+ 460              	.LFE148:
+ 462              		.global	hdma_spi1_tx
+ 463              		.section	.bss.hdma_spi1_tx,"aw",%nobits
+ 464              		.align	2
+ 467              	hdma_spi1_tx:
+ 468 0000 00000000 		.space	120
+ 468      00000000 
+ 468      00000000 
+ 468      00000000 
+ 468      00000000 
+ 469              		.global	hdma_spi1_rx
+ 470              		.section	.bss.hdma_spi1_rx,"aw",%nobits
+ARM GAS  /tmp/ccg6bcLJ.s 			page 14
+
+
  471              		.align	2
-ARM GAS  /tmp/cc3JegOV.s 			page 14
-
-
- 474              	hdma_spi1_tx:
+ 474              	hdma_spi1_rx:
  475 0000 00000000 		.space	120
  475      00000000 
  475      00000000 
  475      00000000 
  475      00000000 
- 476              		.global	hdma_spi1_rx
- 477              		.section	.bss.hdma_spi1_rx,"aw",%nobits
+ 476              		.global	hspi1
+ 477              		.section	.bss.hspi1,"aw",%nobits
  478              		.align	2
- 481              	hdma_spi1_rx:
- 482 0000 00000000 		.space	120
+ 481              	hspi1:
+ 482 0000 00000000 		.space	180
  482      00000000 
  482      00000000 
  482      00000000 
  482      00000000 
- 483              		.global	hspi1
- 484              		.section	.bss.hspi1,"aw",%nobits
- 485              		.align	2
- 488              	hspi1:
- 489 0000 00000000 		.space	180
- 489      00000000 
- 489      00000000 
- 489      00000000 
- 489      00000000 
- 490              		.text
- 491              	.Letext0:
- 492              		.file 2 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
- 493              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
- 494              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
- 495              		.file 5 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
- 496              		.file 6 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc_ex.h"
- 497              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h"
- 498              		.file 8 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
- 499              		.file 9 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_spi.h"
- 500              		.file 10 "../../CM7/Core/Inc/spi.h"
- 501              		.file 11 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h"
- 502              		.file 12 "../../CM7/Core/Inc/main.h"
- 503              		.file 13 "<built-in>"
-ARM GAS  /tmp/cc3JegOV.s 			page 15
+ 483              		.text
+ 484              	.Letext0:
+ 485              		.file 2 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h747xx.h"
+ 486              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/machine/_default_types.h"
+ 487              		.file 4 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
+ 488              		.file 5 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 489              		.file 6 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc_ex.h"
+ 490              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h"
+ 491              		.file 8 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 492              		.file 9 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_spi.h"
+ 493              		.file 10 "../../CM7/Core/Inc/spi.h"
+ 494              		.file 11 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h"
+ 495              		.file 12 "../../CM7/Core/Inc/main.h"
+ 496              		.file 13 "<built-in>"
+ARM GAS  /tmp/ccg6bcLJ.s 			page 15
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 spi.c
-     /tmp/cc3JegOV.s:20     .text.MX_SPI1_Init:00000000 $t
-     /tmp/cc3JegOV.s:26     .text.MX_SPI1_Init:00000000 MX_SPI1_Init
-     /tmp/cc3JegOV.s:129    .text.MX_SPI1_Init:00000054 $d
-     /tmp/cc3JegOV.s:488    .bss.hspi1:00000000 hspi1
-     /tmp/cc3JegOV.s:135    .text.HAL_SPI_MspInit:00000000 $t
-     /tmp/cc3JegOV.s:141    .text.HAL_SPI_MspInit:00000000 HAL_SPI_MspInit
-     /tmp/cc3JegOV.s:392    .text.HAL_SPI_MspInit:00000104 $d
-     /tmp/cc3JegOV.s:481    .bss.hdma_spi1_rx:00000000 hdma_spi1_rx
-     /tmp/cc3JegOV.s:474    .bss.hdma_spi1_tx:00000000 hdma_spi1_tx
-     /tmp/cc3JegOV.s:403    .text.HAL_SPI_MspDeInit:00000000 $t
-     /tmp/cc3JegOV.s:409    .text.HAL_SPI_MspDeInit:00000000 HAL_SPI_MspDeInit
-     /tmp/cc3JegOV.s:463    .text.HAL_SPI_MspDeInit:00000038 $d
-     /tmp/cc3JegOV.s:471    .bss.hdma_spi1_tx:00000000 $d
-     /tmp/cc3JegOV.s:478    .bss.hdma_spi1_rx:00000000 $d
-     /tmp/cc3JegOV.s:485    .bss.hspi1:00000000 $d
+     /tmp/ccg6bcLJ.s:20     .text.MX_SPI1_Init:00000000 $t
+     /tmp/ccg6bcLJ.s:26     .text.MX_SPI1_Init:00000000 MX_SPI1_Init
+     /tmp/ccg6bcLJ.s:122    .text.MX_SPI1_Init:00000044 $d
+     /tmp/ccg6bcLJ.s:481    .bss.hspi1:00000000 hspi1
+     /tmp/ccg6bcLJ.s:128    .text.HAL_SPI_MspInit:00000000 $t
+     /tmp/ccg6bcLJ.s:134    .text.HAL_SPI_MspInit:00000000 HAL_SPI_MspInit
+     /tmp/ccg6bcLJ.s:385    .text.HAL_SPI_MspInit:00000104 $d
+     /tmp/ccg6bcLJ.s:474    .bss.hdma_spi1_rx:00000000 hdma_spi1_rx
+     /tmp/ccg6bcLJ.s:467    .bss.hdma_spi1_tx:00000000 hdma_spi1_tx
+     /tmp/ccg6bcLJ.s:396    .text.HAL_SPI_MspDeInit:00000000 $t
+     /tmp/ccg6bcLJ.s:402    .text.HAL_SPI_MspDeInit:00000000 HAL_SPI_MspDeInit
+     /tmp/ccg6bcLJ.s:456    .text.HAL_SPI_MspDeInit:00000038 $d
+     /tmp/ccg6bcLJ.s:464    .bss.hdma_spi1_tx:00000000 $d
+     /tmp/ccg6bcLJ.s:471    .bss.hdma_spi1_rx:00000000 $d
+     /tmp/ccg6bcLJ.s:478    .bss.hspi1:00000000 $d
 
 UNDEFINED SYMBOLS
 HAL_SPI_Init
