@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccIdwKjD.s 			page 1
+ARM GAS  /tmp/ccx0YPlE.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
   29:../../My_Top/Drone_CAN/canard.c **** 
   30:../../My_Top/Drone_CAN/canard.c **** 
   31:../../My_Top/Drone_CAN/canard.c **** #undef MIN
-ARM GAS  /tmp/ccIdwKjD.s 			page 2
+ARM GAS  /tmp/ccx0YPlE.s 			page 2
 
 
   32:../../My_Top/Drone_CAN/canard.c **** #undef MAX
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
   86:../../My_Top/Drone_CAN/canard.c ****     out_ins->node_id = CANARD_BROADCAST_NODE_ID;
   87:../../My_Top/Drone_CAN/canard.c ****     out_ins->on_reception = on_reception;
   88:../../My_Top/Drone_CAN/canard.c ****     out_ins->should_accept = should_accept;
-ARM GAS  /tmp/ccIdwKjD.s 			page 3
+ARM GAS  /tmp/ccx0YPlE.s 			page 3
 
 
   89:../../My_Top/Drone_CAN/canard.c ****     out_ins->rx_states = NULL;
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  143:../../My_Top/Drone_CAN/canard.c ****                         uint64_t data_type_signature,
  144:../../My_Top/Drone_CAN/canard.c ****                         uint16_t data_type_id,
  145:../../My_Top/Drone_CAN/canard.c ****                         uint8_t* inout_transfer_id,
-ARM GAS  /tmp/ccIdwKjD.s 			page 4
+ARM GAS  /tmp/ccx0YPlE.s 			page 4
 
 
  146:../../My_Top/Drone_CAN/canard.c ****                         uint8_t priority,
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  200:../../My_Top/Drone_CAN/canard.c ****             return -CANARD_ERROR_NODE_ID_NOT_SET;
  201:../../My_Top/Drone_CAN/canard.c ****         }
  202:../../My_Top/Drone_CAN/canard.c **** 
-ARM GAS  /tmp/ccIdwKjD.s 			page 5
+ARM GAS  /tmp/ccx0YPlE.s 			page 5
 
 
  203:../../My_Top/Drone_CAN/canard.c ****         static const uint16_t DTIDMask = (1U << ANON_MSG_DATA_TYPE_ID_BIT_LEN) - 1U;
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
   37              	.LVL1:
   38              		.loc 1 247 1 view .LVU4
   39 0002 7047     		bx	lr
-ARM GAS  /tmp/ccIdwKjD.s 			page 6
+ARM GAS  /tmp/ccx0YPlE.s 			page 6
 
 
   40              		.cfi_endproc
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  265:../../My_Top/Drone_CAN/canard.c ****     if (idx == CANARD_BUFFER_IDX_NONE) {
  266:../../My_Top/Drone_CAN/canard.c ****         return NULL;
  267:../../My_Top/Drone_CAN/canard.c ****     }
-ARM GAS  /tmp/ccIdwKjD.s 			page 7
+ARM GAS  /tmp/ccx0YPlE.s 			page 7
 
 
  268:../../My_Top/Drone_CAN/canard.c ****     return (CanardRxState *)(uintptr_t)&((uint8_t *)allocator->arena)[idx-1];
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  119              		.thumb_func
  121              	computeTransferIDForwardDistance:
  122              	.LVL8:
-ARM GAS  /tmp/ccIdwKjD.s 			page 8
+ARM GAS  /tmp/ccx0YPlE.s 			page 8
 
 
  123              	.LFB25:
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  340:../../My_Top/Drone_CAN/canard.c ****         .payload = payload,
  341:../../My_Top/Drone_CAN/canard.c ****         .payload_len = payload_len,
  342:../../My_Top/Drone_CAN/canard.c **** #if CANARD_ENABLE_DEADLINE
-ARM GAS  /tmp/ccIdwKjD.s 			page 9
+ARM GAS  /tmp/ccx0YPlE.s 			page 9
 
 
  343:../../My_Top/Drone_CAN/canard.c ****         .deadline_usec = tx_deadline,
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  397:../../My_Top/Drone_CAN/canard.c **** {
  398:../../My_Top/Drone_CAN/canard.c ****     CanardTxQueueItem* item = ins->tx_queue;
  399:../../My_Top/Drone_CAN/canard.c ****     ins->tx_queue = item->next;
-ARM GAS  /tmp/ccIdwKjD.s 			page 10
+ARM GAS  /tmp/ccx0YPlE.s 			page 10
 
 
  400:../../My_Top/Drone_CAN/canard.c ****     freeBlock(&ins->allocator, item);
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  454:../../My_Top/Drone_CAN/canard.c ****     else
  455:../../My_Top/Drone_CAN/canard.c ****     {
  456:../../My_Top/Drone_CAN/canard.c ****         rx_state = findRxState(ins, transfer_descriptor);
-ARM GAS  /tmp/ccIdwKjD.s 			page 11
+ARM GAS  /tmp/ccx0YPlE.s 			page 11
 
 
  457:../../My_Top/Drone_CAN/canard.c **** 
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  511:../../My_Top/Drone_CAN/canard.c ****     {
  512:../../My_Top/Drone_CAN/canard.c ****         rx_state->timestamp_usec = timestamp_usec;
  513:../../My_Top/Drone_CAN/canard.c ****         CanardRxTransfer rx_transfer = {
-ARM GAS  /tmp/ccIdwKjD.s 			page 12
+ARM GAS  /tmp/ccx0YPlE.s 			page 12
 
 
  514:../../My_Top/Drone_CAN/canard.c ****             .timestamp_usec = timestamp_usec,
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  568:../../My_Top/Drone_CAN/canard.c ****     }
  569:../../My_Top/Drone_CAN/canard.c ****     else if (!IS_START_OF_TRANSFER(tail_byte) && !IS_END_OF_TRANSFER(tail_byte))    // Middle of a 
  570:../../My_Top/Drone_CAN/canard.c ****     {
-ARM GAS  /tmp/ccIdwKjD.s 			page 13
+ARM GAS  /tmp/ccx0YPlE.s 			page 13
 
 
  571:../../My_Top/Drone_CAN/canard.c ****         const int16_t ret = bufferBlockPushBytes(&ins->allocator, rx_state, frame->data,
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  625:../../My_Top/Drone_CAN/canard.c ****             .timestamp_usec = timestamp_usec,
  626:../../My_Top/Drone_CAN/canard.c ****             .payload_head = rx_state->buffer_head,
  627:../../My_Top/Drone_CAN/canard.c ****             .payload_middle = canardBufferFromIdx(&ins->allocator, rx_state->buffer_blocks),
-ARM GAS  /tmp/ccIdwKjD.s 			page 14
+ARM GAS  /tmp/ccx0YPlE.s 			page 14
 
 
  628:../../My_Top/Drone_CAN/canard.c ****             .payload_tail = (tail_offset >= frame_payload_size) ? NULL : (&frame->data[tail_offset]
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  682:../../My_Top/Drone_CAN/canard.c ****                 ins->rx_states = canardRxFromIdx(&ins->allocator, ins->rx_states->next);
  683:../../My_Top/Drone_CAN/canard.c ****                 freeBlock(&ins->allocator, state);
  684:../../My_Top/Drone_CAN/canard.c ****                 state = ins->rx_states;
-ARM GAS  /tmp/ccIdwKjD.s 			page 15
+ARM GAS  /tmp/ccx0YPlE.s 			page 15
 
 
  685:../../My_Top/Drone_CAN/canard.c ****                 prev = state;
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  739:../../My_Top/Drone_CAN/canard.c ****                            uint32_t bit_offset,
  740:../../My_Top/Drone_CAN/canard.c ****                            uint8_t bit_length,
  741:../../My_Top/Drone_CAN/canard.c ****                            bool value_is_signed,
-ARM GAS  /tmp/ccIdwKjD.s 			page 16
+ARM GAS  /tmp/ccx0YPlE.s 			page 16
 
 
  742:../../My_Top/Drone_CAN/canard.c ****                            void* out_value)
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  796:../../My_Top/Drone_CAN/canard.c ****         storage.bytes[bit_length / 8U] = (uint8_t)(storage.bytes[bit_length / 8U] >> ((8U - (bit_le
  797:../../My_Top/Drone_CAN/canard.c ****     }
  798:../../My_Top/Drone_CAN/canard.c **** 
-ARM GAS  /tmp/ccIdwKjD.s 			page 17
+ARM GAS  /tmp/ccx0YPlE.s 			page 17
 
 
  799:../../My_Top/Drone_CAN/canard.c ****     /*
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  853:../../My_Top/Drone_CAN/canard.c ****             if ((storage.u16 & (1U << (bit_length - 1U))) != 0)
  854:../../My_Top/Drone_CAN/canard.c ****             {
  855:../../My_Top/Drone_CAN/canard.c ****                 storage.u16 |= (uint16_t) 0xFFFFU & (uint16_t) ~((1U << bit_length) - 1U);
-ARM GAS  /tmp/ccIdwKjD.s 			page 18
+ARM GAS  /tmp/ccx0YPlE.s 			page 18
 
 
  856:../../My_Top/Drone_CAN/canard.c ****             }
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  910:../../My_Top/Drone_CAN/canard.c ****     return result;
  911:../../My_Top/Drone_CAN/canard.c **** }
  912:../../My_Top/Drone_CAN/canard.c **** 
-ARM GAS  /tmp/ccIdwKjD.s 			page 19
+ARM GAS  /tmp/ccx0YPlE.s 			page 19
 
 
  913:../../My_Top/Drone_CAN/canard.c **** void canardEncodeScalar(void* destination,
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  967:../../My_Top/Drone_CAN/canard.c **** 	
  968:../../My_Top/Drone_CAN/canard.c **** #if WORD_ADDRESSING_IS_16BITS
  969:../../My_Top/Drone_CAN/canard.c ****     /*
-ARM GAS  /tmp/ccIdwKjD.s 			page 20
+ARM GAS  /tmp/ccx0YPlE.s 			page 20
 
 
  970:../../My_Top/Drone_CAN/canard.c ****      * Copying 64-bit storage to 8-bit array
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1024:../../My_Top/Drone_CAN/canard.c **** 
 1025:../../My_Top/Drone_CAN/canard.c **** uint16_t canardConvertNativeFloatToFloat16(float value)
 1026:../../My_Top/Drone_CAN/canard.c **** {
-ARM GAS  /tmp/ccIdwKjD.s 			page 21
+ARM GAS  /tmp/ccx0YPlE.s 			page 21
 
 
 1027:../../My_Top/Drone_CAN/canard.c ****     CANARD_ASSERT(sizeof(float) == CANARD_SIZEOF_FLOAT);
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1081:../../My_Top/Drone_CAN/canard.c ****     union FP32 out;
 1082:../../My_Top/Drone_CAN/canard.c **** 
 1083:../../My_Top/Drone_CAN/canard.c ****     out.u = (value & 0x7FFFU) << 13U;
-ARM GAS  /tmp/ccIdwKjD.s 			page 22
+ARM GAS  /tmp/ccx0YPlE.s 			page 22
 
 
 1084:../../My_Top/Drone_CAN/canard.c ****     out.f *= magic.f;
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  153              		.loc 1 1102 11 view .LVU31
  154 000c 18B2     		sxth	r0, r3
  155 000e FBE7     		b	.L6
-ARM GAS  /tmp/ccIdwKjD.s 			page 23
+ARM GAS  /tmp/ccx0YPlE.s 			page 23
 
 
  156              		.cfi_endproc
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  203              	.LFB27:
 1117:../../My_Top/Drone_CAN/canard.c **** 
 1118:../../My_Top/Drone_CAN/canard.c **** CANARD_INTERNAL uint16_t dlcToDataLength(uint16_t dlc) {
-ARM GAS  /tmp/ccIdwKjD.s 			page 24
+ARM GAS  /tmp/ccx0YPlE.s 			page 24
 
 
  204              		.loc 1 1118 56 is_stmt 1 view -0
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1126:../../My_Top/Drone_CAN/canard.c ****     } else if (dlc == 10) {
  239              		.loc 1 1126 16 is_stmt 0 view .LVU47
  240 001c 0C20     		movs	r0, #12
-ARM GAS  /tmp/ccIdwKjD.s 			page 25
+ARM GAS  /tmp/ccx0YPlE.s 			page 25
 
 
  241              	.LVL19:
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  282              	.L19:
 1137:../../My_Top/Drone_CAN/canard.c ****     }
 1138:../../My_Top/Drone_CAN/canard.c ****     return 64;
-ARM GAS  /tmp/ccIdwKjD.s 			page 26
+ARM GAS  /tmp/ccx0YPlE.s 			page 26
 
 
 1139:../../My_Top/Drone_CAN/canard.c **** }
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  325 0016 0BD9     		bls	.L28
 1153:../../My_Top/Drone_CAN/canard.c ****         return 13;
 1154:../../My_Top/Drone_CAN/canard.c ****     } else if (data_length <= 48) {
-ARM GAS  /tmp/ccIdwKjD.s 			page 27
+ARM GAS  /tmp/ccx0YPlE.s 			page 27
 
 
  326              		.loc 1 1154 12 is_stmt 1 view .LVU77
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1153:../../My_Top/Drone_CAN/canard.c ****     } else if (data_length <= 48) {
  368              		.loc 1 1153 16 view .LVU90
  369 0032 7047     		bx	lr
-ARM GAS  /tmp/ccIdwKjD.s 			page 28
+ARM GAS  /tmp/ccx0YPlE.s 			page 28
 
 
  370              	.LVL42:
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1193:../../My_Top/Drone_CAN/canard.c ****         memcpy(queue_item->frame.data, transfer->payload, transfer->payload_len);
 1194:../../My_Top/Drone_CAN/canard.c **** 
 1195:../../My_Top/Drone_CAN/canard.c ****         transfer->payload_len = dlcToDataLength(dataLengthToDlc(transfer->payload_len+1))-1;
-ARM GAS  /tmp/ccIdwKjD.s 			page 29
+ARM GAS  /tmp/ccx0YPlE.s 			page 29
 
 
 1196:../../My_Top/Drone_CAN/canard.c ****         queue_item->frame.data_len = (uint8_t)(transfer->payload_len + 1);
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1250:../../My_Top/Drone_CAN/canard.c ****             else
 1251:../../My_Top/Drone_CAN/canard.c ****             {
 1252:../../My_Top/Drone_CAN/canard.c ****                 i = 0;
-ARM GAS  /tmp/ccIdwKjD.s 			page 30
+ARM GAS  /tmp/ccx0YPlE.s 			page 30
 
 
 1253:../../My_Top/Drone_CAN/canard.c ****             }
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1307:../../My_Top/Drone_CAN/canard.c ****             if (queue == ins->tx_queue)
 1308:../../My_Top/Drone_CAN/canard.c ****             {
 1309:../../My_Top/Drone_CAN/canard.c ****                 item->next = queue;
-ARM GAS  /tmp/ccIdwKjD.s 			page 31
+ARM GAS  /tmp/ccx0YPlE.s 			page 31
 
 
 1310:../../My_Top/Drone_CAN/canard.c ****                 ins->tx_queue = item;
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  399 0002 21F0604C 		bic	ip, r1, #-536870912
  400              	.LVL45:
 1355:../../My_Top/Drone_CAN/canard.c ****     const uint32_t rhs_clean_id = rhs & CANARD_CAN_EXT_ID_MASK;
-ARM GAS  /tmp/ccIdwKjD.s 			page 32
+ARM GAS  /tmp/ccx0YPlE.s 			page 32
 
 
  401              		.loc 1 1355 5 is_stmt 1 view .LVU97
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  429 0020 0123     		moveq	r3, #1
  430 0022 8142     		cmp	r1, r0
  431 0024 08BF     		it	eq
-ARM GAS  /tmp/ccIdwKjD.s 			page 33
+ARM GAS  /tmp/ccx0YPlE.s 			page 33
 
 
  432 0026 0023     		moveq	r3, #0
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  469 0042 2CBF     		ite	cs
  470 0044 0020     		movcs	r0, #0
  471              	.LVL56:
-ARM GAS  /tmp/ccIdwKjD.s 			page 34
+ARM GAS  /tmp/ccx0YPlE.s 			page 34
 
 
 1368:../../My_Top/Drone_CAN/canard.c ****         }
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  519              		.loc 1 1292 44 view .LVU132
 1294:../../My_Top/Drone_CAN/canard.c ****     {
  520              		.loc 1 1294 5 view .LVU133
-ARM GAS  /tmp/ccIdwKjD.s 			page 35
+ARM GAS  /tmp/ccx0YPlE.s 			page 35
 
 
 1294:../../My_Top/Drone_CAN/canard.c ****     {
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  559 002c 7962     		str	r1, [r7, #36]
 1297:../../My_Top/Drone_CAN/canard.c ****     }
  560              		.loc 1 1297 9 is_stmt 1 view .LVU150
-ARM GAS  /tmp/ccIdwKjD.s 			page 36
+ARM GAS  /tmp/ccx0YPlE.s 			page 36
 
 
  561 002e 08E0     		b	.L38
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  600              		.syntax unified
  601              		.thumb
  602              		.thumb_func
-ARM GAS  /tmp/ccIdwKjD.s 			page 37
+ARM GAS  /tmp/ccx0YPlE.s 			page 37
 
 
  604              	prepareForNextTransfer:
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1406:../../My_Top/Drone_CAN/canard.c **** uint16_t extractDataType(uint32_t id)
 1407:../../My_Top/Drone_CAN/canard.c **** {
 1408:../../My_Top/Drone_CAN/canard.c ****     if (extractTransferType(id) == CanardTransferTypeBroadcast)
-ARM GAS  /tmp/ccIdwKjD.s 			page 38
+ARM GAS  /tmp/ccx0YPlE.s 			page 38
 
 
 1409:../../My_Top/Drone_CAN/canard.c ****     {
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1463:../../My_Top/Drone_CAN/canard.c **** 
 1464:../../My_Top/Drone_CAN/canard.c ****         ins->rx_states = states;
 1465:../../My_Top/Drone_CAN/canard.c ****         return states;
-ARM GAS  /tmp/ccIdwKjD.s 			page 39
+ARM GAS  /tmp/ccx0YPlE.s 			page 39
 
 
 1466:../../My_Top/Drone_CAN/canard.c ****     }
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  673              		.loc 1 1491 17 view .LVU185
  674 0010 FFF7FEFF 		bl	canardRxFromIdx
  675              	.LVL75:
-ARM GAS  /tmp/ccIdwKjD.s 			page 40
+ARM GAS  /tmp/ccx0YPlE.s 			page 40
 
 
  676              	.L54:
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1519:../../My_Top/Drone_CAN/canard.c ****     };
 1520:../../My_Top/Drone_CAN/canard.c **** 
 1521:../../My_Top/Drone_CAN/canard.c ****     CanardRxState* state = (CanardRxState*) allocateBlock(allocator);
-ARM GAS  /tmp/ccIdwKjD.s 			page 41
+ARM GAS  /tmp/ccx0YPlE.s 			page 41
 
 
 1522:../../My_Top/Drone_CAN/canard.c ****     if (state == NULL)
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1576:../../My_Top/Drone_CAN/canard.c ****         (uint16_t)(((state->payload_len) - CANARD_MULTIFRAME_RX_PAYLOAD_HEAD_SIZE) % CANARD_BUFFER_
 1577:../../My_Top/Drone_CAN/canard.c **** 
 1578:../../My_Top/Drone_CAN/canard.c ****     // get to current block
-ARM GAS  /tmp/ccIdwKjD.s 			page 42
+ARM GAS  /tmp/ccx0YPlE.s 			page 42
 
 
 1579:../../My_Top/Drone_CAN/canard.c ****     CanardBufferBlock* block = NULL;
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1633:../../My_Top/Drone_CAN/canard.c ****             if (block->next == NULL)
 1634:../../My_Top/Drone_CAN/canard.c ****             {
 1635:../../My_Top/Drone_CAN/canard.c ****                 return -CANARD_ERROR_OUT_OF_MEMORY;
-ARM GAS  /tmp/ccIdwKjD.s 			page 43
+ARM GAS  /tmp/ccx0YPlE.s 			page 43
 
 
 1636:../../My_Top/Drone_CAN/canard.c ****             }
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  722              		.loc 1 1668 5 is_stmt 1 view .LVU197
  723              		.loc 1 1668 9 is_stmt 0 view .LVU198
  724 0008 03EBD604 		add	r4, r3, r6, lsr #3
-ARM GAS  /tmp/ccIdwKjD.s 			page 44
+ARM GAS  /tmp/ccx0YPlE.s 			page 44
 
 
  725              	.LVL78:
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  767              		.loc 1 1680 24 view .LVU217
  768 0032 28BF     		it	cs
  769 0034 8C46     		movcs	ip, r1
-ARM GAS  /tmp/ccIdwKjD.s 			page 45
+ARM GAS  /tmp/ccx0YPlE.s 			page 45
 
 
  770              	.LVL87:
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  806              		.loc 1 1696 30 view .LVU233
  807 0066 04F80860 		strb	r6, [r4, r8]
  808              	.LVL93:
-ARM GAS  /tmp/ccIdwKjD.s 			page 46
+ARM GAS  /tmp/ccx0YPlE.s 			page 46
 
 
 1698:../../My_Top/Drone_CAN/canard.c **** #endif
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  852              		.cfi_offset 10, -12
  853              		.cfi_offset 11, -8
  854              		.cfi_offset 14, -4
-ARM GAS  /tmp/ccIdwKjD.s 			page 47
+ARM GAS  /tmp/ccx0YPlE.s 			page 47
 
 
  855 0004 87B0     		sub	sp, sp, #28
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  894              	.L66:
  895              	.LBB4:
 1725:../../My_Top/Drone_CAN/canard.c ****     {
-ARM GAS  /tmp/ccIdwKjD.s 			page 48
+ARM GAS  /tmp/ccx0YPlE.s 			page 48
 
 
 1726:../../My_Top/Drone_CAN/canard.c ****         /*
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  932              	.LVL105:
 1744:../../My_Top/Drone_CAN/canard.c ****             output_bit_offset = (uint8_t)(output_bit_offset + amount);
  933              		.loc 1 1744 13 is_stmt 1 view .LVU272
-ARM GAS  /tmp/ccIdwKjD.s 			page 49
+ARM GAS  /tmp/ccx0YPlE.s 			page 49
 
 
 1745:../../My_Top/Drone_CAN/canard.c ****             remaining_bit_length = (uint8_t)(remaining_bit_length - amount);
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  975              		.loc 1 1724 44 discriminator 1 view .LVU289
  976 0084 002B     		cmp	r3, #0
  977 0086 D2D1     		bne	.L66
-ARM GAS  /tmp/ccIdwKjD.s 			page 50
+ARM GAS  /tmp/ccx0YPlE.s 			page 50
 
 
 1754:../../My_Top/Drone_CAN/canard.c ****         {
@@ -2998,7 +2998,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  983 0090 3146     		mov	r1, r6
  984 0092 DAF80800 		ldr	r0, [r10, #8]
  985              	.LVL112:
-ARM GAS  /tmp/ccIdwKjD.s 			page 51
+ARM GAS  /tmp/ccx0YPlE.s 			page 51
 
 
  986              		.loc 1 1802 9 is_stmt 0 view .LVU291
@@ -3058,7 +3058,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1770:../../My_Top/Drone_CAN/canard.c ****                 remaining_bit_length = (uint8_t)(remaining_bit_length - amount);
  1029              		.loc 1 1770 35 is_stmt 0 view .LVU303
  1030 00be AB44     		add	fp, fp, r5
-ARM GAS  /tmp/ccIdwKjD.s 			page 52
+ARM GAS  /tmp/ccx0YPlE.s 			page 52
 
 
  1031              	.LVL120:
@@ -3118,7 +3118,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1755:../../My_Top/Drone_CAN/canard.c ****             const uint32_t block_end_bit_offset = block_bit_offset + MIN(CANARD_BUFFER_BLOCK_DATA_S
  1069              		.loc 1 1755 46 is_stmt 1 view .LVU320
 1756:../../My_Top/Drone_CAN/canard.c ****                                                                          remaining_bits);
-ARM GAS  /tmp/ccIdwKjD.s 			page 53
+ARM GAS  /tmp/ccx0YPlE.s 			page 53
 
 
  1070              		.loc 1 1756 13 view .LVU321
@@ -3178,7 +3178,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1783:../../My_Top/Drone_CAN/canard.c ****         {
  1110              		.loc 1 1783 22 is_stmt 0 view .LVU336
  1111 010a DAF81000 		ldr	r0, [r10, #16]
-ARM GAS  /tmp/ccIdwKjD.s 			page 54
+ARM GAS  /tmp/ccx0YPlE.s 			page 54
 
 
 1783:../../My_Top/Drone_CAN/canard.c ****         {
@@ -3238,7 +3238,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1152              		.loc 1 1793 13 view .LVU349
 1793:../../My_Top/Drone_CAN/canard.c ****         }
  1153              		.loc 1 1793 13 is_stmt 0 view .LVU350
-ARM GAS  /tmp/ccIdwKjD.s 			page 55
+ARM GAS  /tmp/ccx0YPlE.s 			page 55
 
 
  1154 0128 F3E7     		b	.L75
@@ -3298,7 +3298,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1827:../../My_Top/Drone_CAN/canard.c ****     return u.b[1] == 1;                             // Some don't...
  1187              		.loc 1 1827 5 view .LVU357
 1828:../../My_Top/Drone_CAN/canard.c **** #endif
-ARM GAS  /tmp/ccIdwKjD.s 			page 56
+ARM GAS  /tmp/ccx0YPlE.s 			page 56
 
 
 1829:../../My_Top/Drone_CAN/canard.c **** }
@@ -3358,7 +3358,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1228              		.loc 1 1843 27 is_stmt 0 view .LVU371
  1229 0008 10F801C0 		ldrb	ip, [r0, r1]	@ zero_extendqisi2
  1230              		.loc 1 1843 20 view .LVU372
-ARM GAS  /tmp/ccIdwKjD.s 			page 57
+ARM GAS  /tmp/ccx0YPlE.s 			page 57
 
 
  1231 000c 00F803C0 		strb	ip, [r0, r3]
@@ -3418,7 +3418,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1273              	.LBB15:
  1274              		.loc 1 1856 10 view .LVU386
  1275              		.loc 1 1856 18 is_stmt 0 view .LVU387
-ARM GAS  /tmp/ccIdwKjD.s 			page 58
+ARM GAS  /tmp/ccx0YPlE.s 			page 58
 
 
  1276 0004 0023     		movs	r3, #0
@@ -3478,7 +3478,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1865:../../My_Top/Drone_CAN/canard.c ****         }
 1866:../../My_Top/Drone_CAN/canard.c ****     }
 1867:../../My_Top/Drone_CAN/canard.c ****     return crc_val;
-ARM GAS  /tmp/ccIdwKjD.s 			page 59
+ARM GAS  /tmp/ccx0YPlE.s 			page 59
 
 
  1317              		.loc 1 1867 5 is_stmt 1 view .LVU402
@@ -3538,7 +3538,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1366 0024 C9B2     		uxtb	r1, r1
  1367 0026 FFF7FEFF 		bl	crcAddByte
  1368              	.LVL155:
-ARM GAS  /tmp/ccIdwKjD.s 			page 60
+ARM GAS  /tmp/ccx0YPlE.s 			page 60
 
 
 1872:../../My_Top/Drone_CAN/canard.c ****     for (uint16_t shift_val = 0; shift_val < 64; shift_val = (uint16_t)(shift_val + 8U))
@@ -3598,7 +3598,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1414              	.L103:
 1882:../../My_Top/Drone_CAN/canard.c ****     {
 1883:../../My_Top/Drone_CAN/canard.c ****         crc_val = crcAddByte(crc_val, *bytes++);
-ARM GAS  /tmp/ccIdwKjD.s 			page 61
+ARM GAS  /tmp/ccx0YPlE.s 			page 61
 
 
  1415              		.loc 1 1883 9 is_stmt 1 view .LVU424
@@ -3658,7 +3658,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1461              		.loc 1 290 5 is_stmt 1 view .LVU436
  1462              	.LVL165:
  295:../../My_Top/Drone_CAN/canard.c **** #endif
-ARM GAS  /tmp/ccIdwKjD.s 			page 62
+ARM GAS  /tmp/ccx0YPlE.s 			page 62
 
 
  1463              		.loc 1 295 5 view .LVU437
@@ -3718,7 +3718,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1888:../../My_Top/Drone_CAN/canard.c **** /*
 1889:../../My_Top/Drone_CAN/canard.c ****  *  Pool Allocator functions
 1890:../../My_Top/Drone_CAN/canard.c ****  */
-ARM GAS  /tmp/ccIdwKjD.s 			page 63
+ARM GAS  /tmp/ccx0YPlE.s 			page 63
 
 
 1891:../../My_Top/Drone_CAN/canard.c **** CANARD_INTERNAL void initPoolAllocator(CanardPoolAllocator* allocator,
@@ -3778,7 +3778,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1547              	.L110:
 1899:../../My_Top/Drone_CAN/canard.c ****     {
  1548              		.loc 1 1899 26 is_stmt 1 view .LVU467
-ARM GAS  /tmp/ccIdwKjD.s 			page 64
+ARM GAS  /tmp/ccx0YPlE.s 			page 64
 
 
  1549 0018 9A42     		cmp	r2, r3
@@ -3838,7 +3838,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1592              		.loc 1 1916 1 is_stmt 0 view .LVU481
  1593 0000 0346     		mov	r3, r0
 1917:../../My_Top/Drone_CAN/canard.c **** #if CANARD_ALLOCATE_SEM
-ARM GAS  /tmp/ccIdwKjD.s 			page 65
+ARM GAS  /tmp/ccx0YPlE.s 			page 65
 
 
 1918:../../My_Top/Drone_CAN/canard.c ****     canard_allocate_sem_take(allocator);
@@ -3898,7 +3898,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1941:../../My_Top/Drone_CAN/canard.c **** #endif
 1942:../../My_Top/Drone_CAN/canard.c ****     return result;
 1943:../../My_Top/Drone_CAN/canard.c **** }
-ARM GAS  /tmp/ccIdwKjD.s 			page 66
+ARM GAS  /tmp/ccx0YPlE.s 			page 66
 
 
  1625              		.loc 1 1943 1 view .LVU497
@@ -3958,7 +3958,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1673              	bufferBlockPushBytes:
  1674              	.LVL184:
  1675              	.LFB41:
-ARM GAS  /tmp/ccIdwKjD.s 			page 67
+ARM GAS  /tmp/ccx0YPlE.s 			page 67
 
 
 1555:../../My_Top/Drone_CAN/canard.c ****     uint16_t data_index = 0;
@@ -4018,7 +4018,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1718 0018 0024     		movs	r4, #0
  1719              	.LBB18:
 1561:../../My_Top/Drone_CAN/canard.c ****              i < CANARD_MULTIFRAME_RX_PAYLOAD_HEAD_SIZE && data_index < data_len;
-ARM GAS  /tmp/ccIdwKjD.s 			page 68
+ARM GAS  /tmp/ccx0YPlE.s 			page 68
 
 
  1720              		.loc 1 1561 9 view .LVU520
@@ -4078,7 +4078,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1576:../../My_Top/Drone_CAN/canard.c **** 
  1760              		.loc 1 1576 27 is_stmt 0 view .LVU535
  1761 0038 B9F816B0 		ldrh	fp, [r9, #22]
-ARM GAS  /tmp/ccIdwKjD.s 			page 69
+ARM GAS  /tmp/ccx0YPlE.s 			page 69
 
 
  1762 003c CBF3090B 		ubfx	fp, fp, #0, #10
@@ -4138,7 +4138,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1800              		.loc 1 1570 17 is_stmt 0 view .LVU551
  1801 006a 2844     		add	r0, r0, r5
 1569:../../My_Top/Drone_CAN/canard.c ****                 (uint16_t)(state->payload_len + data_len) & ((1U << CANARD_TRANSFER_PAYLOAD_LEN_BIT
-ARM GAS  /tmp/ccIdwKjD.s 			page 70
+ARM GAS  /tmp/ccx0YPlE.s 			page 70
 
 
  1802              		.loc 1 1569 32 view .LVU552
@@ -4198,7 +4198,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1591:../../My_Top/Drone_CAN/canard.c ****     }
  1843              		.loc 1 1591 28 view .LVU566
  1844 009c 21E0     		b	.L131
-ARM GAS  /tmp/ccIdwKjD.s 			page 71
+ARM GAS  /tmp/ccx0YPlE.s 			page 71
 
 
  1845              	.LVL207:
@@ -4258,7 +4258,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1883 00be 9342     		cmp	r3, r2
  1884 00c0 2CBF     		ite	cs
  1885 00c2 0023     		movcs	r3, #0
-ARM GAS  /tmp/ccIdwKjD.s 			page 72
+ARM GAS  /tmp/ccx0YPlE.s 			page 72
 
 
  1886              	.LVL212:
@@ -4318,7 +4318,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1926              	.LVL217:
 1624:../../My_Top/Drone_CAN/canard.c ****              i++, data_index++)
  1927              		.loc 1 1624 48 is_stmt 1 view .LVU597
-ARM GAS  /tmp/ccIdwKjD.s 			page 73
+ARM GAS  /tmp/ccx0YPlE.s 			page 73
 
 
  1928 00e8 BCF11B0F 		cmp	ip, #27
@@ -4378,7 +4378,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  1966 0110 A8B1     		cbz	r0, .L136
 1637:../../My_Top/Drone_CAN/canard.c ****             index_at_nth_block = 0;
  1967              		.loc 1 1637 19 view .LVU614
-ARM GAS  /tmp/ccIdwKjD.s 			page 74
+ARM GAS  /tmp/ccx0YPlE.s 			page 74
 
 
  1968 0112 0646     		mov	r6, r0
@@ -4438,7 +4438,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2009              		.loc 1 1635 24 view .LVU627
  2010 013e 6FF00200 		mvn	r0, #2
  2011 0142 F4E7     		b	.L123
-ARM GAS  /tmp/ccIdwKjD.s 			page 75
+ARM GAS  /tmp/ccx0YPlE.s 			page 75
 
 
  2012              	.L144:
@@ -4498,7 +4498,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2051              		.cfi_endproc
  2052              	.LFE52:
  2054              		.section	.text.releaseStatePayload,"ax",%progbits
-ARM GAS  /tmp/ccIdwKjD.s 			page 76
+ARM GAS  /tmp/ccx0YPlE.s 			page 76
 
 
  2055              		.align	1
@@ -4558,7 +4558,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2100              		.loc 1 1537 9 is_stmt 0 view .LVU649
  2101 0018 FFF7FEFF 		bl	freeBlock
  2102              	.LVL238:
-ARM GAS  /tmp/ccIdwKjD.s 			page 77
+ARM GAS  /tmp/ccx0YPlE.s 			page 77
 
 
 1538:../../My_Top/Drone_CAN/canard.c ****     }
@@ -4618,7 +4618,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2146              		@ args = 0, pretend = 0, frame = 0
  2147              		@ frame_needed = 0, uses_anonymous_args = 0
 1339:../../My_Top/Drone_CAN/canard.c ****     CanardTxQueueItem* item = (CanardTxQueueItem*) allocateBlock(allocator);
-ARM GAS  /tmp/ccIdwKjD.s 			page 78
+ARM GAS  /tmp/ccx0YPlE.s 			page 78
 
 
  2148              		.loc 1 1339 1 is_stmt 0 view .LVU663
@@ -4678,7 +4678,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2193              		.loc 1 1165 1 is_stmt 0 view .LVU674
  2194 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
  2195              	.LCFI16:
-ARM GAS  /tmp/ccIdwKjD.s 			page 79
+ARM GAS  /tmp/ccx0YPlE.s 			page 79
 
 
  2196              		.cfi_def_cfa_offset 36
@@ -4738,7 +4738,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2237              		.loc 1 1185 5 view .LVU687
 1185:../../My_Top/Drone_CAN/canard.c ****     {
  2238              		.loc 1 1185 8 is_stmt 0 view .LVU688
-ARM GAS  /tmp/ccIdwKjD.s 			page 80
+ARM GAS  /tmp/ccx0YPlE.s 			page 80
 
 
  2239 0022 072B     		cmp	r3, #7
@@ -4798,7 +4798,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2276              		.loc 1 1227 12 is_stmt 0 view .LVU705
  2277 0044 9342     		cmp	r3, r2
  2278 0046 00F28680 		bhi	.L167
-ARM GAS  /tmp/ccIdwKjD.s 			page 81
+ARM GAS  /tmp/ccx0YPlE.s 			page 81
 
 
 1215:../../My_Top/Drone_CAN/canard.c **** 
@@ -4858,7 +4858,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2319              	.LVL260:
 1195:../../My_Top/Drone_CAN/canard.c ****         queue_item->frame.data_len = (uint8_t)(transfer->payload_len + 1);
  2320              		.loc 1 1195 33 discriminator 1 view .LVU720
-ARM GAS  /tmp/ccIdwKjD.s 			page 82
+ARM GAS  /tmp/ccx0YPlE.s 			page 82
 
 
  2321 007a FFF7FEFF 		bl	dlcToDataLength
@@ -4918,7 +4918,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1209:../../My_Top/Drone_CAN/canard.c ****     }
  2358              		.loc 1 1209 15 is_stmt 0 view .LVU738
  2359 00a8 0127     		movs	r7, #1
-ARM GAS  /tmp/ccIdwKjD.s 			page 83
+ARM GAS  /tmp/ccx0YPlE.s 			page 83
 
 
  2360              	.LVL263:
@@ -4978,7 +4978,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1262:../../My_Top/Drone_CAN/canard.c ****             queue_item->frame.data[i] = (uint8_t)(sot_eot | ((uint32_t)toggle << 5U) | ((uint32_t)*
  2403              		.loc 1 1262 17 discriminator 1 view .LVU750
  2404 00c4 FFF7FEFF 		bl	dlcToDataLength
-ARM GAS  /tmp/ccIdwKjD.s 			page 84
+ARM GAS  /tmp/ccx0YPlE.s 			page 84
 
 
  2405              	.LVL271:
@@ -5038,7 +5038,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1277:../../My_Top/Drone_CAN/canard.c ****             toggle ^= 1;
  2443              		.loc 1 1277 13 view .LVU767
 1277:../../My_Top/Drone_CAN/canard.c ****             toggle ^= 1;
-ARM GAS  /tmp/ccIdwKjD.s 			page 85
+ARM GAS  /tmp/ccx0YPlE.s 			page 85
 
 
  2444              		.loc 1 1277 19 is_stmt 0 view .LVU768
@@ -5098,7 +5098,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2482 0116 CCD1     		bne	.L169
 1246:../../My_Top/Drone_CAN/canard.c ****                 queue_item->frame.data[1] = (uint8_t) (crc >> 8U);
  2483              		.loc 1 1246 17 is_stmt 1 view .LVU785
-ARM GAS  /tmp/ccIdwKjD.s 			page 86
+ARM GAS  /tmp/ccx0YPlE.s 			page 86
 
 
 1246:../../My_Top/Drone_CAN/canard.c ****                 queue_item->frame.data[1] = (uint8_t) (crc >> 8U);
@@ -5158,7 +5158,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2521              		.loc 1 1255 103 discriminator 3 view .LVU802
  2522 0138 0134     		adds	r4, r4, #1
  2523              	.LVL285:
-ARM GAS  /tmp/ccIdwKjD.s 			page 87
+ARM GAS  /tmp/ccx0YPlE.s 			page 87
 
 
 1255:../../My_Top/Drone_CAN/canard.c ****             {
@@ -5218,7 +5218,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2567              	.LVL293:
 1239:../../My_Top/Drone_CAN/canard.c ****             }
  2568              		.loc 1 1239 24 view .LVU814
-ARM GAS  /tmp/ccIdwKjD.s 			page 88
+ARM GAS  /tmp/ccx0YPlE.s 			page 88
 
 
  2569 0160 A3E7     		b	.L154
@@ -5278,7 +5278,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2617              		.loc 1 1521 45 is_stmt 0 view .LVU822
  2618 0014 2046     		mov	r0, r4
  2619 0016 FFF7FEFF 		bl	allocateBlock
-ARM GAS  /tmp/ccIdwKjD.s 			page 89
+ARM GAS  /tmp/ccx0YPlE.s 			page 89
 
 
  2620              	.LVL298:
@@ -5338,7 +5338,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2667              	.LCFI23:
  2668              		.cfi_def_cfa_offset 16
  2669              		.cfi_offset 4, -16
-ARM GAS  /tmp/ccIdwKjD.s 			page 90
+ARM GAS  /tmp/ccx0YPlE.s 			page 90
 
 
  2670              		.cfi_offset 5, -12
@@ -5398,7 +5398,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2711              		.thumb
  2712              		.thumb_func
  2714              	traverseRxStates:
-ARM GAS  /tmp/ccIdwKjD.s 			page 91
+ARM GAS  /tmp/ccx0YPlE.s 			page 91
 
 
  2715              	.LVL305:
@@ -5458,7 +5458,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2755              		.loc 1 1457 18 view .LVU859
  2756 0014 FFF7FEFF 		bl	createRxState
  2757              	.LVL311:
-ARM GAS  /tmp/ccIdwKjD.s 			page 92
+ARM GAS  /tmp/ccx0YPlE.s 			page 92
 
 
 1459:../../My_Top/Drone_CAN/canard.c ****         {
@@ -5518,7 +5518,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2803              		.cfi_offset 7, -8
  2804              		.cfi_offset 14, -4
  2805 0002 0446     		mov	r4, r0
-ARM GAS  /tmp/ccIdwKjD.s 			page 93
+ARM GAS  /tmp/ccx0YPlE.s 			page 93
 
 
  2806 0004 0E46     		mov	r6, r1
@@ -5578,7 +5578,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
   98:../../My_Top/Drone_CAN/canard.c ****     }
  2842              		.loc 1 98 23 view .LVU889
  2843 0024 4FF6FF72 		movw	r2, #65535
-ARM GAS  /tmp/ccIdwKjD.s 			page 94
+ARM GAS  /tmp/ccx0YPlE.s 			page 94
 
 
  2844              	.LVL319:
@@ -5638,7 +5638,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2893              	.LVL324:
  2894              	.LFB2:
  111:../../My_Top/Drone_CAN/canard.c ****     CANARD_ASSERT(ins != NULL);
-ARM GAS  /tmp/ccIdwKjD.s 			page 95
+ARM GAS  /tmp/ccx0YPlE.s 			page 95
 
 
  2895              		.loc 1 111 1 is_stmt 1 view -0
@@ -5698,7 +5698,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  129:../../My_Top/Drone_CAN/canard.c **** 
  2939              		.loc 1 129 1 view .LVU912
  2940 0002 7047     		bx	lr
-ARM GAS  /tmp/ccIdwKjD.s 			page 96
+ARM GAS  /tmp/ccx0YPlE.s 			page 96
 
 
  2941              		.cfi_endproc
@@ -5758,7 +5758,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  2991 0004 0021     		movs	r1, #0
  2992 0006 FFF7FEFF 		bl	memset
  2993              	.LVL329:
-ARM GAS  /tmp/ccIdwKjD.s 			page 97
+ARM GAS  /tmp/ccx0YPlE.s 			page 97
 
 
  139:../../My_Top/Drone_CAN/canard.c **** 
@@ -5818,7 +5818,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3040              		.loc 1 193 5 is_stmt 1 view .LVU930
  3041              	.LVL331:
  194:../../My_Top/Drone_CAN/canard.c **** 
-ARM GAS  /tmp/ccIdwKjD.s 			page 98
+ARM GAS  /tmp/ccx0YPlE.s 			page 98
 
 
  3042              		.loc 1 194 5 view .LVU931
@@ -5878,7 +5878,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3080              	.LVL336:
  212:../../My_Top/Drone_CAN/canard.c ****                  ((uint32_t) (transfer_object->data_type_id & DTIDMask) << 8U) | (uint32_t) canardG
  3081              		.loc 1 212 64 view .LVU948
-ARM GAS  /tmp/ccIdwKjD.s 			page 99
+ARM GAS  /tmp/ccx0YPlE.s 			page 99
 
 
  3082 0044 43EA0863 		orr	r3, r3, r8, lsl #24
@@ -5938,7 +5938,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3121 0070 FFF7FEFF 		bl	calculateCRC
  3122              	.LVL341:
  3123 0074 0246     		mov	r2, r0
-ARM GAS  /tmp/ccIdwKjD.s 			page 100
+ARM GAS  /tmp/ccx0YPlE.s 			page 100
 
 
  3124              	.L202:
@@ -5998,7 +5998,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3167              	.L206:
  207:../../My_Top/Drone_CAN/canard.c ****         }
  3168              		.loc 1 207 20 view .LVU975
-ARM GAS  /tmp/ccIdwKjD.s 			page 101
+ARM GAS  /tmp/ccx0YPlE.s 			page 101
 
 
  3169 009e 6FF00105 		mvn	r5, #1
@@ -6058,7 +6058,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3218 0016 0395     		str	r5, [sp, #12]
  3219 0018 BDF84030 		ldrh	r3, [sp, #64]
  3220 001c ADF81030 		strh	r3, [sp, #16]	@ movhi
-ARM GAS  /tmp/ccIdwKjD.s 			page 102
+ARM GAS  /tmp/ccx0YPlE.s 			page 102
 
 
  3221 0020 119B     		ldr	r3, [sp, #68]
@@ -6118,7 +6118,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3271 0008 1546     		mov	r5, r2
  357:../../My_Top/Drone_CAN/canard.c ****     {
  3272              		.loc 1 357 5 is_stmt 1 view .LVU989
-ARM GAS  /tmp/ccIdwKjD.s 			page 103
+ARM GAS  /tmp/ccx0YPlE.s 			page 103
 
 
  357:../../My_Top/Drone_CAN/canard.c ****     {
@@ -6178,7 +6178,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3309 0034 44F08004 		orr	r4, r4, #128
  3310              	.LVL362:
  374:../../My_Top/Drone_CAN/canard.c **** 
-ARM GAS  /tmp/ccIdwKjD.s 			page 104
+ARM GAS  /tmp/ccx0YPlE.s 			page 104
 
 
  3311              		.loc 1 374 5 is_stmt 1 view .LVU1008
@@ -6238,7 +6238,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  381:../../My_Top/Drone_CAN/canard.c ****     }
  3353              		.loc 1 381 9 is_stmt 1 view .LVU1021
  3354 0066 6869     		ldr	r0, [r5, #20]
-ARM GAS  /tmp/ccIdwKjD.s 			page 105
+ARM GAS  /tmp/ccx0YPlE.s 			page 105
 
 
  3355              	.LVL370:
@@ -6298,7 +6298,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3404 0010 0023     		movne	r3, #0
  3405 0012 0123     		moveq	r3, #1
  334:../../My_Top/Drone_CAN/canard.c ****         .data_type_signature = data_type_signature,
-ARM GAS  /tmp/ccIdwKjD.s 			page 106
+ARM GAS  /tmp/ccx0YPlE.s 			page 106
 
 
  3406              		.loc 1 334 22 view .LVU1029
@@ -6358,7 +6358,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3454              	.LVL378:
  389:../../My_Top/Drone_CAN/canard.c ****     {
  3455              		.loc 1 389 8 view .LVU1038
-ARM GAS  /tmp/ccIdwKjD.s 			page 107
+ARM GAS  /tmp/ccx0YPlE.s 			page 107
 
 
  3456 0002 00B1     		cbz	r0, .L223
@@ -6418,7 +6418,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3500              	.LVL382:
  401:../../My_Top/Drone_CAN/canard.c **** 
  3501              		.loc 1 401 1 view .LVU1051
-ARM GAS  /tmp/ccIdwKjD.s 			page 108
+ARM GAS  /tmp/ccx0YPlE.s 			page 108
 
 
  3502 000e 08BD     		pop	{r3, pc}
@@ -6478,7 +6478,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3549              		.loc 1 682 17 view .LVU1060
  682:../../My_Top/Drone_CAN/canard.c ****                 freeBlock(&ins->allocator, state);
  3550              		.loc 1 682 34 is_stmt 0 view .LVU1061
-ARM GAS  /tmp/ccIdwKjD.s 			page 109
+ARM GAS  /tmp/ccx0YPlE.s 			page 109
 
 
  3551 0018 05F10C07 		add	r7, r5, #12
@@ -6538,7 +6538,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3591 0044 04B3     		cbz	r4, .L234
  677:../../My_Top/Drone_CAN/canard.c ****         {
  3592              		.loc 1 677 9 view .LVU1076
-ARM GAS  /tmp/ccIdwKjD.s 			page 110
+ARM GAS  /tmp/ccx0YPlE.s 			page 110
 
 
  677:../../My_Top/Drone_CAN/canard.c ****         {
@@ -6598,7 +6598,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3633 007e 2046     		mov	r0, r4
  3634 0080 FFF7FEFF 		bl	canardRxFromIdx
  3635              	.LVL397:
-ARM GAS  /tmp/ccIdwKjD.s 			page 111
+ARM GAS  /tmp/ccx0YPlE.s 			page 111
 
 
  3636 0084 0446     		mov	r4, r0
@@ -6658,7 +6658,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3685 000c 0028     		cmpne	r0, #0
  3686 000e 00F0DD80 		beq	.L256
  3687 0012 1446     		mov	r4, r2
-ARM GAS  /tmp/ccIdwKjD.s 			page 112
+ARM GAS  /tmp/ccx0YPlE.s 			page 112
 
 
  3688 0014 1D46     		mov	r5, r3
@@ -6718,7 +6718,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3726 0042 14F0070F 		tst	r4, #7
  3727 0046 0CD0     		beq	.L240
  796:../../My_Top/Drone_CAN/canard.c ****     }
-ARM GAS  /tmp/ccIdwKjD.s 			page 113
+ARM GAS  /tmp/ccx0YPlE.s 			page 113
 
 
  3728              		.loc 1 796 9 is_stmt 1 view .LVU1114
@@ -6778,7 +6778,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3766 0078 03E0     		b	.L241
  3767              	.LVL407:
  3768              	.L259:
-ARM GAS  /tmp/ccIdwKjD.s 			page 114
+ARM GAS  /tmp/ccx0YPlE.s 			page 114
 
 
  803:../../My_Top/Drone_CAN/canard.c ****     else if (bit_length <= 8)   { std_byte_length = 1; }
@@ -6838,7 +6838,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  848:../../My_Top/Drone_CAN/canard.c ****             }
  3807              		.loc 1 848 17 is_stmt 1 view .LVU1147
  848:../../My_Top/Drone_CAN/canard.c ****             }
-ARM GAS  /tmp/ccIdwKjD.s 			page 115
+ARM GAS  /tmp/ccx0YPlE.s 			page 115
 
 
  3808              		.loc 1 848 65 is_stmt 0 view .LVU1148
@@ -6898,7 +6898,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3851              	.L269:
  821:../../My_Top/Drone_CAN/canard.c ****     }
  3852              		.loc 1 821 9 is_stmt 1 view .LVU1160
-ARM GAS  /tmp/ccIdwKjD.s 			page 116
+ARM GAS  /tmp/ccx0YPlE.s 			page 116
 
 
  3853 00d2 4146     		mov	r1, r8
@@ -6958,7 +6958,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  860:../../My_Top/Drone_CAN/canard.c ****             {
  3892              		.loc 1 860 63 view .LVU1176
  3893 0106 631E     		subs	r3, r4, #1
-ARM GAS  /tmp/ccIdwKjD.s 			page 117
+ARM GAS  /tmp/ccx0YPlE.s 			page 117
 
 
  860:../../My_Top/Drone_CAN/canard.c ****             {
@@ -7018,7 +7018,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3933 0146 0123     		movs	r3, #1
  3934 0148 A4F12001 		sub	r1, r4, #32
  3935 014c C4F12005 		rsb	r5, r4, #32
-ARM GAS  /tmp/ccIdwKjD.s 			page 118
+ARM GAS  /tmp/ccx0YPlE.s 			page 118
 
 
  3936 0150 03FA01F1 		lsl	r1, r3, r1
@@ -7078,7 +7078,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  3975 0186 9AE7     		b	.L239
  3976              	.L251:
  886:../../My_Top/Drone_CAN/canard.c ****         else if (bit_length <= 64)  { *((int64_t*) out_value) = storage.s64; }
-ARM GAS  /tmp/ccIdwKjD.s 			page 119
+ARM GAS  /tmp/ccx0YPlE.s 			page 119
 
 
  3977              		.loc 1 886 14 is_stmt 1 view .LVU1207
@@ -7138,7 +7138,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4014 01b0 3380     		strh	r3, [r6]	@ movhi
  4015 01b2 84E7     		b	.L239
  4016              	.L254:
-ARM GAS  /tmp/ccIdwKjD.s 			page 120
+ARM GAS  /tmp/ccx0YPlE.s 			page 120
 
 
  899:../../My_Top/Drone_CAN/canard.c ****         else if (bit_length <= 64)  { *((uint64_t*) out_value) = storage.u64; }
@@ -7198,7 +7198,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4057 01e2 6CE7     		b	.L239
  4058              	.LVL420:
  4059              	.L264:
-ARM GAS  /tmp/ccIdwKjD.s 			page 121
+ARM GAS  /tmp/ccx0YPlE.s 			page 121
 
 
  875:../../My_Top/Drone_CAN/canard.c ****         }
@@ -7258,7 +7258,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4108 0004 0546     		mov	r5, r0
  4109 0006 0E46     		mov	r6, r1
  923:../../My_Top/Drone_CAN/canard.c ****     CANARD_ASSERT(value != NULL);
-ARM GAS  /tmp/ccIdwKjD.s 			page 122
+ARM GAS  /tmp/ccx0YPlE.s 			page 122
 
 
  4110              		.loc 1 923 39 is_stmt 1 view .LVU1247
@@ -7318,7 +7318,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4147 0024 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
  4148              	.LVL430:
  957:../../My_Top/Drone_CAN/canard.c ****     else if (bit_length <= 16)  { std_byte_length = 2;              storage.u16 = *((uint16_t*) val
-ARM GAS  /tmp/ccIdwKjD.s 			page 123
+ARM GAS  /tmp/ccx0YPlE.s 			page 123
 
 
  4149              		.loc 1 957 81 discriminator 1 view .LVU1265
@@ -7378,7 +7378,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4187 004e 02F00702 		and	r2, r2, #7
  996:../../My_Top/Drone_CAN/canard.c ****     }
  4188              		.loc 1 996 83 view .LVU1282
-ARM GAS  /tmp/ccIdwKjD.s 			page 124
+ARM GAS  /tmp/ccx0YPlE.s 			page 124
 
 
  4189 0052 9340     		lsls	r3, r3, r2
@@ -7438,7 +7438,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4231 0078 202C     		cmp	r4, #32
  4232 007a 03D8     		bhi	.L277
  959:../../My_Top/Drone_CAN/canard.c ****     else if (bit_length <= 64)  { std_byte_length = 8;              storage.u64 = *((uint64_t*) val
-ARM GAS  /tmp/ccIdwKjD.s 			page 125
+ARM GAS  /tmp/ccx0YPlE.s 			page 125
 
 
  4233              		.loc 1 959 35 is_stmt 1 discriminator 1 view .LVU1295
@@ -7498,7 +7498,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4274              	.LFE20:
  4276              		.section	.text.canardReleaseRxTransferPayload,"ax",%progbits
  4277              		.align	1
-ARM GAS  /tmp/ccIdwKjD.s 			page 126
+ARM GAS  /tmp/ccx0YPlE.s 			page 126
 
 
  4278              		.global	canardReleaseRxTransferPayload
@@ -7558,7 +7558,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1007:../../My_Top/Drone_CAN/canard.c ****     {
  4322              		.loc 1 1007 20 is_stmt 0 view .LVU1320
  4323 0014 E168     		ldr	r1, [r4, #12]
-ARM GAS  /tmp/ccIdwKjD.s 			page 127
+ARM GAS  /tmp/ccx0YPlE.s 			page 127
 
 
 1007:../../My_Top/Drone_CAN/canard.c ****     {
@@ -7618,7 +7618,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4365 0002 4869     		ldr	r0, [r1, #20]
  4366              	.LVL453:
 1022:../../My_Top/Drone_CAN/canard.c **** }
-ARM GAS  /tmp/ccIdwKjD.s 			page 128
+ARM GAS  /tmp/ccx0YPlE.s 			page 128
 
 
  4367              		.loc 1 1022 26 view .LVU1336
@@ -7678,7 +7678,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4409              		.loc 1 1043 14 is_stmt 0 view .LVU1350
  4410 0008 02F00040 		and	r0, r2, #-2147483648
  4411              	.LVL456:
-ARM GAS  /tmp/ccIdwKjD.s 			page 129
+ARM GAS  /tmp/ccx0YPlE.s 			page 129
 
 
 1044:../../My_Top/Drone_CAN/canard.c **** 
@@ -7738,7 +7738,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4448 003c 4FF07863 		mov	r3, #260046848
  4449              	.LVL459:
  4450              	.L294:
-ARM GAS  /tmp/ccIdwKjD.s 			page 130
+ARM GAS  /tmp/ccx0YPlE.s 			page 130
 
 
 1061:../../My_Top/Drone_CAN/canard.c ****     }
@@ -7798,7 +7798,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4498              		.loc 1 1071 56 view .LVU1377
 1073:../../My_Top/Drone_CAN/canard.c ****     {
  4499              		.loc 1 1073 5 view .LVU1378
-ARM GAS  /tmp/ccIdwKjD.s 			page 131
+ARM GAS  /tmp/ccx0YPlE.s 			page 131
 
 
 1079:../../My_Top/Drone_CAN/canard.c ****     const union FP32 was_inf_nan = { (127UL + 16UL) << 23U };
@@ -7858,7 +7858,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
 1092:../../My_Top/Drone_CAN/canard.c **** 
  4537              		.loc 1 1092 1 view .LVU1396
  4538 0034 7047     		bx	lr
-ARM GAS  /tmp/ccIdwKjD.s 			page 132
+ARM GAS  /tmp/ccx0YPlE.s 			page 132
 
 
  4539              	.L304:
@@ -7918,7 +7918,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4585              	.L308:
 1439:../../My_Top/Drone_CAN/canard.c ****     }
  4586              		.loc 1 1439 16 view .LVU1407
-ARM GAS  /tmp/ccIdwKjD.s 			page 133
+ARM GAS  /tmp/ccx0YPlE.s 			page 133
 
 
  4587 0014 0020     		movs	r0, #0
@@ -7978,7 +7978,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4632              		.loc 1 1410 18 is_stmt 0 view .LVU1418
  4633 0012 C4F30F20 		ubfx	r0, r4, #8, #16
  4634              	.LVL477:
-ARM GAS  /tmp/ccIdwKjD.s 			page 134
+ARM GAS  /tmp/ccx0YPlE.s 			page 134
 
 
 1411:../../My_Top/Drone_CAN/canard.c ****         {
@@ -8038,7 +8038,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4683 000c 0693     		str	r3, [sp, #24]
  405:../../My_Top/Drone_CAN/canard.c ****     const uint8_t destination_node_id = (transfer_type == CanardTransferTypeBroadcast) ?
  4684              		.loc 1 405 5 is_stmt 1 view .LVU1427
-ARM GAS  /tmp/ccIdwKjD.s 			page 135
+ARM GAS  /tmp/ccx0YPlE.s 			page 135
 
 
  405:../../My_Top/Drone_CAN/canard.c ****     const uint8_t destination_node_id = (transfer_type == CanardTransferTypeBroadcast) ?
@@ -8098,7 +8098,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4723              		.loc 1 421 32 view .LVU1443
  4724 0042 FFF7FEFF 		bl	canardGetLocalNodeID
  4725              	.LVL485:
-ARM GAS  /tmp/ccIdwKjD.s 			page 136
+ARM GAS  /tmp/ccx0YPlE.s 			page 136
 
 
  420:../../My_Top/Drone_CAN/canard.c ****         destination_node_id != canardGetLocalNodeID(ins))
@@ -8158,7 +8158,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4765 0078 0023     		movs	r3, #0
  4766 007a CDE91623 		strd	r2, [sp, #88]
  435:../../My_Top/Drone_CAN/canard.c **** 
-ARM GAS  /tmp/ccIdwKjD.s 			page 137
+ARM GAS  /tmp/ccx0YPlE.s 			page 137
 
 
  4767              		.loc 1 435 5 is_stmt 1 view .LVU1459
@@ -8218,7 +8218,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  475:../../My_Top/Drone_CAN/canard.c ****     const bool tid_timed_out = (timestamp_usec - rx_state->timestamp_usec) > TRANSFER_TIMEOUT_USEC;
  4807              		.loc 1 475 16 view .LVU1474
  4808 00b0 53EA0201 		orrs	r1, r3, r2
-ARM GAS  /tmp/ccIdwKjD.s 			page 138
+ARM GAS  /tmp/ccx0YPlE.s 			page 138
 
 
  4809 00b4 0CBF     		ite	eq
@@ -8278,7 +8278,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4851              		.loc 1 479 5 is_stmt 1 view .LVU1486
  480:../../My_Top/Drone_CAN/canard.c ****     const bool iface_switch_allowed = (timestamp_usec - rx_state->timestamp_usec) > IFACE_SWITCH_DE
  4852              		.loc 1 480 60 is_stmt 0 view .LVU1487
-ARM GAS  /tmp/ccIdwKjD.s 			page 139
+ARM GAS  /tmp/ccx0YPlE.s 			page 139
 
 
  4853 00ea 94F817B0 		ldrb	fp, [r4, #23]	@ zero_extendqisi2
@@ -8338,7 +8338,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4896 0130 0CD1     		bne	.L321
  487:../../My_Top/Drone_CAN/canard.c ****             (same_iface && first_frame && (not_previous_tid || incomplete_frame)) ||
  4897              		.loc 1 487 29 view .LVU1499
-ARM GAS  /tmp/ccIdwKjD.s 			page 140
+ARM GAS  /tmp/ccx0YPlE.s 			page 140
 
 
  4898 0132 0A99     		ldr	r1, [sp, #40]
@@ -8398,7 +8398,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4939 0164 6B7B     		ldrb	r3, [r5, #13]	@ zero_extendqisi2
  496:../../My_Top/Drone_CAN/canard.c ****         if (!IS_START_OF_TRANSFER(tail_byte))
  4940              		.loc 1 496 28 view .LVU1513
-ARM GAS  /tmp/ccIdwKjD.s 			page 141
+ARM GAS  /tmp/ccx0YPlE.s 			page 141
 
 
  4941 0166 A376     		strb	r3, [r4, #26]
@@ -8458,7 +8458,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  4978              		.loc 1 546 8 is_stmt 0 view .LVU1530
  4979 019a 029B     		ldr	r3, [sp, #8]
  4980 019c 002B     		cmp	r3, #0
-ARM GAS  /tmp/ccIdwKjD.s 			page 142
+ARM GAS  /tmp/ccx0YPlE.s 			page 142
 
 
  4981 019e 00F09180 		beq	.L325
@@ -8518,7 +8518,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  5020              		.loc 1 564 9 is_stmt 1 view .LVU1545
  564:../../My_Top/Drone_CAN/canard.c ****         rx_state->calculated_crc = crcAddSignature(0xFFFFU, data_type_signature);
  5021              		.loc 1 564 67 is_stmt 0 view .LVU1546
-ARM GAS  /tmp/ccIdwKjD.s 			page 143
+ARM GAS  /tmp/ccx0YPlE.s 			page 143
 
 
  5022 01da 2B79     		ldrb	r3, [r5, #4]	@ zero_extendqisi2
@@ -8578,7 +8578,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  5060 0204 C2F3C012 		ubfx	r2, r2, #7, #1
  667:../../My_Top/Drone_CAN/canard.c ****     return CANARD_OK;
  5061              		.loc 1 667 27 view .LVU1563
-ARM GAS  /tmp/ccIdwKjD.s 			page 144
+ARM GAS  /tmp/ccx0YPlE.s 			page 144
 
 
  5062 0208 62F3C713 		bfi	r3, r2, #7, #1
@@ -8638,7 +8638,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  5103 0238 0028     		cmp	r0, #0
  5104 023a 40F01181 		bne	.L350
  466:../../My_Top/Drone_CAN/canard.c **** 	    }
-ARM GAS  /tmp/ccIdwKjD.s 			page 145
+ARM GAS  /tmp/ccx0YPlE.s 			page 145
 
 
  5105              		.loc 1 466 10 view .LVU1577
@@ -8698,7 +8698,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  5147 0278 1093     		str	r3, [sp, #64]
  516:../../My_Top/Drone_CAN/canard.c ****             .data_type_id = data_type_id,
  5148              		.loc 1 516 43 view .LVU1590
-ARM GAS  /tmp/ccIdwKjD.s 			page 146
+ARM GAS  /tmp/ccx0YPlE.s 			page 146
 
 
  5149 027a 2B7B     		ldrb	r3, [r5, #12]	@ zero_extendqisi2
@@ -8758,7 +8758,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  5191              		.loc 1 561 13 is_stmt 1 view .LVU1602
  5192 02b8 2046     		mov	r0, r4
  5193 02ba FFF7FEFF 		bl	prepareForNextTransfer
-ARM GAS  /tmp/ccIdwKjD.s 			page 147
+ARM GAS  /tmp/ccx0YPlE.s 			page 147
 
 
  5194              	.LVL532:
@@ -8818,7 +8818,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  591:../../My_Top/Drone_CAN/canard.c ****                  (i < CANARD_MULTIFRAME_RX_PAYLOAD_HEAD_SIZE) && (tail_offset < frame_payload_size)
  5232              		.loc 1 591 25 view .LVU1619
  5233              	.LBE40:
-ARM GAS  /tmp/ccIdwKjD.s 			page 148
+ARM GAS  /tmp/ccx0YPlE.s 			page 148
 
 
  586:../../My_Top/Drone_CAN/canard.c **** 
@@ -8878,7 +8878,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  5274              	.LVL540:
  579:../../My_Top/Drone_CAN/canard.c ****                                           frame->data, (uint8_t)(frame->data_len - 1));
  5275              		.loc 1 579 34 discriminator 1 view .LVU1634
-ARM GAS  /tmp/ccIdwKjD.s 			page 149
+ARM GAS  /tmp/ccx0YPlE.s 			page 149
 
 
  5276 0312 A082     		strh	r0, [r4, #20]	@ movhi
@@ -8938,7 +8938,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  5318 033e 0133     		adds	r3, r3, #1
  5319              	.LVL546:
  593:../../My_Top/Drone_CAN/canard.c ****             {
-ARM GAS  /tmp/ccIdwKjD.s 			page 150
+ARM GAS  /tmp/ccx0YPlE.s 			page 150
 
 
  5320              		.loc 1 593 34 view .LVU1647
@@ -8998,7 +8998,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  628:../../My_Top/Drone_CAN/canard.c ****             .payload_len = (uint16_t)(rx_state->payload_len + frame_payload_size),
  5362              		.loc 1 628 72 discriminator 1 view .LVU1660
  5363 0376 A844     		add	r8, r8, r5
-ARM GAS  /tmp/ccIdwKjD.s 			page 151
+ARM GAS  /tmp/ccx0YPlE.s 			page 151
 
 
  5364              	.LVL551:
@@ -9058,7 +9058,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  5404              		.loc 1 648 12 view .LVU1674
  5405 03b8 9842     		cmp	r0, r3
  5406 03ba 38D0     		beq	.L367
-ARM GAS  /tmp/ccIdwKjD.s 			page 152
+ARM GAS  /tmp/ccx0YPlE.s 			page 152
 
 
  5407              	.L341:
@@ -9118,7 +9118,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  5448              		.loc 1 586 17 view .LVU1687
  5449 03ea 4FF00008 		mov	r8, #0
  5450 03ee B3E7     		b	.L334
-ARM GAS  /tmp/ccIdwKjD.s 			page 153
+ARM GAS  /tmp/ccx0YPlE.s 			page 153
 
 
  5451              	.LVL558:
@@ -9178,7 +9178,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  5489 0402 09E0     		b	.L337
  5490              	.LVL562:
  5491              	.L338:
-ARM GAS  /tmp/ccIdwKjD.s 			page 154
+ARM GAS  /tmp/ccx0YPlE.s 			page 154
 
 
  619:../../My_Top/Drone_CAN/canard.c ****                 }
@@ -9238,7 +9238,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  5533              	.L367:
  650:../../My_Top/Drone_CAN/canard.c ****         }
  5534              		.loc 1 650 13 is_stmt 1 view .LVU1717
-ARM GAS  /tmp/ccIdwKjD.s 			page 155
+ARM GAS  /tmp/ccx0YPlE.s 			page 155
 
 
  650:../../My_Top/Drone_CAN/canard.c ****         }
@@ -9298,7 +9298,7 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  5577 0454 6FF00B00 		mvn	r0, #11
  5578 0458 06E0     		b	.L317
  5579              	.LVL576:
-ARM GAS  /tmp/ccIdwKjD.s 			page 156
+ARM GAS  /tmp/ccx0YPlE.s 			page 156
 
 
  5580              	.L361:
@@ -9358,139 +9358,139 @@ ARM GAS  /tmp/ccIdwKjD.s 			page 1
  5627              		.file 3 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/sys/_stdint.h"
  5628              		.file 4 "/opt/arm-gnu-toolchain-14.2/lib/gcc/arm-none-eabi/14.2.1/include/stddef.h"
  5629              		.file 5 "../../My_Top/Drone_CAN/canard.h"
-ARM GAS  /tmp/ccIdwKjD.s 			page 157
+ARM GAS  /tmp/ccx0YPlE.s 			page 157
 
 
  5630              		.file 6 "/opt/arm-gnu-toolchain-14.2/arm-none-eabi/include/string.h"
  5631              		.file 7 "<built-in>"
-ARM GAS  /tmp/ccIdwKjD.s 			page 158
+ARM GAS  /tmp/ccx0YPlE.s 			page 158
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 canard.c
-     /tmp/ccIdwKjD.s:20     .text.canardBufferFromIdx:00000000 $t
-     /tmp/ccIdwKjD.s:25     .text.canardBufferFromIdx:00000000 canardBufferFromIdx
-     /tmp/ccIdwKjD.s:44     .text.canardBufferToIdx:00000000 $t
-     /tmp/ccIdwKjD.s:49     .text.canardBufferToIdx:00000000 canardBufferToIdx
-     /tmp/ccIdwKjD.s:68     .text.canardRxFromIdx:00000000 $t
-     /tmp/ccIdwKjD.s:73     .text.canardRxFromIdx:00000000 canardRxFromIdx
-     /tmp/ccIdwKjD.s:92     .text.canardRxToIdx:00000000 $t
-     /tmp/ccIdwKjD.s:97     .text.canardRxToIdx:00000000 canardRxToIdx
-     /tmp/ccIdwKjD.s:116    .text.computeTransferIDForwardDistance:00000000 $t
-     /tmp/ccIdwKjD.s:121    .text.computeTransferIDForwardDistance:00000000 computeTransferIDForwardDistance
-     /tmp/ccIdwKjD.s:160    .text.incrementTransferID:00000000 $t
-     /tmp/ccIdwKjD.s:165    .text.incrementTransferID:00000000 incrementTransferID
-     /tmp/ccIdwKjD.s:196    .text.dlcToDataLength:00000000 $t
-     /tmp/ccIdwKjD.s:201    .text.dlcToDataLength:00000000 dlcToDataLength
-     /tmp/ccIdwKjD.s:214    .text.dlcToDataLength:00000008 $d
-     /tmp/ccIdwKjD.s:289    .text.dataLengthToDlc:00000000 $t
-     /tmp/ccIdwKjD.s:294    .text.dataLengthToDlc:00000000 dataLengthToDlc
-     /tmp/ccIdwKjD.s:382    .text.isPriorityHigher:00000000 $t
-     /tmp/ccIdwKjD.s:387    .text.isPriorityHigher:00000000 isPriorityHigher
-     /tmp/ccIdwKjD.s:494    .text.pushTxQueue:00000000 $t
-     /tmp/ccIdwKjD.s:499    .text.pushTxQueue:00000000 pushTxQueue
-     /tmp/ccIdwKjD.s:599    .text.prepareForNextTransfer:00000000 $t
-     /tmp/ccIdwKjD.s:604    .text.prepareForNextTransfer:00000000 prepareForNextTransfer
-     /tmp/ccIdwKjD.s:637    .text.findRxState:00000000 $t
-     /tmp/ccIdwKjD.s:642    .text.findRxState:00000000 findRxState
-     /tmp/ccIdwKjD.s:693    .text.copyBitArray:00000000 $t
-     /tmp/ccIdwKjD.s:698    .text.copyBitArray:00000000 copyBitArray
-     /tmp/ccIdwKjD.s:830    .text.descatterTransferPayload:00000000 $t
-     /tmp/ccIdwKjD.s:835    .text.descatterTransferPayload:00000000 descatterTransferPayload
-     /tmp/ccIdwKjD.s:1168   .text.descatterTransferPayload:00000130 $d
-     /tmp/ccIdwKjD.s:1173   .text.isBigEndian:00000000 $t
-     /tmp/ccIdwKjD.s:1178   .text.isBigEndian:00000000 isBigEndian
-     /tmp/ccIdwKjD.s:1195   .text.swapByteOrder:00000000 $t
-     /tmp/ccIdwKjD.s:1200   .text.swapByteOrder:00000000 swapByteOrder
-     /tmp/ccIdwKjD.s:1255   .text.crcAddByte:00000000 $t
-     /tmp/ccIdwKjD.s:1260   .text.crcAddByte:00000000 crcAddByte
-     /tmp/ccIdwKjD.s:1324   .text.crcAddSignature:00000000 $t
-     /tmp/ccIdwKjD.s:1329   .text.crcAddSignature:00000000 crcAddSignature
-     /tmp/ccIdwKjD.s:1389   .text.crcAdd:00000000 $t
-     /tmp/ccIdwKjD.s:1394   .text.crcAdd:00000000 crcAdd
-     /tmp/ccIdwKjD.s:1441   .text.calculateCRC:00000000 $t
-     /tmp/ccIdwKjD.s:1446   .text.calculateCRC:00000000 calculateCRC
-     /tmp/ccIdwKjD.s:1499   .text.initPoolAllocator:00000000 $t
-     /tmp/ccIdwKjD.s:1504   .text.initPoolAllocator:00000000 initPoolAllocator
-     /tmp/ccIdwKjD.s:1579   .text.allocateBlock:00000000 $t
-     /tmp/ccIdwKjD.s:1584   .text.allocateBlock:00000000 allocateBlock
-     /tmp/ccIdwKjD.s:1631   .text.createBufferBlock:00000000 $t
-     /tmp/ccIdwKjD.s:1636   .text.createBufferBlock:00000000 createBufferBlock
-     /tmp/ccIdwKjD.s:1668   .text.bufferBlockPushBytes:00000000 $t
-     /tmp/ccIdwKjD.s:1673   .text.bufferBlockPushBytes:00000000 bufferBlockPushBytes
-     /tmp/ccIdwKjD.s:2015   .text.bufferBlockPushBytes:00000144 $d
-     /tmp/ccIdwKjD.s:2020   .text.freeBlock:00000000 $t
-     /tmp/ccIdwKjD.s:2025   .text.freeBlock:00000000 freeBlock
-     /tmp/ccIdwKjD.s:2055   .text.releaseStatePayload:00000000 $t
-     /tmp/ccIdwKjD.s:2060   .text.releaseStatePayload:00000000 releaseStatePayload
-ARM GAS  /tmp/ccIdwKjD.s 			page 159
+     /tmp/ccx0YPlE.s:20     .text.canardBufferFromIdx:00000000 $t
+     /tmp/ccx0YPlE.s:25     .text.canardBufferFromIdx:00000000 canardBufferFromIdx
+     /tmp/ccx0YPlE.s:44     .text.canardBufferToIdx:00000000 $t
+     /tmp/ccx0YPlE.s:49     .text.canardBufferToIdx:00000000 canardBufferToIdx
+     /tmp/ccx0YPlE.s:68     .text.canardRxFromIdx:00000000 $t
+     /tmp/ccx0YPlE.s:73     .text.canardRxFromIdx:00000000 canardRxFromIdx
+     /tmp/ccx0YPlE.s:92     .text.canardRxToIdx:00000000 $t
+     /tmp/ccx0YPlE.s:97     .text.canardRxToIdx:00000000 canardRxToIdx
+     /tmp/ccx0YPlE.s:116    .text.computeTransferIDForwardDistance:00000000 $t
+     /tmp/ccx0YPlE.s:121    .text.computeTransferIDForwardDistance:00000000 computeTransferIDForwardDistance
+     /tmp/ccx0YPlE.s:160    .text.incrementTransferID:00000000 $t
+     /tmp/ccx0YPlE.s:165    .text.incrementTransferID:00000000 incrementTransferID
+     /tmp/ccx0YPlE.s:196    .text.dlcToDataLength:00000000 $t
+     /tmp/ccx0YPlE.s:201    .text.dlcToDataLength:00000000 dlcToDataLength
+     /tmp/ccx0YPlE.s:214    .text.dlcToDataLength:00000008 $d
+     /tmp/ccx0YPlE.s:289    .text.dataLengthToDlc:00000000 $t
+     /tmp/ccx0YPlE.s:294    .text.dataLengthToDlc:00000000 dataLengthToDlc
+     /tmp/ccx0YPlE.s:382    .text.isPriorityHigher:00000000 $t
+     /tmp/ccx0YPlE.s:387    .text.isPriorityHigher:00000000 isPriorityHigher
+     /tmp/ccx0YPlE.s:494    .text.pushTxQueue:00000000 $t
+     /tmp/ccx0YPlE.s:499    .text.pushTxQueue:00000000 pushTxQueue
+     /tmp/ccx0YPlE.s:599    .text.prepareForNextTransfer:00000000 $t
+     /tmp/ccx0YPlE.s:604    .text.prepareForNextTransfer:00000000 prepareForNextTransfer
+     /tmp/ccx0YPlE.s:637    .text.findRxState:00000000 $t
+     /tmp/ccx0YPlE.s:642    .text.findRxState:00000000 findRxState
+     /tmp/ccx0YPlE.s:693    .text.copyBitArray:00000000 $t
+     /tmp/ccx0YPlE.s:698    .text.copyBitArray:00000000 copyBitArray
+     /tmp/ccx0YPlE.s:830    .text.descatterTransferPayload:00000000 $t
+     /tmp/ccx0YPlE.s:835    .text.descatterTransferPayload:00000000 descatterTransferPayload
+     /tmp/ccx0YPlE.s:1168   .text.descatterTransferPayload:00000130 $d
+     /tmp/ccx0YPlE.s:1173   .text.isBigEndian:00000000 $t
+     /tmp/ccx0YPlE.s:1178   .text.isBigEndian:00000000 isBigEndian
+     /tmp/ccx0YPlE.s:1195   .text.swapByteOrder:00000000 $t
+     /tmp/ccx0YPlE.s:1200   .text.swapByteOrder:00000000 swapByteOrder
+     /tmp/ccx0YPlE.s:1255   .text.crcAddByte:00000000 $t
+     /tmp/ccx0YPlE.s:1260   .text.crcAddByte:00000000 crcAddByte
+     /tmp/ccx0YPlE.s:1324   .text.crcAddSignature:00000000 $t
+     /tmp/ccx0YPlE.s:1329   .text.crcAddSignature:00000000 crcAddSignature
+     /tmp/ccx0YPlE.s:1389   .text.crcAdd:00000000 $t
+     /tmp/ccx0YPlE.s:1394   .text.crcAdd:00000000 crcAdd
+     /tmp/ccx0YPlE.s:1441   .text.calculateCRC:00000000 $t
+     /tmp/ccx0YPlE.s:1446   .text.calculateCRC:00000000 calculateCRC
+     /tmp/ccx0YPlE.s:1499   .text.initPoolAllocator:00000000 $t
+     /tmp/ccx0YPlE.s:1504   .text.initPoolAllocator:00000000 initPoolAllocator
+     /tmp/ccx0YPlE.s:1579   .text.allocateBlock:00000000 $t
+     /tmp/ccx0YPlE.s:1584   .text.allocateBlock:00000000 allocateBlock
+     /tmp/ccx0YPlE.s:1631   .text.createBufferBlock:00000000 $t
+     /tmp/ccx0YPlE.s:1636   .text.createBufferBlock:00000000 createBufferBlock
+     /tmp/ccx0YPlE.s:1668   .text.bufferBlockPushBytes:00000000 $t
+     /tmp/ccx0YPlE.s:1673   .text.bufferBlockPushBytes:00000000 bufferBlockPushBytes
+     /tmp/ccx0YPlE.s:2015   .text.bufferBlockPushBytes:00000144 $d
+     /tmp/ccx0YPlE.s:2020   .text.freeBlock:00000000 $t
+     /tmp/ccx0YPlE.s:2025   .text.freeBlock:00000000 freeBlock
+     /tmp/ccx0YPlE.s:2055   .text.releaseStatePayload:00000000 $t
+     /tmp/ccx0YPlE.s:2060   .text.releaseStatePayload:00000000 releaseStatePayload
+ARM GAS  /tmp/ccx0YPlE.s 			page 159
 
 
-     /tmp/ccIdwKjD.s:2136   .text.createTxItem:00000000 $t
-     /tmp/ccIdwKjD.s:2141   .text.createTxItem:00000000 createTxItem
-     /tmp/ccIdwKjD.s:2181   .text.enqueueTxFrames:00000000 $t
-     /tmp/ccIdwKjD.s:2186   .text.enqueueTxFrames:00000000 enqueueTxFrames
-     /tmp/ccIdwKjD.s:2573   .text.enqueueTxFrames:00000164 $d
-     /tmp/ccIdwKjD.s:2580   .text.createRxState:00000000 $t
-     /tmp/ccIdwKjD.s:2585   .text.createRxState:00000000 createRxState
-     /tmp/ccIdwKjD.s:2653   .text.prependRxState:00000000 $t
-     /tmp/ccIdwKjD.s:2658   .text.prependRxState:00000000 prependRxState
-     /tmp/ccIdwKjD.s:2709   .text.traverseRxStates:00000000 $t
-     /tmp/ccIdwKjD.s:2714   .text.traverseRxStates:00000000 traverseRxStates
-     /tmp/ccIdwKjD.s:2782   .text.canardInit:00000000 $t
-     /tmp/ccIdwKjD.s:2788   .text.canardInit:00000000 canardInit
-     /tmp/ccIdwKjD.s:2861   .text.canardGetUserReference:00000000 $t
-     /tmp/ccIdwKjD.s:2867   .text.canardGetUserReference:00000000 canardGetUserReference
-     /tmp/ccIdwKjD.s:2886   .text.canardSetLocalNodeID:00000000 $t
-     /tmp/ccIdwKjD.s:2892   .text.canardSetLocalNodeID:00000000 canardSetLocalNodeID
-     /tmp/ccIdwKjD.s:2921   .text.canardGetLocalNodeID:00000000 $t
-     /tmp/ccIdwKjD.s:2927   .text.canardGetLocalNodeID:00000000 canardGetLocalNodeID
-     /tmp/ccIdwKjD.s:2945   .text.canardForgetLocalNodeID:00000000 $t
-     /tmp/ccIdwKjD.s:2951   .text.canardForgetLocalNodeID:00000000 canardForgetLocalNodeID
-     /tmp/ccIdwKjD.s:2969   .text.canardInitTxTransfer:00000000 $t
-     /tmp/ccIdwKjD.s:2975   .text.canardInitTxTransfer:00000000 canardInitTxTransfer
-     /tmp/ccIdwKjD.s:3000   .text.canardBroadcastObj:00000000 $t
-     /tmp/ccIdwKjD.s:3006   .text.canardBroadcastObj:00000000 canardBroadcastObj
-     /tmp/ccIdwKjD.s:3178   .text.canardBroadcast:00000000 $t
-     /tmp/ccIdwKjD.s:3184   .text.canardBroadcast:00000000 canardBroadcast
-     /tmp/ccIdwKjD.s:3246   .text.canardRequestOrRespondObj:00000000 $t
-     /tmp/ccIdwKjD.s:3252   .text.canardRequestOrRespondObj:00000000 canardRequestOrRespondObj
-     /tmp/ccIdwKjD.s:3374   .text.canardRequestOrRespond:00000000 $t
-     /tmp/ccIdwKjD.s:3380   .text.canardRequestOrRespond:00000000 canardRequestOrRespond
-     /tmp/ccIdwKjD.s:3437   .text.canardPeekTxQueue:00000000 $t
-     /tmp/ccIdwKjD.s:3443   .text.canardPeekTxQueue:00000000 canardPeekTxQueue
-     /tmp/ccIdwKjD.s:3467   .text.canardPopTxQueue:00000000 $t
-     /tmp/ccIdwKjD.s:3473   .text.canardPopTxQueue:00000000 canardPopTxQueue
-     /tmp/ccIdwKjD.s:3507   .text.canardCleanupStaleTransfers:00000000 $t
-     /tmp/ccIdwKjD.s:3513   .text.canardCleanupStaleTransfers:00000000 canardCleanupStaleTransfers
-     /tmp/ccIdwKjD.s:3649   .text.canardCleanupStaleTransfers:0000008c $d
-     /tmp/ccIdwKjD.s:3654   .text.canardDecodeScalar:00000000 $t
-     /tmp/ccIdwKjD.s:3660   .text.canardDecodeScalar:00000000 canardDecodeScalar
-     /tmp/ccIdwKjD.s:4083   .text.canardEncodeScalar:00000000 $t
-     /tmp/ccIdwKjD.s:4089   .text.canardEncodeScalar:00000000 canardEncodeScalar
-     /tmp/ccIdwKjD.s:4277   .text.canardReleaseRxTransferPayload:00000000 $t
-     /tmp/ccIdwKjD.s:4283   .text.canardReleaseRxTransferPayload:00000000 canardReleaseRxTransferPayload
-     /tmp/ccIdwKjD.s:4347   .text.canardGetPoolAllocatorStatistics:00000000 $t
-     /tmp/ccIdwKjD.s:4353   .text.canardGetPoolAllocatorStatistics:00000000 canardGetPoolAllocatorStatistics
-     /tmp/ccIdwKjD.s:4378   .text.canardConvertNativeFloatToFloat16:00000000 $t
-     /tmp/ccIdwKjD.s:4384   .text.canardConvertNativeFloatToFloat16:00000000 canardConvertNativeFloatToFloat16
-     /tmp/ccIdwKjD.s:4478   .text.canardConvertNativeFloatToFloat16:00000054 $d
-     /tmp/ccIdwKjD.s:4484   .text.canardConvertFloat16ToNativeFloat:00000000 $t
-     /tmp/ccIdwKjD.s:4490   .text.canardConvertFloat16ToNativeFloat:00000000 canardConvertFloat16ToNativeFloat
-     /tmp/ccIdwKjD.s:4542   .text.canardConvertFloat16ToNativeFloat:00000038 $d
-     /tmp/ccIdwKjD.s:4549   .text.extractTransferType:00000000 $t
-     /tmp/ccIdwKjD.s:4555   .text.extractTransferType:00000000 extractTransferType
-     /tmp/ccIdwKjD.s:4595   .text.extractDataType:00000000 $t
-     /tmp/ccIdwKjD.s:4601   .text.extractDataType:00000000 extractDataType
-     /tmp/ccIdwKjD.s:4651   .text.canardHandleRxFrame:00000000 $t
-ARM GAS  /tmp/ccIdwKjD.s 			page 160
+     /tmp/ccx0YPlE.s:2136   .text.createTxItem:00000000 $t
+     /tmp/ccx0YPlE.s:2141   .text.createTxItem:00000000 createTxItem
+     /tmp/ccx0YPlE.s:2181   .text.enqueueTxFrames:00000000 $t
+     /tmp/ccx0YPlE.s:2186   .text.enqueueTxFrames:00000000 enqueueTxFrames
+     /tmp/ccx0YPlE.s:2573   .text.enqueueTxFrames:00000164 $d
+     /tmp/ccx0YPlE.s:2580   .text.createRxState:00000000 $t
+     /tmp/ccx0YPlE.s:2585   .text.createRxState:00000000 createRxState
+     /tmp/ccx0YPlE.s:2653   .text.prependRxState:00000000 $t
+     /tmp/ccx0YPlE.s:2658   .text.prependRxState:00000000 prependRxState
+     /tmp/ccx0YPlE.s:2709   .text.traverseRxStates:00000000 $t
+     /tmp/ccx0YPlE.s:2714   .text.traverseRxStates:00000000 traverseRxStates
+     /tmp/ccx0YPlE.s:2782   .text.canardInit:00000000 $t
+     /tmp/ccx0YPlE.s:2788   .text.canardInit:00000000 canardInit
+     /tmp/ccx0YPlE.s:2861   .text.canardGetUserReference:00000000 $t
+     /tmp/ccx0YPlE.s:2867   .text.canardGetUserReference:00000000 canardGetUserReference
+     /tmp/ccx0YPlE.s:2886   .text.canardSetLocalNodeID:00000000 $t
+     /tmp/ccx0YPlE.s:2892   .text.canardSetLocalNodeID:00000000 canardSetLocalNodeID
+     /tmp/ccx0YPlE.s:2921   .text.canardGetLocalNodeID:00000000 $t
+     /tmp/ccx0YPlE.s:2927   .text.canardGetLocalNodeID:00000000 canardGetLocalNodeID
+     /tmp/ccx0YPlE.s:2945   .text.canardForgetLocalNodeID:00000000 $t
+     /tmp/ccx0YPlE.s:2951   .text.canardForgetLocalNodeID:00000000 canardForgetLocalNodeID
+     /tmp/ccx0YPlE.s:2969   .text.canardInitTxTransfer:00000000 $t
+     /tmp/ccx0YPlE.s:2975   .text.canardInitTxTransfer:00000000 canardInitTxTransfer
+     /tmp/ccx0YPlE.s:3000   .text.canardBroadcastObj:00000000 $t
+     /tmp/ccx0YPlE.s:3006   .text.canardBroadcastObj:00000000 canardBroadcastObj
+     /tmp/ccx0YPlE.s:3178   .text.canardBroadcast:00000000 $t
+     /tmp/ccx0YPlE.s:3184   .text.canardBroadcast:00000000 canardBroadcast
+     /tmp/ccx0YPlE.s:3246   .text.canardRequestOrRespondObj:00000000 $t
+     /tmp/ccx0YPlE.s:3252   .text.canardRequestOrRespondObj:00000000 canardRequestOrRespondObj
+     /tmp/ccx0YPlE.s:3374   .text.canardRequestOrRespond:00000000 $t
+     /tmp/ccx0YPlE.s:3380   .text.canardRequestOrRespond:00000000 canardRequestOrRespond
+     /tmp/ccx0YPlE.s:3437   .text.canardPeekTxQueue:00000000 $t
+     /tmp/ccx0YPlE.s:3443   .text.canardPeekTxQueue:00000000 canardPeekTxQueue
+     /tmp/ccx0YPlE.s:3467   .text.canardPopTxQueue:00000000 $t
+     /tmp/ccx0YPlE.s:3473   .text.canardPopTxQueue:00000000 canardPopTxQueue
+     /tmp/ccx0YPlE.s:3507   .text.canardCleanupStaleTransfers:00000000 $t
+     /tmp/ccx0YPlE.s:3513   .text.canardCleanupStaleTransfers:00000000 canardCleanupStaleTransfers
+     /tmp/ccx0YPlE.s:3649   .text.canardCleanupStaleTransfers:0000008c $d
+     /tmp/ccx0YPlE.s:3654   .text.canardDecodeScalar:00000000 $t
+     /tmp/ccx0YPlE.s:3660   .text.canardDecodeScalar:00000000 canardDecodeScalar
+     /tmp/ccx0YPlE.s:4083   .text.canardEncodeScalar:00000000 $t
+     /tmp/ccx0YPlE.s:4089   .text.canardEncodeScalar:00000000 canardEncodeScalar
+     /tmp/ccx0YPlE.s:4277   .text.canardReleaseRxTransferPayload:00000000 $t
+     /tmp/ccx0YPlE.s:4283   .text.canardReleaseRxTransferPayload:00000000 canardReleaseRxTransferPayload
+     /tmp/ccx0YPlE.s:4347   .text.canardGetPoolAllocatorStatistics:00000000 $t
+     /tmp/ccx0YPlE.s:4353   .text.canardGetPoolAllocatorStatistics:00000000 canardGetPoolAllocatorStatistics
+     /tmp/ccx0YPlE.s:4378   .text.canardConvertNativeFloatToFloat16:00000000 $t
+     /tmp/ccx0YPlE.s:4384   .text.canardConvertNativeFloatToFloat16:00000000 canardConvertNativeFloatToFloat16
+     /tmp/ccx0YPlE.s:4478   .text.canardConvertNativeFloatToFloat16:00000054 $d
+     /tmp/ccx0YPlE.s:4484   .text.canardConvertFloat16ToNativeFloat:00000000 $t
+     /tmp/ccx0YPlE.s:4490   .text.canardConvertFloat16ToNativeFloat:00000000 canardConvertFloat16ToNativeFloat
+     /tmp/ccx0YPlE.s:4542   .text.canardConvertFloat16ToNativeFloat:00000038 $d
+     /tmp/ccx0YPlE.s:4549   .text.extractTransferType:00000000 $t
+     /tmp/ccx0YPlE.s:4555   .text.extractTransferType:00000000 extractTransferType
+     /tmp/ccx0YPlE.s:4595   .text.extractDataType:00000000 $t
+     /tmp/ccx0YPlE.s:4601   .text.extractDataType:00000000 extractDataType
+     /tmp/ccx0YPlE.s:4651   .text.canardHandleRxFrame:00000000 $t
+ARM GAS  /tmp/ccx0YPlE.s 			page 160
 
 
-     /tmp/ccIdwKjD.s:4657   .text.canardHandleRxFrame:00000000 canardHandleRxFrame
-     /tmp/ccIdwKjD.s:5301   .text.canardHandleRxFrame:0000032c $d
-     /tmp/ccIdwKjD.s:5311   .text.canardHandleRxFrame:00000334 $t
-     /tmp/ccIdwKjD.s:229    .text.dlcToDataLength:00000017 $d
-     /tmp/ccIdwKjD.s:229    .text.dlcToDataLength:00000018 $t
+     /tmp/ccx0YPlE.s:4657   .text.canardHandleRxFrame:00000000 canardHandleRxFrame
+     /tmp/ccx0YPlE.s:5301   .text.canardHandleRxFrame:0000032c $d
+     /tmp/ccx0YPlE.s:5311   .text.canardHandleRxFrame:00000334 $t
+     /tmp/ccx0YPlE.s:229    .text.dlcToDataLength:00000017 $d
+     /tmp/ccx0YPlE.s:229    .text.dlcToDataLength:00000018 $t
 
 UNDEFINED SYMBOLS
 memcpy

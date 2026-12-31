@@ -2130,17 +2130,17 @@ Discarded input sections
                 0x00000000        0x2 build/stm32h7xx_hal_spi.o
  .text.HAL_SPI_MspDeInit
                 0x00000000        0x2 build/stm32h7xx_hal_spi.o
- .text.HAL_SPI_TxRxCpltCallback
-                0x00000000        0x2 build/stm32h7xx_hal_spi.o
- .text.HAL_SPI_ErrorCallback
-                0x00000000        0x2 build/stm32h7xx_hal_spi.o
  .text.SPI_DMATransmitCplt
                 0x00000000       0x2a build/stm32h7xx_hal_spi.o
  .text.SPI_DMAReceiveCplt
                 0x00000000       0x2a build/stm32h7xx_hal_spi.o
+ .text.SPI_DMATransmitReceiveCplt
+                0x00000000       0x2a build/stm32h7xx_hal_spi.o
  .text.SPI_DMAHalfTransmitCplt
                 0x00000000        0xc build/stm32h7xx_hal_spi.o
  .text.SPI_DMAHalfReceiveCplt
+                0x00000000        0xc build/stm32h7xx_hal_spi.o
+ .text.SPI_DMAHalfTransmitReceiveCplt
                 0x00000000        0xc build/stm32h7xx_hal_spi.o
  .text.SPI_RxISR_8BIT
                 0x00000000       0x32 build/stm32h7xx_hal_spi.o
@@ -2154,12 +2154,14 @@ Discarded input sections
                 0x00000000       0x32 build/stm32h7xx_hal_spi.o
  .text.SPI_TxISR_32BIT
                 0x00000000       0x32 build/stm32h7xx_hal_spi.o
+ .text.SPI_AbortTransfer
+                0x00000000       0x74 build/stm32h7xx_hal_spi.o
  .text.SPI_DMATxAbortCallback
                 0x00000000       0x28 build/stm32h7xx_hal_spi.o
  .text.SPI_DMARxAbortCallback
                 0x00000000       0x28 build/stm32h7xx_hal_spi.o
- .text.SPI_WaitOnFlagUntilTimeout
-                0x00000000       0x48 build/stm32h7xx_hal_spi.o
+ .text.SPI_DMAError
+                0x00000000       0x30 build/stm32h7xx_hal_spi.o
  .text.HAL_SPI_DeInit
                 0x00000000       0x44 build/stm32h7xx_hal_spi.o
  .text.HAL_SPI_RegisterCallback
@@ -2170,8 +2172,6 @@ Discarded input sections
                 0x00000000      0x2c0 build/stm32h7xx_hal_spi.o
  .text.HAL_SPI_Receive
                 0x00000000      0x39c build/stm32h7xx_hal_spi.o
- .text.HAL_SPI_TransmitReceive
-                0x00000000      0x498 build/stm32h7xx_hal_spi.o
  .text.HAL_SPI_Transmit_IT
                 0x00000000       0xd8 build/stm32h7xx_hal_spi.o
  .text.HAL_SPI_Receive_IT
@@ -2182,6 +2182,10 @@ Discarded input sections
                 0x00000000      0x1c0 build/stm32h7xx_hal_spi.o
  .text.HAL_SPI_Receive_DMA
                 0x00000000      0x1d0 build/stm32h7xx_hal_spi.o
+ .text.HAL_SPI_TransmitReceive_DMA
+                0x00000000      0x26c build/stm32h7xx_hal_spi.o
+ .text.HAL_SPI_Abort
+                0x00000000      0x14c build/stm32h7xx_hal_spi.o
  .text.HAL_SPI_Abort_IT
                 0x00000000      0x188 build/stm32h7xx_hal_spi.o
  .text.HAL_SPI_DMAPause
@@ -2421,9 +2425,9 @@ Discarded input sections
  .data          0x00000000        0x0 build/my_spi.o
  .bss           0x00000000        0x0 build/my_spi.o
  .text._Z9SPI_WritePKht
-                0x00000000       0x44 build/my_spi.o
+                0x00000000       0x60 build/my_spi.o
  .text._Z8SPI_ReadPht
-                0x00000000       0x4e build/my_spi.o
+                0x00000000       0x6c build/my_spi.o
  .text._Z16SPI_LoopbackTestv
                 0x00000000       0x40 build/my_spi.o
  .rodata        0x00000000        0x8 build/my_spi.o
@@ -3251,7 +3255,7 @@ LOAD /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m
                 0x08000000                g_pfnVectors
                 0x08000298                        . = ALIGN (0x4)
 
-.text           0x080002a0     0xf6b0
+.text           0x080002a0     0xf5e0
                 0x080002a0                        . = ALIGN (0x4)
  *(.text)
  .text          0x080002a0       0x14 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
@@ -4078,860 +4082,847 @@ LOAD /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m
  .text.HAL_SPI_RxCpltCallback
                 0x0800a0e6        0x2 build/stm32h7xx_hal_spi.o
                 0x0800a0e6                HAL_SPI_RxCpltCallback
- .text.HAL_SPI_TxHalfCpltCallback
-                0x0800a0e8        0x2 build/stm32h7xx_hal_spi.o
-                0x0800a0e8                HAL_SPI_TxHalfCpltCallback
- .text.HAL_SPI_RxHalfCpltCallback
-                0x0800a0ea        0x2 build/stm32h7xx_hal_spi.o
-                0x0800a0ea                HAL_SPI_RxHalfCpltCallback
- .text.HAL_SPI_TxRxHalfCpltCallback
-                0x0800a0ec        0x2 build/stm32h7xx_hal_spi.o
-                0x0800a0ec                HAL_SPI_TxRxHalfCpltCallback
- .text.HAL_SPI_AbortCpltCallback
-                0x0800a0ee        0x2 build/stm32h7xx_hal_spi.o
-                0x0800a0ee                HAL_SPI_AbortCpltCallback
- .text.HAL_SPI_SuspendCallback
-                0x0800a0f0        0x2 build/stm32h7xx_hal_spi.o
-                0x0800a0f0                HAL_SPI_SuspendCallback
- .text.SPI_DMATransmitReceiveCplt
-                0x0800a0f2       0x2a build/stm32h7xx_hal_spi.o
- .text.SPI_DMAHalfTransmitReceiveCplt
-                0x0800a11c        0xc build/stm32h7xx_hal_spi.o
- .text.SPI_DMAAbortOnError
-                0x0800a128       0x1c build/stm32h7xx_hal_spi.o
- .text.SPI_AbortTransfer
-                0x0800a144       0x74 build/stm32h7xx_hal_spi.o
- .text.SPI_CloseTransfer
-                0x0800a1b8       0xcc build/stm32h7xx_hal_spi.o
- .text.SPI_GetPacketSize
-                0x0800a284       0x10 build/stm32h7xx_hal_spi.o
- .text.SPI_DMAError
-                0x0800a294       0x30 build/stm32h7xx_hal_spi.o
- .text.HAL_SPI_Init
-                0x0800a2c4      0x1fc build/stm32h7xx_hal_spi.o
-                0x0800a2c4                HAL_SPI_Init
- .text.HAL_SPI_TransmitReceive_DMA
-                0x0800a4c0      0x26c build/stm32h7xx_hal_spi.o
-                0x0800a4c0                HAL_SPI_TransmitReceive_DMA
- .text.HAL_SPI_Abort
-                0x0800a72c      0x14c build/stm32h7xx_hal_spi.o
-                0x0800a72c                HAL_SPI_Abort
- .text.HAL_SPI_IRQHandler
-                0x0800a878      0x24c build/stm32h7xx_hal_spi.o
-                0x0800a878                HAL_SPI_IRQHandler
- .text.__uavcan_equipment_actuator_Command_decode
-                0x0800aac4       0x58 build/uavcan.equipment.actuator.ArrayCommand.o
- .text.__uavcan_equipment_actuator_ArrayCommand_decode
-                0x0800ab1c       0x98 build/uavcan.equipment.actuator.ArrayCommand.o
- .text._uavcan_equipment_actuator_ArrayCommand_decode
-                0x0800abb4       0x2a build/uavcan.equipment.actuator.ArrayCommand.o
-                0x0800abb4                _uavcan_equipment_actuator_ArrayCommand_decode
- .text.__uavcan_protocol_NodeStatus_decode
-                0x0800abde       0x72 build/uavcan.protocol.NodeStatus.o
- .text._uavcan_protocol_NodeStatus_decode
-                0x0800ac50       0x2a build/uavcan.protocol.NodeStatus.o
-                0x0800ac50                _uavcan_protocol_NodeStatus_decode
- .text.copyBitArray
-                0x0800ac7a       0x76 build/canard.o
- .text.descatterTransferPayload
-                0x0800acf0      0x134 build/canard.o
- .text.isBigEndian
-                0x0800ae24        0x4 build/canard.o
- .text.swapByteOrder
-                0x0800ae28       0x1c build/canard.o
- .text.initPoolAllocator
-                0x0800ae44       0x30 build/canard.o
- .text.freeBlock
-                0x0800ae74        0xe build/canard.o
- .text.canardInit
-                0x0800ae82       0x36 build/canard.o
-                0x0800ae82                canardInit
- .text.canardSetLocalNodeID
-                0x0800aeb8        0xe build/canard.o
-                0x0800aeb8                canardSetLocalNodeID
- .text.canardDecodeScalar
-                0x0800aec6      0x1f6 build/canard.o
-                0x0800aec6                canardDecodeScalar
- .text.canardReleaseRxTransferPayload
-                0x0800b0bc       0x26 build/canard.o
-                0x0800b0bc                canardReleaseRxTransferPayload
- *fill*         0x0800b0e2        0x2 
- .text.canardConvertFloat16ToNativeFloat
-                0x0800b0e4       0x44 build/canard.o
-                0x0800b0e4                canardConvertFloat16ToNativeFloat
- .text._out_buffer
-                0x0800b128        0x8 build/printf.o
- .text._out_null
-                0x0800b130        0x2 build/printf.o
- .text._atoi    0x0800b132       0x26 build/printf.o
- .text._out_rev
-                0x0800b158       0x7e build/printf.o
- .text._ntoa_format
-                0x0800b1d6      0x122 build/printf.o
- .text._ntoa_long
-                0x0800b2f8       0xa6 build/printf.o
- .text._ntoa_long_long
-                0x0800b39e       0xce build/printf.o
- *fill*         0x0800b46c        0x4 
- .text._etoa    0x0800b470      0x2d8 build/printf.o
- .text._ftoa    0x0800b748      0x31c build/printf.o
- .text._vsnprintf
-                0x0800ba64      0x6d8 build/printf.o
- .text.snprintf_
-                0x0800c13c       0x28 build/printf.o
-                0x0800c13c                snprintf_
- .text.vsnprintf_
-                0x0800c164       0x1c build/printf.o
-                0x0800c164                vsnprintf_
- .text.writeToOutput
-                0x0800c180        0x8 build/embedded_cli.o
- .text.printBindingHelp
-                0x0800c188       0x28 build/embedded_cli.o
- .text.onUnknownCommand
-                0x0800c1b0       0x34 build/embedded_cli.o
- .text.isControlChar
-                0x0800c1e4       0x32 build/embedded_cli.o
- .text.isDisplayableChar
-                0x0800c216        0xe build/embedded_cli.o
- .text.fifoBufAvailable
-                0x0800c224       0x1a build/embedded_cli.o
- .text.fifoBufPop
-                0x0800c23e       0x24 build/embedded_cli.o
- .text.fifoBufPush
-                0x0800c262       0x30 build/embedded_cli.o
- .text.getTokenPosition
-                0x0800c292       0x52 build/embedded_cli.o
- .text.clearCurrentLine
-                0x0800c2e4       0x3a build/embedded_cli.o
- .text.getAutocompletedCommand
-                0x0800c31e       0xc2 build/embedded_cli.o
- .text.onAutocompleteRequest
-                0x0800c3e0       0xbc build/embedded_cli.o
- .text.onCharInput
-                0x0800c49c       0x60 build/embedded_cli.o
- .text.moveCursor
-                0x0800c4fc       0x3c build/embedded_cli.o
- .text.printLiveAutocompletion
-                0x0800c538       0x90 build/embedded_cli.o
- .text.embeddedCliRequiredSize
-                0x0800c5c8       0x30 build/embedded_cli.o
-                0x0800c5c8                embeddedCliRequiredSize
- .text.embeddedCliReceiveChar
-                0x0800c5f8       0x1c build/embedded_cli.o
-                0x0800c5f8                embeddedCliReceiveChar
- .text.embeddedCliAddBinding
-                0x0800c614       0x46 build/embedded_cli.o
-                0x0800c614                embeddedCliAddBinding
- *fill*         0x0800c65a        0x2 
- .text.initInternalBindings
-                0x0800c65c       0x34 build/embedded_cli.o
- .text.embeddedCliNew
-                0x0800c690       0xc6 build/embedded_cli.o
-                0x0800c690                embeddedCliNew
- *fill*         0x0800c756        0x2 
- .text.embeddedCliTokenizeArgs
-                0x0800c758       0x70 build/embedded_cli.o
-                0x0800c758                embeddedCliTokenizeArgs
- .text.embeddedCliGetToken
-                0x0800c7c8       0x18 build/embedded_cli.o
-                0x0800c7c8                embeddedCliGetToken
- .text.historyGet
-                0x0800c7e0       0x1a build/embedded_cli.o
- *fill*         0x0800c7fa        0x2 
- .text.navigateHistory
-                0x0800c7fc       0x80 build/embedded_cli.o
- .text.onEscapedInput
-                0x0800c87c       0x78 build/embedded_cli.o
- .text.embeddedCliGetTokenVariable
-                0x0800c8f4       0x18 build/embedded_cli.o
-                0x0800c8f4                embeddedCliGetTokenVariable
- .text.historyRemove
-                0x0800c90c       0x5e build/embedded_cli.o
- .text.historyPut
-                0x0800c96a       0x6e build/embedded_cli.o
- .text.parseCommand
-                0x0800c9d8      0x14c build/embedded_cli.o
- .text.onControlInput
-                0x0800cb24       0xb4 build/embedded_cli.o
- .text.embeddedCliProcess
-                0x0800cbd8       0xb4 build/embedded_cli.o
-                0x0800cbd8                embeddedCliProcess
- .text.embeddedCliGetTokenCount
-                0x0800cc8c       0x2a build/embedded_cli.o
-                0x0800cc8c                embeddedCliGetTokenCount
- *fill*         0x0800ccb6        0x2 
- .text.onHelp   0x0800ccb8      0x11c build/embedded_cli.o
- .text.Reset_Handler
-                0x0800cdd4       0x54 build/startup_stm32h747xx_CM7.o
-                0x0800cdd4                Reset_Handler
- .text.Default_Handler
-                0x0800ce28        0x2 build/startup_stm32h747xx_CM7.o
-                0x0800ce28                RTC_Alarm_IRQHandler
-                0x0800ce28                EXTI2_IRQHandler
-                0x0800ce28                TIM8_CC_IRQHandler
-                0x0800ce28                HRTIM1_Master_IRQHandler
-                0x0800ce28                UART8_IRQHandler
-                0x0800ce28                SPI4_IRQHandler
-                0x0800ce28                BDMA_Channel6_IRQHandler
-                0x0800ce28                DMA2_Stream5_IRQHandler
-                0x0800ce28                HRTIM1_FLT_IRQHandler
-                0x0800ce28                JPEG_IRQHandler
-                0x0800ce28                BDMA_Channel1_IRQHandler
-                0x0800ce28                HRTIM1_TIMD_IRQHandler
-                0x0800ce28                TAMP_STAMP_IRQHandler
-                0x0800ce28                EXTI3_IRQHandler
-                0x0800ce28                LPTIM4_IRQHandler
-                0x0800ce28                TIM8_TRG_COM_TIM14_IRQHandler
-                0x0800ce28                LPTIM2_IRQHandler
-                0x0800ce28                DFSDM1_FLT1_IRQHandler
-                0x0800ce28                DMAMUX2_OVR_IRQHandler
-                0x0800ce28                TIM8_UP_TIM13_IRQHandler
-                0x0800ce28                I2C3_ER_IRQHandler
-                0x0800ce28                DFSDM1_FLT2_IRQHandler
-                0x0800ce28                MDMA_IRQHandler
-                0x0800ce28                LPTIM3_IRQHandler
-                0x0800ce28                HSEM1_IRQHandler
-                0x0800ce28                EXTI0_IRQHandler
-                0x0800ce28                I2C2_EV_IRQHandler
-                0x0800ce28                FPU_IRQHandler
-                0x0800ce28                OTG_HS_WKUP_IRQHandler
-                0x0800ce28                LTDC_ER_IRQHandler
-                0x0800ce28                DMA2_Stream2_IRQHandler
-                0x0800ce28                HRTIM1_TIME_IRQHandler
-                0x0800ce28                TIM6_DAC_IRQHandler
-                0x0800ce28                DCMI_IRQHandler
-                0x0800ce28                HRTIM1_TIMC_IRQHandler
-                0x0800ce28                DMA2_Stream3_IRQHandler
-                0x0800ce28                SAI2_IRQHandler
-                0x0800ce28                DFSDM1_FLT3_IRQHandler
-                0x0800ce28                USART6_IRQHandler
-                0x0800ce28                USART3_IRQHandler
-                0x0800ce28                BDMA_Channel7_IRQHandler
-                0x0800ce28                LPTIM5_IRQHandler
-                0x0800ce28                UART5_IRQHandler
-                0x0800ce28                ADC3_IRQHandler
-                0x0800ce28                DMA2_Stream0_IRQHandler
-                0x0800ce28                TIM4_IRQHandler
-                0x0800ce28                BDMA_Channel2_IRQHandler
-                0x0800ce28                QUADSPI_IRQHandler
-                0x0800ce28                I2C1_EV_IRQHandler
-                0x0800ce28                DMA1_Stream6_IRQHandler
-                0x0800ce28                DMAMUX1_OVR_IRQHandler
-                0x0800ce28                TIM16_IRQHandler
-                0x0800ce28                BDMA_Channel5_IRQHandler
-                0x0800ce28                RCC_IRQHandler
-                0x0800ce28                TIM8_BRK_TIM12_IRQHandler
-                0x0800ce28                Default_Handler
-                0x0800ce28                ECC_IRQHandler
-                0x0800ce28                CEC_IRQHandler
-                0x0800ce28                EXTI15_10_IRQHandler
-                0x0800ce28                BDMA_Channel0_IRQHandler
-                0x0800ce28                ADC_IRQHandler
-                0x0800ce28                DMA1_Stream7_IRQHandler
-                0x0800ce28                HRTIM1_TIMA_IRQHandler
-                0x0800ce28                SPI5_IRQHandler
-                0x0800ce28                TIM7_IRQHandler
-                0x0800ce28                SDMMC1_IRQHandler
-                0x0800ce28                DMA2_Stream7_IRQHandler
-                0x0800ce28                TIM15_IRQHandler
-                0x0800ce28                PVD_AVD_IRQHandler
-                0x0800ce28                I2C3_EV_IRQHandler
-                0x0800ce28                EXTI9_5_IRQHandler
-                0x0800ce28                RTC_WKUP_IRQHandler
-                0x0800ce28                LTDC_IRQHandler
-                0x0800ce28                SAI3_IRQHandler
-                0x0800ce28                ETH_WKUP_IRQHandler
-                0x0800ce28                SPDIF_RX_IRQHandler
-                0x0800ce28                SPI2_IRQHandler
-                0x0800ce28                OTG_HS_EP1_IN_IRQHandler
-                0x0800ce28                CRS_IRQHandler
-                0x0800ce28                CM7_SEV_IRQHandler
-                0x0800ce28                EXTI4_IRQHandler
-                0x0800ce28                RNG_IRQHandler
-                0x0800ce28                CM4_SEV_IRQHandler
-                0x0800ce28                HRTIM1_TIMB_IRQHandler
-                0x0800ce28                FDCAN2_IT1_IRQHandler
-                0x0800ce28                DSI_IRQHandler
-                0x0800ce28                ETH_IRQHandler
-                0x0800ce28                WWDG_RST_IRQHandler
-                0x0800ce28                BDMA_Channel4_IRQHandler
-                0x0800ce28                OTG_HS_EP1_OUT_IRQHandler
-                0x0800ce28                WWDG_IRQHandler
-                0x0800ce28                SPI6_IRQHandler
-                0x0800ce28                MDIOS_IRQHandler
-                0x0800ce28                I2C4_EV_IRQHandler
-                0x0800ce28                FDCAN2_IT0_IRQHandler
-                0x0800ce28                LPUART1_IRQHandler
-                0x0800ce28                TIM2_IRQHandler
-                0x0800ce28                OTG_FS_WKUP_IRQHandler
-                0x0800ce28                OTG_HS_IRQHandler
-                0x0800ce28                HSEM2_IRQHandler
-                0x0800ce28                DMA2D_IRQHandler
-                0x0800ce28                EXTI1_IRQHandler
-                0x0800ce28                SDMMC2_IRQHandler
-                0x0800ce28                OTG_FS_EP1_OUT_IRQHandler
-                0x0800ce28                BDMA_Channel3_IRQHandler
-                0x0800ce28                HOLD_CORE_IRQHandler
-                0x0800ce28                UART7_IRQHandler
-                0x0800ce28                MDIOS_WKUP_IRQHandler
-                0x0800ce28                USART2_IRQHandler
-                0x0800ce28                DFSDM1_FLT0_IRQHandler
-                0x0800ce28                SAI4_IRQHandler
-                0x0800ce28                I2C2_ER_IRQHandler
-                0x0800ce28                DMA2_Stream1_IRQHandler
-                0x0800ce28                FLASH_IRQHandler
-                0x0800ce28                DMA2_Stream4_IRQHandler
-                0x0800ce28                OTG_FS_IRQHandler
-                0x0800ce28                SPI3_IRQHandler
-                0x0800ce28                WAKEUP_PIN_IRQHandler
-                0x0800ce28                OTG_FS_EP1_IN_IRQHandler
-                0x0800ce28                I2C1_ER_IRQHandler
-                0x0800ce28                FMC_IRQHandler
-                0x0800ce28                SWPMI1_IRQHandler
-                0x0800ce28                COMP1_IRQHandler
-                0x0800ce28                LPTIM1_IRQHandler
-                0x0800ce28                I2C4_ER_IRQHandler
-                0x0800ce28                DMA2_Stream6_IRQHandler
-                0x0800ce28                SAI1_IRQHandler
- *fill*         0x0800ce2a        0x2 
- .text._ZN10HAL_System23period_elapsed_callbackEP19__TIM_HandleTypeDef
-                0x0800ce2c       0x10 build/HAL_System.o
-                0x0800ce2c                HAL_System::period_elapsed_callback(__TIM_HandleTypeDef*)
- .text._ZN10HAL_System4initEv
-                0x0800ce3c       0x1c build/HAL_System.o
-                0x0800ce3c                HAL_System::init()
- .text._ZN10HAL_System11get_tick_usEv
-                0x0800ce58       0x18 build/HAL_System.o
-                0x0800ce58                HAL_System::get_tick_us()
- .text._ZN10HAL_System11get_tick_msEv
-                0x0800ce70       0x1c build/HAL_System.o
-                0x0800ce70                HAL_System::get_tick_ms()
- .text._Z5resetP11EmbeddedCliPcPv
-                0x0800ce8c       0x2c build/My_CLI.o
-                0x0800ce8c                reset(EmbeddedCli*, char*, void*)
- .text._ZL17spi_abort_if_busyv
-                0x0800ceb8       0x1c build/my_spi.o
- .text._ZL12spi_dma_xferPKhPht
-                0x0800ced4       0x7c build/my_spi.o
  .text.HAL_SPI_TxRxCpltCallback
-                0x0800cf50       0x50 build/my_spi.o
-                0x0800cf50                HAL_SPI_TxRxCpltCallback
+                0x0800a0e8        0x2 build/stm32h7xx_hal_spi.o
+                0x0800a0e8                HAL_SPI_TxRxCpltCallback
+ .text.HAL_SPI_TxHalfCpltCallback
+                0x0800a0ea        0x2 build/stm32h7xx_hal_spi.o
+                0x0800a0ea                HAL_SPI_TxHalfCpltCallback
+ .text.HAL_SPI_RxHalfCpltCallback
+                0x0800a0ec        0x2 build/stm32h7xx_hal_spi.o
+                0x0800a0ec                HAL_SPI_RxHalfCpltCallback
+ .text.HAL_SPI_TxRxHalfCpltCallback
+                0x0800a0ee        0x2 build/stm32h7xx_hal_spi.o
+                0x0800a0ee                HAL_SPI_TxRxHalfCpltCallback
  .text.HAL_SPI_ErrorCallback
-                0x0800cfa0       0x50 build/my_spi.o
-                0x0800cfa0                HAL_SPI_ErrorCallback
+                0x0800a0f0        0x2 build/stm32h7xx_hal_spi.o
+                0x0800a0f0                HAL_SPI_ErrorCallback
+ .text.HAL_SPI_AbortCpltCallback
+                0x0800a0f2        0x2 build/stm32h7xx_hal_spi.o
+                0x0800a0f2                HAL_SPI_AbortCpltCallback
+ .text.HAL_SPI_SuspendCallback
+                0x0800a0f4        0x2 build/stm32h7xx_hal_spi.o
+                0x0800a0f4                HAL_SPI_SuspendCallback
+ .text.SPI_DMAAbortOnError
+                0x0800a0f6       0x1c build/stm32h7xx_hal_spi.o
+ *fill*         0x0800a112        0x2 
+ .text.SPI_CloseTransfer
+                0x0800a114       0xcc build/stm32h7xx_hal_spi.o
+ .text.SPI_GetPacketSize
+                0x0800a1e0       0x10 build/stm32h7xx_hal_spi.o
+ .text.SPI_WaitOnFlagUntilTimeout
+                0x0800a1f0       0x48 build/stm32h7xx_hal_spi.o
+ .text.HAL_SPI_Init
+                0x0800a238      0x1fc build/stm32h7xx_hal_spi.o
+                0x0800a238                HAL_SPI_Init
+ .text.HAL_SPI_TransmitReceive
+                0x0800a434      0x498 build/stm32h7xx_hal_spi.o
+                0x0800a434                HAL_SPI_TransmitReceive
+ .text.HAL_SPI_IRQHandler
+                0x0800a8cc      0x24c build/stm32h7xx_hal_spi.o
+                0x0800a8cc                HAL_SPI_IRQHandler
+ .text.__uavcan_equipment_actuator_Command_decode
+                0x0800ab18       0x58 build/uavcan.equipment.actuator.ArrayCommand.o
+ .text.__uavcan_equipment_actuator_ArrayCommand_decode
+                0x0800ab70       0x98 build/uavcan.equipment.actuator.ArrayCommand.o
+ .text._uavcan_equipment_actuator_ArrayCommand_decode
+                0x0800ac08       0x2a build/uavcan.equipment.actuator.ArrayCommand.o
+                0x0800ac08                _uavcan_equipment_actuator_ArrayCommand_decode
+ .text.__uavcan_protocol_NodeStatus_decode
+                0x0800ac32       0x72 build/uavcan.protocol.NodeStatus.o
+ .text._uavcan_protocol_NodeStatus_decode
+                0x0800aca4       0x2a build/uavcan.protocol.NodeStatus.o
+                0x0800aca4                _uavcan_protocol_NodeStatus_decode
+ .text.copyBitArray
+                0x0800acce       0x76 build/canard.o
+ .text.descatterTransferPayload
+                0x0800ad44      0x134 build/canard.o
+ .text.isBigEndian
+                0x0800ae78        0x4 build/canard.o
+ .text.swapByteOrder
+                0x0800ae7c       0x1c build/canard.o
+ .text.initPoolAllocator
+                0x0800ae98       0x30 build/canard.o
+ .text.freeBlock
+                0x0800aec8        0xe build/canard.o
+ .text.canardInit
+                0x0800aed6       0x36 build/canard.o
+                0x0800aed6                canardInit
+ .text.canardSetLocalNodeID
+                0x0800af0c        0xe build/canard.o
+                0x0800af0c                canardSetLocalNodeID
+ .text.canardDecodeScalar
+                0x0800af1a      0x1f6 build/canard.o
+                0x0800af1a                canardDecodeScalar
+ .text.canardReleaseRxTransferPayload
+                0x0800b110       0x26 build/canard.o
+                0x0800b110                canardReleaseRxTransferPayload
+ *fill*         0x0800b136        0x2 
+ .text.canardConvertFloat16ToNativeFloat
+                0x0800b138       0x44 build/canard.o
+                0x0800b138                canardConvertFloat16ToNativeFloat
+ .text._out_buffer
+                0x0800b17c        0x8 build/printf.o
+ .text._out_null
+                0x0800b184        0x2 build/printf.o
+ .text._atoi    0x0800b186       0x26 build/printf.o
+ .text._out_rev
+                0x0800b1ac       0x7e build/printf.o
+ .text._ntoa_format
+                0x0800b22a      0x122 build/printf.o
+ .text._ntoa_long
+                0x0800b34c       0xa6 build/printf.o
+ .text._ntoa_long_long
+                0x0800b3f2       0xce build/printf.o
+ .text._etoa    0x0800b4c0      0x2d8 build/printf.o
+ .text._ftoa    0x0800b798      0x31c build/printf.o
+ .text._vsnprintf
+                0x0800bab4      0x6d8 build/printf.o
+ .text.snprintf_
+                0x0800c18c       0x28 build/printf.o
+                0x0800c18c                snprintf_
+ .text.vsnprintf_
+                0x0800c1b4       0x1c build/printf.o
+                0x0800c1b4                vsnprintf_
+ .text.writeToOutput
+                0x0800c1d0        0x8 build/embedded_cli.o
+ .text.printBindingHelp
+                0x0800c1d8       0x28 build/embedded_cli.o
+ .text.onUnknownCommand
+                0x0800c200       0x34 build/embedded_cli.o
+ .text.isControlChar
+                0x0800c234       0x32 build/embedded_cli.o
+ .text.isDisplayableChar
+                0x0800c266        0xe build/embedded_cli.o
+ .text.fifoBufAvailable
+                0x0800c274       0x1a build/embedded_cli.o
+ .text.fifoBufPop
+                0x0800c28e       0x24 build/embedded_cli.o
+ .text.fifoBufPush
+                0x0800c2b2       0x30 build/embedded_cli.o
+ .text.getTokenPosition
+                0x0800c2e2       0x52 build/embedded_cli.o
+ .text.clearCurrentLine
+                0x0800c334       0x3a build/embedded_cli.o
+ .text.getAutocompletedCommand
+                0x0800c36e       0xc2 build/embedded_cli.o
+ .text.onAutocompleteRequest
+                0x0800c430       0xbc build/embedded_cli.o
+ .text.onCharInput
+                0x0800c4ec       0x60 build/embedded_cli.o
+ .text.moveCursor
+                0x0800c54c       0x3c build/embedded_cli.o
+ .text.printLiveAutocompletion
+                0x0800c588       0x90 build/embedded_cli.o
+ .text.embeddedCliRequiredSize
+                0x0800c618       0x30 build/embedded_cli.o
+                0x0800c618                embeddedCliRequiredSize
+ .text.embeddedCliReceiveChar
+                0x0800c648       0x1c build/embedded_cli.o
+                0x0800c648                embeddedCliReceiveChar
+ .text.embeddedCliAddBinding
+                0x0800c664       0x46 build/embedded_cli.o
+                0x0800c664                embeddedCliAddBinding
+ *fill*         0x0800c6aa        0x2 
+ .text.initInternalBindings
+                0x0800c6ac       0x34 build/embedded_cli.o
+ .text.embeddedCliNew
+                0x0800c6e0       0xc6 build/embedded_cli.o
+                0x0800c6e0                embeddedCliNew
+ *fill*         0x0800c7a6        0x2 
+ .text.embeddedCliTokenizeArgs
+                0x0800c7a8       0x70 build/embedded_cli.o
+                0x0800c7a8                embeddedCliTokenizeArgs
+ .text.embeddedCliGetToken
+                0x0800c818       0x18 build/embedded_cli.o
+                0x0800c818                embeddedCliGetToken
+ .text.historyGet
+                0x0800c830       0x1a build/embedded_cli.o
+ *fill*         0x0800c84a        0x2 
+ .text.navigateHistory
+                0x0800c84c       0x80 build/embedded_cli.o
+ .text.onEscapedInput
+                0x0800c8cc       0x78 build/embedded_cli.o
+ .text.embeddedCliGetTokenVariable
+                0x0800c944       0x18 build/embedded_cli.o
+                0x0800c944                embeddedCliGetTokenVariable
+ .text.historyRemove
+                0x0800c95c       0x5e build/embedded_cli.o
+ .text.historyPut
+                0x0800c9ba       0x6e build/embedded_cli.o
+ .text.parseCommand
+                0x0800ca28      0x14c build/embedded_cli.o
+ .text.onControlInput
+                0x0800cb74       0xb4 build/embedded_cli.o
+ .text.embeddedCliProcess
+                0x0800cc28       0xb4 build/embedded_cli.o
+                0x0800cc28                embeddedCliProcess
+ .text.embeddedCliGetTokenCount
+                0x0800ccdc       0x2a build/embedded_cli.o
+                0x0800ccdc                embeddedCliGetTokenCount
+ *fill*         0x0800cd06        0x2 
+ .text.onHelp   0x0800cd08      0x11c build/embedded_cli.o
+ .text.Reset_Handler
+                0x0800ce24       0x54 build/startup_stm32h747xx_CM7.o
+                0x0800ce24                Reset_Handler
+ .text.Default_Handler
+                0x0800ce78        0x2 build/startup_stm32h747xx_CM7.o
+                0x0800ce78                RTC_Alarm_IRQHandler
+                0x0800ce78                EXTI2_IRQHandler
+                0x0800ce78                TIM8_CC_IRQHandler
+                0x0800ce78                HRTIM1_Master_IRQHandler
+                0x0800ce78                UART8_IRQHandler
+                0x0800ce78                SPI4_IRQHandler
+                0x0800ce78                BDMA_Channel6_IRQHandler
+                0x0800ce78                DMA2_Stream5_IRQHandler
+                0x0800ce78                HRTIM1_FLT_IRQHandler
+                0x0800ce78                JPEG_IRQHandler
+                0x0800ce78                BDMA_Channel1_IRQHandler
+                0x0800ce78                HRTIM1_TIMD_IRQHandler
+                0x0800ce78                TAMP_STAMP_IRQHandler
+                0x0800ce78                EXTI3_IRQHandler
+                0x0800ce78                LPTIM4_IRQHandler
+                0x0800ce78                TIM8_TRG_COM_TIM14_IRQHandler
+                0x0800ce78                LPTIM2_IRQHandler
+                0x0800ce78                DFSDM1_FLT1_IRQHandler
+                0x0800ce78                DMAMUX2_OVR_IRQHandler
+                0x0800ce78                TIM8_UP_TIM13_IRQHandler
+                0x0800ce78                I2C3_ER_IRQHandler
+                0x0800ce78                DFSDM1_FLT2_IRQHandler
+                0x0800ce78                MDMA_IRQHandler
+                0x0800ce78                LPTIM3_IRQHandler
+                0x0800ce78                HSEM1_IRQHandler
+                0x0800ce78                EXTI0_IRQHandler
+                0x0800ce78                I2C2_EV_IRQHandler
+                0x0800ce78                FPU_IRQHandler
+                0x0800ce78                OTG_HS_WKUP_IRQHandler
+                0x0800ce78                LTDC_ER_IRQHandler
+                0x0800ce78                DMA2_Stream2_IRQHandler
+                0x0800ce78                HRTIM1_TIME_IRQHandler
+                0x0800ce78                TIM6_DAC_IRQHandler
+                0x0800ce78                DCMI_IRQHandler
+                0x0800ce78                HRTIM1_TIMC_IRQHandler
+                0x0800ce78                DMA2_Stream3_IRQHandler
+                0x0800ce78                SAI2_IRQHandler
+                0x0800ce78                DFSDM1_FLT3_IRQHandler
+                0x0800ce78                USART6_IRQHandler
+                0x0800ce78                USART3_IRQHandler
+                0x0800ce78                BDMA_Channel7_IRQHandler
+                0x0800ce78                LPTIM5_IRQHandler
+                0x0800ce78                UART5_IRQHandler
+                0x0800ce78                ADC3_IRQHandler
+                0x0800ce78                DMA2_Stream0_IRQHandler
+                0x0800ce78                TIM4_IRQHandler
+                0x0800ce78                BDMA_Channel2_IRQHandler
+                0x0800ce78                QUADSPI_IRQHandler
+                0x0800ce78                I2C1_EV_IRQHandler
+                0x0800ce78                DMA1_Stream6_IRQHandler
+                0x0800ce78                DMAMUX1_OVR_IRQHandler
+                0x0800ce78                TIM16_IRQHandler
+                0x0800ce78                BDMA_Channel5_IRQHandler
+                0x0800ce78                RCC_IRQHandler
+                0x0800ce78                TIM8_BRK_TIM12_IRQHandler
+                0x0800ce78                Default_Handler
+                0x0800ce78                ECC_IRQHandler
+                0x0800ce78                CEC_IRQHandler
+                0x0800ce78                EXTI15_10_IRQHandler
+                0x0800ce78                BDMA_Channel0_IRQHandler
+                0x0800ce78                ADC_IRQHandler
+                0x0800ce78                DMA1_Stream7_IRQHandler
+                0x0800ce78                HRTIM1_TIMA_IRQHandler
+                0x0800ce78                SPI5_IRQHandler
+                0x0800ce78                TIM7_IRQHandler
+                0x0800ce78                SDMMC1_IRQHandler
+                0x0800ce78                DMA2_Stream7_IRQHandler
+                0x0800ce78                TIM15_IRQHandler
+                0x0800ce78                PVD_AVD_IRQHandler
+                0x0800ce78                I2C3_EV_IRQHandler
+                0x0800ce78                EXTI9_5_IRQHandler
+                0x0800ce78                RTC_WKUP_IRQHandler
+                0x0800ce78                LTDC_IRQHandler
+                0x0800ce78                SAI3_IRQHandler
+                0x0800ce78                ETH_WKUP_IRQHandler
+                0x0800ce78                SPDIF_RX_IRQHandler
+                0x0800ce78                SPI2_IRQHandler
+                0x0800ce78                OTG_HS_EP1_IN_IRQHandler
+                0x0800ce78                CRS_IRQHandler
+                0x0800ce78                CM7_SEV_IRQHandler
+                0x0800ce78                EXTI4_IRQHandler
+                0x0800ce78                RNG_IRQHandler
+                0x0800ce78                CM4_SEV_IRQHandler
+                0x0800ce78                HRTIM1_TIMB_IRQHandler
+                0x0800ce78                FDCAN2_IT1_IRQHandler
+                0x0800ce78                DSI_IRQHandler
+                0x0800ce78                ETH_IRQHandler
+                0x0800ce78                WWDG_RST_IRQHandler
+                0x0800ce78                BDMA_Channel4_IRQHandler
+                0x0800ce78                OTG_HS_EP1_OUT_IRQHandler
+                0x0800ce78                WWDG_IRQHandler
+                0x0800ce78                SPI6_IRQHandler
+                0x0800ce78                MDIOS_IRQHandler
+                0x0800ce78                I2C4_EV_IRQHandler
+                0x0800ce78                FDCAN2_IT0_IRQHandler
+                0x0800ce78                LPUART1_IRQHandler
+                0x0800ce78                TIM2_IRQHandler
+                0x0800ce78                OTG_FS_WKUP_IRQHandler
+                0x0800ce78                OTG_HS_IRQHandler
+                0x0800ce78                HSEM2_IRQHandler
+                0x0800ce78                DMA2D_IRQHandler
+                0x0800ce78                EXTI1_IRQHandler
+                0x0800ce78                SDMMC2_IRQHandler
+                0x0800ce78                OTG_FS_EP1_OUT_IRQHandler
+                0x0800ce78                BDMA_Channel3_IRQHandler
+                0x0800ce78                HOLD_CORE_IRQHandler
+                0x0800ce78                UART7_IRQHandler
+                0x0800ce78                MDIOS_WKUP_IRQHandler
+                0x0800ce78                USART2_IRQHandler
+                0x0800ce78                DFSDM1_FLT0_IRQHandler
+                0x0800ce78                SAI4_IRQHandler
+                0x0800ce78                I2C2_ER_IRQHandler
+                0x0800ce78                DMA2_Stream1_IRQHandler
+                0x0800ce78                FLASH_IRQHandler
+                0x0800ce78                DMA2_Stream4_IRQHandler
+                0x0800ce78                OTG_FS_IRQHandler
+                0x0800ce78                SPI3_IRQHandler
+                0x0800ce78                WAKEUP_PIN_IRQHandler
+                0x0800ce78                OTG_FS_EP1_IN_IRQHandler
+                0x0800ce78                I2C1_ER_IRQHandler
+                0x0800ce78                FMC_IRQHandler
+                0x0800ce78                SWPMI1_IRQHandler
+                0x0800ce78                COMP1_IRQHandler
+                0x0800ce78                LPTIM1_IRQHandler
+                0x0800ce78                I2C4_ER_IRQHandler
+                0x0800ce78                DMA2_Stream6_IRQHandler
+                0x0800ce78                SAI1_IRQHandler
+ *fill*         0x0800ce7a        0x2 
+ .text._ZN10HAL_System23period_elapsed_callbackEP19__TIM_HandleTypeDef
+                0x0800ce7c       0x10 build/HAL_System.o
+                0x0800ce7c                HAL_System::period_elapsed_callback(__TIM_HandleTypeDef*)
+ .text._ZN10HAL_System4initEv
+                0x0800ce8c       0x1c build/HAL_System.o
+                0x0800ce8c                HAL_System::init()
+ .text._ZN10HAL_System11get_tick_usEv
+                0x0800cea8       0x18 build/HAL_System.o
+                0x0800cea8                HAL_System::get_tick_us()
+ .text._ZN10HAL_System11get_tick_msEv
+                0x0800cec0       0x1c build/HAL_System.o
+                0x0800cec0                HAL_System::get_tick_ms()
+ .text._Z5resetP11EmbeddedCliPcPv
+                0x0800cedc       0x2c build/My_CLI.o
+                0x0800cedc                reset(EmbeddedCli*, char*, void*)
  .text._Z13SPI_WriteReadPKhPht
-                0x0800cff0       0x20 build/my_spi.o
-                0x0800cff0                SPI_WriteRead(unsigned char const*, unsigned char*, unsigned short)
+                0x0800cf08       0x38 build/my_spi.o
+                0x0800cf08                SPI_WriteRead(unsigned char const*, unsigned char*, unsigned short)
  .text._ZN6My_TimC2EP19__TIM_HandleTypeDef
-                0x0800d010       0x2c build/my_tim.o
-                0x0800d010                My_Tim::My_Tim(__TIM_HandleTypeDef*)
-                0x0800d010                My_Tim::My_Tim(__TIM_HandleTypeDef*)
+                0x0800cf40       0x2c build/my_tim.o
+                0x0800cf40                My_Tim::My_Tim(__TIM_HandleTypeDef*)
+                0x0800cf40                My_Tim::My_Tim(__TIM_HandleTypeDef*)
  .text._Z41__static_initialization_and_destruction_0v
-                0x0800d03c       0x24 build/my_tim.o
+                0x0800cf6c       0x24 build/my_tim.o
  .text._ZN6My_Tim4initEv
-                0x0800d060       0x30 build/my_tim.o
-                0x0800d060                My_Tim::init()
+                0x0800cf90       0x30 build/my_tim.o
+                0x0800cf90                My_Tim::init()
  .text._ZN6My_Tim12Tim_CallbackEv
-                0x0800d090       0x4c build/my_tim.o
-                0x0800d090                My_Tim::Tim_Callback()
+                0x0800cfc0       0x4c build/my_tim.o
+                0x0800cfc0                My_Tim::Tim_Callback()
  .text._ZN6My_Tim15My_Tim_CallbackEP19__TIM_HandleTypeDef
-                0x0800d0dc       0x34 build/my_tim.o
-                0x0800d0dc                My_Tim::My_Tim_Callback(__TIM_HandleTypeDef*)
+                0x0800d00c       0x34 build/my_tim.o
+                0x0800d00c                My_Tim::My_Tim_Callback(__TIM_HandleTypeDef*)
  .text._GLOBAL__sub_I__ZN6My_Tim5_listE
-                0x0800d110        0x8 build/my_tim.o
+                0x0800d040        0x8 build/my_tim.o
  .text._ZL18handle_console_msgP12__DataPack_tP6SerialPv
-                0x0800d118       0x1c build/MC_Serial.o
+                0x0800d048       0x1c build/MC_Serial.o
  .text._ZN6SerialC2Ev
-                0x0800d134       0x3a build/MC_Serial.o
-                0x0800d134                Serial::Serial()
-                0x0800d134                Serial::Serial()
- *fill*         0x0800d16e        0x2 
+                0x0800d064       0x3a build/MC_Serial.o
+                0x0800d064                Serial::Serial()
+                0x0800d064                Serial::Serial()
+ *fill*         0x0800d09e        0x2 
  .text._Z41__static_initialization_and_destruction_0v
-                0x0800d170       0x18 build/MC_Serial.o
+                0x0800d0a0       0x18 build/MC_Serial.o
  .text._ZN9MC_Serial4initEv
-                0x0800d188       0x2c build/MC_Serial.o
-                0x0800d188                MC_Serial::init()
- .text.printf_  0x0800d1b4       0x58 build/MC_Serial.o
-                0x0800d1b4                printf_
+                0x0800d0b8       0x2c build/MC_Serial.o
+                0x0800d0b8                MC_Serial::init()
+ .text.printf_  0x0800d0e4       0x58 build/MC_Serial.o
+                0x0800d0e4                printf_
  .text._GLOBAL__sub_I_sr_logger
-                0x0800d20c        0x8 build/MC_Serial.o
+                0x0800d13c        0x8 build/MC_Serial.o
  .text._ZN7VoFA_Rx7on_recvEPht
-                0x0800d214       0x48 build/My_Vofa.o
-                0x0800d214                VoFA_Rx::on_recv(unsigned char*, unsigned short)
+                0x0800d144       0x48 build/My_Vofa.o
+                0x0800d144                VoFA_Rx::on_recv(unsigned char*, unsigned short)
  .text._Z16My_Vofa_CallbackP20__UART_HandleTypeDeft
-                0x0800d25c       0xa4 build/My_Vofa.o
-                0x0800d25c                My_Vofa_Callback(__UART_HandleTypeDef*, unsigned short)
+                0x0800d18c       0xa4 build/My_Vofa.o
+                0x0800d18c                My_Vofa_Callback(__UART_HandleTypeDef*, unsigned short)
  .text._Z18Vofa_SendFireWaterP20__UART_HandleTypeDefPftm
-                0x0800d300       0x7c build/My_Vofa.o
-                0x0800d300                Vofa_SendFireWater(__UART_HandleTypeDef*, float*, unsigned short, unsigned long)
+                0x0800d230       0x7c build/My_Vofa.o
+                0x0800d230                Vofa_SendFireWater(__UART_HandleTypeDef*, float*, unsigned short, unsigned long)
  .text._Z21Vofa_SendFireWater_VAP20__UART_HandleTypeDeftz
-                0x0800d37c       0x52 build/My_Vofa.o
-                0x0800d37c                Vofa_SendFireWater_VA(__UART_HandleTypeDef*, unsigned short, ...)
- *fill*         0x0800d3ce        0x2 
+                0x0800d2ac       0x52 build/My_Vofa.o
+                0x0800d2ac                Vofa_SendFireWater_VA(__UART_HandleTypeDef*, unsigned short, ...)
+ *fill*         0x0800d2fe        0x2 
  .text._Z9Vofa_InitP20__UART_HandleTypeDef
-                0x0800d3d0       0xa0 build/My_Vofa.o
-                0x0800d3d0                Vofa_Init(__UART_HandleTypeDef*)
+                0x0800d300       0xa0 build/My_Vofa.o
+                0x0800d300                Vofa_Init(__UART_HandleTypeDef*)
  .text._ZL25xlink_request_data_encodeP20xlink_request_data_tP11xlink_msg_t
-                0x0800d470       0x3e build/Task_Xlink_SPI.o
- *fill*         0x0800d4ae        0x2 
+                0x0800d3a0       0x3e build/Task_Xlink_SPI.o
+ *fill*         0x0800d3de        0x2 
  .text._ZL23xlink_request_data_sendhhhP20xlink_request_data_t
-                0x0800d4b0       0x74 build/Task_Xlink_SPI.o
+                0x0800d3e0       0x74 build/Task_Xlink_SPI.o
  .text._ZL15xlink_spi_writePht
-                0x0800d524       0x40 build/Task_Xlink_SPI.o
+                0x0800d454       0x40 build/Task_Xlink_SPI.o
  .text._ZL16xlink_imu_encodeP11xlink_imu_tP11xlink_msg_t
-                0x0800d564       0x72 build/Task_Xlink_SPI.o
- *fill*         0x0800d5d6        0x2 
+                0x0800d494       0x72 build/Task_Xlink_SPI.o
+ *fill*         0x0800d506        0x2 
  .text._ZL14xlink_imu_sendhhhP11xlink_imu_t
-                0x0800d5d8       0x74 build/Task_Xlink_SPI.o
+                0x0800d508       0x74 build/Task_Xlink_SPI.o
  .text._ZL17xlink_baro_encodeP12xlink_baro_tP11xlink_msg_t
-                0x0800d64c       0x48 build/Task_Xlink_SPI.o
+                0x0800d57c       0x48 build/Task_Xlink_SPI.o
  .text._ZL15xlink_baro_sendhhhP12xlink_baro_t
-                0x0800d694       0x74 build/Task_Xlink_SPI.o
+                0x0800d5c4       0x74 build/Task_Xlink_SPI.o
  .text._ZL16xlink_imu_decodeP11xlink_msg_tP11xlink_imu_t
-                0x0800d708       0x5c build/Task_Xlink_SPI.o
+                0x0800d638       0x5c build/Task_Xlink_SPI.o
  .text._ZL17xlink_baro_decodeP11xlink_msg_tP12xlink_baro_t
-                0x0800d764       0x36 build/Task_Xlink_SPI.o
- *fill*         0x0800d79a        0x2 
+                0x0800d694       0x36 build/Task_Xlink_SPI.o
+ *fill*         0x0800d6ca        0x2 
  .text.xlink_frame_char
-                0x0800d79c      0x134 build/Task_Xlink_SPI.o
+                0x0800d6cc      0x134 build/Task_Xlink_SPI.o
  .text._ZL14feed_and_parsePKht
-                0x0800d8d0       0x84 build/Task_Xlink_SPI.o
+                0x0800d800       0x84 build/Task_Xlink_SPI.o
  .text._Z9XlinkInitv
-                0x0800d954       0x10 build/Task_Xlink_SPI.o
-                0x0800d954                XlinkInit()
+                0x0800d884       0x10 build/Task_Xlink_SPI.o
+                0x0800d884                XlinkInit()
  .text._Z12send_messagev
-                0x0800d964       0xb8 build/Task_Xlink_SPI.o
-                0x0800d964                send_message()
+                0x0800d894       0xb8 build/Task_Xlink_SPI.o
+                0x0800d894                send_message()
  .text._ZL14xlink_spi_pollv
-                0x0800da1c       0x44 build/Task_Xlink_SPI.o
+                0x0800d94c       0x44 build/Task_Xlink_SPI.o
  .text._Z14Task_Xlink_SPIPv
-                0x0800da60       0x12 build/Task_Xlink_SPI.o
-                0x0800da60                Task_Xlink_SPI(void*)
- *fill*         0x0800da72        0x2 
+                0x0800d990       0x12 build/Task_Xlink_SPI.o
+                0x0800d990                Task_Xlink_SPI(void*)
+ *fill*         0x0800d9a2        0x2 
  .text._Z13Task_DroneCANPv
-                0x0800da74       0x9c build/Task_DroneCAN.o
-                0x0800da74                Task_DroneCAN(void*)
+                0x0800d9a4       0x9c build/Task_DroneCAN.o
+                0x0800d9a4                Task_DroneCAN(void*)
  .text._Z11Task_VofaTxPv
-                0x0800db10       0x3c build/Task_Vofa.o
-                0x0800db10                Task_VofaTx(void*)
+                0x0800da40       0x3c build/Task_Vofa.o
+                0x0800da40                Task_VofaTx(void*)
  .text._Z15Task_SystemInitPv
-                0x0800db4c       0x48 build/Task_SystemInit.o
-                0x0800db4c                Task_SystemInit(void*)
+                0x0800da7c       0x48 build/Task_SystemInit.o
+                0x0800da7c                Task_SystemInit(void*)
  .text._Z41__static_initialization_and_destruction_0v
-                0x0800db94       0x14 build/Task_CLI.o
+                0x0800dac4       0x14 build/Task_CLI.o
  .text._Z8Task_CLIPv
-                0x0800dba8       0x5c build/Task_CLI.o
-                0x0800dba8                Task_CLI(void*)
+                0x0800dad8       0x5c build/Task_CLI.o
+                0x0800dad8                Task_CLI(void*)
  .text._GLOBAL__sub_I_cli_console
-                0x0800dc04        0x8 build/Task_CLI.o
+                0x0800db34        0x8 build/Task_CLI.o
  .text._Z9Task_TestPv
-                0x0800dc0c       0x44 build/Task_Test.o
-                0x0800dc0c                Task_Test(void*)
+                0x0800db3c       0x44 build/Task_Test.o
+                0x0800db3c                Task_Test(void*)
  .text.MC_TaskStart
-                0x0800dc50       0xd8 build/Task_Launch.o
-                0x0800dc50                MC_TaskStart
+                0x0800db80       0xd8 build/Task_Launch.o
+                0x0800db80                MC_TaskStart
  .text.MC_ScheduleStart
-                0x0800dd28        0x8 build/Task_Launch.o
-                0x0800dd28                MC_ScheduleStart
+                0x0800dc58        0x8 build/Task_Launch.o
+                0x0800dc58                MC_ScheduleStart
  .text._Z15My_FilterConfigv
-                0x0800dd30       0x60 build/my_fdcan.o
-                0x0800dd30                My_FilterConfig()
+                0x0800dc60       0x60 build/my_fdcan.o
+                0x0800dc60                My_FilterConfig()
  .text._Z11My_Can_Initv
-                0x0800dd90        0x8 build/my_fdcan.o
-                0x0800dd90                My_Can_Init()
+                0x0800dcc0        0x8 build/my_fdcan.o
+                0x0800dcc0                My_Can_Init()
  .text._ZL18Parse_ArrayCommandP16CanardRxTransfer
-                0x0800dd98       0x60 build/dronecan_jiexi.o
+                0x0800dcc8       0x60 build/dronecan_jiexi.o
  .text.uavcan_equipment_esc_RawCommand_decode
-                0x0800ddf8       0x50 build/dronecan_jiexi.o
+                0x0800dd28       0x50 build/dronecan_jiexi.o
  .text._ZL16Parse_RawCommandP16CanardRxTransfer
-                0x0800de48       0x54 build/dronecan_jiexi.o
+                0x0800dd78       0x54 build/dronecan_jiexi.o
  .text._ZL16Parse_NodeStatusP16CanardRxTransfer
-                0x0800de9c       0x3c build/dronecan_jiexi.o
+                0x0800ddcc       0x3c build/dronecan_jiexi.o
  .text.uavcan_equipment_esc_Status_decode
-                0x0800ded8       0xa0 build/dronecan_jiexi.o
+                0x0800de08       0xa0 build/dronecan_jiexi.o
  .text._ZL15Parse_EscStatusP16CanardRxTransfer
-                0x0800df78       0x48 build/dronecan_jiexi.o
+                0x0800dea8       0x48 build/dronecan_jiexi.o
  .text._Z14DroneCan_ParseP16CanardRxTransfer
-                0x0800dfc0       0x3e build/dronecan_jiexi.o
-                0x0800dfc0                DroneCan_Parse(CanardRxTransfer*)
- *fill*         0x0800dffe        0x2 
+                0x0800def0       0x3e build/dronecan_jiexi.o
+                0x0800def0                DroneCan_Parse(CanardRxTransfer*)
+ *fill*         0x0800df2e        0x2 
  .text._ZL13should_acceptPK14CanardInstancePyt18CanardTransferTypeh
-                0x0800e000       0x68 build/my_uav_can.o
+                0x0800df30       0x68 build/my_uav_can.o
  .text._ZL20on_transfer_receivedP14CanardInstanceP16CanardRxTransfer
-                0x0800e068       0x16 build/my_uav_can.o
- *fill*         0x0800e07e        0x2 
+                0x0800df98       0x16 build/my_uav_can.o
+ *fill*         0x0800dfae        0x2 
  .text._Z14My_Canard_Initv
-                0x0800e080       0x3c build/my_uav_can.o
-                0x0800e080                My_Canard_Init()
+                0x0800dfb0       0x3c build/my_uav_can.o
+                0x0800dfb0                My_Canard_Init()
  .text._ZZN10CLI_Module15bind_write_dataEP6SerialENKUlPhtPvE_clES2_tS3_
-                0x0800e0bc       0x2a build/CLI_Module.o
+                0x0800dfec       0x2a build/CLI_Module.o
  .text._ZZN10CLI_Module15bind_write_dataEP6SerialENUlPhtPvE_4_FUNES2_tS3_
-                0x0800e0e6       0x10 build/CLI_Module.o
- *fill*         0x0800e0f6        0x2 
+                0x0800e016       0x10 build/CLI_Module.o
+ *fill*         0x0800e026        0x2 
  .text._ZN10CLI_Module13_process_taskEPv
-                0x0800e0f8       0x28 build/CLI_Module.o
-                0x0800e0f8                CLI_Module::_process_task(void*)
+                0x0800e028       0x28 build/CLI_Module.o
+                0x0800e028                CLI_Module::_process_task(void*)
  .text._ZN10CLI_Module4initEPKct
-                0x0800e120      0x100 build/CLI_Module.o
-                0x0800e120                CLI_Module::init(char const*, unsigned short)
+                0x0800e050      0x100 build/CLI_Module.o
+                0x0800e050                CLI_Module::init(char const*, unsigned short)
  .text._ZN10CLI_Module5startEv
-                0x0800e220       0x12 build/CLI_Module.o
-                0x0800e220                CLI_Module::start()
- *fill*         0x0800e232        0x2 
+                0x0800e150       0x12 build/CLI_Module.o
+                0x0800e150                CLI_Module::start()
+ *fill*         0x0800e162        0x2 
  .text._ZN10CLI_Module15bind_write_dataEP6Serial
-                0x0800e234       0x18 build/CLI_Module.o
-                0x0800e234                CLI_Module::bind_write_data(Serial*)
+                0x0800e164       0x18 build/CLI_Module.o
+                0x0800e164                CLI_Module::bind_write_data(Serial*)
  .text._ZN10CLI_Module23_low_level_receive_charEP11EmbeddedClic
-                0x0800e24c        0xc build/CLI_Module.o
-                0x0800e24c                CLI_Module::_low_level_receive_char(EmbeddedCli*, char)
+                0x0800e17c        0xc build/CLI_Module.o
+                0x0800e17c                CLI_Module::_low_level_receive_char(EmbeddedCli*, char)
  .text._ZN10CLI_Module12receive_dataEPht
-                0x0800e258       0x3c build/CLI_Module.o
-                0x0800e258                CLI_Module::receive_data(unsigned char*, unsigned short)
+                0x0800e188       0x3c build/CLI_Module.o
+                0x0800e188                CLI_Module::receive_data(unsigned char*, unsigned short)
  .text._ZN10CLI_Module14get_cli_moduleEP11EmbeddedCli
-                0x0800e294       0x30 build/CLI_Module.o
-                0x0800e294                CLI_Module::get_cli_module(EmbeddedCli*)
+                0x0800e1c4       0x30 build/CLI_Module.o
+                0x0800e1c4                CLI_Module::get_cli_module(EmbeddedCli*)
  .text._ZN10CLI_Module21_low_level_write_charEP11EmbeddedClic
-                0x0800e2c4       0x1e build/CLI_Module.o
-                0x0800e2c4                CLI_Module::_low_level_write_char(EmbeddedCli*, char)
+                0x0800e1f4       0x1e build/CLI_Module.o
+                0x0800e1f4                CLI_Module::_low_level_write_char(EmbeddedCli*, char)
  .text._ZN10CLI_Module23_low_level_write_stringEP11EmbeddedCliPKc
-                0x0800e2e2       0x20 build/CLI_Module.o
-                0x0800e2e2                CLI_Module::_low_level_write_string(EmbeddedCli*, char const*)
- *fill*         0x0800e302        0x2 
+                0x0800e212       0x20 build/CLI_Module.o
+                0x0800e212                CLI_Module::_low_level_write_string(EmbeddedCli*, char const*)
+ *fill*         0x0800e232        0x2 
  .text._ZN10CLI_Module14get_cli_moduleEP6Serial
-                0x0800e304       0x30 build/CLI_Module.o
-                0x0800e304                CLI_Module::get_cli_module(Serial*)
+                0x0800e234       0x30 build/CLI_Module.o
+                0x0800e234                CLI_Module::get_cli_module(Serial*)
  .text._ZN10CLI_Module9start_allEv
-                0x0800e334       0x2c build/CLI_Module.o
-                0x0800e334                CLI_Module::start_all()
+                0x0800e264       0x2c build/CLI_Module.o
+                0x0800e264                CLI_Module::start_all()
  .text._ZN10CLI_Module13init_arg_listEPPKcS1_
-                0x0800e360       0x38 build/CLI_Module.o
-                0x0800e360                CLI_Module::init_arg_list(char const**, char const*)
+                0x0800e290       0x38 build/CLI_Module.o
+                0x0800e290                CLI_Module::init_arg_list(char const**, char const*)
  .text._ZN10CLI_Module11add_commandE17CliCommandBinding
-                0x0800e398       0x42 build/CLI_Module.o
-                0x0800e398                CLI_Module::add_command(CliCommandBinding)
- *fill*         0x0800e3da        0x2 
+                0x0800e2c8       0x42 build/CLI_Module.o
+                0x0800e2c8                CLI_Module::add_command(CliCommandBinding)
+ *fill*         0x0800e30a        0x2 
  .text._ZN10CLI_Module18add_command_to_allE17CliCommandBinding
-                0x0800e3dc       0x50 build/CLI_Module.o
-                0x0800e3dc                CLI_Module::add_command_to_all(CliCommandBinding)
+                0x0800e30c       0x50 build/CLI_Module.o
+                0x0800e30c                CLI_Module::add_command_to_all(CliCommandBinding)
  .text._ZN10CLI_Module18add_command_to_allEPKcS1_bPvPFvP11EmbeddedCliPcS2_E
-                0x0800e42c       0x20 build/CLI_Module.o
-                0x0800e42c                CLI_Module::add_command_to_all(char const*, char const*, bool, void*, void (*)(EmbeddedCli*, char*, void*))
+                0x0800e35c       0x20 build/CLI_Module.o
+                0x0800e35c                CLI_Module::add_command_to_all(char const*, char const*, bool, void*, void (*)(EmbeddedCli*, char*, void*))
  .text._ZN6Serial10get_serialEP20__UART_HandleTypeDef
-                0x0800e44c       0x2c build/serial.o
-                0x0800e44c                Serial::get_serial(__UART_HandleTypeDef*)
+                0x0800e37c       0x2c build/serial.o
+                0x0800e37c                Serial::get_serial(__UART_HandleTypeDef*)
  .text._ZN6Serial23generate_default_configEP13Serial_Config
-                0x0800e478       0x26 build/serial.o
-                0x0800e478                Serial::generate_default_config(Serial_Config*)
- *fill*         0x0800e49e        0x2 
+                0x0800e3a8       0x26 build/serial.o
+                0x0800e3a8                Serial::generate_default_config(Serial_Config*)
+ *fill*         0x0800e3ce        0x2 
  .text._ZN6Serial9_init_bufEv
-                0x0800e4a0       0x6c build/serial.o
-                0x0800e4a0                Serial::_init_buf()
+                0x0800e3d0       0x6c build/serial.o
+                0x0800e3d0                Serial::_init_buf()
  .text._ZN6Serial11_init_queueEv
-                0x0800e50c       0x32 build/serial.o
-                0x0800e50c                Serial::_init_queue()
+                0x0800e43c       0x32 build/serial.o
+                0x0800e43c                Serial::_init_queue()
  .text._ZN6Serial15_init_semaphoreEv
-                0x0800e53e       0x46 build/serial.o
-                0x0800e53e                Serial::_init_semaphore()
+                0x0800e46e       0x46 build/serial.o
+                0x0800e46e                Serial::_init_semaphore()
  .text._ZN6Serial10_init_taskEv
-                0x0800e584       0x78 build/serial.o
-                0x0800e584                Serial::_init_task()
+                0x0800e4b4       0x78 build/serial.o
+                0x0800e4b4                Serial::_init_task()
  .text._ZN6Serial14_init_callbackEv
-                0x0800e5fc       0x44 build/serial.o
-                0x0800e5fc                Serial::_init_callback()
+                0x0800e52c       0x44 build/serial.o
+                0x0800e52c                Serial::_init_callback()
  .text._ZN6Serial11_is_tx_busyEb
-                0x0800e640       0x60 build/serial.o
-                0x0800e640                Serial::_is_tx_busy(bool)
+                0x0800e570       0x60 build/serial.o
+                0x0800e570                Serial::_is_tx_busy(bool)
  .text._ZN6Serial12_update_infoEss
-                0x0800e6a0       0x32 build/serial.o
-                0x0800e6a0                Serial::_update_info(short, short)
+                0x0800e5d0       0x32 build/serial.o
+                0x0800e5d0                Serial::_update_info(short, short)
  .text._ZN6Serial13_rx_irq_startEv
-                0x0800e6d2       0x7c build/serial.o
-                0x0800e6d2                Serial::_rx_irq_start()
- *fill*         0x0800e74e        0x2 
+                0x0800e602       0x7c build/serial.o
+                0x0800e602                Serial::_rx_irq_start()
+ *fill*         0x0800e67e        0x2 
  .text._ZN6Serial4initEPKcP13Serial_ConfigP20__UART_HandleTypeDef
-                0x0800e750      0x148 build/serial.o
-                0x0800e750                Serial::init(char const*, Serial_Config*, __UART_HandleTypeDef*)
+                0x0800e680      0x148 build/serial.o
+                0x0800e680                Serial::init(char const*, Serial_Config*, __UART_HandleTypeDef*)
  .text._ZN6Serial17init_with_defaultEPKcP20__UART_HandleTypeDef
-                0x0800e898       0x20 build/serial.o
-                0x0800e898                Serial::init_with_default(char const*, __UART_HandleTypeDef*)
+                0x0800e7c8       0x20 build/serial.o
+                0x0800e7c8                Serial::init_with_default(char const*, __UART_HandleTypeDef*)
  .text._ZN6Serial13_tx_irq_startEP12__DataPack_t
-                0x0800e8b8       0x76 build/serial.o
-                0x0800e8b8                Serial::_tx_irq_start(__DataPack_t*)
+                0x0800e7e8       0x76 build/serial.o
+                0x0800e7e8                Serial::_tx_irq_start(__DataPack_t*)
  .text._ZN6Serial23register_rx_msg_handlerEPFvP12__DataPack_tPS_PvES3_
-                0x0800e92e       0x12 build/serial.o
-                0x0800e92e                Serial::register_rx_msg_handler(void (*)(__DataPack_t*, Serial*, void*), void*)
+                0x0800e85e       0x12 build/serial.o
+                0x0800e85e                Serial::register_rx_msg_handler(void (*)(__DataPack_t*, Serial*, void*), void*)
  .text._ZN6Serial12_rx_callbackEt
-                0x0800e940       0x96 build/serial.o
-                0x0800e940                Serial::_rx_callback(unsigned short)
+                0x0800e870       0x96 build/serial.o
+                0x0800e870                Serial::_rx_callback(unsigned short)
  .text._ZZN6Serial14_init_callbackEvENKUlP20__UART_HandleTypeDeftE_clES1_t
-                0x0800e9d6       0x14 build/serial.o
+                0x0800e906       0x14 build/serial.o
  .text._ZZN6Serial14_init_callbackEvENUlP20__UART_HandleTypeDeftE_4_FUNES1_t
-                0x0800e9ea        0xe build/serial.o
+                0x0800e91a        0xe build/serial.o
  .text._ZN6Serial12_tx_callbackEv
-                0x0800e9f8       0x3e build/serial.o
-                0x0800e9f8                Serial::_tx_callback()
+                0x0800e928       0x3e build/serial.o
+                0x0800e928                Serial::_tx_callback()
  .text._ZZN6Serial14_init_callbackEvENKUlP20__UART_HandleTypeDefE_clES1_
-                0x0800ea36       0x10 build/serial.o
+                0x0800e966       0x10 build/serial.o
  .text._ZZN6Serial14_init_callbackEvENUlP20__UART_HandleTypeDefE_4_FUNES1_
-                0x0800ea46        0xc build/serial.o
+                0x0800e976        0xc build/serial.o
  .text._ZN6Serial15_error_callbackEv
-                0x0800ea52       0x2e build/serial.o
-                0x0800ea52                Serial::_error_callback()
+                0x0800e982       0x2e build/serial.o
+                0x0800e982                Serial::_error_callback()
  .text._ZZN6Serial14_init_callbackEvENKUlP20__UART_HandleTypeDefE0_clES1_
-                0x0800ea80       0x10 build/serial.o
+                0x0800e9b0       0x10 build/serial.o
  .text._ZZN6Serial14_init_callbackEvENUlP20__UART_HandleTypeDefE0_4_FUNES1_
-                0x0800ea90        0xc build/serial.o
- *fill*         0x0800ea9c        0x4 
+                0x0800e9c0        0xc build/serial.o
+ *fill*         0x0800e9cc        0x4 
  .text._ZN6Serial9send_dataEP12__DataPack_tb
-                0x0800eaa0      0x160 build/serial.o
-                0x0800eaa0                Serial::send_data(__DataPack_t*, bool)
+                0x0800e9d0      0x160 build/serial.o
+                0x0800e9d0                Serial::send_data(__DataPack_t*, bool)
  .text._ZN6Serial9send_dataEPhtm
-                0x0800ec00       0x1e build/serial.o
-                0x0800ec00                Serial::send_data(unsigned char*, unsigned short, unsigned long)
+                0x0800eb30       0x1e build/serial.o
+                0x0800eb30                Serial::send_data(unsigned char*, unsigned short, unsigned long)
  .text._ZN6Serial8_rx_taskEv
-                0x0800ec1e       0x26 build/serial.o
-                0x0800ec1e                Serial::_rx_task()
+                0x0800eb4e       0x26 build/serial.o
+                0x0800eb4e                Serial::_rx_task()
  .text._ZZN6Serial10_init_taskEvENUlPvE_4_FUNES0_
-                0x0800ec44        0x6 build/serial.o
+                0x0800eb74        0x6 build/serial.o
  .text._ZN6Serial8_tx_taskEv
-                0x0800ec4a       0x28 build/serial.o
-                0x0800ec4a                Serial::_tx_task()
+                0x0800eb7a       0x28 build/serial.o
+                0x0800eb7a                Serial::_tx_task()
  .text._ZZN6Serial10_init_taskEvENUlPvE0_4_FUNES0_
-                0x0800ec72        0x6 build/serial.o
+                0x0800eba2        0x6 build/serial.o
  .text.uorb_init
-                0x0800ec78       0x24 build/uorb.o
-                0x0800ec78                uorb_init
- .text.sprintf  0x0800ec9c       0x44 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sprintf.o)
-                0x0800ec9c                sprintf
-                0x0800ec9c                siprintf
- .text.memmove  0x0800ece0       0x32 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memmove.o)
-                0x0800ece0                memmove
- .text.memset   0x0800ed12       0x10 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
-                0x0800ed12                memset
- .text.strchr   0x0800ed22       0x1a /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strchr.o)
-                0x0800ed22                strchr
- .text.strncpy  0x0800ed3c       0x26 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strncpy.o)
-                0x0800ed3c                strncpy
- .text.strnlen  0x0800ed62       0x18 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strnlen.o)
-                0x0800ed62                strnlen
- *fill*         0x0800ed7a        0x2 
- .text.__errno  0x0800ed7c        0xc /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-errno.o)
-                0x0800ed7c                __errno
+                0x0800eba8       0x24 build/uorb.o
+                0x0800eba8                uorb_init
+ .text.sprintf  0x0800ebcc       0x44 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sprintf.o)
+                0x0800ebcc                sprintf
+                0x0800ebcc                siprintf
+ .text.memmove  0x0800ec10       0x32 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memmove.o)
+                0x0800ec10                memmove
+ .text.memset   0x0800ec42       0x10 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+                0x0800ec42                memset
+ .text.strchr   0x0800ec52       0x1a /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strchr.o)
+                0x0800ec52                strchr
+ .text.strncpy  0x0800ec6c       0x26 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strncpy.o)
+                0x0800ec6c                strncpy
+ .text.strnlen  0x0800ec92       0x18 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strnlen.o)
+                0x0800ec92                strnlen
+ *fill*         0x0800ecaa        0x2 
+ .text.__errno  0x0800ecac        0xc /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-errno.o)
+                0x0800ecac                __errno
  .text.__libc_init_array
-                0x0800ed88       0x48 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-init.o)
-                0x0800ed88                __libc_init_array
+                0x0800ecb8       0x48 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-init.o)
+                0x0800ecb8                __libc_init_array
  .text.__retarget_lock_acquire_recursive
-                0x0800edd0        0x2 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
-                0x0800edd0                __retarget_lock_acquire_recursive
+                0x0800ed00        0x2 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+                0x0800ed00                __retarget_lock_acquire_recursive
  .text.__retarget_lock_release_recursive
-                0x0800edd2        0x2 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
-                0x0800edd2                __retarget_lock_release_recursive
- .text.memcpy   0x0800edd4       0x1c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
-                0x0800edd4                memcpy
- .text._free_r  0x0800edf0       0x94 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-freer.o)
-                0x0800edf0                _free_r
+                0x0800ed02        0x2 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+                0x0800ed02                __retarget_lock_release_recursive
+ .text.memcpy   0x0800ed04       0x1c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+                0x0800ed04                memcpy
+ .text._free_r  0x0800ed20       0x94 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-freer.o)
+                0x0800ed20                _free_r
  .text.sbrk_aligned
-                0x0800ee84       0x44 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+                0x0800edb4       0x44 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
  .text._malloc_r
-                0x0800eec8      0x100 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
-                0x0800eec8                _malloc_r
+                0x0800edf8      0x100 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+                0x0800edf8                _malloc_r
  .text.__malloc_lock
-                0x0800efc8        0xc /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
-                0x0800efc8                __malloc_lock
+                0x0800eef8        0xc /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+                0x0800eef8                __malloc_lock
  .text.__malloc_unlock
-                0x0800efd4        0xc /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
-                0x0800efd4                __malloc_unlock
+                0x0800ef04        0xc /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+                0x0800ef04                __malloc_unlock
  .text.__ssputs_r
-                0x0800efe0       0xc0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
-                0x0800efe0                __ssputs_r
+                0x0800ef10       0xc0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+                0x0800ef10                __ssputs_r
  .text._svfprintf_r
-                0x0800f0a0      0x1f8 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
-                0x0800f0a0                _svfprintf_r
-                0x0800f0a0                _svfiprintf_r
+                0x0800efd0      0x1f8 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+                0x0800efd0                _svfprintf_r
+                0x0800efd0                _svfiprintf_r
  .text._printf_common
-                0x0800f298       0xda /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
-                0x0800f298                _printf_common
- *fill*         0x0800f372        0x2 
+                0x0800f1c8       0xda /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x0800f1c8                _printf_common
+ *fill*         0x0800f2a2        0x2 
  .text._printf_i
-                0x0800f374      0x240 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
-                0x0800f374                _printf_i
- .text._sbrk_r  0x0800f5b4       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
-                0x0800f5b4                _sbrk_r
+                0x0800f2a4      0x240 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x0800f2a4                _printf_i
+ .text._sbrk_r  0x0800f4e4       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
+                0x0800f4e4                _sbrk_r
  .text._realloc_r
-                0x0800f5d4       0x5c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reallocr.o)
-                0x0800f5d4                _realloc_r
+                0x0800f504       0x5c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reallocr.o)
+                0x0800f504                _realloc_r
  .text._malloc_usable_size_r
-                0x0800f630       0x10 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-msizer.o)
-                0x0800f630                _malloc_usable_size_r
+                0x0800f560       0x10 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-msizer.o)
+                0x0800f560                _malloc_usable_size_r
  .text.__udivmoddi4
-                0x0800f640      0x2f8 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
-                0x0800f640                __udivmoddi4
+                0x0800f570      0x2f8 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+                0x0800f570                __udivmoddi4
  *(.glue_7)
- .glue_7        0x0800f938        0x0 linker stubs
+ .glue_7        0x0800f868        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x0800f938        0x0 linker stubs
+ .glue_7t       0x0800f868        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x0800f938        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .eh_frame      0x0800f868        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtbegin.o
  *(.init)
- .init          0x0800f938        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crti.o
-                0x0800f938                _init
- .init          0x0800f93c        0x8 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtn.o
+ .init          0x0800f868        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crti.o
+                0x0800f868                _init
+ .init          0x0800f86c        0x8 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtn.o
  *(.fini)
- .fini          0x0800f944        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crti.o
-                0x0800f944                _fini
- .fini          0x0800f948        0x8 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtn.o
-                0x0800f950                        . = ALIGN (0x4)
-                0x0800f950                        _etext = .
+ .fini          0x0800f874        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crti.o
+                0x0800f874                _fini
+ .fini          0x0800f878        0x8 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtn.o
+                0x0800f880                        . = ALIGN (0x4)
+                0x0800f880                        _etext = .
 
-.vfp11_veneer   0x0800f950        0x0
- .vfp11_veneer  0x0800f950        0x0 linker stubs
+.vfp11_veneer   0x0800f880        0x0
+ .vfp11_veneer  0x0800f880        0x0 linker stubs
 
-.v4_bx          0x0800f950        0x0
- .v4_bx         0x0800f950        0x0 linker stubs
+.v4_bx          0x0800f880        0x0
+ .v4_bx         0x0800f880        0x0 linker stubs
 
-.iplt           0x0800f950        0x0
- .iplt          0x0800f950        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtbegin.o
+.iplt           0x0800f880        0x0
+ .iplt          0x0800f880        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.rodata         0x0800f950      0x354
-                0x0800f950                        . = ALIGN (0x4)
+.rodata         0x0800f880      0x354
+                0x0800f880                        . = ALIGN (0x4)
  *(.rodata)
- .rodata        0x0800f950       0x4c build/stm32h7xx_hal_fdcan.o
- .rodata        0x0800f99c       0x14 build/embedded_cli.o
- .rodata        0x0800f9b0        0x4 build/My_Vofa.o
+ .rodata        0x0800f880       0x4c build/stm32h7xx_hal_fdcan.o
+ .rodata        0x0800f8cc       0x14 build/embedded_cli.o
+ .rodata        0x0800f8e0        0x4 build/My_Vofa.o
  *(.rodata*)
  .rodata.flagBitshiftOffset.0
-                0x0800f9b4        0x8 build/stm32h7xx_hal_dma.o
+                0x0800f8e4        0x8 build/stm32h7xx_hal_dma.o
  .rodata.D1CorePrescTable
-                0x0800f9bc       0x10 build/system_stm32h7xx_dualcore_boot_cm4_cm7.o
-                0x0800f9bc                D1CorePrescTable
+                0x0800f8ec       0x10 build/system_stm32h7xx_dualcore_boot_cm4_cm7.o
+                0x0800f8ec                D1CorePrescTable
  .rodata.UARTPrescTable
-                0x0800f9cc       0x18 build/stm32h7xx_hal_uart.o
-                0x0800f9cc                UARTPrescTable
+                0x0800f8fc       0x18 build/stm32h7xx_hal_uart.o
+                0x0800f8fc                UARTPrescTable
  .rodata.denominator.0
-                0x0800f9e4        0x8 build/stm32h7xx_hal_uart_ex.o
+                0x0800f914        0x8 build/stm32h7xx_hal_uart_ex.o
  .rodata.numerator.1
-                0x0800f9ec        0x8 build/stm32h7xx_hal_uart_ex.o
+                0x0800f91c        0x8 build/stm32h7xx_hal_uart_ex.o
  .rodata.vTaskStartScheduler.str1.4
-                0x0800f9f4      0x222 build/tasks.o
+                0x0800f924      0x222 build/tasks.o
                                   0x5 (size before relaxing)
- *fill*         0x0800fc16        0x2 
+ *fill*         0x0800fb46        0x2 
  .rodata.uxTopUsedPriority
-                0x0800fc18        0x4 build/tasks.o
-                0x0800fc18                uxTopUsedPriority
+                0x0800fb48        0x4 build/tasks.o
+                0x0800fb48                uxTopUsedPriority
  .rodata.prvCheckForValidListAndQueue.str1.4
-                0x0800fc1c        0x5 build/timers.o
+                0x0800fb4c        0x5 build/timers.o
  .rodata.xTimerCreateTimerTask.str1.4
-                0x0800fc1c        0x8 build/timers.o
+                0x0800fb4c        0x8 build/timers.o
  .rodata._ftoa.str1.4
-                0x0800fc1c       0x15 build/printf.o
- *fill*         0x0800fc1c        0x4 
+                0x0800fb4c       0x15 build/printf.o
+ *fill*         0x0800fb4c        0x4 
  .rodata.pow10.0
-                0x0800fc20       0x50 build/printf.o
+                0x0800fb50       0x50 build/printf.o
  .rodata.printBindingHelp.str1.4
-                0x0800fc70        0x3 build/embedded_cli.o
+                0x0800fba0        0x3 build/embedded_cli.o
  .rodata.onUnknownCommand.str1.4
-                0x0800fc70       0x45 build/embedded_cli.o
+                0x0800fba0       0x45 build/embedded_cli.o
  .rodata.onCharInput.str1.4
-                0x0800fc70        0x4 build/embedded_cli.o
+                0x0800fba0        0x4 build/embedded_cli.o
  .rodata.moveCursor.str1.4
-                0x0800fc70        0x7 build/embedded_cli.o
+                0x0800fba0        0x7 build/embedded_cli.o
  .rodata.printLiveAutocompletion.str1.4
-                0x0800fc70        0x8 build/embedded_cli.o
+                0x0800fba0        0x8 build/embedded_cli.o
  .rodata.embeddedCliTokenizeArgs.str1.4
-                0x0800fc70        0x2 build/embedded_cli.o
+                0x0800fba0        0x2 build/embedded_cli.o
  .rodata.navigateHistory.str1.4
-                0x0800fc70        0x1 build/embedded_cli.o
+                0x0800fba0        0x1 build/embedded_cli.o
  .rodata.onEscapedInput.str1.4
-                0x0800fc70        0x8 build/embedded_cli.o
+                0x0800fba0        0x8 build/embedded_cli.o
  .rodata.parseCommand.str1.4
-                0x0800fc70        0xb build/embedded_cli.o
+                0x0800fba0        0xb build/embedded_cli.o
  .rodata.onControlInput.str1.4
-                0x0800fc70        0x4 build/embedded_cli.o
+                0x0800fba0        0x4 build/embedded_cli.o
  .rodata.onHelp.str1.4
-                0x0800fc70       0x4a build/embedded_cli.o
+                0x0800fba0       0x4a build/embedded_cli.o
  .rodata.str1.4
-                0x0800fc70       0x1f build/embedded_cli.o
+                0x0800fba0       0x1f build/embedded_cli.o
  .rodata._Z5resetP11EmbeddedCliPcPv.str1.4
-                0x0800fc70       0x12 build/My_CLI.o
+                0x0800fba0       0x12 build/My_CLI.o
  .rodata._ZN9MC_Serial4initEv.str1.4
-                0x0800fc70        0x8 build/MC_Serial.o
+                0x0800fba0        0x8 build/MC_Serial.o
  .rodata._Z13Task_DroneCANPv.str1.4
-                0x0800fc70       0x44 build/Task_DroneCAN.o
+                0x0800fba0       0x44 build/Task_DroneCAN.o
  .rodata._Z15Task_SystemInitPv.str1.4
-                0x0800fc70       0x17 build/Task_SystemInit.o
+                0x0800fba0       0x17 build/Task_SystemInit.o
  .rodata._Z8Task_CLIPv.str1.4
-                0x0800fc70       0x22 build/Task_CLI.o
+                0x0800fba0       0x22 build/Task_CLI.o
  .rodata._Z9Task_TestPv.str1.4
-                0x0800fc70       0x16 build/Task_Test.o
+                0x0800fba0       0x16 build/Task_Test.o
  .rodata.MC_TaskStart.str1.4
-                0x0800fc70       0x3e build/Task_Launch.o
+                0x0800fba0       0x3e build/Task_Launch.o
  .rodata._ZN10CLI_Module4initEPKct.str1.4
-                0x0800fc70       0x10 build/CLI_Module.o
+                0x0800fba0       0x10 build/CLI_Module.o
  .rodata._ZN10CLI_Module13init_arg_listEPPKcS1_.str1.4
-                0x0800fc70        0x1 build/CLI_Module.o
+                0x0800fba0        0x1 build/CLI_Module.o
  .rodata._ZN6Serial10_init_taskEv.str1.4
-                0x0800fc70        0xe build/serial.o
+                0x0800fba0        0xe build/serial.o
  .rodata._svfprintf_r.str1.1
-                0x0800fc70       0x33 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+                0x0800fba0       0x33 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
                                  0x11 (size before relaxing)
  .rodata._printf_i.str1.1
-                0x0800fca3       0x22 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
-                0x0800fcc8                        . = ALIGN (0x4)
- *fill*         0x0800fca3        0x1 
+                0x0800fbd3       0x22 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x0800fbf8                        . = ALIGN (0x4)
+ *fill*         0x0800fbd3        0x1 
 
-.ARM.extab      0x0800fca4        0x0
-                0x0800fca4                        . = ALIGN (0x4)
+.ARM.extab      0x0800fbd4        0x0
+                0x0800fbd4                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x0800fca4                        . = ALIGN (0x4)
+                0x0800fbd4                        . = ALIGN (0x4)
 
-.ARM            0x0800fca4        0x8
-                0x0800fca4                        . = ALIGN (0x4)
-                0x0800fca4                        __exidx_start = .
+.ARM            0x0800fbd4        0x8
+                0x0800fbd4                        . = ALIGN (0x4)
+                0x0800fbd4                        __exidx_start = .
  *(.ARM.exidx*)
- .ARM.exidx     0x0800fca4        0x8 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
- .ARM.exidx     0x0800fcac        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strlen.o)
+ .ARM.exidx     0x0800fbd4        0x8 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
+ .ARM.exidx     0x0800fbdc        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strlen.o)
                                   0x8 (size before relaxing)
- .ARM.exidx     0x0800fcac        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
+ .ARM.exidx     0x0800fbdc        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
                                   0x8 (size before relaxing)
  .ARM.exidx.text.__udivmoddi4
-                0x0800fcac        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+                0x0800fbdc        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
                                   0x8 (size before relaxing)
-                0x0800fcac                        __exidx_end = .
-                0x0800fcac                        . = ALIGN (0x4)
+                0x0800fbdc                        __exidx_end = .
+                0x0800fbdc                        . = ALIGN (0x4)
 
-.preinit_array  0x0800fcac        0x0
-                0x0800fcac                        . = ALIGN (0x4)
-                0x0800fcac                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x0800fbdc        0x0
+                0x0800fbdc                        . = ALIGN (0x4)
+                0x0800fbdc                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x0800fcac                        PROVIDE (__preinit_array_end = .)
-                0x0800fcac                        . = ALIGN (0x4)
+                0x0800fbdc                        PROVIDE (__preinit_array_end = .)
+                0x0800fbdc                        . = ALIGN (0x4)
 
-.init_array     0x0800fcac       0x10
-                0x0800fcac                        . = ALIGN (0x4)
-                0x0800fcac                        PROVIDE (__init_array_start = .)
+.init_array     0x0800fbdc       0x10
+                0x0800fbdc                        . = ALIGN (0x4)
+                0x0800fbdc                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x0800fcac        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtbegin.o
- .init_array    0x0800fcb0        0x4 build/my_tim.o
- .init_array    0x0800fcb4        0x4 build/MC_Serial.o
- .init_array    0x0800fcb8        0x4 build/Task_CLI.o
-                0x0800fcbc                        PROVIDE (__init_array_end = .)
-                0x0800fcbc                        . = ALIGN (0x4)
+ .init_array    0x0800fbdc        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .init_array    0x0800fbe0        0x4 build/my_tim.o
+ .init_array    0x0800fbe4        0x4 build/MC_Serial.o
+ .init_array    0x0800fbe8        0x4 build/Task_CLI.o
+                0x0800fbec                        PROVIDE (__init_array_end = .)
+                0x0800fbec                        . = ALIGN (0x4)
 
-.fini_array     0x0800fcbc        0x4
-                0x0800fcbc                        . = ALIGN (0x4)
+.fini_array     0x0800fbec        0x4
+                0x0800fbec                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x0800fcbc        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .fini_array    0x0800fbec        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x0800fcc0                        . = ALIGN (0x4)
-                0x0800fcc0                        _sidata = LOADADDR (.data)
+                0x0800fbf0                        . = ALIGN (0x4)
+                0x0800fbf0                        _sidata = LOADADDR (.data)
 
-.rel.dyn        0x0800fcc0        0x0
- .rel.iplt      0x0800fcc0        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtbegin.o
+.rel.dyn        0x0800fbf0        0x0
+ .rel.iplt      0x0800fbf0        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.data           0x20000000       0x94 load address 0x0800fcc0
+.data           0x20000000       0x94 load address 0x0800fbf0
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
@@ -4963,16 +4954,16 @@ LOAD /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m
                 0x20000094                        . = ALIGN (0x4)
 
 .tm_clone_table
-                0x20000094        0x0 load address 0x0800fd54
+                0x20000094        0x0 load address 0x0800fc84
  .tm_clone_table
                 0x20000094        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtbegin.o
  .tm_clone_table
                 0x20000094        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtend.o
 
-.igot.plt       0x20000094        0x0 load address 0x0800fd54
+.igot.plt       0x20000094        0x0 load address 0x0800fc84
  .igot.plt      0x20000094        0x0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.tdata          0x20000094        0x0 load address 0x0800fd54
+.tdata          0x20000094        0x0 load address 0x0800fc84
  *(.tdata .tdata.* .gnu.linkonce.td.*)
                 0x20000094                        . = ALIGN (0x4)
                 0x20000094                        _edata = .
@@ -4989,7 +4980,7 @@ LOAD /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m
                 [!provide]                        PROVIDE (__data_source_end = __tdata_source_end)
                 [!provide]                        PROVIDE (__data_source_size = (__data_source_end - __data_source))
 
-.tbss           0x20000094        0x0 load address 0x0800fd54
+.tbss           0x20000094        0x0 load address 0x0800fc84
                 0x20000094                        _sbss = .
                 0x20000094                        __bss_start__ = _sbss
  *(.tbss .tbss.*)
@@ -5006,7 +4997,7 @@ LOAD /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m
                 [!provide]                        PROVIDE (__arm32_tls_tcb_offset = MAX (0x8, __tls_align))
                 [!provide]                        PROVIDE (__arm64_tls_tcb_offset = MAX (0x10, __tls_align))
 
-.bss            0x20000098    0x11e98 load address 0x0800fd54
+.bss            0x20000098    0x11e90 load address 0x0800fc84
  *(.bss)
  *(.bss*)
  .bss.completed.1
@@ -5154,115 +5145,110 @@ LOAD /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m
  .bss._ZN10HAL_System7tick_usE
                 0x200102d8        0x8 build/HAL_System.o
                 0x200102d8                HAL_System::tick_us
- .bss._ZL10spi_dma_ok
-                0x200102e0        0x1 build/my_spi.o
- *fill*         0x200102e1        0x3 
- .bss._ZL12spi_done_sem
-                0x200102e4        0x4 build/my_spi.o
- .bss.M2_TIM    0x200102e8       0x14 build/my_tim.o
-                0x200102e8                M2_TIM
- .bss.M1_TIM    0x200102fc       0x14 build/my_tim.o
-                0x200102fc                M1_TIM
+ .bss.M2_TIM    0x200102e0       0x14 build/my_tim.o
+                0x200102e0                M2_TIM
+ .bss.M1_TIM    0x200102f4       0x14 build/my_tim.o
+                0x200102f4                M1_TIM
  .bss._ZN6My_Tim4_numE
-                0x20010310        0x1 build/my_tim.o
-                0x20010310                My_Tim::_num
- *fill*         0x20010311        0x3 
+                0x20010308        0x1 build/my_tim.o
+                0x20010308                My_Tim::_num
+ *fill*         0x20010309        0x3 
  .bss._ZN6My_Tim5_listE
-                0x20010314       0x10 build/my_tim.o
-                0x20010314                My_Tim::_list
+                0x2001030c       0x10 build/my_tim.o
+                0x2001030c                My_Tim::_list
  .bss.sr_console
-                0x20010324       0xa0 build/MC_Serial.o
-                0x20010324                sr_console
+                0x2001031c       0xa0 build/MC_Serial.o
+                0x2001031c                sr_console
  .bss.sr_logger
-                0x200103c4       0xa0 build/MC_Serial.o
-                0x200103c4                sr_logger
- .bss.vofa1     0x20010464      0x4c0 build/My_Vofa.o
-                0x20010464                vofa1
+                0x200103bc       0xa0 build/MC_Serial.o
+                0x200103bc                sr_logger
+ .bss.vofa1     0x2001045c      0x4c0 build/My_Vofa.o
+                0x2001045c                vofa1
  .bss._ZL12vofa_buf_sel
-                0x20010924        0x1 build/My_Vofa.o
- *fill*         0x20010925        0x3 
- .bss.baro      0x20010928        0x9 build/Task_Xlink_SPI.o
-                0x20010928                baro
- *fill*         0x20010931        0x3 
- .bss.imu       0x20010934       0x2d build/Task_Xlink_SPI.o
-                0x20010934                imu
- *fill*         0x20010961        0x3 
- .bss.req       0x20010964        0x2 build/Task_Xlink_SPI.o
-                0x20010964                req
+                0x2001091c        0x1 build/My_Vofa.o
+ *fill*         0x2001091d        0x3 
+ .bss.baro      0x20010920        0x9 build/Task_Xlink_SPI.o
+                0x20010920                baro
+ *fill*         0x20010929        0x3 
+ .bss.imu       0x2001092c       0x2d build/Task_Xlink_SPI.o
+                0x2001092c                imu
+ *fill*         0x20010959        0x3 
+ .bss.req       0x2001095c        0x2 build/Task_Xlink_SPI.o
+                0x2001095c                req
  .bss._ZL13tx_stream_len
-                0x20010966        0x2 build/Task_Xlink_SPI.o
+                0x2001095e        0x2 build/Task_Xlink_SPI.o
  .bss.cli_console
-                0x20010968       0x38 build/Task_CLI.o
-                0x20010968                cli_console
- .bss.laji_1    0x200109a0        0x2 build/Task_Test.o
-                0x200109a0                laji_1
- *fill*         0x200109a2        0x2 
+                0x20010960       0x38 build/Task_CLI.o
+                0x20010960                cli_console
+ .bss.laji_1    0x20010998        0x2 build/Task_Test.o
+                0x20010998                laji_1
+ *fill*         0x2001099a        0x2 
  .bss.vofaRxQueue
-                0x200109a4        0x4 build/Task_Launch.o
-                0x200109a4                vofaRxQueue
+                0x2001099c        0x4 build/Task_Launch.o
+                0x2001099c                vofaRxQueue
  .bss.VofaTxHandle
-                0x200109a8        0x4 build/Task_Launch.o
-                0x200109a8                VofaTxHandle
+                0x200109a0        0x4 build/Task_Launch.o
+                0x200109a0                VofaTxHandle
  .bss.CLIHandle
-                0x200109ac        0x4 build/Task_Launch.o
-                0x200109ac                CLIHandle
+                0x200109a4        0x4 build/Task_Launch.o
+                0x200109a4                CLIHandle
  .bss.TestHandle
-                0x200109b0        0x4 build/Task_Launch.o
-                0x200109b0                TestHandle
+                0x200109a8        0x4 build/Task_Launch.o
+                0x200109a8                TestHandle
  .bss.SystemInitHandle
-                0x200109b4        0x4 build/Task_Launch.o
-                0x200109b4                SystemInitHandle
+                0x200109ac        0x4 build/Task_Launch.o
+                0x200109ac                SystemInitHandle
  .bss.drone_esc_status
-                0x200109b8       0x14 build/dronecan_jiexi.o
-                0x200109b8                drone_esc_status
+                0x200109b0       0x14 build/dronecan_jiexi.o
+                0x200109b0                drone_esc_status
  .bss.drone_heartbeat
-                0x200109cc        0xc build/dronecan_jiexi.o
-                0x200109cc                drone_heartbeat
+                0x200109c4        0xc build/dronecan_jiexi.o
+                0x200109c4                drone_heartbeat
  .bss.drone_esc_cmd
-                0x200109d8       0x2c build/dronecan_jiexi.o
-                0x200109d8                drone_esc_cmd
+                0x200109d0       0x2c build/dronecan_jiexi.o
+                0x200109d0                drone_esc_cmd
  .bss.drone_servo
-                0x20010a04       0x80 build/dronecan_jiexi.o
-                0x20010a04                drone_servo
- .bss.canard    0x20010a84       0x2c build/my_uav_can.o
-                0x20010a84                canard
+                0x200109fc       0x80 build/dronecan_jiexi.o
+                0x200109fc                drone_servo
+ .bss.canard    0x20010a7c       0x2c build/my_uav_can.o
+                0x20010a7c                canard
  .bss._ZL15canard_mem_pool
-                0x20010ab0     0x1000 build/my_uav_can.o
+                0x20010aa8     0x1000 build/my_uav_can.o
  .bss._ZN10CLI_Module10_cli_countE
-                0x20011ab0        0x4 build/CLI_Module.o
-                0x20011ab0                CLI_Module::_cli_count
+                0x20011aa8        0x4 build/CLI_Module.o
+                0x20011aa8                CLI_Module::_cli_count
  .bss._ZN10CLI_Module9_cli_listE
-                0x20011ab4       0x14 build/CLI_Module.o
-                0x20011ab4                CLI_Module::_cli_list
+                0x20011aac       0x14 build/CLI_Module.o
+                0x20011aac                CLI_Module::_cli_list
  .bss._ZN6Serial8sr_countE
-                0x20011ac8        0x1 build/serial.o
-                0x20011ac8                Serial::sr_count
- *fill*         0x20011ac9        0x3 
+                0x20011ac0        0x1 build/serial.o
+                0x20011ac0                Serial::sr_count
+ *fill*         0x20011ac1        0x3 
  .bss._ZN6Serial7sr_listE
-                0x20011acc       0x20 build/serial.o
-                0x20011acc                Serial::sr_list
+                0x20011ac4       0x20 build/serial.o
+                0x20011ac4                Serial::sr_list
  .bss._ZL11global_lock
-                0x20011aec        0x4 build/uorb.o
+                0x20011ae4        0x4 build/uorb.o
  .bss._ZL6topics
-                0x20011af0      0x2f8 build/uorb.o
- .bss.__sf      0x20011de8      0x138 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-findfp.o)
-                0x20011de8                __sf
- .bss.errno     0x20011f20        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
-                0x20011f20                errno
+                0x20011ae8      0x2f8 build/uorb.o
+ .bss.__sf      0x20011de0      0x138 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-findfp.o)
+                0x20011de0                __sf
+ .bss.errno     0x20011f18        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
+                0x20011f18                errno
  .bss.__lock___malloc_recursive_mutex
-                0x20011f24        0x1 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
-                0x20011f24                __lock___malloc_recursive_mutex
- *fill*         0x20011f25        0x3 
+                0x20011f1c        0x1 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+                0x20011f1c                __lock___malloc_recursive_mutex
+ *fill*         0x20011f1d        0x3 
  .bss.__malloc_sbrk_start
-                0x20011f28        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
-                0x20011f28                __malloc_sbrk_start
+                0x20011f20        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+                0x20011f20                __malloc_sbrk_start
  .bss.__malloc_free_list
-                0x20011f2c        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
-                0x20011f2c                __malloc_free_list
+                0x20011f24        0x4 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+                0x20011f24                __malloc_free_list
  *(COMMON)
-                0x20011f30                        . = ALIGN (0x4)
-                0x20011f30                        _ebss = .
-                0x20011f30                        __bss_end__ = _ebss
+                0x20011f28                        . = ALIGN (0x4)
+                0x20011f28                        _ebss = .
+                0x20011f28                        __bss_end__ = _ebss
                 [!provide]                        PROVIDE (__bss_end = .)
                 [!provide]                        PROVIDE (__non_tls_bss_start = ADDR (.bss))
                 [!provide]                        PROVIDE (__bss_start = __tbss_start)
@@ -5282,15 +5268,15 @@ LOAD /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m
                 0x24004660                        . = ALIGN (0x4)
 
 ._user_heap_stack
-                0x20011f30     0x1400
-                0x20011f30                        . = ALIGN (0x8)
+                0x20011f28     0x1400
+                0x20011f28                        . = ALIGN (0x8)
                 [!provide]                        PROVIDE (end = .)
-                0x20011f30                        PROVIDE (_end = .)
-                0x20012930                        . = (. + _Min_Heap_Size)
- *fill*         0x20011f30      0xa00 
-                0x20013330                        . = (. + _Min_Stack_Size)
- *fill*         0x20012930      0xa00 
-                0x20013330                        . = ALIGN (0x8)
+                0x20011f28                        PROVIDE (_end = .)
+                0x20012928                        . = (. + _Min_Heap_Size)
+ *fill*         0x20011f28      0xa00 
+                0x20013328                        . = (. + _Min_Stack_Size)
+ *fill*         0x20012928      0xa00 
+                0x20013328                        . = ALIGN (0x8)
 
 /DISCARD/
  libc.a:*(*)
@@ -5485,7 +5471,7 @@ LOAD /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m
 OUTPUT(build/STM32H747XIH6_Test_CM7.elf elf32-littlearm)
 LOAD linker stubs
 
-.debug_info     0x00000000    0x792d0
+.debug_info     0x00000000    0x79070
  .debug_info    0x00000000     0x195c build/main.o
  .debug_info    0x0000195c     0x22c7 build/stm32h7xx_it.o
  .debug_info    0x00003c23      0x938 build/stm32h7xx_hal_msp.o
@@ -5529,25 +5515,25 @@ LOAD linker stubs
  .debug_info    0x000435aa       0x30 build/startup_stm32h747xx_CM7.o
  .debug_info    0x000435da     0x2554 build/HAL_System.o
  .debug_info    0x00045b2e     0x3641 build/My_CLI.o
- .debug_info    0x0004916f     0x27c2 build/my_spi.o
- .debug_info    0x0004b931     0x2712 build/my_tim.o
- .debug_info    0x0004e043     0x3482 build/MC_Serial.o
- .debug_info    0x000514c5     0x3093 build/My_Vofa.o
- .debug_info    0x00054558     0x35bf build/Task_Xlink_SPI.o
- .debug_info    0x00057b17     0x1d56 build/Task_DroneCAN.o
- .debug_info    0x0005986d     0x2932 build/Task_Vofa.o
- .debug_info    0x0005c19f     0x31d4 build/Task_SystemInit.o
- .debug_info    0x0005f373     0x3717 build/Task_CLI.o
- .debug_info    0x00062a8a     0x21f2 build/Task_Test.o
- .debug_info    0x00064c7c     0x244c build/Task_Launch.o
- .debug_info    0x000670c8     0x29fe build/my_fdcan.o
- .debug_info    0x00069ac6     0x251f build/dronecan_jiexi.o
- .debug_info    0x0006bfe5     0x3d75 build/my_uav_can.o
- .debug_info    0x0006fd5a     0x3d9b build/CLI_Module.o
- .debug_info    0x00073af5     0x4efa build/serial.o
- .debug_info    0x000789ef      0x8e1 build/uorb.o
+ .debug_info    0x0004916f     0x2562 build/my_spi.o
+ .debug_info    0x0004b6d1     0x2712 build/my_tim.o
+ .debug_info    0x0004dde3     0x3482 build/MC_Serial.o
+ .debug_info    0x00051265     0x3093 build/My_Vofa.o
+ .debug_info    0x000542f8     0x35bf build/Task_Xlink_SPI.o
+ .debug_info    0x000578b7     0x1d56 build/Task_DroneCAN.o
+ .debug_info    0x0005960d     0x2932 build/Task_Vofa.o
+ .debug_info    0x0005bf3f     0x31d4 build/Task_SystemInit.o
+ .debug_info    0x0005f113     0x3717 build/Task_CLI.o
+ .debug_info    0x0006282a     0x21f2 build/Task_Test.o
+ .debug_info    0x00064a1c     0x244c build/Task_Launch.o
+ .debug_info    0x00066e68     0x29fe build/my_fdcan.o
+ .debug_info    0x00069866     0x251f build/dronecan_jiexi.o
+ .debug_info    0x0006bd85     0x3d75 build/my_uav_can.o
+ .debug_info    0x0006fafa     0x3d9b build/CLI_Module.o
+ .debug_info    0x00073895     0x4efa build/serial.o
+ .debug_info    0x0007878f      0x8e1 build/uorb.o
 
-.debug_abbrev   0x00000000     0xb8e4
+.debug_abbrev   0x00000000     0xb875
  .debug_abbrev  0x00000000      0x332 build/main.o
  .debug_abbrev  0x00000332      0x1d1 build/stm32h7xx_it.o
  .debug_abbrev  0x00000503      0x122 build/stm32h7xx_hal_msp.o
@@ -5591,25 +5577,25 @@ LOAD linker stubs
  .debug_abbrev  0x000068d4       0x1d build/startup_stm32h747xx_CM7.o
  .debug_abbrev  0x000068f1      0x367 build/HAL_System.o
  .debug_abbrev  0x00006c58      0x490 build/My_CLI.o
- .debug_abbrev  0x000070e8      0x38a build/my_spi.o
- .debug_abbrev  0x00007472      0x457 build/my_tim.o
- .debug_abbrev  0x000078c9      0x52e build/MC_Serial.o
- .debug_abbrev  0x00007df7      0x44f build/My_Vofa.o
- .debug_abbrev  0x00008246      0x610 build/Task_Xlink_SPI.o
- .debug_abbrev  0x00008856      0x2ac build/Task_DroneCAN.o
- .debug_abbrev  0x00008b02      0x305 build/Task_Vofa.o
- .debug_abbrev  0x00008e07      0x464 build/Task_SystemInit.o
- .debug_abbrev  0x0000926b      0x4da build/Task_CLI.o
- .debug_abbrev  0x00009745      0x323 build/Task_Test.o
- .debug_abbrev  0x00009a68      0x2f3 build/Task_Launch.o
- .debug_abbrev  0x00009d5b      0x365 build/my_fdcan.o
- .debug_abbrev  0x0000a0c0      0x3a7 build/dronecan_jiexi.o
- .debug_abbrev  0x0000a467      0x535 build/my_uav_can.o
- .debug_abbrev  0x0000a99c      0x619 build/CLI_Module.o
- .debug_abbrev  0x0000afb5      0x6ba build/serial.o
- .debug_abbrev  0x0000b66f      0x275 build/uorb.o
+ .debug_abbrev  0x000070e8      0x31b build/my_spi.o
+ .debug_abbrev  0x00007403      0x457 build/my_tim.o
+ .debug_abbrev  0x0000785a      0x52e build/MC_Serial.o
+ .debug_abbrev  0x00007d88      0x44f build/My_Vofa.o
+ .debug_abbrev  0x000081d7      0x610 build/Task_Xlink_SPI.o
+ .debug_abbrev  0x000087e7      0x2ac build/Task_DroneCAN.o
+ .debug_abbrev  0x00008a93      0x305 build/Task_Vofa.o
+ .debug_abbrev  0x00008d98      0x464 build/Task_SystemInit.o
+ .debug_abbrev  0x000091fc      0x4da build/Task_CLI.o
+ .debug_abbrev  0x000096d6      0x323 build/Task_Test.o
+ .debug_abbrev  0x000099f9      0x2f3 build/Task_Launch.o
+ .debug_abbrev  0x00009cec      0x365 build/my_fdcan.o
+ .debug_abbrev  0x0000a051      0x3a7 build/dronecan_jiexi.o
+ .debug_abbrev  0x0000a3f8      0x535 build/my_uav_can.o
+ .debug_abbrev  0x0000a92d      0x619 build/CLI_Module.o
+ .debug_abbrev  0x0000af46      0x6ba build/serial.o
+ .debug_abbrev  0x0000b600      0x275 build/uorb.o
 
-.debug_loc      0x00000000    0x37f9b
+.debug_loc      0x00000000    0x37df1
  .debug_loc     0x00000000      0x1c2 build/main.o
  .debug_loc     0x000001c2      0x260 build/stm32h7xx_it.o
  .debug_loc     0x00000422       0x38 build/stm32h7xx_hal_msp.o
@@ -5651,25 +5637,25 @@ LOAD linker stubs
  .debug_loc     0x00030618     0x2047 build/embedded_cli.o
  .debug_loc     0x0003265f       0xb9 build/HAL_System.o
  .debug_loc     0x00032718       0xdb build/My_CLI.o
- .debug_loc     0x000327f3      0x581 build/my_spi.o
- .debug_loc     0x00032d74      0x1c0 build/my_tim.o
- .debug_loc     0x00032f34      0x3a3 build/MC_Serial.o
- .debug_loc     0x000332d7      0x3f6 build/My_Vofa.o
- .debug_loc     0x000336cd     0x105e build/Task_Xlink_SPI.o
- .debug_loc     0x0003472b       0x96 build/Task_DroneCAN.o
- .debug_loc     0x000347c1       0x57 build/Task_Vofa.o
- .debug_loc     0x00034818       0x4b build/Task_SystemInit.o
- .debug_loc     0x00034863       0x9d build/Task_CLI.o
- .debug_loc     0x00034900       0x4b build/Task_Test.o
- .debug_loc     0x0003494b       0x58 build/Task_Launch.o
- .debug_loc     0x000349a3      0x232 build/my_fdcan.o
- .debug_loc     0x00034bd5      0x55b build/dronecan_jiexi.o
- .debug_loc     0x00035130      0x4fd build/my_uav_can.o
- .debug_loc     0x0003562d      0xca6 build/CLI_Module.o
- .debug_loc     0x000362d3     0x15c2 build/serial.o
- .debug_loc     0x00037895      0x706 build/uorb.o
+ .debug_loc     0x000327f3      0x3d7 build/my_spi.o
+ .debug_loc     0x00032bca      0x1c0 build/my_tim.o
+ .debug_loc     0x00032d8a      0x3a3 build/MC_Serial.o
+ .debug_loc     0x0003312d      0x3f6 build/My_Vofa.o
+ .debug_loc     0x00033523     0x105e build/Task_Xlink_SPI.o
+ .debug_loc     0x00034581       0x96 build/Task_DroneCAN.o
+ .debug_loc     0x00034617       0x57 build/Task_Vofa.o
+ .debug_loc     0x0003466e       0x4b build/Task_SystemInit.o
+ .debug_loc     0x000346b9       0x9d build/Task_CLI.o
+ .debug_loc     0x00034756       0x4b build/Task_Test.o
+ .debug_loc     0x000347a1       0x58 build/Task_Launch.o
+ .debug_loc     0x000347f9      0x232 build/my_fdcan.o
+ .debug_loc     0x00034a2b      0x55b build/dronecan_jiexi.o
+ .debug_loc     0x00034f86      0x4fd build/my_uav_can.o
+ .debug_loc     0x00035483      0xca6 build/CLI_Module.o
+ .debug_loc     0x00036129     0x15c2 build/serial.o
+ .debug_loc     0x000376eb      0x706 build/uorb.o
 
-.debug_aranges  0x00000000     0x2b80
+.debug_aranges  0x00000000     0x2b60
  .debug_aranges
                 0x00000000       0x40 build/main.o
  .debug_aranges
@@ -5757,41 +5743,41 @@ LOAD linker stubs
  .debug_aranges
                 0x00002598       0x20 build/My_CLI.o
  .debug_aranges
-                0x000025b8       0x58 build/my_spi.o
+                0x000025b8       0x38 build/my_spi.o
  .debug_aranges
-                0x00002610       0x48 build/my_tim.o
+                0x000025f0       0x48 build/my_tim.o
  .debug_aranges
-                0x00002658       0x50 build/MC_Serial.o
+                0x00002638       0x50 build/MC_Serial.o
  .debug_aranges
-                0x000026a8       0x40 build/My_Vofa.o
+                0x00002688       0x40 build/My_Vofa.o
  .debug_aranges
-                0x000026e8       0x90 build/Task_Xlink_SPI.o
+                0x000026c8       0x90 build/Task_Xlink_SPI.o
  .debug_aranges
-                0x00002778       0x20 build/Task_DroneCAN.o
+                0x00002758       0x20 build/Task_DroneCAN.o
  .debug_aranges
-                0x00002798       0x20 build/Task_Vofa.o
+                0x00002778       0x20 build/Task_Vofa.o
  .debug_aranges
-                0x000027b8       0x20 build/Task_SystemInit.o
+                0x00002798       0x20 build/Task_SystemInit.o
  .debug_aranges
-                0x000027d8       0x30 build/Task_CLI.o
+                0x000027b8       0x30 build/Task_CLI.o
  .debug_aranges
-                0x00002808       0x20 build/Task_Test.o
+                0x000027e8       0x20 build/Task_Test.o
  .debug_aranges
-                0x00002828       0x28 build/Task_Launch.o
+                0x00002808       0x28 build/Task_Launch.o
  .debug_aranges
-                0x00002850       0x38 build/my_fdcan.o
+                0x00002830       0x38 build/my_fdcan.o
  .debug_aranges
-                0x00002888       0x50 build/dronecan_jiexi.o
+                0x00002868       0x50 build/dronecan_jiexi.o
  .debug_aranges
-                0x000028d8       0x70 build/my_uav_can.o
+                0x000028b8       0x70 build/my_uav_can.o
  .debug_aranges
-                0x00002948       0xc0 build/CLI_Module.o
+                0x00002928       0xc0 build/CLI_Module.o
  .debug_aranges
-                0x00002a08      0x128 build/serial.o
+                0x000029e8      0x128 build/serial.o
  .debug_aranges
-                0x00002b30       0x50 build/uorb.o
+                0x00002b10       0x50 build/uorb.o
 
-.debug_ranges   0x00000000     0x3228
+.debug_ranges   0x00000000     0x3208
  .debug_ranges  0x00000000       0x30 build/main.o
  .debug_ranges  0x00000030       0xd0 build/stm32h7xx_it.o
  .debug_ranges  0x00000100       0x10 build/stm32h7xx_hal_msp.o
@@ -5834,25 +5820,25 @@ LOAD linker stubs
  .debug_ranges  0x00002b78       0x20 build/startup_stm32h747xx_CM7.o
  .debug_ranges  0x00002b98       0x30 build/HAL_System.o
  .debug_ranges  0x00002bc8       0x10 build/My_CLI.o
- .debug_ranges  0x00002bd8       0x78 build/my_spi.o
- .debug_ranges  0x00002c50       0x38 build/my_tim.o
- .debug_ranges  0x00002c88       0x40 build/MC_Serial.o
- .debug_ranges  0x00002cc8       0x30 build/My_Vofa.o
- .debug_ranges  0x00002cf8       0xf8 build/Task_Xlink_SPI.o
- .debug_ranges  0x00002df0       0x10 build/Task_DroneCAN.o
- .debug_ranges  0x00002e00       0x10 build/Task_Vofa.o
- .debug_ranges  0x00002e10       0x10 build/Task_SystemInit.o
- .debug_ranges  0x00002e20       0x20 build/Task_CLI.o
- .debug_ranges  0x00002e40       0x10 build/Task_Test.o
- .debug_ranges  0x00002e50       0x18 build/Task_Launch.o
- .debug_ranges  0x00002e68       0x70 build/my_fdcan.o
- .debug_ranges  0x00002ed8       0x58 build/dronecan_jiexi.o
- .debug_ranges  0x00002f30       0x78 build/my_uav_can.o
- .debug_ranges  0x00002fa8      0x128 build/CLI_Module.o
- .debug_ranges  0x000030d0      0x118 build/serial.o
- .debug_ranges  0x000031e8       0x40 build/uorb.o
+ .debug_ranges  0x00002bd8       0x58 build/my_spi.o
+ .debug_ranges  0x00002c30       0x38 build/my_tim.o
+ .debug_ranges  0x00002c68       0x40 build/MC_Serial.o
+ .debug_ranges  0x00002ca8       0x30 build/My_Vofa.o
+ .debug_ranges  0x00002cd8       0xf8 build/Task_Xlink_SPI.o
+ .debug_ranges  0x00002dd0       0x10 build/Task_DroneCAN.o
+ .debug_ranges  0x00002de0       0x10 build/Task_Vofa.o
+ .debug_ranges  0x00002df0       0x10 build/Task_SystemInit.o
+ .debug_ranges  0x00002e00       0x20 build/Task_CLI.o
+ .debug_ranges  0x00002e20       0x10 build/Task_Test.o
+ .debug_ranges  0x00002e30       0x18 build/Task_Launch.o
+ .debug_ranges  0x00002e48       0x70 build/my_fdcan.o
+ .debug_ranges  0x00002eb8       0x58 build/dronecan_jiexi.o
+ .debug_ranges  0x00002f10       0x78 build/my_uav_can.o
+ .debug_ranges  0x00002f88      0x128 build/CLI_Module.o
+ .debug_ranges  0x000030b0      0x118 build/serial.o
+ .debug_ranges  0x000031c8       0x40 build/uorb.o
 
-.debug_line     0x00000000    0x34eca
+.debug_line     0x00000000    0x34cc7
  .debug_line    0x00000000      0x58c build/main.o
  .debug_line    0x0000058c      0x444 build/stm32h7xx_it.o
  .debug_line    0x000009d0      0x178 build/stm32h7xx_hal_msp.o
@@ -5896,86 +5882,86 @@ LOAD linker stubs
  .debug_line    0x0002c7a6       0x78 build/startup_stm32h747xx_CM7.o
  .debug_line    0x0002c81e      0x457 build/HAL_System.o
  .debug_line    0x0002cc75      0x521 build/My_CLI.o
- .debug_line    0x0002d196      0x710 build/my_spi.o
- .debug_line    0x0002d8a6      0x4e8 build/my_tim.o
- .debug_line    0x0002dd8e      0x672 build/MC_Serial.o
- .debug_line    0x0002e400      0x6fd build/My_Vofa.o
- .debug_line    0x0002eafd      0xe08 build/Task_Xlink_SPI.o
- .debug_line    0x0002f905      0x441 build/Task_DroneCAN.o
- .debug_line    0x0002fd46      0x4b0 build/Task_Vofa.o
- .debug_line    0x000301f6      0x588 build/Task_SystemInit.o
- .debug_line    0x0003077e      0x587 build/Task_CLI.o
- .debug_line    0x00030d05      0x47a build/Task_Test.o
- .debug_line    0x0003117f      0x46b build/Task_Launch.o
- .debug_line    0x000315ea      0x61e build/my_fdcan.o
- .debug_line    0x00031c08      0x743 build/dronecan_jiexi.o
- .debug_line    0x0003234b      0x8fc build/my_uav_can.o
- .debug_line    0x00032c47      0xa8b build/CLI_Module.o
- .debug_line    0x000336d2     0x1303 build/serial.o
- .debug_line    0x000349d5      0x4f5 build/uorb.o
+ .debug_line    0x0002d196      0x50d build/my_spi.o
+ .debug_line    0x0002d6a3      0x4e8 build/my_tim.o
+ .debug_line    0x0002db8b      0x672 build/MC_Serial.o
+ .debug_line    0x0002e1fd      0x6fd build/My_Vofa.o
+ .debug_line    0x0002e8fa      0xe08 build/Task_Xlink_SPI.o
+ .debug_line    0x0002f702      0x441 build/Task_DroneCAN.o
+ .debug_line    0x0002fb43      0x4b0 build/Task_Vofa.o
+ .debug_line    0x0002fff3      0x588 build/Task_SystemInit.o
+ .debug_line    0x0003057b      0x587 build/Task_CLI.o
+ .debug_line    0x00030b02      0x47a build/Task_Test.o
+ .debug_line    0x00030f7c      0x46b build/Task_Launch.o
+ .debug_line    0x000313e7      0x61e build/my_fdcan.o
+ .debug_line    0x00031a05      0x743 build/dronecan_jiexi.o
+ .debug_line    0x00032148      0x8fc build/my_uav_can.o
+ .debug_line    0x00032a44      0xa8b build/CLI_Module.o
+ .debug_line    0x000334cf     0x1303 build/serial.o
+ .debug_line    0x000347d2      0x4f5 build/uorb.o
 
-.debug_str      0x00000000    0x10fd8
- .debug_str     0x00000000    0x10fd8 build/main.o
+.debug_str      0x00000000    0x10f9b
+ .debug_str     0x00000000    0x10f9b build/main.o
                                0x120c (size before relaxing)
- .debug_str     0x00010fd8     0x1979 build/stm32h7xx_it.o
- .debug_str     0x00010fd8      0xc79 build/stm32h7xx_hal_msp.o
- .debug_str     0x00010fd8     0x10ce build/stm32h7xx_hal_cortex.o
- .debug_str     0x00010fd8     0x1f02 build/stm32h7xx_hal_tim.o
- .debug_str     0x00010fd8     0x13f8 build/stm32h7xx_hal_tim_ex.o
- .debug_str     0x00010fd8      0xb0c build/stm32h7xx_hal_pwr_ex.o
- .debug_str     0x00010fd8      0xa29 build/stm32h7xx_hal_rcc.o
- .debug_str     0x00010fd8      0xf9a build/stm32h7xx_hal_rcc_ex.o
- .debug_str     0x00010fd8      0x716 build/stm32h7xx_hal_gpio.o
- .debug_str     0x00010fd8      0x383 build/stm32h7xx_hal_hsem.o
- .debug_str     0x00010fd8      0x9c9 build/stm32h7xx_hal_dma.o
- .debug_str     0x00010fd8     0x16d5 build/stm32h7xx_hal.o
- .debug_str     0x00010fd8      0x800 build/system_stm32h7xx_dualcore_boot_cm4_cm7.o
- .debug_str     0x00010fd8      0x223 build/sysmem.o
- .debug_str     0x00010fd8      0x3e6 build/gpio.o
- .debug_str     0x00010fd8      0xc7e build/dma.o
- .debug_str     0x00010fd8      0x6fb build/freertos.o
- .debug_str     0x00010fd8     0x1715 build/tim.o
- .debug_str     0x00010fd8     0x18cc build/usart.o
- .debug_str     0x00010fd8     0x1a72 build/stm32h7xx_hal_timebase_tim.o
- .debug_str     0x00010fd8     0x1821 build/stm32h7xx_hal_uart.o
- .debug_str     0x00010fd8      0xcbe build/stm32h7xx_hal_uart_ex.o
- .debug_str     0x00010fd8      0x2fc build/list.o
- .debug_str     0x00010fd8      0xdb4 build/queue.o
- .debug_str     0x00010fd8     0x1397 build/tasks.o
- .debug_str     0x00010fd8      0xc79 build/timers.o
- .debug_str     0x00010fd8     0x2636 build/cmsis_os2.o
- .debug_str     0x00010fd8      0x54a build/heap_4.o
- .debug_str     0x00010fd8      0x492 build/port.o
- .debug_str     0x00010fd8     0x17d0 build/fdcan.o
- .debug_str     0x00010fd8     0x1847 build/spi.o
- .debug_str     0x00010fd8     0x25a8 build/stm32h7xx_hal_fdcan.o
- .debug_str     0x00010fd8     0x1028 build/stm32h7xx_hal_spi.o
- .debug_str     0x00010fd8      0x467 build/xlink_common.o
- .debug_str     0x00010fd8      0x53c build/uavcan.equipment.actuator.ArrayCommand.o
- .debug_str     0x00010fd8      0x3fc build/uavcan.protocol.NodeStatus.o
- .debug_str     0x00010fd8      0xe94 build/canard.o
- .debug_str     0x00010fd8      0x38c build/printf.o
- .debug_str     0x00010fd8      0x924 build/embedded_cli.o
- .debug_str     0x00010fd8       0x7a build/startup_stm32h747xx_CM7.o
- .debug_str     0x00010fd8     0x18ac build/HAL_System.o
- .debug_str     0x00010fd8     0x22bf build/My_CLI.o
- .debug_str     0x00010fd8     0x1608 build/my_spi.o
- .debug_str     0x00010fd8     0x1989 build/my_tim.o
- .debug_str     0x00010fd8     0x229c build/MC_Serial.o
- .debug_str     0x00010fd8     0x190d build/My_Vofa.o
- .debug_str     0x00010fd8     0x1efe build/Task_Xlink_SPI.o
- .debug_str     0x00010fd8      0xea9 build/Task_DroneCAN.o
- .debug_str     0x00010fd8     0x1562 build/Task_Vofa.o
- .debug_str     0x00010fd8     0x1e2e build/Task_SystemInit.o
- .debug_str     0x00010fd8     0x2363 build/Task_CLI.o
- .debug_str     0x00010fd8      0xedf build/Task_Test.o
- .debug_str     0x00010fd8     0x12f2 build/Task_Launch.o
- .debug_str     0x00010fd8     0x16cf build/my_fdcan.o
- .debug_str     0x00010fd8     0x118b build/dronecan_jiexi.o
- .debug_str     0x00010fd8     0x273b build/my_uav_can.o
- .debug_str     0x00010fd8     0x2810 build/CLI_Module.o
- .debug_str     0x00010fd8     0x2ddb build/serial.o
- .debug_str     0x00010fd8      0x3f9 build/uorb.o
+ .debug_str     0x00010f9b     0x1979 build/stm32h7xx_it.o
+ .debug_str     0x00010f9b      0xc79 build/stm32h7xx_hal_msp.o
+ .debug_str     0x00010f9b     0x10ce build/stm32h7xx_hal_cortex.o
+ .debug_str     0x00010f9b     0x1f02 build/stm32h7xx_hal_tim.o
+ .debug_str     0x00010f9b     0x13f8 build/stm32h7xx_hal_tim_ex.o
+ .debug_str     0x00010f9b      0xb0c build/stm32h7xx_hal_pwr_ex.o
+ .debug_str     0x00010f9b      0xa29 build/stm32h7xx_hal_rcc.o
+ .debug_str     0x00010f9b      0xf9a build/stm32h7xx_hal_rcc_ex.o
+ .debug_str     0x00010f9b      0x716 build/stm32h7xx_hal_gpio.o
+ .debug_str     0x00010f9b      0x383 build/stm32h7xx_hal_hsem.o
+ .debug_str     0x00010f9b      0x9c9 build/stm32h7xx_hal_dma.o
+ .debug_str     0x00010f9b     0x16d5 build/stm32h7xx_hal.o
+ .debug_str     0x00010f9b      0x800 build/system_stm32h7xx_dualcore_boot_cm4_cm7.o
+ .debug_str     0x00010f9b      0x223 build/sysmem.o
+ .debug_str     0x00010f9b      0x3e6 build/gpio.o
+ .debug_str     0x00010f9b      0xc7e build/dma.o
+ .debug_str     0x00010f9b      0x6fb build/freertos.o
+ .debug_str     0x00010f9b     0x1715 build/tim.o
+ .debug_str     0x00010f9b     0x18cc build/usart.o
+ .debug_str     0x00010f9b     0x1a72 build/stm32h7xx_hal_timebase_tim.o
+ .debug_str     0x00010f9b     0x1821 build/stm32h7xx_hal_uart.o
+ .debug_str     0x00010f9b      0xcbe build/stm32h7xx_hal_uart_ex.o
+ .debug_str     0x00010f9b      0x2fc build/list.o
+ .debug_str     0x00010f9b      0xdb4 build/queue.o
+ .debug_str     0x00010f9b     0x1397 build/tasks.o
+ .debug_str     0x00010f9b      0xc79 build/timers.o
+ .debug_str     0x00010f9b     0x2636 build/cmsis_os2.o
+ .debug_str     0x00010f9b      0x54a build/heap_4.o
+ .debug_str     0x00010f9b      0x492 build/port.o
+ .debug_str     0x00010f9b     0x17d0 build/fdcan.o
+ .debug_str     0x00010f9b     0x1847 build/spi.o
+ .debug_str     0x00010f9b     0x25a8 build/stm32h7xx_hal_fdcan.o
+ .debug_str     0x00010f9b     0x1028 build/stm32h7xx_hal_spi.o
+ .debug_str     0x00010f9b      0x467 build/xlink_common.o
+ .debug_str     0x00010f9b      0x53c build/uavcan.equipment.actuator.ArrayCommand.o
+ .debug_str     0x00010f9b      0x3fc build/uavcan.protocol.NodeStatus.o
+ .debug_str     0x00010f9b      0xe94 build/canard.o
+ .debug_str     0x00010f9b      0x38c build/printf.o
+ .debug_str     0x00010f9b      0x924 build/embedded_cli.o
+ .debug_str     0x00010f9b       0x7a build/startup_stm32h747xx_CM7.o
+ .debug_str     0x00010f9b     0x18ac build/HAL_System.o
+ .debug_str     0x00010f9b     0x22bf build/My_CLI.o
+ .debug_str     0x00010f9b     0x14f9 build/my_spi.o
+ .debug_str     0x00010f9b     0x1989 build/my_tim.o
+ .debug_str     0x00010f9b     0x229c build/MC_Serial.o
+ .debug_str     0x00010f9b     0x190d build/My_Vofa.o
+ .debug_str     0x00010f9b     0x1efe build/Task_Xlink_SPI.o
+ .debug_str     0x00010f9b      0xea9 build/Task_DroneCAN.o
+ .debug_str     0x00010f9b     0x1562 build/Task_Vofa.o
+ .debug_str     0x00010f9b     0x1e2e build/Task_SystemInit.o
+ .debug_str     0x00010f9b     0x2363 build/Task_CLI.o
+ .debug_str     0x00010f9b      0xedf build/Task_Test.o
+ .debug_str     0x00010f9b     0x12f2 build/Task_Launch.o
+ .debug_str     0x00010f9b     0x16cf build/my_fdcan.o
+ .debug_str     0x00010f9b     0x118b build/dronecan_jiexi.o
+ .debug_str     0x00010f9b     0x273b build/my_uav_can.o
+ .debug_str     0x00010f9b     0x2810 build/CLI_Module.o
+ .debug_str     0x00010f9b     0x2ddb build/serial.o
+ .debug_str     0x00010f9b      0x3f9 build/uorb.o
 
 .comment        0x00000000       0x45
  .comment       0x00000000       0x45 build/main.o
@@ -6039,7 +6025,7 @@ LOAD linker stubs
  .comment       0x00000045       0x46 build/serial.o
  .comment       0x00000045       0x46 build/uorb.o
 
-.debug_frame    0x00000000     0x7dd8
+.debug_frame    0x00000000     0x7d68
  .debug_frame   0x00000000       0x90 build/main.o
  .debug_frame   0x00000090      0x238 build/stm32h7xx_it.o
  .debug_frame   0x000002c8       0x2c build/stm32h7xx_hal_msp.o
@@ -6081,48 +6067,48 @@ LOAD linker stubs
  .debug_frame   0x00006188      0x470 build/embedded_cli.o
  .debug_frame   0x000065f8       0x7c build/HAL_System.o
  .debug_frame   0x00006674       0x30 build/My_CLI.o
- .debug_frame   0x000066a4      0x10c build/my_spi.o
- .debug_frame   0x000067b0       0x98 build/my_tim.o
- .debug_frame   0x00006848      0x100 build/MC_Serial.o
- .debug_frame   0x00006948       0xb4 build/My_Vofa.o
- .debug_frame   0x000069fc      0x1ac build/Task_Xlink_SPI.o
- .debug_frame   0x00006ba8       0x2c build/Task_DroneCAN.o
- .debug_frame   0x00006bd4       0x28 build/Task_Vofa.o
- .debug_frame   0x00006bfc       0x28 build/Task_SystemInit.o
- .debug_frame   0x00006c24       0x58 build/Task_CLI.o
- .debug_frame   0x00006c7c       0x28 build/Task_Test.o
- .debug_frame   0x00006ca4       0x48 build/Task_Launch.o
- .debug_frame   0x00006cec       0x8c build/my_fdcan.o
- .debug_frame   0x00006d78       0xf0 build/dronecan_jiexi.o
- .debug_frame   0x00006e68      0x14c build/my_uav_can.o
- .debug_frame   0x00006fb4      0x284 build/CLI_Module.o
- .debug_frame   0x00007238      0x3e8 build/serial.o
- .debug_frame   0x00007620       0xd0 build/uorb.o
- .debug_frame   0x000076f0      0x144 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-findfp.o)
- .debug_frame   0x00007834       0x74 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sprintf.o)
- .debug_frame   0x000078a8       0x28 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memmove.o)
- .debug_frame   0x000078d0       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
- .debug_frame   0x000078f0       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strchr.o)
- .debug_frame   0x00007910       0x28 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strncpy.o)
- .debug_frame   0x00007938       0x28 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strnlen.o)
- .debug_frame   0x00007960       0x38 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
- .debug_frame   0x00007998       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-errno.o)
- .debug_frame   0x000079b8       0x2c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-init.o)
- .debug_frame   0x000079e4       0xb0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
- .debug_frame   0x00007a94       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
- .debug_frame   0x00007ab4       0x28 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
- .debug_frame   0x00007adc       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strlen.o)
- .debug_frame   0x00007afc       0x38 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-freer.o)
- .debug_frame   0x00007b34       0x50 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
- .debug_frame   0x00007b84       0x30 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
- .debug_frame   0x00007bb4       0x90 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
- .debug_frame   0x00007c44       0x60 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
- .debug_frame   0x00007ca4       0x2c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
- .debug_frame   0x00007cd0       0x4c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
- .debug_frame   0x00007d1c       0x3c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reallocr.o)
- .debug_frame   0x00007d58       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-msizer.o)
- .debug_frame   0x00007d78       0x2c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
- .debug_frame   0x00007da4       0x34 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_frame   0x000066a4       0x9c build/my_spi.o
+ .debug_frame   0x00006740       0x98 build/my_tim.o
+ .debug_frame   0x000067d8      0x100 build/MC_Serial.o
+ .debug_frame   0x000068d8       0xb4 build/My_Vofa.o
+ .debug_frame   0x0000698c      0x1ac build/Task_Xlink_SPI.o
+ .debug_frame   0x00006b38       0x2c build/Task_DroneCAN.o
+ .debug_frame   0x00006b64       0x28 build/Task_Vofa.o
+ .debug_frame   0x00006b8c       0x28 build/Task_SystemInit.o
+ .debug_frame   0x00006bb4       0x58 build/Task_CLI.o
+ .debug_frame   0x00006c0c       0x28 build/Task_Test.o
+ .debug_frame   0x00006c34       0x48 build/Task_Launch.o
+ .debug_frame   0x00006c7c       0x8c build/my_fdcan.o
+ .debug_frame   0x00006d08       0xf0 build/dronecan_jiexi.o
+ .debug_frame   0x00006df8      0x14c build/my_uav_can.o
+ .debug_frame   0x00006f44      0x284 build/CLI_Module.o
+ .debug_frame   0x000071c8      0x3e8 build/serial.o
+ .debug_frame   0x000075b0       0xd0 build/uorb.o
+ .debug_frame   0x00007680      0x144 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-findfp.o)
+ .debug_frame   0x000077c4       0x74 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sprintf.o)
+ .debug_frame   0x00007838       0x28 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memmove.o)
+ .debug_frame   0x00007860       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+ .debug_frame   0x00007880       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strchr.o)
+ .debug_frame   0x000078a0       0x28 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strncpy.o)
+ .debug_frame   0x000078c8       0x28 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strnlen.o)
+ .debug_frame   0x000078f0       0x38 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
+ .debug_frame   0x00007928       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-errno.o)
+ .debug_frame   0x00007948       0x2c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-init.o)
+ .debug_frame   0x00007974       0xb0 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .debug_frame   0x00007a24       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
+ .debug_frame   0x00007a44       0x28 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+ .debug_frame   0x00007a6c       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strlen.o)
+ .debug_frame   0x00007a8c       0x38 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-freer.o)
+ .debug_frame   0x00007ac4       0x50 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+ .debug_frame   0x00007b14       0x30 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+ .debug_frame   0x00007b44       0x90 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+ .debug_frame   0x00007bd4       0x60 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
+ .debug_frame   0x00007c34       0x2c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
+ .debug_frame   0x00007c60       0x4c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
+ .debug_frame   0x00007cac       0x3c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reallocr.o)
+ .debug_frame   0x00007ce8       0x20 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-msizer.o)
+ .debug_frame   0x00007d08       0x2c /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x00007d34       0x34 /opt/arm-gnu-toolchain-14.2/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
 
 .debug_line_str
                 0x00000000      0x1cd
@@ -6822,15 +6808,13 @@ HAL_SPIEx_ConfigureUnderrun                       build/stm32h7xx_hal_spi_ex.o
 HAL_SPIEx_EnableLockConfiguration                 build/stm32h7xx_hal_spi_ex.o
 HAL_SPIEx_FlushRxFifo                             build/stm32h7xx_hal_spi_ex.o
 HAL_SPI_Abort                                     build/stm32h7xx_hal_spi.o
-                                                  build/my_spi.o
 HAL_SPI_AbortCpltCallback                         build/stm32h7xx_hal_spi.o
 HAL_SPI_Abort_IT                                  build/stm32h7xx_hal_spi.o
 HAL_SPI_DMAPause                                  build/stm32h7xx_hal_spi.o
 HAL_SPI_DMAResume                                 build/stm32h7xx_hal_spi.o
 HAL_SPI_DMAStop                                   build/stm32h7xx_hal_spi.o
 HAL_SPI_DeInit                                    build/stm32h7xx_hal_spi.o
-HAL_SPI_ErrorCallback                             build/my_spi.o
-                                                  build/stm32h7xx_hal_spi.o
+HAL_SPI_ErrorCallback                             build/stm32h7xx_hal_spi.o
 HAL_SPI_GetError                                  build/stm32h7xx_hal_spi.o
 HAL_SPI_GetState                                  build/stm32h7xx_hal_spi.o
 HAL_SPI_IRQHandler                                build/stm32h7xx_hal_spi.o
@@ -6848,15 +6832,14 @@ HAL_SPI_RxHalfCpltCallback                        build/stm32h7xx_hal_spi.o
 HAL_SPI_SuspendCallback                           build/stm32h7xx_hal_spi.o
 HAL_SPI_Transmit                                  build/stm32h7xx_hal_spi.o
 HAL_SPI_TransmitReceive                           build/stm32h7xx_hal_spi.o
-HAL_SPI_TransmitReceive_DMA                       build/stm32h7xx_hal_spi.o
                                                   build/my_spi.o
+HAL_SPI_TransmitReceive_DMA                       build/stm32h7xx_hal_spi.o
 HAL_SPI_TransmitReceive_IT                        build/stm32h7xx_hal_spi.o
 HAL_SPI_Transmit_DMA                              build/stm32h7xx_hal_spi.o
 HAL_SPI_Transmit_IT                               build/stm32h7xx_hal_spi.o
 HAL_SPI_TxCpltCallback                            build/stm32h7xx_hal_spi.o
 HAL_SPI_TxHalfCpltCallback                        build/stm32h7xx_hal_spi.o
-HAL_SPI_TxRxCpltCallback                          build/my_spi.o
-                                                  build/stm32h7xx_hal_spi.o
+HAL_SPI_TxRxCpltCallback                          build/stm32h7xx_hal_spi.o
 HAL_SPI_TxRxHalfCpltCallback                      build/stm32h7xx_hal_spi.o
 HAL_SPI_UnRegisterCallback                        build/stm32h7xx_hal_spi.o
 HAL_SYSCFG_AnalogSwitchConfig                     build/stm32h7xx_hal.o
@@ -8201,7 +8184,6 @@ xQueueCreateMutexStatic                           build/queue.o
 xQueueGenericCreate                               build/queue.o
                                                   build/serial.o
                                                   build/Task_Launch.o
-                                                  build/my_spi.o
                                                   build/cmsis_os2.o
 xQueueGenericCreateStatic                         build/queue.o
                                                   build/cmsis_os2.o
@@ -8224,7 +8206,6 @@ xQueueGetMutexHolder                              build/queue.o
 xQueueGetMutexHolderFromISR                       build/queue.o
 xQueueGiveFromISR                                 build/queue.o
                                                   build/serial.o
-                                                  build/my_spi.o
                                                   build/cmsis_os2.o
 xQueueGiveMutexRecursive                          build/queue.o
                                                   build/cmsis_os2.o
@@ -8243,7 +8224,6 @@ xQueueRegistry                                    build/queue.o
 xQueueSemaphoreTake                               build/queue.o
                                                   build/uorb.o
                                                   build/serial.o
-                                                  build/my_spi.o
                                                   build/cmsis_os2.o
 xQueueTakeMutexRecursive                          build/queue.o
                                                   build/cmsis_os2.o

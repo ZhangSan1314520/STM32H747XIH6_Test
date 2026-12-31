@@ -1,6 +1,6 @@
 #include "my_spi.hpp"
 
-#define Poll_Or_DMA 1 //0轮询 1DMA
+#define Poll_Or_DMA 0 //0轮询 1DMA
 
 // SPI1 读写封装
 
@@ -14,18 +14,18 @@ static SemaphoreHandle_t spi_done_sem = NULL;
 static volatile uint8_t  spi_dma_ok  = 0;   // 1=传输成功完成 0=失败/错误
 
 // 只在本 SPI 外设的 DMA 收发完成回调里释放信号量，其他 SPI 实例不碰
-void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef *hspi)
+void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef *hspi)//发送与接收传输完成回调
 {
     BaseType_t woken = pdFALSE;
     if (hspi == SPI_DEV)
     {
         spi_dma_ok = 1;
-        if (spi_done_sem != NULL) xSemaphoreGiveFromISR(spi_done_sem, &woken);
-        portYIELD_FROM_ISR(woken);
+        if (spi_done_sem != NULL) xSemaphoreGiveFromISR(spi_done_sem, &woken);//释放信号量
+        portYIELD_FROM_ISR(woken);//中断安全切换任务
     }
 }
 
-void HAL_SPI_ErrorCallback(SPI_HandleTypeDef *hspi)
+void HAL_SPI_ErrorCallback(SPI_HandleTypeDef *hspi)//错误回调
 {
     BaseType_t woken = pdFALSE;
     if (hspi == SPI_DEV)

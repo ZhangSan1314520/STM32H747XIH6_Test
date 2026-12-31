@@ -86,7 +86,7 @@ static void feed_and_parse(const uint8_t *data, uint16_t len)
             continue;
 
         // ── 目标过滤：只处理发给自己的帧（或广播）──
-        if (msg.target_system_id != 1 &&
+        if (msg.target_system_id != 1 && 
             msg.target_system_id != XLINK_SYSTEM_ID_BROADCAST)
             continue;
 
